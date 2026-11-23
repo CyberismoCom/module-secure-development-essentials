@@ -1,0 +1,17 @@
+{
+    "rank": "0|g",
+    "workflowState": "Draft",
+    "createdAt": "2026-11-23T19:16:30.123Z",
+    "links": [],
+    "cardType": "secdeva/cardTypes/portfolioItem",
+    "title": "Portfolio test: product family without a count",
+    "templateCardKey": "secdeva_crnodec8",
+    "secdeva/fieldTypes/portfolioGranularity": "productFamily",
+    "lastUpdated": "2026-11-23T19:16:30.125Z",
+    "base/fieldTypes/identifier": "secdeva_test_pf_family-no-count",
+    "secdeva/fieldTypes/deliveryModel": "weDeliver",
+    "secdeva/fieldTypes/craProductWithDigitalElements": "yes",
+    "secdeva/fieldTypes/craExclusion": "no",
+    "secdeva/fieldTypes/craEuMarket": "yes",
+    "secdeva/fieldTypes/craProductCategory": "default"
+}

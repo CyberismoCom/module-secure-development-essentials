@@ -1,0 +1,15 @@
+{
+    "rank": "0|i",
+    "workflowState": "Draft",
+    "createdAt": "2026-11-23T19:16:32.681Z",
+    "links": [],
+    "cardType": "secdeva/cardTypes/portfolioItem",
+    "title": "Portfolio test: partly answered",
+    "templateCardKey": "secdeva_crnodec8",
+    "secdeva/fieldTypes/portfolioGranularity": "product",
+    "secdeva/fieldTypes/productCount": 1,
+    "lastUpdated": "2026-11-23T19:16:32.682Z",
+    "base/fieldTypes/identifier": "secdeva_test_pf_partial",
+    "secdeva/fieldTypes/deliveryModel": "weDevelopAndDeliver",
+    "secdeva/fieldTypes/craProductWithDigitalElements": "yes"
+}

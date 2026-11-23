@@ -1,0 +1,18 @@
+{
+    "rank": "0|k",
+    "workflowState": "Draft",
+    "createdAt": "2026-11-23T19:16:35.247Z",
+    "links": [],
+    "cardType": "secdeva/cardTypes/portfolioItem",
+    "title": "Portfolio test: product operated as a service",
+    "templateCardKey": "secdeva_crnodec8",
+    "secdeva/fieldTypes/portfolioGranularity": "product",
+    "secdeva/fieldTypes/productCount": 1,
+    "lastUpdated": "2026-11-23T19:16:35.249Z",
+    "base/fieldTypes/identifier": "secdeva_test_pf_operated",
+    "secdeva/fieldTypes/deliveryModel": "weOperateAsService",
+    "secdeva/fieldTypes/craProductWithDigitalElements": "yes",
+    "secdeva/fieldTypes/craExclusion": "no",
+    "secdeva/fieldTypes/craEuMarket": "yes",
+    "secdeva/fieldTypes/craScopeJustification": "We run the product only to provide our own service."
+}
