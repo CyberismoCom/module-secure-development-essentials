@@ -1,0 +1,14 @@
+{
+    "rank": "0|m",
+    "workflowState": "Draft",
+    "createdAt": "2026-11-19T20:00:00.000Z",
+    "links": [],
+    "lastUpdated": "2026-11-10T09:00:00.000Z",
+    "cardType": "secdeva/cardTypes/technology",
+    "title": "Technology: reopened draft with only an earlier review",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "secdeva_test_tech_reopened",
+    "base/fieldTypes/owner": "owner@example.com",
+    "base/fieldTypes/approver": "approver@example.com",
+    "lastTransitioned": "2026-11-10T09:00:00.000Z"
+}
