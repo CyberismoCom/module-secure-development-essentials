@@ -86,14 +86,12 @@ resultField(result, "noControls", "true", "shortText") :-
     secdeva_phaseRegister(_),
     not secdeva_phaseHasControls.
 
-% The template card key is a string (INTDEV-1398), so it is converted first.
 secdeva_phaseInstalled(Template) :-
     secdeva_phaseRegister(Register),
     secdeva_installableExtension("{{controls}}", _, Template, _),
     ancestor(Card, Register),
-    field(Card, "templateCardKey", TemplateCardKey),
-    ancestor(TemplateCard, Template),
-    @concatenate(TemplateCard, "") == @concatenate(TemplateCardKey, "").
+    field(Card, "templateCardKey", TemplateCard),
+    ancestor(TemplateCard, Template).
 
 childResult(result, (Template, Register), "extensions") :-
     secdeva_phaseRegister(Register),
