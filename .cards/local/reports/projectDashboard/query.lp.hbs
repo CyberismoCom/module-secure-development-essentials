@@ -22,6 +22,10 @@ resultField(result, "hasLibrary", "true", "shortText") :-
   secdeva_dashboardProject(Project),
   secdeva_projectHasLibrary(Project).
 
+resultField(result, "libraryMissing", "true", "shortText") :-
+  secdeva_dashboardProject(Project),
+  secdeva_projectLibraryMissing(Project).
+
 % The phases, with the share of their steps that are done
 
 childResult(result, Phase, "phases") :-

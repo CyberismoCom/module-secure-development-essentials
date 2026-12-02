@@ -27,28 +27,8 @@ resultField(result, Name, "true", "shortText") :-
   secdeva_setUpStepName(S, Name),
   secdeva_projectSetUpStepDone(Project, S).
 
-% The answer to the software question, and the parts of the library
+% A part of the secure development library is missing
 
-resultField(result, "writesSoftware", Answer, "shortText") :-
+resultField(result, "libraryMissing", "true", "shortText") :-
   secdeva_setUpProject(Project),
-  field(Project, "secdeva/fieldTypes/projectWritesSoftware", Answer).
-
-resultField(result, "hasLibrary", "true", "shortText") :-
-  secdeva_setUpProject(Project),
-  secdeva_projectHasLibrary(Project).
-
-childResult(result, (Template, Register), "libraryParts") :-
-  secdeva_setUpProject(Project),
-  secdeva_projectLibraryRegister(Project, Template, Register, _).
-
-resultFields((Template, Register),
-  "template", Template, "shortText",
-  "register", Register, "shortText",
-  "buttonLabel", ButtonLabel, "shortText") :-
-  secdeva_setUpProject(Project),
-  secdeva_projectLibraryRegister(Project, Template, Register, ButtonLabel).
-
-resultField((Template, Register), "added", "true", "shortText") :-
-  secdeva_setUpProject(Project),
-  secdeva_projectLibraryRegister(Project, Template, Register, _),
-  secdeva_projectLibraryAdded(Project, Template).
+  secdeva_projectLibraryMissing(Project).
