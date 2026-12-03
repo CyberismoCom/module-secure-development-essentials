@@ -11,6 +11,64 @@ In one or two sentences: what the product is, who uses it, and what it must prot
 The person who is responsible for the security of the product. The practices of the project get this owner.{{/unless}}
 {{#if this.levelDone}}* [x]{{else}}* [ ]{{/if}} *Adoption step:* {{#field}}"field": "base/fieldTypes/adoptionStep", "display": "inline", "showLabel": false{{/field}}{{#unless this.levelDone}} +
 Step 1 has the essential practices, and it is recommended to start with it. You can raise the step later.{{/unless}}
+{{#if this.practicesDone}}* [x]{{else}}* [ ]{{/if}} *Does the team write or change software for this product?*{{#if this.practicesDone}} {{#field}}"field": "secdeva/fieldTypes/projectWritesSoftware", "display": "inline", "showLabel": false{{/field}}{{else}} +
+The project has the core practices that every product needs. A "yes" also adds the secure development library to the phases: the practices for teams that write or change software. The answer is the field "Writes software" of this card.{{/if}}
+{{#unless this.practicesDone}}
+
+{{#action}}
+  "buttonLabel": "Yes, add the secure development library",
+  "actions": [
+    {{#quoted}}
+    setField(Project, "secdeva/fieldTypes/projectWritesSoftware", "yes") :-
+      actionCard(Card),
+      secdeva_closestProject(Card, Project),
+      secdeva_project2(Project).
+    {{/quoted}},
+    {{#quoted}}
+    create(Register, Template) :-
+      actionCard(Card),
+      secdeva_closestProject(Card, Project),
+      secdeva_projectLibraryPartMissing(Project, Template, Register).
+    {{/quoted}}
+  ]
+{{/action}}
+
+{{#action}}
+  "buttonLabel": "No, the core practices are enough",
+  "actions": [
+    {{#quoted}}
+    setField(Project, "secdeva/fieldTypes/projectWritesSoftware", "no") :-
+      actionCard(Card),
+      secdeva_closestProject(Card, Project),
+      secdeva_project2(Project).
+    {{/quoted}}
+  ]
+{{/action}}
+
+{{/unless}}
+{{#if this.libraryMissing}}
+
+NOTE: Some practices of the secure development library are not in this project yet.
+
+{{#action}}
+  "buttonLabel": "Add the missing practices of the library",
+  "actions": [
+    {{#quoted}}
+    setField(Project, "secdeva/fieldTypes/projectWritesSoftware", "yes") :-
+      actionCard(Card),
+      secdeva_closestProject(Card, Project),
+      secdeva_project2(Project).
+    {{/quoted}},
+    {{#quoted}}
+    create(Register, Template) :-
+      actionCard(Card),
+      secdeva_closestProject(Card, Project),
+      secdeva_projectLibraryPartMissing(Project, Template, Register).
+    {{/quoted}}
+  ]
+{{/action}}
+
+{{/if}}
 
 When these steps are done, the project shows its dashboard and its phases.
 {{/unless}}

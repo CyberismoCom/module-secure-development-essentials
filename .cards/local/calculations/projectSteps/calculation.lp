@@ -22,6 +22,7 @@ secdeva_projectSetUpStep(1, "Give the project the name of the product").
 secdeva_projectSetUpStep(2, "Describe the product").
 secdeva_projectSetUpStep(3, "Set the owner of the project").
 secdeva_projectSetUpStep(4, "Choose the adoption step").
+secdeva_projectSetUpStep(5, "Choose the practices for the kind of work").
 
 secdeva_projectSetUpStepDone(Project, 1) :-
   secdeva_project2(Project),
@@ -42,9 +43,86 @@ secdeva_projectSetUpStepDone(Project, 4) :-
   secdeva_project2(Project),
   field(Project, "base/fieldTypes/adoptionStep", _).
 
+% Step 5 asks if the team writes or changes software. The step is done when
+% the question has an answer. Projects made before the split have the library
+% and no answer, so the library counts as the answer.
+%
+% A "yes" adds the secure development library. The buttons of the set-up
+% checklist and of the dashboard set the answer and add the library in one
+% action. The step does not wait for the library: when a part is missing,
+% both views show a notice with a button that adds it. So a later "yes" in
+% the field does not take the project back to the set-up view.
+
+secdeva_projectSetUpStepDone(Project, 5) :-
+  secdeva_projectSoftwareAnswered(Project).
+
+secdeva_projectSoftwareAnswered(Project) :-
+  secdeva_project2(Project),
+  field(Project, "secdeva/fieldTypes/projectWritesSoftware", _).
+
+secdeva_projectSoftwareAnswered(Project) :-
+  secdeva_projectHasLibrary(Project).
+
 secdeva_projectSetUp(Project) :-
   secdeva_project2(Project),
   secdeva_projectSetUpStepDone(Project, N) : secdeva_projectSetUpStep(N, _).
+
+%
+% The secure development library
+%
+% secdeva_projectLibraryRegister(Project, Template, Register, ButtonLabel):
+% the phase register of the project that a template of the library adds
+% controls to.
+%
+
+secdeva_projectLibraryTemplate(Template, RegisterIdentifier, ButtonLabel) :-
+  secdeva_installableExtension(RegisterIdentifier, "the secure development library", Template, ButtonLabel).
+
+secdeva_projectLibraryRegister(Project, Template, Register, ButtonLabel) :-
+  secdeva_project2(Project),
+  secdeva_projectLibraryTemplate(Template, RegisterIdentifier, ButtonLabel),
+  field(Register, "base/fieldTypes/identifier", RegisterIdentifier),
+  secdeva_closestProject(Register, Project).
+
+% A template is added when a card under its register was created from it.
+% Projects made before the split have the same template card keys, so their
+% controls count as added.
+
+secdeva_projectLibraryAdded(Project, Template) :-
+  secdeva_projectLibraryRegister(Project, Template, Register, _),
+  ancestor(Card, Register),
+  field(Card, "templateCardKey", TemplateCard),
+  ancestor(TemplateCard, Template).
+
+secdeva_projectHasLibrary(Project) :-
+  secdeva_projectLibraryAdded(Project, _).
+
+% secdeva_projectLibraryPartMissing(Project, Template, Register): a part of
+% the library that the project does not have, and the register that it
+% belongs to. The action buttons create cards only for these parts, so a
+% second click cannot make copies.
+
+secdeva_projectLibraryPartMissing(Project, Template, Register) :-
+  secdeva_projectLibraryRegister(Project, Template, Register, _),
+  not secdeva_projectLibraryAdded(Project, Template).
+
+secdeva_projectLibraryComplete(Project) :-
+  secdeva_projectHasLibrary(Project),
+  not secdeva_projectLibraryPartMissing(Project, _, _).
+
+% The project wants the library after a "yes", and when it has a part of it.
+% The library is missing when the project wants it and a part is not added.
+
+secdeva_projectLibraryWanted(Project) :-
+  secdeva_project2(Project),
+  field(Project, "secdeva/fieldTypes/projectWritesSoftware", "yes").
+
+secdeva_projectLibraryWanted(Project) :-
+  secdeva_projectHasLibrary(Project).
+
+secdeva_projectLibraryMissing(Project) :-
+  secdeva_projectLibraryWanted(Project),
+  secdeva_projectLibraryPartMissing(Project, _, _).
 
 %
 % Control steps

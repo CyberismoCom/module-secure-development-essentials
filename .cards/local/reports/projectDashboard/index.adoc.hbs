@@ -1,5 +1,27 @@
 {{#each results}}
 {{#if this.setUp}}
+{{#if this.libraryMissing}}
+NOTE: Some practices of the secure development library are not in this project yet.
+
+{{#action}}
+  "buttonLabel": "Add the missing practices of the library",
+  "actions": [
+    {{#quoted}}
+    setField(Project, "secdeva/fieldTypes/projectWritesSoftware", "yes") :-
+      actionCard(Card),
+      secdeva_closestProject(Card, Project),
+      secdeva_project2(Project).
+    {{/quoted}},
+    {{#quoted}}
+    create(Register, Template) :-
+      actionCard(Card),
+      secdeva_closestProject(Card, Project),
+      secdeva_projectLibraryPartMissing(Project, Template, Register).
+    {{/quoted}}
+  ]
+{{/action}}
+
+{{/if}}
 {{#if this.anyStep}}
 {{#report}}
   "name": "base/reports/progressTilesWidget",
@@ -56,10 +78,32 @@ Each phase holds the practices of that stage. A practice (an internal control) t
 
 * *Foundation*: assign the security roles, and make sure that the team has the competence for them.
 * *Design*: describe the security context, model the threats and the risks, and write the security requirements.
-* *Implementation*: find security defects as the code is written, and document what is built.
+* *Implementation*: manage the security issues, and document the attack surface of what is built. With the secure development library, also find security defects as the code is written.
 * *Verification*: test the security, and check that the requirements are met.
-* *Releases*: pass the release security gate, protect the integrity of the release, and document it.
+* *Releases*: pass the release security gate, and document each release. With the secure development library, also protect the integrity of each release.
 * *Operations*: track the vulnerabilities and updates of third-party components, and keep the environments protected.
+
+Every project has the core practices. A library adds the practices for one kind of work. The secure development library adds the practices for teams that write or change software.{{#if this.setUp}}{{#unless this.hasLibrary}} This project does not have it. To add it when the team starts to write or change software, answer "yes" to the software question, which is the field "Writes software" of this card.
+
+{{#action}}
+  "buttonLabel": "Add the secure development library",
+  "actions": [
+    {{#quoted}}
+    setField(Project, "secdeva/fieldTypes/projectWritesSoftware", "yes") :-
+      actionCard(Card),
+      secdeva_closestProject(Card, Project),
+      secdeva_project2(Project).
+    {{/quoted}},
+    {{#quoted}}
+    create(Register, Template) :-
+      actionCard(Card),
+      secdeva_closestProject(Card, Project),
+      secdeva_projectLibraryPartMissing(Project, Template, Register).
+    {{/quoted}}
+  ]
+{{/action}}
+
+{{/unless}}{{/if}}
 
 The practices are grouped in three adoption steps, so that you can start small:
 

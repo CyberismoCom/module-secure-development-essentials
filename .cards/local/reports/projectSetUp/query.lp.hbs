@@ -20,8 +20,15 @@ secdeva_setUpStepName(1, "nameDone").
 secdeva_setUpStepName(2, "descriptionDone").
 secdeva_setUpStepName(3, "ownerDone").
 secdeva_setUpStepName(4, "levelDone").
+secdeva_setUpStepName(5, "practicesDone").
 
 resultField(result, Name, "true", "shortText") :-
   secdeva_setUpProject(Project),
   secdeva_setUpStepName(S, Name),
   secdeva_projectSetUpStepDone(Project, S).
+
+% A part of the secure development library is missing
+
+resultField(result, "libraryMissing", "true", "shortText") :-
+  secdeva_setUpProject(Project),
+  secdeva_projectLibraryMissing(Project).
