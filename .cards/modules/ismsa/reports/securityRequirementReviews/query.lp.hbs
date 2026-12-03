@@ -12,6 +12,18 @@ result(result).
 % display name there.
 field(result, "editable", "void") :- localApp.
 
+% The buttons are for a requirement in scope in a project. A card in a template
+% cannot be changed, and the workflow has "Reopen reviews" only in the state
+% "In scope". "Reopen reviews" shows when at least one role has answered.
+select("canReopen").
+field(result, "canReopen", "void") :-
+    ismsa_securityRequirementInScope({{cardKey}}),
+    ismsa_securityRequirementReviewStarted({{cardKey}}).
+
+select("canApprove").
+field(result, "canApprove", "void") :-
+    ismsa_securityRequirementReviewWaiting({{cardKey}}, _).
+
 ismsa_reviewReportDisplay("open", "Not reviewed").
 ismsa_reviewReportDisplay("ok", "Approved").
 ismsa_reviewReportDisplay("deviation", "Changes needed").
@@ -47,3 +59,8 @@ resultField(("review", Order), "commentField", Field, "shortText") :-
 resultField(("review", Order), "resultDisplay", Display, "shortText") :-
     ismsa_reviewReportResult(Order, Result),
     ismsa_reviewReportDisplay(Result, Display).
+
+% "Approve" shows for a role that has not answered yet.
+resultField(("review", Order), "canApprove", "true", "shortText") :-
+    ismsa_securityRequirementReview(Order, _, Field, _, _, _),
+    ismsa_securityRequirementReviewWaiting({{cardKey}}, Field).

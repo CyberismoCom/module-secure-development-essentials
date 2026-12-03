@@ -144,6 +144,16 @@ ismsa_securityRequirementReviewOpen(Requirement) :-
   ismsa_securityRequirementReviewField(Field),
   not ismsa_securityRequirementReviewDone(Requirement, Field).
 
+% A review role of a requirement in scope that has not answered yet. The report
+% ismsa/reports/securityRequirementReviews shows the button "Approve" for these
+% roles only, and the program of the button records nothing for any other role.
+% A result that a role has given is changed by hand or with "Reopen reviews".
+
+ismsa_securityRequirementReviewWaiting(Requirement, Field) :-
+  ismsa_securityRequirementInScope(Requirement),
+  ismsa_securityRequirementReviewField(Field),
+  not ismsa_securityRequirementReviewDone(Requirement, Field).
+
 % A requirement that at least one review role has answered is under review, even
 % when the other roles have not answered yet.
 
@@ -485,13 +495,23 @@ policyCheckFailure(
   not field(Requirement, CommentField, _).
 
 % "Reopen reviews" starts a new review round, for example after the text of the
-% requirement has changed. It sets each result back to "Not reviewed". The
-% reviewers, dates, and comments of the earlier round stay until the reviewers
-% answer again.
+% requirement has changed. It sets each result back to "Not reviewed", and it
+% clears the reviewers and the dates. A result of the new round then never stands
+% next to the reviewer or the date of the earlier round, and the policy checks
+% above ask for the reviewer again. The comments stay, so that the reviewers of
+% the new round see what the earlier round asked for.
 
 onTransitionSetField(Requirement, "Reopen reviews", Requirement, ResultField, "open") :-
   ismsa_securityRequirement(Requirement),
   ismsa_securityRequirementReviewField(ResultField).
+
+onTransitionSetField(Requirement, "Reopen reviews", Requirement, ReviewerField, null) :-
+  ismsa_securityRequirement(Requirement),
+  ismsa_securityRequirementReview(_, _, _, ReviewerField, _, _).
+
+onTransitionSetField(Requirement, "Reopen reviews", Requirement, DateField, null) :-
+  ismsa_securityRequirement(Requirement),
+  ismsa_securityRequirementReview(_, _, _, _, DateField, _).
 
 %
 % A justification is required to mark the requirement out of scope

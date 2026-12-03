@@ -65,7 +65,7 @@ policyCheckFailure(Card, "ISMS", "Controls must be identified unless risk level 
     not link(_, Card, "ismsa/linkTypes/mitigates").
 
 policyCheckFailure(Card, "ISMS", "Lowering residual risk requires that controls have been identified",
-    "Residual risk is lower than inherent risk, even though controls have not been identified. Link this risk to control(s)/task(s) using the 'is mitigated by' link type.") :-
+    "The residual risk level is lower than the initial risk level, even though controls have not been identified. Link this risk to control(s)/task(s) using the 'is mitigated by' link type.") :-
     base_projectCardType(Card, "ismsa/cardTypes/risk"),
     field(Card, "ismsa/fieldTypes/riskInitialRisk", InitialRisk),
     field(Card, "ismsa/fieldTypes/riskResidualRisk", ResidualRisk),

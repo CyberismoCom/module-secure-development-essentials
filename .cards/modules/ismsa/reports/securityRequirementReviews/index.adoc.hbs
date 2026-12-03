@@ -1,14 +1,43 @@
 {{#each results}}
-[cols="3,3,3,2,5"]
+[cols="3,4,3,2,5"]
 |===
 | Review | Result | Reviewer | Date | Comment
 
 {{#each reviews}}
 | {{this.role}}
-| {{#if ../editable}}{{#field}}"cardKey": "{{this.card}}", "field": "{{this.resultField}}", "display": "inline"{{/field}}{{else}}{{this.resultDisplay}}{{/if}}
+| {{#if ../editable}}{{#field}}"cardKey": "{{this.card}}", "field": "{{this.resultField}}", "display": "inline"{{/field}}{{else}}{{this.resultDisplay}}{{/if}}{{#if this.canApprove}} {{#action}}
+  "buttonLabel": "Approve",
+  "actions": [
+    {{#quoted}}
+    ismsa_approve(C) :- actionCard(C), ismsa_securityRequirementReviewWaiting(C, "{{{this.resultField}}}").
+    setField(C, "{{{this.resultField}}}", "ok") :- ismsa_approve(C).
+    setField(C, "{{{this.dateField}}}", @today()) :- ismsa_approve(C).
+    {{/quoted}}
+  ]
+{{/action}}{{/if}}
 | {{#field}}"cardKey": "{{this.card}}", "field": "{{this.reviewerField}}", "display": "inline"{{/field}}
 | {{#field}}"cardKey": "{{this.card}}", "field": "{{this.dateField}}", "display": "inline"{{/field}}
 | {{#field}}"cardKey": "{{this.card}}", "field": "{{this.commentField}}", "display": "inline"{{/field}}
 {{/each}}
 |===
+{{#if editable}}
+{{#if canApprove}}
+
+To approve the requirement for a role, select the reviewer, and then select *Approve*. The button records the result "Approved" and the date of today. For another result, set the result and the date in the table, and write a comment.
+{{/if}}
+{{#if canReopen}}
+
+*Reopen reviews* starts a new review round, for example after the text of the requirement has changed. It sets the results back to "Not reviewed" and clears the reviewers and the dates. The comments stay.
+
+{{#action}}
+  "buttonLabel": "Reopen reviews",
+  "actions": [
+    {{#quoted}}
+    transition({{{cardKey}}}, "Reopen reviews").
+    {{/quoted}}
+  ]
+{{/action}}
+
+{{/if}}
+{{/if}}
 {{/each}}
