@@ -12,6 +12,15 @@ result(result).
 % display name there.
 field(result, "editable", "void") :- localApp.
 
+% The reviews by role are optional. The report shows the heading and the table
+% only when the reviews are in use for the requirement. A card in a template
+% always shows them, so that the author of the template sees the table.
+select("showReviews").
+field(result, "showReviews", "void") :-
+    ismsa_securityRequirementReviewsOn({{cardKey}}).
+field(result, "showReviews", "void") :-
+    not projectCard({{cardKey}}).
+
 % The buttons are for a requirement in scope in a project. A card in a template
 % cannot be changed, and the workflow has "Reopen reviews" only in the state
 % "In scope". "Reopen reviews" shows when at least one role has answered.

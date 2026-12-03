@@ -22,5 +22,6 @@
     "ismsa/fieldTypes/securityReviewer": "reviewer@example.com",
     "ismsa/fieldTypes/securityReviewDate": "2026-11-20",
     "ismsa/fieldTypes/productOwnerReviewer": "reviewer@example.com",
-    "ismsa/fieldTypes/productOwnerReviewDate": "2026-11-20"
+    "ismsa/fieldTypes/productOwnerReviewDate": "2026-11-20",
+    "ismsa/fieldTypes/requirementReviews": true
 }

@@ -1,4 +1,7 @@
 {{#each results}}
+{{#if showReviews}}
+== Reviews
+
 [cols="3,4,3,2,5"]
 |===
 | Review | Result | Reviewer | Date | Comment
@@ -38,6 +41,7 @@ To approve the requirement for a role, select the reviewer, and then select *App
   ]
 {{/action}}
 
+{{/if}}
 {{/if}}
 {{/if}}
 {{/each}}

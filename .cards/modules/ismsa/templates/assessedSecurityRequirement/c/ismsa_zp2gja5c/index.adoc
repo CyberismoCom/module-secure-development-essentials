@@ -21,8 +21,6 @@
 
 * #TODO: add references and sources#
 
-== Reviews
-
 {{#report}}
   "name": "ismsa/reports/securityRequirementReviews"
 {{/report}}

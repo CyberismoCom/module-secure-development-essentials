@@ -116,6 +116,10 @@
         {
             "name": "ismsa/fieldTypes/productOwnerReviewComment",
             "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/requirementReviews",
+            "isCalculated": false
         }
     ],
     "alwaysVisibleFields": [
@@ -127,7 +131,8 @@
     ],
     "optionallyVisibleFields": [
         "base/fieldTypes/identifier",
-        "base/fieldTypes/informationClassification"
+        "base/fieldTypes/informationClassification",
+        "ismsa/fieldTypes/requirementReviews"
     ],
     "description": "A technical security requirement for a product, solution, or service, with an automatic life cycle stage and assessment from its reviews, implementation work, and verifications"
 }

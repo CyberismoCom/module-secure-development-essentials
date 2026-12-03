@@ -6,17 +6,17 @@
         {
             "enumValue": "notStarted",
             "enumDisplayValue": "Not started",
-            "enumDescription": "In scope, but no review role has answered yet"
+            "enumDescription": "In scope, but nothing has started: no review role has answered yet, or, without reviews by role, nothing implements or verifies the requirement yet"
         },
         {
             "enumValue": "reviewInProgress",
             "enumDisplayValue": "Review in progress",
-            "enumDescription": "Some review roles have answered, but not all"
+            "enumDescription": "Some review roles have answered, but not all. Only with reviews by role"
         },
         {
             "enumValue": "contentReady",
             "enumDisplayValue": "Content ready",
-            "enumDescription": "The reviews are done, and no implementation work or verification has started"
+            "enumDescription": "The reviews are done, and no implementation work or verification has started. Only with reviews by role"
         },
         {
             "enumValue": "implementationInProgress",
@@ -36,7 +36,7 @@
         {
             "enumValue": "ok",
             "enumDisplayValue": "OK",
-            "enumDescription": "The requirement has been reviewed and verified"
+            "enumDescription": "The requirement has been verified, and reviewed if the reviews by role are in use"
         },
         {
             "enumValue": "notOk",
