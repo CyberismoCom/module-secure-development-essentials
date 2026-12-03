@@ -5,11 +5,20 @@
 This project has no practices in this phase yet.{{#if this.extensions}} A library or an extension can add them:{{/if}}
 
 {{#each this.extensions}}
-{{#createCards}}
-  "cardKey": "{{this.register}}",
-  "template": "{{this.template}}",
-  "buttonLabel": "{{this.buttonLabel}}"
-{{/createCards}}
+{{#action}}
+  "buttonLabel": "{{this.buttonLabel}}",
+  "actions": [
+    {{#quoted}}
+    create({{this.register}}, "{{this.template}}") :-
+      not secdeva_phaseAdded.
+    secdeva_phaseAdded :-
+      ancestor(Card, {{this.register}}),
+      field(Card, "templateCardKey", TemplateCard),
+      ancestor(TemplateCard, "{{this.template}}").
+    {{/quoted}}
+  ]
+{{/action}}
+
 {{/each}}
 
 {{/if}}
