@@ -118,8 +118,9 @@
             "isCalculated": false
         },
         {
-            "name": "ismsa/fieldTypes/requirementReviews",
-            "isCalculated": false
+            "name": "ismsa/fieldTypes/requirementReview",
+            "isCalculated": true,
+            "enableOverride": true
         }
     ],
     "alwaysVisibleFields": [
@@ -132,7 +133,7 @@
     "optionallyVisibleFields": [
         "base/fieldTypes/identifier",
         "base/fieldTypes/informationClassification",
-        "ismsa/fieldTypes/requirementReviews"
+        "ismsa/fieldTypes/requirementReview"
     ],
     "description": "A technical security requirement for a product, solution, or service, with an automatic life cycle stage and assessment from its reviews, implementation work, and verifications"
 }

@@ -30,7 +30,7 @@
             "isCalculated": true
         },
         {
-            "name": "ismsa/fieldTypes/requirementReviews",
+            "name": "ismsa/fieldTypes/requirementReview",
             "displayName": "",
             "isCalculated": false
         }
@@ -40,7 +40,7 @@
         "base/fieldTypes/assessment",
         "base/fieldTypes/assessmentExplanation",
         "base/fieldTypes/informationClassification",
-        "ismsa/fieldTypes/requirementReviews"
+        "ismsa/fieldTypes/requirementReview"
     ],
     "optionallyVisibleFields": [
         "base/fieldTypes/identifier"

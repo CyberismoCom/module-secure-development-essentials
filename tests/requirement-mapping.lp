@@ -8,7 +8,8 @@ Run from the project root:
 The tests pass when "results" is empty. Each result is one failed assertion.
 The fixtures are under "Test content" > "Test project" > "Testing - requirement
 mapping", and one card under "Layered test project" has the same identifier as
-a refinement in the test project. Their identifiers start with secdeva_test_map_.
+a refinement in the test project. One fixture is in the security requirement
+register of the test project. Their identifiers start with secdeva_test_map_.
 *%
 
 % Mapping facts, as an extension module would give them
@@ -36,6 +37,20 @@ secdeva_test_expectAssessment("secdeva_test_map_essential-a", "verificationInPro
 secdeva_test_expectAssessment("secdeva_test_map_essential-b", "ok", "ok", "The requirement has been reviewed and verified").
 secdeva_test_expectAssessment("secdeva_test_map_refinement-b1", "notApplicable", "notApplicable", "The requirement has been marked out of scope").
 secdeva_test_expectAssessment("secdeva_test_map_compliance-c", "", "inProgress", "The requirement is in scope, but the linked implementation is not ready yet").
+
+% The review of a requirement is optional in ismsa. The fixtures above have the
+% field "Requirement review" overridden with "Four roles". This fixture is in
+% the security requirement register of the test project, which has the value
+% "Four roles", and the fixture has no override.
+secdeva_test_expectAssessment("secdeva_test_map_register-review", "notStarted", "notStarted", "The requirement is in scope, but no review role has answered yet").
+
+secdeva_test_failure("secdeva_test_map_register-review", "the requirement review does not come from the register") :-
+    secdeva_test_mapCard("secdeva_test_map_register-review", Card),
+    not fieldCalculated(Card, "ismsa/fieldTypes/requirementReview", "fourRoles").
+
+secdeva_test_failure("secdeva_test_map_register-review", "the fixture has an override of the requirement review") :-
+    secdeva_test_mapCard("secdeva_test_map_register-review", Card),
+    fieldOverride(Card, "ismsa/fieldTypes/requirementReview", _).
 
 
 secdeva_test_mapProject(Project) :-

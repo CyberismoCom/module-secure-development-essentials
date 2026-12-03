@@ -22,8 +22,8 @@
 %   11. Nothing implements or verifies the requirement, or everything that
 %       verifies it is not applicable: content ready.
 %
-% The reviews by role are optional, and they are not in use by default. See
-% "Reviews by role are optional" below. Without the reviews, steps 3 to 5 do not
+% The review of a requirement is optional, and it is not in use by default. See
+% "The requirement review is optional" below. Without the reviews, steps 3 to 5 do not
 % apply, and step 11 gives "not started" and not "content ready": a new
 % requirement that nobody has worked on is not in progress.
 %
@@ -52,12 +52,6 @@
 %     an issue tracker. This module adds the cards linked with "implements".
 %     ismsa_securityRequirementImplementationDone(Requirement, Item) says that the
 %     work is finished, and Item is open until then.
-%
-%   ismsa_securityRequirementReviewsOn(Requirement)
-%     The reviews by role are in use for Requirement. This module derives it from
-%     the field "Reviews by role". Another module can add it for its own
-%     requirements, for example for all the requirements of a standard that
-%     asks for the reviews.
 %
 %   ismsa_implementationWork(Scope, Identifier, Item, State)
 %     Implementation work from a connector, keyed by the scope and the identifier
@@ -120,27 +114,39 @@ ismsa_securityRequirementUnder(Requirement, Scope) :-
   ancestor(Requirement, Scope).
 
 %
-% Reviews by role are optional
+% The requirement review is optional
 %
 % The four reviews come from IEC 62443-4-1, and not every team needs them. The
-% field "Reviews by role" (ismsa/fieldTypes/requirementReviews) switches them on
-% or off. A requirement can have the field, and so can any card type of another
-% module, for example a register of requirements. The value of the requirement
-% itself decides. If it has none, the nearest card above it that has a value
-% decides. If no card has a value, the reviews are not in use.
+% field "Requirement review" (ismsa/fieldTypes/requirementReview) says whether
+% the requirements are reviewed. Its values are "notInUse" and "fourRoles". It is
+% an enum and not a boolean, so that another kind of review, for example by the
+% product owner only, can be added later as a new value.
 %
-% When the reviews are not in use, the review results do not count for the
-% stage, the review table does not show, and the policy checks of the review
-% record do not run. The review fields keep their values.
+% A card type of another module can have the field, for example a register of
+% requirements. That is where a team sets it. On a requirement the field is
+% calculated: it shows the value of the nearest card above the requirement that
+% has one, and "notInUse" if no card has a value. An override on the requirement
+% changes the value for that requirement and for the requirements below it.
+%
+% When the review is not in use, the review results do not count for the stage,
+% the review table does not show, and the policy checks of the review record do
+% not run. The review fields keep their values.
 
-ismsa_securityRequirementReviewSetting(Requirement, Requirement, Value) :-
-  ismsa_securityRequirement(Requirement),
-  field(Requirement, "ismsa/fieldTypes/requirementReviews", Value).
+% ismsa_securityRequirementReviewSetting(Requirement, Card, Value): Card is above
+% Requirement and sets Value. For a requirement above, only an override counts,
+% because its calculated value comes itself from a card above it.
 
 ismsa_securityRequirementReviewSetting(Requirement, Card, Value) :-
   ismsa_securityRequirement(Requirement),
   ancestor(Requirement, Card),
-  field(Card, "ismsa/fieldTypes/requirementReviews", Value).
+  not ismsa_securityRequirement(Card),
+  field(Card, "ismsa/fieldTypes/requirementReview", Value).
+
+ismsa_securityRequirementReviewSetting(Requirement, Card, Value) :-
+  ismsa_securityRequirement(Requirement),
+  ancestor(Requirement, Card),
+  ismsa_securityRequirement(Card),
+  fieldOverride(Card, "ismsa/fieldTypes/requirementReview", Value).
 
 % A value that a nearer card overrides
 
@@ -149,9 +155,20 @@ ismsa_securityRequirementReviewSettingOverridden(Requirement, Card) :-
   ismsa_securityRequirementReviewSetting(Requirement, Nearer, _),
   ancestor(Nearer, Card).
 
-ismsa_securityRequirementReviewsOn(Requirement) :-
-  ismsa_securityRequirementReviewSetting(Requirement, Card, "true"),
+fieldCalculated(Requirement, "ismsa/fieldTypes/requirementReview", Value) :-
+  ismsa_securityRequirementReviewSetting(Requirement, Card, Value),
   not ismsa_securityRequirementReviewSettingOverridden(Requirement, Card).
+
+fieldCalculated(Requirement, "ismsa/fieldTypes/requirementReview", "notInUse") :-
+  ismsa_securityRequirement(Requirement),
+  not ismsa_securityRequirementReviewSetting(Requirement, _, _).
+
+% The body reads the field and not the calculated value, so that an override on
+% the requirement decides.
+
+ismsa_securityRequirementReviewsOn(Requirement) :-
+  ismsa_securityRequirement(Requirement),
+  field(Requirement, "ismsa/fieldTypes/requirementReview", "fourRoles").
 
 %
 % Reviews: one result field for each review role
@@ -615,7 +632,7 @@ onTransitionSetField(Requirement, "Reopen reviews", Requirement, DateField, null
 transitionDenied(
   Requirement,
   "Reopen reviews",
-  "The reviews by role are not in use for this requirement. To use them, set the field \"Reviews by role\" on the requirement or on a card above it."
+  "The requirement review is not in use for this requirement. To use it, set the field \"Requirement review\" on a card above the requirement, or override it on the requirement."
 ) :-
   ismsa_securityRequirement(Requirement),
   not ismsa_securityRequirementReviewsOn(Requirement).

@@ -1,6 +1,0 @@
-{
-    "name": "ismsa/fieldTypes/requirementReviews",
-    "displayName": "Reviews by role",
-    "dataType": "boolean",
-    "description": "Whether security requirements are reviewed by the four review roles (architecture, testing, security, and product owner). Set it on a requirement, or on a card above the requirements, for example a register. The nearest value decides. Without a value, the reviews are not in use"
-}
