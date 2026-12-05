@@ -218,19 +218,15 @@ ismsa_securityRequirementReview(4, "Product owner",
   "ismsa/fieldTypes/productOwnerReview", "ismsa/fieldTypes/productOwnerReviewer",
   "ismsa/fieldTypes/productOwnerReviewDate", "ismsa/fieldTypes/productOwnerReviewComment").
 
-ismsa_securityRequirementReviewField(Field) :-
-  ismsa_securityRequirementReview(_, _, Field, _, _, _).
+% A review role that has given a result, of a requirement in scope that uses the
+% reviews.
 
-ismsa_securityRequirementReviewDone(Requirement, Field) :-
-  ismsa_securityRequirement(Requirement),
-  ismsa_securityRequirementReviewField(Field),
-  field(Requirement, Field, Result),
-  Result != "open".
-
-ismsa_securityRequirementReviewOpen(Requirement) :-
+ismsa_securityRequirementReviewAnswered(Requirement, Order, Result) :-
+  ismsa_securityRequirementInScope(Requirement),
   ismsa_securityRequirementReviewsOn(Requirement),
-  ismsa_securityRequirementReviewField(Field),
-  not ismsa_securityRequirementReviewDone(Requirement, Field).
+  ismsa_securityRequirementReview(Order, _, ResultField, _, _, _),
+  field(Requirement, ResultField, Result),
+  Result != "open".
 
 % A review role of a requirement in scope that has not answered yet. The report
 % ismsa/reports/securityRequirementReviews shows the button "Approve" for these
@@ -240,20 +236,17 @@ ismsa_securityRequirementReviewOpen(Requirement) :-
 ismsa_securityRequirementReviewWaiting(Requirement, Field) :-
   ismsa_securityRequirementInScope(Requirement),
   ismsa_securityRequirementReviewsOn(Requirement),
-  ismsa_securityRequirementReviewField(Field),
-  not ismsa_securityRequirementReviewDone(Requirement, Field).
+  ismsa_securityRequirementReview(Order, _, Field, _, _, _),
+  not ismsa_securityRequirementReviewAnswered(Requirement, Order, _).
 
 % A requirement that at least one review role has answered is under review, even
 % when the other roles have not answered yet.
 
 ismsa_securityRequirementReviewStarted(Requirement) :-
-  ismsa_securityRequirementReviewsOn(Requirement),
-  ismsa_securityRequirementReviewDone(Requirement, _).
+  ismsa_securityRequirementReviewAnswered(Requirement, _, _).
 
 ismsa_securityRequirementReviewChangesNeeded(Requirement) :-
-  ismsa_securityRequirementReviewsOn(Requirement),
-  ismsa_securityRequirementReviewField(Field),
-  field(Requirement, Field, "deviation").
+  ismsa_securityRequirementReviewAnswered(Requirement, _, "deviation").
 
 %
 % Implementation work: the cards and the external items that implement the
@@ -269,10 +262,6 @@ ismsa_securityRequirementReviewChangesNeeded(Requirement) :-
 % applicable". A card in the second one is not applicable: it is excluded, and it
 % is not done work or a complete verification.
 
-ismsa_securityRequirementClosedNotApplicable(Card) :-
-  field(Card, "workflowState", "Closed as not applicable"),
-  not field(Card, "base/fieldTypes/assessment", _).
-
 ismsa_securityRequirementWork(Requirement, Card) :-
   ismsa_securityRequirement(Requirement),
   link(Card, Requirement, "ismsa/linkTypes/implements"),
@@ -286,7 +275,7 @@ ismsa_securityRequirementWorkDone(Requirement, Card) :-
   ismsa_securityRequirementWork(Requirement, Card),
   not field(Card, "base/fieldTypes/assessment", _),
   field(Card, "workflowStateCategory", "closed"),
-  not ismsa_securityRequirementClosedNotApplicable(Card).
+  not field(Card, "workflowState", "Closed as not applicable").
 
 ismsa_securityRequirementWorkExcluded(Requirement, Card) :-
   ismsa_securityRequirementWork(Requirement, Card),
@@ -294,7 +283,8 @@ ismsa_securityRequirementWorkExcluded(Requirement, Card) :-
 
 ismsa_securityRequirementWorkExcluded(Requirement, Card) :-
   ismsa_securityRequirementWork(Requirement, Card),
-  ismsa_securityRequirementClosedNotApplicable(Card).
+  not field(Card, "base/fieldTypes/assessment", _),
+  field(Card, "workflowState", "Closed as not applicable").
 
 ismsa_securityRequirementWork(Requirement, Item) :-
   ismsa_securityRequirementUnder(Requirement, Scope),
@@ -305,11 +295,6 @@ ismsa_securityRequirementWorkDone(Requirement, Item) :-
   ismsa_securityRequirementUnder(Requirement, Scope),
   field(Requirement, "base/fieldTypes/identifier", Identifier),
   ismsa_externalWork(Scope, Identifier, Item, "done").
-
-ismsa_securityRequirementWorkOpen(Requirement, Item) :-
-  ismsa_securityRequirementWork(Requirement, Item),
-  not ismsa_securityRequirementWorkDone(Requirement, Item),
-  not ismsa_securityRequirementWorkExcluded(Requirement, Item).
 
 %
 % Verifications: cards that verify the requirement
@@ -327,7 +312,7 @@ ismsa_securityRequirementVerificationComplete(Requirement, Card) :-
   ismsa_securityRequirementVerification(Requirement, Card),
   not field(Card, "base/fieldTypes/assessment", _),
   field(Card, "workflowStateCategory", "closed"),
-  not ismsa_securityRequirementClosedNotApplicable(Card).
+  not field(Card, "workflowState", "Closed as not applicable").
 
 ismsa_securityRequirementVerificationExcluded(Requirement, Card) :-
   ismsa_securityRequirementVerification(Requirement, Card),
@@ -335,7 +320,8 @@ ismsa_securityRequirementVerificationExcluded(Requirement, Card) :-
 
 ismsa_securityRequirementVerificationExcluded(Requirement, Card) :-
   ismsa_securityRequirementVerification(Requirement, Card),
-  ismsa_securityRequirementClosedNotApplicable(Card).
+  not field(Card, "base/fieldTypes/assessment", _),
+  field(Card, "workflowState", "Closed as not applicable").
 
 ismsa_securityRequirementVerificationFailing(Requirement, Card) :-
   ismsa_securityRequirementVerification(Requirement, Card),
@@ -369,13 +355,6 @@ ismsa_securityRequirementLatestTest(Requirement, Result) :-
   ismsa_securityRequirementTest(Requirement, Result, Date),
   not ismsa_securityRequirementTestLater(Requirement, Date).
 
-ismsa_securityRequirementTestFailing(Requirement) :-
-  ismsa_securityRequirementLatestTest(Requirement, "failed").
-
-ismsa_securityRequirementTestPassing(Requirement) :-
-  ismsa_securityRequirementLatestTest(Requirement, "passed"),
-  not ismsa_securityRequirementTestFailing(Requirement).
-
 %
 % Summary predicates
 %
@@ -384,13 +363,13 @@ ismsa_securityRequirementFailing(Requirement) :-
   ismsa_securityRequirementVerificationFailing(Requirement, _).
 
 ismsa_securityRequirementFailing(Requirement) :-
-  ismsa_securityRequirementTestFailing(Requirement).
+  ismsa_securityRequirementLatestTest(Requirement, "failed").
 
 ismsa_securityRequirementVerified(Requirement) :-
   ismsa_securityRequirementVerificationComplete(Requirement, _).
 
 ismsa_securityRequirementVerified(Requirement) :-
-  ismsa_securityRequirementTestPassing(Requirement).
+  ismsa_securityRequirementLatestTest(Requirement, "passed").
 
 ismsa_securityRequirementHasVerification(Requirement) :-
   ismsa_securityRequirementVerification(Requirement, _).
@@ -403,7 +382,9 @@ ismsa_securityRequirementHasWork(Requirement) :-
   not ismsa_securityRequirementWorkExcluded(Requirement, Item).
 
 ismsa_securityRequirementWorkPending(Requirement) :-
-  ismsa_securityRequirementWorkOpen(Requirement, _).
+  ismsa_securityRequirementWork(Requirement, Item),
+  not ismsa_securityRequirementWorkDone(Requirement, Item),
+  not ismsa_securityRequirementWorkExcluded(Requirement, Item).
 
 % The requirement is in scope, has no policy check failures, and its reviews are
 % done without requests for changes, or the reviews are not in use. Only then do
@@ -413,7 +394,7 @@ ismsa_securityRequirementReviewed(Requirement) :-
   ismsa_securityRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
   not ismsa_securityRequirementReviewChangesNeeded(Requirement),
-  not ismsa_securityRequirementReviewOpen(Requirement).
+  not ismsa_securityRequirementReviewWaiting(Requirement, _).
 
 %
 % The stage
@@ -439,14 +420,14 @@ ismsa_securityRequirementStageCase(Requirement, "notReviewed") :-
   ismsa_securityRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
   not ismsa_securityRequirementReviewChangesNeeded(Requirement),
-  ismsa_securityRequirementReviewOpen(Requirement),
+  ismsa_securityRequirementReviewWaiting(Requirement, _),
   not ismsa_securityRequirementReviewStarted(Requirement).
 
 ismsa_securityRequirementStageCase(Requirement, "partlyReviewed") :-
   ismsa_securityRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
   not ismsa_securityRequirementReviewChangesNeeded(Requirement),
-  ismsa_securityRequirementReviewOpen(Requirement),
+  ismsa_securityRequirementReviewWaiting(Requirement, _),
   ismsa_securityRequirementReviewStarted(Requirement).
 
 ismsa_securityRequirementStageCase(Requirement, "verificationFailing") :-
@@ -613,13 +594,6 @@ notification(
 % "Not applicable" also need a comment, as the checklist of base does. These
 % checks run only when the reviews are in use.
 
-ismsa_securityRequirementReviewAnswered(Requirement, Order, Result) :-
-  ismsa_securityRequirementInScope(Requirement),
-  ismsa_securityRequirementReviewsOn(Requirement),
-  ismsa_securityRequirementReview(Order, _, ResultField, _, _, _),
-  field(Requirement, ResultField, Result),
-  Result != "open".
-
 policyCheckFailure(
   Requirement,
   "Security requirement",
@@ -663,7 +637,7 @@ policyCheckFailure(
 
 onTransitionSetField(Requirement, "Reopen reviews", Requirement, ResultField, "open") :-
   ismsa_securityRequirement(Requirement),
-  ismsa_securityRequirementReviewField(ResultField).
+  ismsa_securityRequirementReview(_, _, ResultField, _, _, _).
 
 onTransitionSetField(Requirement, "Reopen reviews", Requirement, ReviewerField, null) :-
   ismsa_securityRequirement(Requirement),
