@@ -11,7 +11,7 @@
     "ismsa/fieldTypes/securityReview": "ok",
     "ismsa/fieldTypes/productOwnerReview": "ok",
     "base/fieldTypes/informationClassification": "internal",
-    "lastUpdated": "2026-11-23T11:01:25.831Z",
+    "lastUpdated": "2026-12-05T22:37:21.263Z",
     "base/fieldTypes/identifier": "secdeva_test_map_essential-b",
     "base/fieldTypes/owner": "owner@example.com",
     "ismsa/fieldTypes/architectureReviewer": "reviewer@example.com",
@@ -22,5 +22,13 @@
     "ismsa/fieldTypes/securityReviewDate": "2026-11-20",
     "ismsa/fieldTypes/productOwnerReviewer": "reviewer@example.com",
     "ismsa/fieldTypes/productOwnerReviewDate": "2026-11-20",
-    "ismsa/fieldTypes/requirementReview": "fourRoles"
+    "ismsa/fieldTypes/requirementReview": "fourRoles",
+    "externalLinks": [
+        {
+            "linkType": "ismsa/linkTypes/evidences",
+            "connector": "secdeva-test",
+            "externalItemKey": "TEST-B",
+            "direction": "inbound"
+        }
+    ]
 }

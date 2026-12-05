@@ -18,11 +18,18 @@ secdeva_refines("secdeva_test_map_refinement-a2", "secdeva_test_map_essential-a"
 secdeva_refines("secdeva_test_map_refinement-b1", "secdeva_test_map_essential-b").
 secdeva_implements("secdeva_test_map_essential-a", "secdeva_test_map_compliance-c", "Checklist section 1").
 
-% Test evidence, as a connector would give it. The scope is the page of the
-% fixtures in the test project, so the evidence does not reach the card with
-% the same identifier in the other project.
-ismsa_externalTestResult(secdeva_pu5w5fhx, "secdeva_test_map_refinement-a1", "run-1", "passed", "2026-11-20", "1.0.0").
-ismsa_externalTestResult(secdeva_pu5w5fhx, "secdeva_test_map_essential-b", "run-1", "passed", "2026-11-20", "1.0.0").
+% Test evidence, as a connector would give it. "Mapping test: refinement A1"
+% and "Mapping test: essential B" in the test project link to the two tests
+% with "evidences". The card with the same identifier as refinement A1 in the
+% other project has no link.
+externalItem(("secdeva-test", "TEST-A1")).
+field(("secdeva-test", "TEST-A1"), "title", "Test that passed").
+field(("secdeva-test", "TEST-A1"), "base/fieldTypes/assessment", "ok").
+externalItem(("secdeva-test", "TEST-B")).
+field(("secdeva-test", "TEST-B"), "title", "Test that passed").
+field(("secdeva-test", "TEST-B"), "base/fieldTypes/assessment", "ok").
+secdeva_test_tested("secdeva_test_map_refinement-a1").
+secdeva_test_tested("secdeva_test_map_essential-b").
 
 % secdeva_test_expectLink(SourceIdentifier, DestinationIdentifier, LinkType), in the test project
 secdeva_test_expectLink("secdeva_test_map_refinement-a1", "secdeva_test_map_essential-a", "secdeva/linkTypes/refines").
@@ -102,11 +109,11 @@ secdeva_test_failure(Id, @concatenate("explanation is not: ", Expected)) :-
     secdeva_test_mapCard(Id, Card),
     not field(Card, "base/fieldTypes/assessmentExplanation", Expected).
 
-% The test evidence has the fixture page of the test project as its scope, so
-% the card with the same identifier in another project must stay unverified
+% The test evidence is linked to a card in the test project, so the card with
+% the same identifier in another project must stay unverified
 secdeva_test_failure(Id, "test evidence reached another project") :-
     secdeva_test_mapProject(Project),
-    ismsa_externalTestResult(_, Id, _, _, _, _),
+    secdeva_test_tested(Id),
     field(Card, "base/fieldTypes/identifier", Id),
     secdeva_closestProject(Card, OtherProject),
     OtherProject != Project,
@@ -117,7 +124,6 @@ secdeva_test_failure(Id, @concatenate("policy check failed: ", Title)) :-
     field(Card, "base/fieldTypes/identifier", Id),
     field(Card, "cardType", "ismsa/cardTypes/assessedSecurityRequirement"),
     secdeva_closestProject(Card, _),
-    ismsa_externalTestResult(_, _, _, _, _, _),
     base_policyCheckFailure(Card, _, Title, _).
 
 result((Subject, Reason)) :- secdeva_test_failure(Subject, Reason).

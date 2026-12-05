@@ -41,73 +41,46 @@
 %
 % Extension points for other modules
 %
-% The extension points are in two layers. The names tell the layers apart:
+% Everything that implements or verifies a requirement reaches it through a
+% link: a card, or an external item from a connector. A person or an AI agent
+% links a card or an external item with "implements" or "evidences". A connector
+% can also emit the link itself, for example when a test carries the card key of
+% the requirement as a tag:
 %
-%   - ismsa_securityRequirement...: keyed by the card key of the requirement.
-%     A module that has cards adds rules for these predicates.
-%   - ismsa_external...: keyed by a scope and the identifier of the requirement.
-%     A connector emits these facts. It does not know the card keys.
+%   link(("my-ci", "test-42"), ismsa_abc123, "ismsa/linkTypes/evidences").
 %
-% These rules turn ismsa_externalWork into ismsa_securityRequirementWork. They
-% keep ismsa_externalTestResult apart from the verifications, because only the
-% latest test results count.
+% Core shows such a link on the card as a calculated link. A module or a
+% connector that matches external items to requirements in another way, for
+% example by the identifier of a standard, emits the same links.
 %
-% Keyed by the requirement card:
+% A linked card or external item counts by these fields:
+%
+%   - base/fieldTypes/assessment: "ok" is done work or a complete verification,
+%     "notOk" is a failing verification, and "notApplicable" is excluded. A
+%     connector that reads test results gives each test the assessment of its
+%     latest result.
+%   - workflowStateCategory, when there is no assessment: "closed" is done work
+%     or a complete verification, unless closedNotApplicable holds for the item.
+%     Then it is excluded.
+%
+% An item without either field is open work or a verification that is not
+% ready, for example a test that has not run yet.
+%
+% Rules keyed by the requirement card:
 %
 %   ismsa_securityRequirementVerification(Requirement, Card)
 %     Card verifies Requirement, for example a detailed requirement that refines it
-%     or a test review. The assessment and the workflow state of Card count in the
-%     same way as for the implementations of an assessed compliance requirement.
-%     This module adds the documents and reviews linked with "evidences".
+%     or a test review. This module adds the cards and the external items linked
+%     with "evidences".
 %
 %   ismsa_securityRequirementWork(Requirement, Item)
 %     Item is work that implements Requirement, for example a task or an issue in
-%     an issue tracker. This module adds the cards linked with "implements", and
-%     the work from ismsa_externalWork. Only the state of the work counts: open
-%     or done. ismsa_securityRequirementWorkDone(Requirement, Item) says that the
-%     work is finished, and Item is open until then. A card or an external item
-%     linked with "implements" is done when its assessment is "ok" or, without an
-%     assessment, when its workflow state category is closed and it is not
-%     closedNotApplicable. A module that adds an Item without a workflow state
-%     category must also add ismsa_securityRequirementWorkDone for it.
-%
-% Keyed by the scope and the identifier of the requirement:
-%
-%   ismsa_externalWork(Scope, Identifier, Item, State)
-%     Implementation work from a connector. See "Scope" below. State is "open" or
-%     "done". Item is the key of the external item, for example
-%     ("cyberismo-jira", "ISSUE-123"), so that a report can show its title and its
-%     link. A connector that cannot tell whether the work is finished emits
-%     nothing: a commit alone does not say that a requirement is implemented.
-%
-%   ismsa_externalTestResult(Scope, Identifier, Run, Result, Date, Version)
-%     A test result, for example from a connector that reads the test runs of CI.
-%     See "Scope" below. Result is "passed" or "failed". Only the results of the
-%     latest Date of a requirement count.
-%
-%     These rules compare Date as a string. They do not parse it. Date therefore
-%     has a strict format, and all the facts for one requirement must use the
-%     same one:
-%
-%       - a date, "YYYY-MM-DD", for example "2026-11-20", or
-%       - a time in UTC to the second, "YYYY-MM-DDThh:mm:ssZ", for example
-%         "2026-11-20T11:00:00Z".
-%
-%     A local offset such as "+02:00" and fractional seconds such as ".500" are
-%     not allowed, and neither is a mixture of the two formats. Such values sort
-%     in the wrong order, and an older passing result then hides a newer failing
-%     one. Convert the timestamps in the connector.
-%
-% Scope
-%
-%   An identifier does not name one card. Each product, solution, or service can
-%   have its own copy of the same requirement, with the same identifier. Scope is
-%   the card key of the requirement, or of a card above it in the card tree, for
-%   example the project of one product. It is a constant such as ismsa_abc123, as
-%   in all other facts, and not a string. A fact applies to the requirements that
-%   have the identifier and that are the scope card or are below it. Work and
-%   test results of one product then do not count for the same requirement of
-%   another product.
+%     an issue tracker. This module adds the cards and the external items linked
+%     with "implements". Only the state of the work counts: open or done.
+%     ismsa_securityRequirementWorkDone(Requirement, Item) says that the work is
+%     finished, and Item is open until then. A module that adds an Item without
+%     an assessment or a workflow state category must also add
+%     ismsa_securityRequirementWorkDone for it.
 %
 % A field
 %
@@ -128,17 +101,6 @@ ismsa_securityRequirementInScope(Requirement) :-
 ismsa_securityRequirementOutOfScope(Requirement) :-
   ismsa_securityRequirement(Requirement),
   field(Requirement, "workflowState", "Out of scope").
-
-%
-% The scope of connector facts: the requirement itself and the cards above it
-%
-
-ismsa_securityRequirementUnder(Requirement, Requirement) :-
-  ismsa_securityRequirement(Requirement).
-
-ismsa_securityRequirementUnder(Requirement, Scope) :-
-  ismsa_securityRequirement(Requirement),
-  ancestor(Requirement, Scope).
 
 %
 % The requirement review is optional
@@ -287,18 +249,8 @@ ismsa_securityRequirementWorkExcluded(Requirement, Card) :-
   not field(Card, "base/fieldTypes/assessment", _),
   closedNotApplicable(Card).
 
-ismsa_securityRequirementWork(Requirement, Item) :-
-  ismsa_securityRequirementUnder(Requirement, Scope),
-  field(Requirement, "base/fieldTypes/identifier", Identifier),
-  ismsa_externalWork(Scope, Identifier, Item, _).
-
-ismsa_securityRequirementWorkDone(Requirement, Item) :-
-  ismsa_securityRequirementUnder(Requirement, Scope),
-  field(Requirement, "base/fieldTypes/identifier", Identifier),
-  ismsa_externalWork(Scope, Identifier, Item, "done").
-
 %
-% Verifications: cards that verify the requirement
+% Verifications: cards and external items that verify the requirement
 %
 
 ismsa_securityRequirementVerification(Requirement, Card) :-
@@ -339,44 +291,17 @@ ismsa_securityRequirementVerificationPending(Requirement, Card) :-
   not ismsa_securityRequirementVerificationFailing(Requirement, Card).
 
 %
-% Test results keyed by the scope and the identifier of the requirement
-%
-
-ismsa_securityRequirementTest(Requirement, Result, Date) :-
-  ismsa_securityRequirementUnder(Requirement, Scope),
-  field(Requirement, "base/fieldTypes/identifier", Identifier),
-  ismsa_externalTestResult(Scope, Identifier, _, Result, Date, _).
-
-ismsa_securityRequirementTestLater(Requirement, Date) :-
-  ismsa_securityRequirementTest(Requirement, _, Date),
-  ismsa_securityRequirementTest(Requirement, _, LaterDate),
-  LaterDate > Date.
-
-ismsa_securityRequirementLatestTest(Requirement, Result) :-
-  ismsa_securityRequirementTest(Requirement, Result, Date),
-  not ismsa_securityRequirementTestLater(Requirement, Date).
-
-%
 % Summary predicates
 %
 
 ismsa_securityRequirementFailing(Requirement) :-
   ismsa_securityRequirementVerificationFailing(Requirement, _).
 
-ismsa_securityRequirementFailing(Requirement) :-
-  ismsa_securityRequirementLatestTest(Requirement, "failed").
-
 ismsa_securityRequirementVerified(Requirement) :-
   ismsa_securityRequirementVerificationComplete(Requirement, _).
 
-ismsa_securityRequirementVerified(Requirement) :-
-  ismsa_securityRequirementLatestTest(Requirement, "passed").
-
 ismsa_securityRequirementHasVerification(Requirement) :-
   ismsa_securityRequirementVerification(Requirement, _).
-
-ismsa_securityRequirementHasVerification(Requirement) :-
-  ismsa_securityRequirementLatestTest(Requirement, _).
 
 ismsa_securityRequirementHasWork(Requirement) :-
   ismsa_securityRequirementWork(Requirement, Item),
