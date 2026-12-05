@@ -100,7 +100,12 @@ transitionDenied(
         secdeva_cryptographyDocument(Document),
         not secdeva_cryptographyUseCasesComplete(Document),
         base_checklistItemCount(Document, "open", Open),
-        base_checklistCommentMissingCount(Document, Missing),
+        % An answered item that is not complete has no comment.
+        Missing = #count {
+            Item : base_checklistItem(Item, Document),
+                   not base_checklistItemResult(Item, "open"),
+                   not base_checklistItemComplete(Item)
+        },
         secdeva_cryptographyDetailsMissingCount(Document, Details).
 
 % The use cases are hidden, so the document shows their policy check failures.
