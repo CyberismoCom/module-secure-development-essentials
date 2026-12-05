@@ -59,5 +59,4 @@ resultField(result, "total", Count, "integer") :-
     Count = #count { Item : secdeva_cryptographyReportItem(Item) }.
 
 resultField(result, Result, Count, "integer") :-
-    base_checklistResultValue(Result),
     base_checklistItemCount({{cardKey}}, Result, Count).

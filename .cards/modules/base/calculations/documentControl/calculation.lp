@@ -51,9 +51,6 @@ base_documentPendingReview(Document, ReviewTask) :-
     base_documentReview(Document, ReviewTask),
     not field(ReviewTask, "workflowState", "Closed as done").
 
-base_documentHasPendingReview(Document) :-
-    base_documentPendingReview(Document, _).
-
 % A review that is closed as done, and the time it was closed. Core writes
 % both timestamps in UTC in the same format, so they compare as strings.
 base_documentClosedReview(Document, ReviewTask, Closed) :-
@@ -80,19 +77,11 @@ base_documentCurrentReview(Document, ReviewTask) :-
     base_documentReopened(Document, Reopened),
     Closed >= Reopened.
 
-base_documentHasCurrentReview(Document) :-
-    base_documentCurrentReview(Document, _).
-
 % The last review that was closed. Approval stamps lastUpdated, so for an
 % approved or archived document this is the review that it was approved with.
-base_documentNewerReview(Document, Closed) :-
-    base_documentClosedReview(Document, _, Closed),
-    base_documentClosedReview(Document, _, Newer),
-    Newer > Closed.
-
 base_documentLatestReview(Document, ReviewTask) :-
     base_documentClosedReview(Document, ReviewTask, Closed),
-    not base_documentNewerReview(Document, Closed).
+    Other <= Closed : base_documentClosedReview(Document, _, Other).
 
 % The reviews that the rules check: the open ones, and for a draft the
 % current ones, or for an approved document the latest one. A relaxed draft
@@ -116,17 +105,25 @@ base_documentCheckedReview(Document, ReviewTask) :-
 base_documentCheckedReview(Document, ReviewTask) :-
     base_documentRelaxed(Document),
     field(Document, "workflowState", "Draft"),
-    not base_documentHasCurrentReview(Document),
+    not base_documentCurrentReview(Document, _),
     base_documentLatestReview(Document, ReviewTask).
 
-% A review that is closed as done and has a review date.
-base_documentDoneReview(Document, ReviewTask, LastReviewed) :-
+% The review date of a review that is closed as done.
+base_documentReviewDate(Document, ReviewTask, LastReviewed) :-
     base_documentReview(Document, ReviewTask),
     field(ReviewTask, "workflowState", "Closed as done"),
     field(ReviewTask, "base/fieldTypes/lastReviewed", LastReviewed).
 
 base_documentReviewed(Document) :-
-    base_documentDoneReview(Document, _, _).
+    base_documentReviewDate(Document, _, _).
+
+% The review has expired when all review dates are older than the review
+% period. A document without a review date fails other checks instead.
+base_documentReviewExpired(Document) :-
+    base_documentReviewed(Document),
+    field(Document, "base/fieldTypes/reviewPeriod", ReviewPeriod),
+    @daysSince(LastReviewed) > ReviewPeriod :
+    base_documentReviewDate(Document, _, LastReviewed).
 
 % Approval
 
@@ -135,27 +132,28 @@ transitionDenied(Document, "Approve", "Add a review task before approving") :-
     not base_documentHasReview(Document).
 
 transitionDenied(Document, "Approve", "Complete the review task(s) before approving") :-
-    base_documentHasPendingReview(Document).
+    base_documentPendingReview(Document, _).
 
 transitionDenied(Document, "Approve", "Complete a new review after reopening the document") :-
     base_documentStrict(Document),
     base_documentHasReview(Document),
-    not base_documentHasPendingReview(Document),
-    not base_documentHasCurrentReview(Document).
+    not base_documentPendingReview(Document, _),
+    not base_documentCurrentReview(Document, _).
 
-% A draft that was changed after its last current review. The approver decides
-% whether the change needs a new review.
-base_documentReviewedAfter(Document, LastUpdated) :-
+% A document that has not changed since a current review was closed.
+base_documentUnchangedSinceReview(Document) :-
     base_documentCurrentReview(Document, ReviewTask),
     base_documentClosedReview(Document, ReviewTask, Closed),
     field(Document, "lastUpdated", LastUpdated),
     Closed >= LastUpdated.
 
+% A draft that was changed after its last current review. The approver decides
+% whether the change needs a new review.
 notification(Document, "Document control", "Changed after the review", "This document was changed after its last review. Check whether the change needs a new review before approving.") :-
-    base_documentHasCurrentReview(Document),
+    base_documentCurrentReview(Document, _),
     field(Document, "workflowState", "Draft"),
-    field(Document, "lastUpdated", LastUpdated),
-    not base_documentReviewedAfter(Document, LastUpdated).
+    field(Document, "lastUpdated", _),
+    not base_documentUnchangedSinceReview(Document).
 
 transitionDenied(Document, "Approve", "Fix policy failures before approving") :-
     base_document(Document),
@@ -190,11 +188,8 @@ transitionDenied(Document, "Approve", "Fill in the information classification fi
 % The same condition as the policy check "Review has expired". Without this
 % denial, the document fails that check as soon as it is approved.
 transitionDenied(Document, "Approve", "The review has expired. Complete a new review before approving") :-
-    base_documentReviewed(Document),
-    field(Document, "workflowState", "Draft"),
-    field(Document, "base/fieldTypes/reviewPeriod", ReviewPeriod),
-    @daysSince(LastReviewed) > ReviewPeriod :
-    base_documentDoneReview(Document, _, LastReviewed).
+    base_documentReviewExpired(Document),
+    field(Document, "workflowState", "Draft").
 
 onTransitionSetField(Document, "Approve", Document, "base/fieldTypes/approvalDate", @today) :-
     base_document(Document).
@@ -313,7 +308,7 @@ policyCheckFailure(Document, "Document control", "Review task missing", "Add a r
     not base_documentHasReview(Document).
 
 policyCheckFailure(Document, "Document control", "Review task not completed", "Complete the review tasks, or close the review tasks that are not needed as not applicable." ):-
-    base_documentHasPendingReview(Document),
+    base_documentPendingReview(Document, _),
     field(Document, "workflowState", "Approved").
 
 policyCheckFailure(Document, "Document control", "Failing policy checks in a review task", "Fix the policy failures of the review tasks.") :-
@@ -322,14 +317,9 @@ policyCheckFailure(Document, "Document control", "Failing policy checks in a rev
     field(Document, "workflowState", "Approved"),
     base_policyCheckFailure(ReviewTask, _, _, _).
 
-% Expired when all done reviews are older than the review period. A document
-% without a done review fails other checks instead.
 policyCheckFailure(Document, "Document control", "Review has expired", "Complete a new review of this document.") :-
-    base_documentReviewed(Document),
-    field(Document, "workflowState", "Approved"),
-    field(Document, "base/fieldTypes/reviewPeriod", ReviewPeriod),
-    @daysSince(LastReviewed) > ReviewPeriod :
-    base_documentDoneReview(Document, _, LastReviewed).
+    base_documentReviewExpired(Document),
+    field(Document, "workflowState", "Approved").
 
 % A relaxed approved document that was changed on a later day than its
 % approval. The approval itself changes the document, so a change on the day
@@ -345,26 +335,24 @@ notification(Document, "Document control", "Changed after approval", "This docum
 % date, "Review has expired" cannot be checked. A relaxed document also fails
 % on it, because the relaxed rules do not include the failures of its review
 % tasks.
-base_documentUndatedReview(Document) :-
+base_documentReviewWithoutDate(Document, ReviewTask) :-
     base_documentCheckedReview(Document, ReviewTask),
     field(ReviewTask, "workflowState", "Closed as done"),
     not field(ReviewTask, "base/fieldTypes/lastReviewed", _).
 
 transitionDenied(Document, "Approve", "Fill in the review date of the review task before approving") :-
     base_documentRelaxed(Document),
-    base_documentUndatedReview(Document).
+    base_documentReviewWithoutDate(Document, _).
 
 policyCheckFailure(Document, "Document control", "Review date missing", "The last review of this document has no review date. Fill in the last reviewed field of the review task.") :-
     base_documentRelaxed(Document),
     field(Document, "workflowState", "Approved"),
-    base_documentUndatedReview(Document).
+    base_documentReviewWithoutDate(Document, _).
 
 % Policy checks on the review tasks that the rules check
 
 policyCheckFailure(ReviewTask, "Document control", "Last reviewed is a required field", "Fill in the last reviewed field.", "base/fieldTypes/lastReviewed") :-
-    base_documentCheckedReview(_, ReviewTask),
-    field(ReviewTask, "workflowState", "Closed as done"),
-    not field(ReviewTask, "base/fieldTypes/lastReviewed", _).
+    base_documentReviewWithoutDate(_, ReviewTask).
 
 policyCheckFailure(ReviewTask, "Document control", "Reviewer is a required field", "Fill in the owner field. The owner of a review task is the reviewer.", "base/fieldTypes/owner") :-
     base_documentReviewWithoutReviewer(_, ReviewTask).

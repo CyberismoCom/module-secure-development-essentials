@@ -11,8 +11,7 @@ and base_checklistReview/1. Each one has a predicate card in the base
 documentation, under "For module authors" > "Shared predicates".
 *%
 
-base_checklistResultValue("open"; "ok"; "deviation"; "notApplicable").
-base_checklistCommentRequired("deviation"; "notApplicable").
+base_checklistResultNeedsComment("deviation"; "notApplicable").
 
 base_checklistItem(Item, Checklist) :-
     base_projectCardType(Item, "base/cardTypes/checklistItem"),
@@ -30,15 +29,15 @@ base_checklistItemResult(Item, "open") :-
     base_checklistItem(Item, _),
     not field(Item, "base/fieldTypes/checklistResult", _).
 
-base_checklistCommentMissing(Item) :-
+base_checklistItemCommentMissing(Item) :-
     base_checklistItemResult(Item, Result),
-    base_checklistCommentRequired(Result),
+    base_checklistResultNeedsComment(Result),
     not field(Item, "base/fieldTypes/comment", _).
 
 base_checklistItemComplete(Item) :-
     base_checklistItemResult(Item, Result),
     Result != "open",
-    not base_checklistCommentMissing(Item).
+    not base_checklistItemCommentMissing(Item).
 
 base_checklistComplete(Checklist) :-
     base_checklist(Checklist),
@@ -62,8 +61,7 @@ base_checklistResult(Checklist, "open") :-
     not base_checklistComplete(Checklist).
 
 base_checklistResult(Checklist, "notApplicable") :-
-    base_checklistAllNotApplicable(Checklist),
-    not base_checklistHasDeviation(Checklist).
+    base_checklistAllNotApplicable(Checklist).
 
 base_checklistResult(Checklist, "ok") :-
     base_checklistComplete(Checklist),
@@ -72,7 +70,7 @@ base_checklistResult(Checklist, "ok") :-
 
 base_checklistItemCount(Checklist, Result, Count) :-
     base_checklist(Checklist),
-    base_checklistResultValue(Result),
+    enumValue("base/fieldTypes/checklistResult", Result),
     Count = #count {
         Item : base_checklistItem(Item, Checklist),
                base_checklistItemResult(Item, Result)
@@ -87,7 +85,7 @@ policyCheckFailure(
     "A Deviation or Not applicable result needs a comment. Explain the result in the Comment field.",
     "base/fieldTypes/comment"
     ) :-
-        base_checklistCommentMissing(Item).
+        base_checklistItemCommentMissing(Item).
 
 % Checklist items are hidden in the navigation tree. The checklist report
 % shows the items as a table, and links to each item.
@@ -97,40 +95,33 @@ hiddenInTreeView(Item) :-
 
 % A review that is a checklist
 
-base_checklistReview(Checklist) :-
-    base_checklist(Checklist),
-    base_projectCardType(Checklist, "base/cardTypes/review").
+base_checklistReview(Review) :-
+    base_checklist(Review),
+    base_projectCardType(Review, "base/cardTypes/review").
 
 % The items are hidden, so the review shows the policy check failures of its
 % items. The message names the item.
 policyCheckFailure(
-    Checklist,
+    Review,
     "Checklist",
     Title,
     @concatenate("Checklist item \"", ItemTitle, "\": ", Message)
     ) :-
-        base_checklistReview(Checklist),
-        base_checklistItem(Item, Checklist),
+        base_checklistReview(Review),
+        base_checklistItem(Item, Review),
         base_policyCheckFailure(Item, _, Title, Message),
         field(Item, "title", ItemTitle).
 
 % The progress of a review is the percentage of complete items
-field(Checklist, "progress", 100 * Complete / Total) :-
-    base_checklistReview(Checklist),
-    Total = #count { Item : base_checklistItem(Item, Checklist) },
+field(Review, "progress", 100 * Complete / Total) :-
+    base_checklistReview(Review),
+    Total = #count { Item : base_checklistItem(Item, Review) },
     Complete = #count {
-        Item : base_checklistItem(Item, Checklist),
+        Item : base_checklistItem(Item, Review),
                base_checklistItemComplete(Item)
     }.
 
 % A review passes only when its checklist is complete
-
-base_checklistCommentMissingCount(Checklist, Count) :-
-    base_checklist(Checklist),
-    Count = #count {
-        Item : base_checklistItem(Item, Checklist),
-               base_checklistCommentMissing(Item)
-    }.
 
 transitionDenied(
     Review,
@@ -142,7 +133,10 @@ transitionDenied(
         base_checklistReview(Review),
         not base_checklistComplete(Review),
         base_checklistItemCount(Review, "open", Open),
-        base_checklistCommentMissingCount(Review, Missing).
+        Missing = #count {
+            Item : base_checklistItem(Item, Review),
+                   base_checklistItemCommentMissing(Item)
+        }.
 
 % A review that passed with deviations shows them as a notification, not as a
 % policy check failure. A policy check failure would make the review count as

@@ -17,7 +17,12 @@ transitionDenied(
         base_checklist(Document),
         not base_checklistComplete(Document),
         base_checklistItemCount(Document, "open", Open),
-        base_checklistCommentMissingCount(Document, Missing).
+        % An answered item that is not complete has no comment.
+        Missing = #count {
+            Item : base_checklistItem(Item, Document),
+                   not base_checklistItemResult(Item, "open"),
+                   not base_checklistItemComplete(Item)
+        }.
 
 policyCheckFailure(
     Document,
