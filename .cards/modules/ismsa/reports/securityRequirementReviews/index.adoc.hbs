@@ -1,3 +1,9 @@
+{{!--
+The buttons name the requirement of the report, this.card and @root.cardKey.
+They do not use actionCard/1 or cardKey inside the action. Those are the card
+that shows the report, and the report can show another card with the
+parameter cardKey.
+--}}
 {{#each results}}
 {{#if showReviews}}
 == Reviews
@@ -12,7 +18,7 @@
   "buttonLabel": "Approve",
   "actions": [
     {{#quoted}}
-    ismsa_approve(C) :- actionCard(C), ismsa_securityRequirementReviewWaiting(C, "{{{this.resultField}}}").
+    ismsa_approve(C) :- C = {{{this.card}}}, ismsa_securityRequirementReviewWaiting(C, "{{{this.resultField}}}").
     setField(C, "{{{this.resultField}}}", "ok") :- ismsa_approve(C).
     setField(C, "{{{this.dateField}}}", @today()) :- ismsa_approve(C).
     {{/quoted}}
@@ -36,7 +42,7 @@ To approve the requirement for a role, select the reviewer, and then select *App
   "buttonLabel": "Reopen reviews",
   "actions": [
     {{#quoted}}
-    transition({{{cardKey}}}, "Reopen reviews").
+    transition({{{@root.cardKey}}}, "Reopen reviews").
     {{/quoted}}
   ]
 {{/action}}

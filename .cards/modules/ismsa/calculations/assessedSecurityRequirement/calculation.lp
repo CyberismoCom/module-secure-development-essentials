@@ -67,7 +67,8 @@
 %     or done. ismsa_securityRequirementWorkDone(Requirement, Item) says that the
 %     work is finished, and Item is open until then. A card is done when its
 %     assessment is "ok" or, without an assessment, when its workflow state is
-%     closed. A module that adds an Item that is not a card must also add
+%     closed and not "Closed as not applicable". A module that adds an Item that
+%     is not a card must also add
 %     ismsa_securityRequirementWorkDone for it.
 %
 % Keyed by the scope and the identifier of the requirement:
@@ -262,6 +263,15 @@ ismsa_securityRequirementReviewChangesNeeded(Requirement) :-
 % implementation work, and these rules ignore the link. A detailed requirement
 % verifies a general one instead. The module that has the detailed requirements
 % says so with ismsa_securityRequirementVerification, see above.
+%
+% A card without an assessment counts by its workflow state. The task workflows
+% of base have two closed states, "Closed as done" and "Closed as not
+% applicable". A card in the second one is not applicable: it is excluded, and it
+% is not done work or a complete verification.
+
+ismsa_securityRequirementClosedNotApplicable(Card) :-
+  field(Card, "workflowState", "Closed as not applicable"),
+  not field(Card, "base/fieldTypes/assessment", _).
 
 ismsa_securityRequirementWork(Requirement, Card) :-
   ismsa_securityRequirement(Requirement),
@@ -275,11 +285,16 @@ ismsa_securityRequirementWorkDone(Requirement, Card) :-
 ismsa_securityRequirementWorkDone(Requirement, Card) :-
   ismsa_securityRequirementWork(Requirement, Card),
   not field(Card, "base/fieldTypes/assessment", _),
-  field(Card, "workflowStateCategory", "closed").
+  field(Card, "workflowStateCategory", "closed"),
+  not ismsa_securityRequirementClosedNotApplicable(Card).
 
 ismsa_securityRequirementWorkExcluded(Requirement, Card) :-
   ismsa_securityRequirementWork(Requirement, Card),
   field(Card, "base/fieldTypes/assessment", "notApplicable").
+
+ismsa_securityRequirementWorkExcluded(Requirement, Card) :-
+  ismsa_securityRequirementWork(Requirement, Card),
+  ismsa_securityRequirementClosedNotApplicable(Card).
 
 ismsa_securityRequirementWork(Requirement, Item) :-
   ismsa_securityRequirementUnder(Requirement, Scope),
@@ -311,11 +326,16 @@ ismsa_securityRequirementVerificationComplete(Requirement, Card) :-
 ismsa_securityRequirementVerificationComplete(Requirement, Card) :-
   ismsa_securityRequirementVerification(Requirement, Card),
   not field(Card, "base/fieldTypes/assessment", _),
-  field(Card, "workflowStateCategory", "closed").
+  field(Card, "workflowStateCategory", "closed"),
+  not ismsa_securityRequirementClosedNotApplicable(Card).
 
 ismsa_securityRequirementVerificationExcluded(Requirement, Card) :-
   ismsa_securityRequirementVerification(Requirement, Card),
   field(Card, "base/fieldTypes/assessment", "notApplicable").
+
+ismsa_securityRequirementVerificationExcluded(Requirement, Card) :-
+  ismsa_securityRequirementVerification(Requirement, Card),
+  ismsa_securityRequirementClosedNotApplicable(Card).
 
 ismsa_securityRequirementVerificationFailing(Requirement, Card) :-
   ismsa_securityRequirementVerification(Requirement, Card),
