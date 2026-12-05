@@ -39,7 +39,20 @@
 % ismsa_securityRequirementStage(Requirement, Stage, Explanation) pairs a stage
 % with its explanation. Each requirement gets exactly one stage.
 %
-% Extension points for other modules:
+% Extension points for other modules
+%
+% The extension points are in two layers. The names tell the layers apart:
+%
+%   - ismsa_securityRequirement...: keyed by the card key of the requirement.
+%     A module that has cards adds rules for these predicates.
+%   - ismsa_external...: keyed by a scope and the identifier of the requirement.
+%     A connector emits these facts. It does not know the card keys.
+%
+% These rules turn ismsa_externalWork into ismsa_securityRequirementWork. They
+% keep ismsa_externalTestResult apart from the verifications, because only the
+% latest test results count.
+%
+% Keyed by the requirement card:
 %
 %   ismsa_securityRequirementVerification(Requirement, Card)
 %     Card verifies Requirement, for example a detailed requirement that refines it
@@ -47,24 +60,29 @@
 %     same way as for the implementations of an assessed compliance requirement.
 %     This module adds the documents and reviews linked with "evidences".
 %
-%   ismsa_securityRequirementImplementation(Requirement, Item)
+%   ismsa_securityRequirementWork(Requirement, Item)
 %     Item is work that implements Requirement, for example a task or an issue in
-%     an issue tracker. This module adds the cards linked with "implements".
-%     ismsa_securityRequirementImplementationDone(Requirement, Item) says that the
-%     work is finished, and Item is open until then.
+%     an issue tracker. This module adds the cards linked with "implements", and
+%     the work from ismsa_externalWork. Only the state of the work counts: open
+%     or done. ismsa_securityRequirementWorkDone(Requirement, Item) says that the
+%     work is finished, and Item is open until then. A card is done when its
+%     assessment is "ok" or, without an assessment, when its workflow state is
+%     closed. A module that adds an Item that is not a card must also add
+%     ismsa_securityRequirementWorkDone for it.
 %
-%   ismsa_implementationWork(Scope, Identifier, Item, State)
-%     Implementation work from a connector, keyed by the scope and the identifier
-%     of the requirement. See "Scope" below. State is "open" or "done". Item is the key of the external item,
-%     for example ("cyberismo-jira", "ISSUE-123"), so that a report can show its
-%     title and its link. A connector that cannot tell whether the work is finished
-%     emits nothing: a commit alone does not say that a requirement is implemented.
+% Keyed by the scope and the identifier of the requirement:
 %
-%   ismsa_testEvidence(Scope, Identifier, Run, Result, Date, Version)
+%   ismsa_externalWork(Scope, Identifier, Item, State)
+%     Implementation work from a connector. See "Scope" below. State is "open" or
+%     "done". Item is the key of the external item, for example
+%     ("cyberismo-jira", "ISSUE-123"), so that a report can show its title and its
+%     link. A connector that cannot tell whether the work is finished emits
+%     nothing: a commit alone does not say that a requirement is implemented.
+%
+%   ismsa_externalTestResult(Scope, Identifier, Run, Result, Date, Version)
 %     A test result, for example from a connector that reads the test runs of CI.
-%     Scope and Identifier say which requirement the result is for. See "Scope"
-%     below. Result is "passed" or "failed". Only the results of the latest Date
-%     of a requirement count.
+%     See "Scope" below. Result is "passed" or "failed". Only the results of the
+%     latest Date of a requirement count.
 %
 %     These rules compare Date as a string. They do not parse it. Date therefore
 %     has a strict format, and all the facts for one requirement must use the
@@ -89,6 +107,14 @@
 %   have the identifier and that are the scope card or are below it. Work and
 %   test results of one product then do not count for the same requirement of
 %   another product.
+%
+% A field
+%
+%   A card type of another module can have the field "Requirement review"
+%   (ismsa/fieldTypes/requirementReview), for example a register of
+%   requirements. The field switches the reviews on for the requirements below
+%   the card. See "The requirement review is optional" below. Set the field, and
+%   do not add rules for ismsa_securityRequirementReviewsOn.
 %
 
 ismsa_securityRequirement(Requirement) :-
@@ -237,38 +263,38 @@ ismsa_securityRequirementReviewChangesNeeded(Requirement) :-
 % verifies a general one instead. The module that has the detailed requirements
 % says so with ismsa_securityRequirementVerification, see above.
 
-ismsa_securityRequirementImplementation(Requirement, Card) :-
+ismsa_securityRequirementWork(Requirement, Card) :-
   ismsa_securityRequirement(Requirement),
   link(Card, Requirement, "ismsa/linkTypes/implements"),
   not ismsa_securityRequirement(Card).
 
-ismsa_securityRequirementImplementationDone(Requirement, Card) :-
-  ismsa_securityRequirementImplementation(Requirement, Card),
+ismsa_securityRequirementWorkDone(Requirement, Card) :-
+  ismsa_securityRequirementWork(Requirement, Card),
   field(Card, "base/fieldTypes/assessment", "ok").
 
-ismsa_securityRequirementImplementationDone(Requirement, Card) :-
-  ismsa_securityRequirementImplementation(Requirement, Card),
+ismsa_securityRequirementWorkDone(Requirement, Card) :-
+  ismsa_securityRequirementWork(Requirement, Card),
   not field(Card, "base/fieldTypes/assessment", _),
   field(Card, "workflowStateCategory", "closed").
 
-ismsa_securityRequirementImplementationExcluded(Requirement, Card) :-
-  ismsa_securityRequirementImplementation(Requirement, Card),
+ismsa_securityRequirementWorkExcluded(Requirement, Card) :-
+  ismsa_securityRequirementWork(Requirement, Card),
   field(Card, "base/fieldTypes/assessment", "notApplicable").
 
-ismsa_securityRequirementImplementation(Requirement, Item) :-
+ismsa_securityRequirementWork(Requirement, Item) :-
   ismsa_securityRequirementUnder(Requirement, Scope),
   field(Requirement, "base/fieldTypes/identifier", Identifier),
-  ismsa_implementationWork(Scope, Identifier, Item, _).
+  ismsa_externalWork(Scope, Identifier, Item, _).
 
-ismsa_securityRequirementImplementationDone(Requirement, Item) :-
+ismsa_securityRequirementWorkDone(Requirement, Item) :-
   ismsa_securityRequirementUnder(Requirement, Scope),
   field(Requirement, "base/fieldTypes/identifier", Identifier),
-  ismsa_implementationWork(Scope, Identifier, Item, "done").
+  ismsa_externalWork(Scope, Identifier, Item, "done").
 
-ismsa_securityRequirementImplementationOpen(Requirement, Item) :-
-  ismsa_securityRequirementImplementation(Requirement, Item),
-  not ismsa_securityRequirementImplementationDone(Requirement, Item),
-  not ismsa_securityRequirementImplementationExcluded(Requirement, Item).
+ismsa_securityRequirementWorkOpen(Requirement, Item) :-
+  ismsa_securityRequirementWork(Requirement, Item),
+  not ismsa_securityRequirementWorkDone(Requirement, Item),
+  not ismsa_securityRequirementWorkExcluded(Requirement, Item).
 
 %
 % Verifications: cards that verify the requirement
@@ -306,13 +332,13 @@ ismsa_securityRequirementVerificationPending(Requirement, Card) :-
   not ismsa_securityRequirementVerificationFailing(Requirement, Card).
 
 %
-% Test evidence keyed by the scope and the identifier of the requirement
+% Test results keyed by the scope and the identifier of the requirement
 %
 
 ismsa_securityRequirementTest(Requirement, Result, Date) :-
   ismsa_securityRequirementUnder(Requirement, Scope),
   field(Requirement, "base/fieldTypes/identifier", Identifier),
-  ismsa_testEvidence(Scope, Identifier, _, Result, Date, _).
+  ismsa_externalTestResult(Scope, Identifier, _, Result, Date, _).
 
 ismsa_securityRequirementTestLater(Requirement, Date) :-
   ismsa_securityRequirementTest(Requirement, _, Date),
@@ -352,12 +378,12 @@ ismsa_securityRequirementHasVerification(Requirement) :-
 ismsa_securityRequirementHasVerification(Requirement) :-
   ismsa_securityRequirementLatestTest(Requirement, _).
 
-ismsa_securityRequirementHasImplementation(Requirement) :-
-  ismsa_securityRequirementImplementation(Requirement, Item),
-  not ismsa_securityRequirementImplementationExcluded(Requirement, Item).
+ismsa_securityRequirementHasWork(Requirement) :-
+  ismsa_securityRequirementWork(Requirement, Item),
+  not ismsa_securityRequirementWorkExcluded(Requirement, Item).
 
-ismsa_securityRequirementImplementationPending(Requirement) :-
-  ismsa_securityRequirementImplementationOpen(Requirement, _).
+ismsa_securityRequirementWorkPending(Requirement) :-
+  ismsa_securityRequirementWorkOpen(Requirement, _).
 
 % The requirement is in scope, has no policy check failures, and its reviews are
 % done without requests for changes, or the reviews are not in use. Only then do
@@ -410,19 +436,19 @@ ismsa_securityRequirementStageCase(Requirement, "verificationFailing") :-
 ismsa_securityRequirementStageCase(Requirement, "implementationOpen") :-
   ismsa_securityRequirementReviewed(Requirement),
   not ismsa_securityRequirementFailing(Requirement),
-  ismsa_securityRequirementImplementationPending(Requirement).
+  ismsa_securityRequirementWorkPending(Requirement).
 
 ismsa_securityRequirementStageCase(Requirement, "verified") :-
   ismsa_securityRequirementReviewed(Requirement),
   not ismsa_securityRequirementFailing(Requirement),
-  not ismsa_securityRequirementImplementationPending(Requirement),
+  not ismsa_securityRequirementWorkPending(Requirement),
   not ismsa_securityRequirementVerificationPending(Requirement, _),
   ismsa_securityRequirementVerified(Requirement).
 
 ismsa_securityRequirementStageCase(Requirement, "verificationPending") :-
   ismsa_securityRequirementReviewed(Requirement),
   not ismsa_securityRequirementFailing(Requirement),
-  not ismsa_securityRequirementImplementationPending(Requirement),
+  not ismsa_securityRequirementWorkPending(Requirement),
   ismsa_securityRequirementVerificationPending(Requirement, _).
 
 ismsa_securityRequirementStageCase(Requirement, "implementationDone") :-
@@ -430,15 +456,15 @@ ismsa_securityRequirementStageCase(Requirement, "implementationDone") :-
   not ismsa_securityRequirementFailing(Requirement),
   not ismsa_securityRequirementVerificationPending(Requirement, _),
   not ismsa_securityRequirementVerified(Requirement),
-  ismsa_securityRequirementHasImplementation(Requirement),
-  not ismsa_securityRequirementImplementationPending(Requirement).
+  ismsa_securityRequirementHasWork(Requirement),
+  not ismsa_securityRequirementWorkPending(Requirement).
 
 ismsa_securityRequirementStageCase(Requirement, "verificationNotApplicable") :-
   ismsa_securityRequirementReviewed(Requirement),
   not ismsa_securityRequirementFailing(Requirement),
   not ismsa_securityRequirementVerificationPending(Requirement, _),
   not ismsa_securityRequirementVerified(Requirement),
-  not ismsa_securityRequirementHasImplementation(Requirement),
+  not ismsa_securityRequirementHasWork(Requirement),
   ismsa_securityRequirementHasVerification(Requirement).
 
 ismsa_securityRequirementStageCase(Requirement, "nothingYet") :-
@@ -446,7 +472,7 @@ ismsa_securityRequirementStageCase(Requirement, "nothingYet") :-
   not ismsa_securityRequirementFailing(Requirement),
   not ismsa_securityRequirementVerificationPending(Requirement, _),
   not ismsa_securityRequirementVerified(Requirement),
-  not ismsa_securityRequirementHasImplementation(Requirement),
+  not ismsa_securityRequirementHasWork(Requirement),
   not ismsa_securityRequirementHasVerification(Requirement).
 
 % ismsa_securityRequirementStageText(Case, Reviews, Stage, Explanation)

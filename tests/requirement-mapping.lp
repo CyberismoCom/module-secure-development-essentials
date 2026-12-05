@@ -21,8 +21,8 @@ secdeva_implements("secdeva_test_map_essential-a", "secdeva_test_map_compliance-
 % Test evidence, as a connector would give it. The scope is the page of the
 % fixtures in the test project, so the evidence does not reach the card with
 % the same identifier in the other project.
-ismsa_testEvidence(secdeva_pu5w5fhx, "secdeva_test_map_refinement-a1", "run-1", "passed", "2026-11-20", "1.0.0").
-ismsa_testEvidence(secdeva_pu5w5fhx, "secdeva_test_map_essential-b", "run-1", "passed", "2026-11-20", "1.0.0").
+ismsa_externalTestResult(secdeva_pu5w5fhx, "secdeva_test_map_refinement-a1", "run-1", "passed", "2026-11-20", "1.0.0").
+ismsa_externalTestResult(secdeva_pu5w5fhx, "secdeva_test_map_essential-b", "run-1", "passed", "2026-11-20", "1.0.0").
 
 % secdeva_test_expectLink(SourceIdentifier, DestinationIdentifier, LinkType), in the test project
 secdeva_test_expectLink("secdeva_test_map_refinement-a1", "secdeva_test_map_essential-a", "secdeva/linkTypes/refines").
@@ -106,7 +106,7 @@ secdeva_test_failure(Id, @concatenate("explanation is not: ", Expected)) :-
 % the card with the same identifier in another project must stay unverified
 secdeva_test_failure(Id, "test evidence reached another project") :-
     secdeva_test_mapProject(Project),
-    ismsa_testEvidence(_, Id, _, _, _, _),
+    ismsa_externalTestResult(_, Id, _, _, _, _),
     field(Card, "base/fieldTypes/identifier", Id),
     secdeva_closestProject(Card, OtherProject),
     OtherProject != Project,
@@ -117,7 +117,7 @@ secdeva_test_failure(Id, @concatenate("policy check failed: ", Title)) :-
     field(Card, "base/fieldTypes/identifier", Id),
     field(Card, "cardType", "ismsa/cardTypes/assessedSecurityRequirement"),
     secdeva_closestProject(Card, _),
-    ismsa_testEvidence(_, _, _, _, _, _),
+    ismsa_externalTestResult(_, _, _, _, _, _),
     base_policyCheckFailure(Card, _, Title, _).
 
 result((Subject, Reason)) :- secdeva_test_failure(Subject, Reason).
