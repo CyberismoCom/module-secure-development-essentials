@@ -16,6 +16,13 @@ base_recurringTask(Task) :-
 base_recurringTask(Task) :-
     base_projectCardType(Task, "base/cardTypes/annualTask").
 
+% closedNotApplicable/1 is a predicate of Cyberismo: the card or external item
+% is closed, but its work was not done. Base derives it for its cards in the
+% state "Closed as not applicable". Connectors generate it for external items.
+closedNotApplicable(Card) :-
+    card(Card),
+    field(Card, "workflowState", "Closed as not applicable").
+
 transitionDenied(
     Task,
     "Review as not applicable",

@@ -67,10 +67,20 @@ secdeva_test_expectUnanswered("CHK1 Technology with open checks", "no").
 secdeva_test_expectUnanswered("CHK2 Technology with all checks answered and a deviation", "no").
 secdeva_test_expectUnanswered("CHK3 Approved technology with an open check", "yes").
 
+% The number of items of a checklist that need a comment and have none: an
+% answered item that is not complete.
+secdeva_test_commentMissingCount(Checklist, Count) :-
+    base_checklist(Checklist),
+    Count = #count {
+        Item : base_checklistItem(Item, Checklist),
+               not base_checklistItemResult(Item, "open"),
+               not base_checklistItemComplete(Item)
+    }.
+
 secdeva_test_approveDenied(Card) :-
     base_projectCardType(Card, "secdeva/cardTypes/technology"),
     base_checklistItemCount(Card, "open", Open),
-    base_checklistCommentMissingCount(Card, Missing),
+    secdeva_test_commentMissingCount(Card, Missing),
     transitionDenied(Card, "Approve", Message),
     Message = @concatenate(
         "Answer all checks of the checklist before approving: ",
@@ -129,7 +139,7 @@ secdeva_test_useCaseApproveDenied(Document) :-
         Open, " open, ", Missing, " comment(s) missing, ",
         Details, " use case(s) with missing details."),
     base_checklistItemCount(Document, "open", Open),
-    base_checklistCommentMissingCount(Document, Missing),
+    secdeva_test_commentMissingCount(Document, Missing),
     secdeva_cryptographyDetailsMissingCount(Document, Details).
 
 secdeva_test_failure(Title, "fixture not found") :-
