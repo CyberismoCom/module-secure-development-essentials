@@ -34,6 +34,16 @@ ismsa_internalControlAssessment(Control, "notApplicable", "The control has been 
 ismsa_internalControlAssessment(Control, "notStarted", "The control is in scope, but no evidence has been linked yet") :-
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
   field(Control, "workflowState", "In scope"),
+  not link(_, Control, "ismsa/linkTypes/evidences").
+
+% In progress, because some, but not all, of the planned evidence has been linked. Other
+% calculations declare this case with ismsa_internalControlMissingEvidence, for example
+% ismsa/calculations/centralControls.
+
+ismsa_internalControlAssessment(Control, "inProgress", "The control is in scope, but some of its planned evidence is missing") :-
+  base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
+  field(Control, "workflowState", "In scope"),
+  link(_, Control, "ismsa/linkTypes/evidences"),
   ismsa_internalControlMissingEvidence(Control).
 
 % Not OK because the internal control itself has failed policy checks
