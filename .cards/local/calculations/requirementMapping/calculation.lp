@@ -60,3 +60,23 @@ link(Implementation, Requirement, "ismsa/linkTypes/implements") :-
   field(Implementation, "base/fieldTypes/identifier", ImplementationIdentifier),
   ismsa_closestHome(Implementation, Home),
   not secdeva_closestProject(Implementation, _).
+
+% A mapped implementation is missing when a compliance requirement of the
+% project has no card with the identifier, neither in the project nor in the
+% closest home. This happens when a team deletes a security requirement, or
+% creates the compliance requirements without it. ismsa then keeps the
+% compliance requirement "Not started", so that it is not OK on the rest of its
+% implementation.
+
+secdeva_implementationLinked(Requirement, ImplementationIdentifier) :-
+  secdeva_implements(ImplementationIdentifier, RequirementIdentifier, _),
+  field(Requirement, "base/fieldTypes/identifier", RequirementIdentifier),
+  field(Implementation, "base/fieldTypes/identifier", ImplementationIdentifier),
+  link(Implementation, Requirement, "ismsa/linkTypes/implements").
+
+ismsa_missingImplementation(Requirement, "a mapped security requirement or control is not in this project") :-
+  secdeva_implements(ImplementationIdentifier, RequirementIdentifier, _),
+  field(Requirement, "base/fieldTypes/identifier", RequirementIdentifier),
+  base_projectCardType(Requirement, "ismsa/cardTypes/assessedComplianceRequirement"),
+  secdeva_closestProject(Requirement, _),
+  not secdeva_implementationLinked(Requirement, ImplementationIdentifier).

@@ -19,6 +19,8 @@ secdeva_refines("secdeva_test_map_refinement-b1", "secdeva_test_map_essential-b"
 secdeva_implements("secdeva_test_map_essential-a", "secdeva_test_map_compliance-c", "Checklist section 1").
 secdeva_refines("secdeva_test_map_refinement-d1", "secdeva_test_map_essential-d").
 secdeva_implements("secdeva_test_map_refinement-d1", "secdeva_test_map_compliance-e", "").
+secdeva_implements("secdeva_test_map_essential-b", "secdeva_test_map_compliance-f", "").
+secdeva_implements("secdeva_test_map_essential-missing", "secdeva_test_map_compliance-f", "").
 
 % Test evidence, as a connector would give it. "Mapping test: refinement A1"
 % and "Mapping test: essential B" in the test project link to the two tests
@@ -40,6 +42,7 @@ secdeva_test_expectLink("secdeva_test_map_refinement-b1", "secdeva_test_map_esse
 secdeva_test_expectLink("secdeva_test_map_essential-a", "secdeva_test_map_compliance-c", "ismsa/linkTypes/implements").
 secdeva_test_expectLink("secdeva_test_map_refinement-d1", "secdeva_test_map_essential-d", "ismsa/linkTypes/refines").
 secdeva_test_expectLink("secdeva_test_map_refinement-d1", "secdeva_test_map_compliance-e", "ismsa/linkTypes/implements").
+secdeva_test_expectLink("secdeva_test_map_essential-b", "secdeva_test_map_compliance-f", "ismsa/linkTypes/implements").
 
 % secdeva_test_expectAssessment(Identifier, Stage, Assessment, Explanation), in the test project.
 % Stage is "" for a card type that has no life cycle stage.
@@ -54,6 +57,18 @@ secdeva_test_expectAssessment("secdeva_test_map_compliance-c", "", "inProgress",
 % compliance requirement.
 secdeva_test_expectAssessment("secdeva_test_map_essential-d", "contentReady", "inProgress", "The requirement has been reviewed, but everything that verifies it is not applicable").
 secdeva_test_expectAssessment("secdeva_test_map_compliance-e", "", "notStarted", "The requirement is in scope, but everything that was linked to it is out of scope").
+
+% Essential B is OK, and it implements compliance requirement F. A second
+% essential that implements F is not in the project. F must not be OK on
+% essential B alone.
+secdeva_test_expectAssessment("secdeva_test_map_compliance-f", "", "notStarted", "The requirement is in scope, but a mapped security requirement or control is not in this project").
+
+% The other compliance requirements have every mapped card, so nothing is missing
+secdeva_test_failure(Id, "a mapped implementation is reported missing") :-
+    secdeva_test_expectAssessment(Id, _, _, _),
+    Id != "secdeva_test_map_compliance-f",
+    secdeva_test_mapCard(Id, Card),
+    ismsa_missingImplementation(Card, _).
 
 % The review of a requirement is optional in ismsa. The fixtures above have the
 % field "Requirement review" overridden with "Four roles". This fixture is in

@@ -54,6 +54,29 @@ ismsa_assessedRequirementMissingPlannedControl(Requirement) :-
   not ismsa_plannedControlInHome(Requirement, ControlIdentifier, _).
 
 %
+% Missing implementation
+%
+% ismsa_missingImplementation(Requirement, Text) says that a card that is planned
+% to implement the requirement is missing. Text completes the explanation "The
+% requirement is in scope, but ...". ismsa derives it for the planned controls
+% above. Other modules derive it for their own mappings, for example secdeva for
+% a mapped security requirement that is not in the project. While anything is
+% missing, the requirement is not OK and not in progress, so that a partial
+% implementation is not assessed as complete.
+%
+
+ismsa_missingImplementation(Requirement, "a planned control is not in this home yet") :-
+  ismsa_assessedRequirementMissingPlannedControl(Requirement).
+
+ismsa_assessedRequirementMissingImplementation(Requirement) :-
+  ismsa_assessedRequirement(Requirement),
+  ismsa_missingImplementation(Requirement, _).
+
+ismsa_missingImplementationText(Requirement, Text) :-
+  ismsa_assessedRequirementMissingImplementation(Requirement),
+  Text = #min { Missing : ismsa_missingImplementation(Requirement, Missing) }.
+
+%
 % The cards that a requirement is assessed against: the cards that implement it and
 % the evidence that has been linked to it directly.
 %
@@ -178,14 +201,16 @@ ismsa_assessedRequirementAssessment(Requirement, "notOk", "The requirement is in
   ismsa_requirementImplementationFailing(Requirement, _),
   not ismsa_requirementFailingDetail(Requirement, _).
 
-% Not started, because a planned control is not in the home of the requirement. "Open" means
-% that the requirement is not scoped yet, so a requirement in scope is never open.
+% Not started, because a card that is planned to implement the requirement is
+% missing, for example a planned control that is not in the home of the
+% requirement. "Open" means that the requirement is not scoped yet, so a
+% requirement in scope is never open.
 
-ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement is in scope, but a planned control is not in this home yet") :-
+ismsa_assessedRequirementAssessment(Requirement, "notStarted", @concatenate("The requirement is in scope, but ", Text)) :-
   ismsa_assessedRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
   not ismsa_requirementImplementationFailing(Requirement, _),
-  ismsa_assessedRequirementMissingPlannedControl(Requirement).
+  ismsa_missingImplementationText(Requirement, Text).
 
 % Not started, because nothing has been linked to the requirement yet
 
@@ -193,7 +218,7 @@ ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement 
   ismsa_assessedRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
   not ismsa_requirementImplementation(Requirement, _),
-  not ismsa_assessedRequirementMissingPlannedControl(Requirement).
+  not ismsa_assessedRequirementMissingImplementation(Requirement).
 
 % In progress, because something has been linked and has started, but it is not
 % ready yet
@@ -204,7 +229,7 @@ ismsa_assessedRequirementAssessment(Requirement, "inProgress", "The requirement 
   not ismsa_requirementImplementationFailing(Requirement, _),
   ismsa_requirementImplementationPending(Requirement, _),
   ismsa_requirementImplementationStarted(Requirement),
-  not ismsa_assessedRequirementMissingPlannedControl(Requirement).
+  not ismsa_assessedRequirementMissingImplementation(Requirement).
 
 % Not started, because something has been linked, but nothing of it has started
 % yet. A new project, where every linked control and security requirement is
@@ -216,7 +241,7 @@ ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement 
   not ismsa_requirementImplementationFailing(Requirement, _),
   ismsa_requirementImplementationPending(Requirement, _),
   not ismsa_requirementImplementationStarted(Requirement),
-  not ismsa_assessedRequirementMissingPlannedControl(Requirement).
+  not ismsa_assessedRequirementMissingImplementation(Requirement).
 
 % Not started, because everything that was linked to the requirement is out of scope itself
 
@@ -227,7 +252,7 @@ ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement 
   not ismsa_requirementImplementationPending(Requirement, _),
   not ismsa_requirementImplementationComplete(Requirement, _),
   ismsa_requirementImplementation(Requirement, _),
-  not ismsa_assessedRequirementMissingPlannedControl(Requirement).
+  not ismsa_assessedRequirementMissingImplementation(Requirement).
 
 % OK, because the requirement is in scope and everything that implements it is ready
 
@@ -237,7 +262,7 @@ ismsa_assessedRequirementAssessment(Requirement, "ok", "The requirement is in sc
   not ismsa_requirementImplementationFailing(Requirement, _),
   not ismsa_requirementImplementationPending(Requirement, _),
   ismsa_requirementImplementationComplete(Requirement, _),
-  not ismsa_assessedRequirementMissingPlannedControl(Requirement).
+  not ismsa_assessedRequirementMissingImplementation(Requirement).
 
 %
 % The calculated fields
