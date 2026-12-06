@@ -8,8 +8,7 @@
     "destinationCardTypes": [
         "secdeva/cardTypes/securityIssue",
         "secdeva/cardTypes/requirement",
-        "secdeva/cardTypes/interface",
-        "ismsa/cardTypes/assessedSecurityRequirement"
+        "secdeva/cardTypes/interface"
     ],
     "enableLinkDescription": false,
     "displayName": "Tests",
