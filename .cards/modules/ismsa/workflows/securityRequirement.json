@@ -1,7 +1,7 @@
 {
     "name": "ismsa/workflows/securityRequirement",
     "displayName": "Security requirement",
-    "description": "In scope (default) - Out of scope life cycle for security requirements, with a transition that reopens the reviews",
+    "description": "In scope (default) - Out of scope lifecycle for security requirements, with a transition that reopens the reviews",
     "states": [
         {
             "name": "In scope",

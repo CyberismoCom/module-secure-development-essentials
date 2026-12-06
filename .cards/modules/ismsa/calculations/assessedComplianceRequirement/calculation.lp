@@ -66,8 +66,11 @@ ismsa_requirementImplementation(Requirement, Card) :-
   ismsa_assessedRequirement(Requirement),
   link(Card, Requirement, "ismsa/linkTypes/evidences").
 
-% An implementation is complete when it has been assessed as OK. Cards that do not
-% carry an assessment of their own, such as tasks, are complete when they are closed.
+% An implementation is complete when it has been assessed as OK. Cards and external
+% items that do not carry an assessment of their own, such as tasks and Jira issues,
+% are complete when they are closed, but not when they are closed as not applicable
+% (closedNotApplicable). Base derives closedNotApplicable for its cards in the state
+% "Closed as not applicable", and connectors generate it for external items.
 
 ismsa_requirementImplementationComplete(Requirement, Card) :-
   ismsa_requirementImplementation(Requirement, Card),
@@ -76,14 +79,22 @@ ismsa_requirementImplementationComplete(Requirement, Card) :-
 ismsa_requirementImplementationComplete(Requirement, Card) :-
   ismsa_requirementImplementation(Requirement, Card),
   not field(Card, "base/fieldTypes/assessment", _),
-  field(Card, "workflowStateCategory", "closed").
+  field(Card, "workflowStateCategory", "closed"),
+  not closedNotApplicable(Card).
 
-% An implementation is excluded when it has been assessed as not applicable. An excluded
-% implementation neither raises nor lowers the assessment of the requirement.
+% An implementation is excluded when it has been assessed as not applicable, or when
+% it is a card or an external item without an assessment that is closed as not
+% applicable. An excluded implementation neither raises nor lowers the assessment of
+% the requirement.
 
 ismsa_requirementImplementationExcluded(Requirement, Card) :-
   ismsa_requirementImplementation(Requirement, Card),
   field(Card, "base/fieldTypes/assessment", "notApplicable").
+
+ismsa_requirementImplementationExcluded(Requirement, Card) :-
+  ismsa_requirementImplementation(Requirement, Card),
+  not field(Card, "base/fieldTypes/assessment", _),
+  closedNotApplicable(Card).
 
 % An implementation is failing when it has been assessed as not OK, or when it has
 % policy check failures of its own.

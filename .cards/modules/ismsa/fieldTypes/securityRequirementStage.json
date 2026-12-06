@@ -46,8 +46,8 @@
         {
             "enumValue": "notApplicable",
             "enumDisplayValue": "Not applicable",
-            "enumDescription": "Out of scope, or not required"
+            "enumDescription": "The requirement has been marked out of scope"
         }
     ],
-    "description": "The stage of the requirement in its life cycle, from the reviews through the implementation work to the verification"
+    "description": "The stage of the requirement in its lifecycle, from the reviews through the implementation work to the verification"
 }

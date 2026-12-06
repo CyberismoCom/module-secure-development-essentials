@@ -33,11 +33,6 @@ select("canApprove").
 field(result, "canApprove", "void") :-
     ismsa_securityRequirementReviewWaiting({{cardKey}}, _).
 
-ismsa_reviewReportDisplay("open", "Not reviewed").
-ismsa_reviewReportDisplay("ok", "Approved").
-ismsa_reviewReportDisplay("deviation", "Changes needed").
-ismsa_reviewReportDisplay("notApplicable", "Not applicable").
-
 ismsa_reviewReportResult(Order, Result) :-
     ismsa_securityRequirementReview(Order, _, ResultField, _, _, _),
     field({{cardKey}}, ResultField, Result).
@@ -66,8 +61,9 @@ resultField(("review", Order), "dateField", Field, "shortText") :-
 resultField(("review", Order), "commentField", Field, "shortText") :-
     ismsa_securityRequirementReview(Order, _, _, _, _, Field).
 resultField(("review", Order), "resultDisplay", Display, "shortText") :-
+    ismsa_securityRequirementReview(Order, _, ResultField, _, _, _),
     ismsa_reviewReportResult(Order, Result),
-    ismsa_reviewReportDisplay(Result, Display).
+    field((ResultField, Result), "enumDisplayValue", Display).
 
 % "Approve" shows for a role that has not answered yet.
 resultField(("review", Order), "canApprove", "true", "shortText") :-

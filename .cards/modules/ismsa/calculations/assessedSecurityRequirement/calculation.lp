@@ -7,31 +7,37 @@
 % requirement is. Its status is calculated from its reviews, its implementation
 % work, and its verifications, not set by moving it in a workflow.
 %
-% The stage is the position of the requirement in its life cycle. It is decided in
+% The stage is the position of the requirement in its lifecycle. It is decided in
 % this order:
 %    1. Out of scope: not applicable.
 %    2. Failed policy checks: not OK.
 %    3. A review asks for changes: not OK.
 %    4. No review role has answered: not started.
 %    5. Some review roles have answered, but not all: review in progress.
-%    6. A verification is failing: not OK.
+%    6. A verification is failing or has failed policy checks: not OK.
 %    7. Implementation work is open: implementation in progress.
-%    8. Verified: OK.
-%    9. A verification is not ready: verification in progress.
+%    8. A verification is not ready: verification in progress.
+%    9. A verification is complete: OK.
 %   10. The implementation work is done: to be verified.
-%   11. Nothing implements or verifies the requirement, or everything that
-%       verifies it is not applicable: content ready.
+%   11. Everything that verifies the requirement is not applicable: content
+%       ready.
+%   12. Nothing implements or verifies the requirement, or the only work on it
+%       is not applicable: content ready.
+%
+% The rules of the stage below have the same numbers.
 %
 % The review of a requirement is optional, and it is not in use by default. See
-% "The requirement review is optional" below. Without the reviews, steps 3 to 5 do not
-% apply, and step 11 gives "not started" and not "content ready": a new
+% "The requirement review is optional" below. Without the reviews, steps 3 to 5 do
+% not apply, and steps 11 and 12 give "not started" and not "content ready": a new
 % requirement that nobody has worked on is not in progress.
 %
 % Open implementation work comes before the verifications. A requirement is not OK
-% while work that implements it is still open, even when its tests pass.
+% while work that implements it is still open, even when its tests pass. A
+% verification counts only when its card passes its own policy checks, but work
+% counts by its state alone.
 %
 % The stage is the only status that a person overrides. The assessment follows
-% from it through ismsa_stageAssessment, so an overridden stage moves the
+% from it through ismsa_securityRequirementStageAssessment, so an overridden stage moves the
 % assessment, the status indicator, and everything that reads the assessment.
 % "Not started" and "In progress" are the assessment values of internal controls
 % and compliance requirements. "Not OK" is for failures only.
@@ -74,14 +80,6 @@
 % An item without either field is open work or a verification that is not
 % ready, for example a test that has not run yet.
 %
-% A field
-%
-%   A card type of another module can have the field "Requirement review"
-%   (ismsa/fieldTypes/requirementReview), for example a register of
-%   requirements. The field switches the reviews on for the requirements below
-%   the card. See "The requirement review is optional" below. Set the field, and
-%   do not add rules for ismsa_securityRequirementReviewsOn.
-%
 
 ismsa_securityRequirement(Requirement) :-
   base_projectCardType(Requirement, "ismsa/cardTypes/assessedSecurityRequirement").
@@ -104,7 +102,8 @@ ismsa_securityRequirementOutOfScope(Requirement) :-
 % product owner only, can be added later as a new value.
 %
 % A card type of another module can have the field, for example a register of
-% requirements. That is where a team sets it. On a requirement the field is
+% requirements. That is where a team sets it. The other module adds the field to
+% its card type and no rules. On a requirement the field is
 % calculated: it shows the value of the nearest card above the requirement that
 % has one, and "notInUse" if no card has a value. An override on the requirement
 % changes the value for that requirement and for the requirements below it.
@@ -162,7 +161,7 @@ ismsa_securityRequirementReviewsOn(Requirement) :-
 ismsa_securityRequirementReview(1, "Architecture",
   "ismsa/fieldTypes/architectureReview", "ismsa/fieldTypes/architectureReviewer",
   "ismsa/fieldTypes/architectureReviewDate", "ismsa/fieldTypes/architectureReviewComment").
-ismsa_securityRequirementReview(2, "Testing",
+ismsa_securityRequirementReview(2, "Test",
   "ismsa/fieldTypes/testReview", "ismsa/fieldTypes/testReviewer",
   "ismsa/fieldTypes/testReviewDate", "ismsa/fieldTypes/testReviewComment").
 ismsa_securityRequirementReview(3, "Security",
@@ -211,109 +210,104 @@ ismsa_securityRequirementReviewChangesNeeded(Requirement) :-
 % refines a general one with "refines" instead, and it counts as a
 % verification.
 %
-% A card or an external item without an assessment counts by its workflow state
-% category. A closed one is not applicable when closedNotApplicable holds for it:
-% it is excluded, and it is not done work or a complete verification. Base
-% derives closedNotApplicable for its cards in "Closed as not applicable", and
-% connectors generate it for external items.
-
-ismsa_securityRequirementWork(Requirement, Card) :-
+ismsa_securityRequirementWork(Requirement, Item) :-
   ismsa_securityRequirement(Requirement),
-  link(Card, Requirement, "ismsa/linkTypes/implements"),
-  not ismsa_securityRequirement(Card).
-
-ismsa_securityRequirementWorkDone(Requirement, Card) :-
-  ismsa_securityRequirementWork(Requirement, Card),
-  field(Card, "base/fieldTypes/assessment", "ok").
-
-ismsa_securityRequirementWorkDone(Requirement, Card) :-
-  ismsa_securityRequirementWork(Requirement, Card),
-  not field(Card, "base/fieldTypes/assessment", _),
-  field(Card, "workflowStateCategory", "closed"),
-  not closedNotApplicable(Card).
-
-ismsa_securityRequirementWorkExcluded(Requirement, Card) :-
-  ismsa_securityRequirementWork(Requirement, Card),
-  field(Card, "base/fieldTypes/assessment", "notApplicable").
-
-ismsa_securityRequirementWorkExcluded(Requirement, Card) :-
-  ismsa_securityRequirementWork(Requirement, Card),
-  not field(Card, "base/fieldTypes/assessment", _),
-  closedNotApplicable(Card).
+  link(Item, Requirement, "ismsa/linkTypes/implements"),
+  not ismsa_securityRequirement(Item).
 
 %
 % Verifications: cards and external items that verify or refine the
 % requirement
 %
 
-ismsa_securityRequirementVerification(Requirement, Card) :-
+ismsa_securityRequirementVerification(Requirement, Item) :-
   ismsa_securityRequirement(Requirement),
-  link(Card, Requirement, "ismsa/linkTypes/evidences").
+  link(Item, Requirement, "ismsa/linkTypes/evidences").
 
-ismsa_securityRequirementVerification(Requirement, Card) :-
+ismsa_securityRequirementVerification(Requirement, Item) :-
   ismsa_securityRequirement(Requirement),
-  link(Card, Requirement, "ismsa/linkTypes/refines").
-
-ismsa_securityRequirementVerificationComplete(Requirement, Card) :-
-  ismsa_securityRequirementVerification(Requirement, Card),
-  field(Card, "base/fieldTypes/assessment", "ok").
-
-ismsa_securityRequirementVerificationComplete(Requirement, Card) :-
-  ismsa_securityRequirementVerification(Requirement, Card),
-  not field(Card, "base/fieldTypes/assessment", _),
-  field(Card, "workflowStateCategory", "closed"),
-  not closedNotApplicable(Card).
-
-ismsa_securityRequirementVerificationExcluded(Requirement, Card) :-
-  ismsa_securityRequirementVerification(Requirement, Card),
-  field(Card, "base/fieldTypes/assessment", "notApplicable").
-
-ismsa_securityRequirementVerificationExcluded(Requirement, Card) :-
-  ismsa_securityRequirementVerification(Requirement, Card),
-  not field(Card, "base/fieldTypes/assessment", _),
-  closedNotApplicable(Card).
-
-ismsa_securityRequirementVerificationFailing(Requirement, Card) :-
-  ismsa_securityRequirementVerification(Requirement, Card),
-  field(Card, "base/fieldTypes/assessment", "notOk").
-
-ismsa_securityRequirementVerificationFailing(Requirement, Card) :-
-  ismsa_securityRequirementVerification(Requirement, Card),
-  base_policyCheckFailure(Card, _, _, _).
-
-ismsa_securityRequirementVerificationPending(Requirement, Card) :-
-  ismsa_securityRequirementVerification(Requirement, Card),
-  not ismsa_securityRequirementVerificationComplete(Requirement, Card),
-  not ismsa_securityRequirementVerificationExcluded(Requirement, Card),
-  not ismsa_securityRequirementVerificationFailing(Requirement, Card).
+  link(Item, Requirement, "ismsa/linkTypes/refines").
 
 %
-% Summary predicates
+% The state of a linked item: done, excluded, or failing
+%
+% Work and verifications count in the same way. Done is done work or a complete
+% verification. A card or an external item without an assessment counts by its
+% workflow state category. A closed one is not applicable when
+% closedNotApplicable holds for it: it is excluded, and it is not done. Base
+% derives closedNotApplicable for its cards in "Closed as not applicable", and
+% connectors generate it for external items.
+
+ismsa_securityRequirementLinkedItem(Item) :-
+  ismsa_securityRequirementWork(_, Item).
+
+ismsa_securityRequirementLinkedItem(Item) :-
+  ismsa_securityRequirementVerification(_, Item).
+
+ismsa_securityRequirementItemDone(Item) :-
+  ismsa_securityRequirementLinkedItem(Item),
+  field(Item, "base/fieldTypes/assessment", "ok").
+
+ismsa_securityRequirementItemDone(Item) :-
+  ismsa_securityRequirementLinkedItem(Item),
+  not field(Item, "base/fieldTypes/assessment", _),
+  field(Item, "workflowStateCategory", "closed"),
+  not closedNotApplicable(Item).
+
+ismsa_securityRequirementItemExcluded(Item) :-
+  ismsa_securityRequirementLinkedItem(Item),
+  field(Item, "base/fieldTypes/assessment", "notApplicable").
+
+ismsa_securityRequirementItemExcluded(Item) :-
+  ismsa_securityRequirementLinkedItem(Item),
+  not field(Item, "base/fieldTypes/assessment", _),
+  closedNotApplicable(Item).
+
+% A failing verification is not OK, or its card has failed its own policy
+% checks. Only verifications fail: work counts by its state alone.
+
+ismsa_securityRequirementVerificationFailing(Requirement, Item) :-
+  ismsa_securityRequirementVerification(Requirement, Item),
+  field(Item, "base/fieldTypes/assessment", "notOk").
+
+ismsa_securityRequirementVerificationFailing(Requirement, Item) :-
+  ismsa_securityRequirementVerification(Requirement, Item),
+  base_policyCheckFailure(Item, _, _, _).
+
+%
+% Summary predicates for the stage
 %
 
-ismsa_securityRequirementFailing(Requirement) :-
-  ismsa_securityRequirementVerificationFailing(Requirement, _).
+ismsa_securityRequirementHasWork(Requirement) :-
+  ismsa_securityRequirementWork(Requirement, Item),
+  not ismsa_securityRequirementItemExcluded(Item).
 
-ismsa_securityRequirementVerified(Requirement) :-
-  ismsa_securityRequirementVerificationComplete(Requirement, _).
+ismsa_securityRequirementHasOpenWork(Requirement) :-
+  ismsa_securityRequirementWork(Requirement, Item),
+  not ismsa_securityRequirementItemDone(Item),
+  not ismsa_securityRequirementItemExcluded(Item).
 
 ismsa_securityRequirementHasVerification(Requirement) :-
   ismsa_securityRequirementVerification(Requirement, _).
 
-ismsa_securityRequirementHasWork(Requirement) :-
-  ismsa_securityRequirementWork(Requirement, Item),
-  not ismsa_securityRequirementWorkExcluded(Requirement, Item).
+ismsa_securityRequirementHasFailingVerification(Requirement) :-
+  ismsa_securityRequirementVerificationFailing(Requirement, _).
 
-ismsa_securityRequirementWorkPending(Requirement) :-
-  ismsa_securityRequirementWork(Requirement, Item),
-  not ismsa_securityRequirementWorkDone(Requirement, Item),
-  not ismsa_securityRequirementWorkExcluded(Requirement, Item).
+ismsa_securityRequirementHasPendingVerification(Requirement) :-
+  ismsa_securityRequirementVerification(Requirement, Item),
+  not ismsa_securityRequirementItemDone(Item),
+  not ismsa_securityRequirementItemExcluded(Item),
+  not ismsa_securityRequirementVerificationFailing(Requirement, Item).
+
+ismsa_securityRequirementHasCompleteVerification(Requirement) :-
+  ismsa_securityRequirementVerification(Requirement, Item),
+  ismsa_securityRequirementItemDone(Item).
 
 % The requirement is in scope, has no policy check failures, and its reviews are
 % done without requests for changes, or the reviews are not in use. Only then do
-% the implementation work and the verifications decide.
+% the links decide: the implementation work and the verifications.
 
-ismsa_securityRequirementReviewed(Requirement) :-
+ismsa_securityRequirementLinksDecide(Requirement) :-
   ismsa_securityRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
   not ismsa_securityRequirementReviewChangesNeeded(Requirement),
@@ -323,22 +317,27 @@ ismsa_securityRequirementReviewed(Requirement) :-
 % The stage
 %
 % ismsa_securityRequirementStageCase(Requirement, Case) says which step of the
-% order above decides. The bodies of the rules are mutually exclusive, so that
-% each requirement gets exactly one case. The stage and the explanation of a
-% case depend on whether the reviews are in use, see the table below.
+% order at the start of this file decides. The bodies of the rules are mutually
+% exclusive, so that each requirement gets exactly one case. The stage and the
+% explanation of a case depend on whether the reviews are in use, see the table
+% below.
 
+% Step 1
 ismsa_securityRequirementStageCase(Requirement, "outOfScope") :-
   ismsa_securityRequirementOutOfScope(Requirement).
 
+% Step 2
 ismsa_securityRequirementStageCase(Requirement, "policyFailure") :-
   ismsa_securityRequirementInScope(Requirement),
   base_policyCheckFailure(Requirement, _, _, _).
 
+% Step 3
 ismsa_securityRequirementStageCase(Requirement, "changesNeeded") :-
   ismsa_securityRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
   ismsa_securityRequirementReviewChangesNeeded(Requirement).
 
+% Step 4
 ismsa_securityRequirementStageCase(Requirement, "notReviewed") :-
   ismsa_securityRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
@@ -346,6 +345,7 @@ ismsa_securityRequirementStageCase(Requirement, "notReviewed") :-
   ismsa_securityRequirementReviewWaiting(Requirement, _),
   not ismsa_securityRequirementReviewStarted(Requirement).
 
+% Step 5
 ismsa_securityRequirementStageCase(Requirement, "partlyReviewed") :-
   ismsa_securityRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
@@ -353,49 +353,53 @@ ismsa_securityRequirementStageCase(Requirement, "partlyReviewed") :-
   ismsa_securityRequirementReviewWaiting(Requirement, _),
   ismsa_securityRequirementReviewStarted(Requirement).
 
+% Step 6
 ismsa_securityRequirementStageCase(Requirement, "verificationFailing") :-
-  ismsa_securityRequirementReviewed(Requirement),
-  ismsa_securityRequirementFailing(Requirement).
+  ismsa_securityRequirementLinksDecide(Requirement),
+  ismsa_securityRequirementHasFailingVerification(Requirement).
 
+% Step 7
 ismsa_securityRequirementStageCase(Requirement, "implementationOpen") :-
-  ismsa_securityRequirementReviewed(Requirement),
-  not ismsa_securityRequirementFailing(Requirement),
-  ismsa_securityRequirementWorkPending(Requirement).
+  ismsa_securityRequirementLinksDecide(Requirement),
+  not ismsa_securityRequirementHasFailingVerification(Requirement),
+  ismsa_securityRequirementHasOpenWork(Requirement).
 
-ismsa_securityRequirementStageCase(Requirement, "verified") :-
-  ismsa_securityRequirementReviewed(Requirement),
-  not ismsa_securityRequirementFailing(Requirement),
-  not ismsa_securityRequirementWorkPending(Requirement),
-  not ismsa_securityRequirementVerificationPending(Requirement, _),
-  ismsa_securityRequirementVerified(Requirement).
-
+% Step 8
 ismsa_securityRequirementStageCase(Requirement, "verificationPending") :-
-  ismsa_securityRequirementReviewed(Requirement),
-  not ismsa_securityRequirementFailing(Requirement),
-  not ismsa_securityRequirementWorkPending(Requirement),
-  ismsa_securityRequirementVerificationPending(Requirement, _).
+  ismsa_securityRequirementLinksDecide(Requirement),
+  not ismsa_securityRequirementHasFailingVerification(Requirement),
+  not ismsa_securityRequirementHasOpenWork(Requirement),
+  ismsa_securityRequirementHasPendingVerification(Requirement).
 
+% Step 9
+ismsa_securityRequirementStageCase(Requirement, "verified") :-
+  ismsa_securityRequirementLinksDecide(Requirement),
+  not ismsa_securityRequirementHasFailingVerification(Requirement),
+  not ismsa_securityRequirementHasOpenWork(Requirement),
+  not ismsa_securityRequirementHasPendingVerification(Requirement),
+  ismsa_securityRequirementHasCompleteVerification(Requirement).
+
+% Step 10
 ismsa_securityRequirementStageCase(Requirement, "implementationDone") :-
-  ismsa_securityRequirementReviewed(Requirement),
-  not ismsa_securityRequirementFailing(Requirement),
-  not ismsa_securityRequirementVerificationPending(Requirement, _),
-  not ismsa_securityRequirementVerified(Requirement),
-  ismsa_securityRequirementHasWork(Requirement),
-  not ismsa_securityRequirementWorkPending(Requirement).
+  ismsa_securityRequirementLinksDecide(Requirement),
+  not ismsa_securityRequirementHasFailingVerification(Requirement),
+  not ismsa_securityRequirementHasOpenWork(Requirement),
+  not ismsa_securityRequirementHasPendingVerification(Requirement),
+  not ismsa_securityRequirementHasCompleteVerification(Requirement),
+  ismsa_securityRequirementHasWork(Requirement).
 
+% Step 11
 ismsa_securityRequirementStageCase(Requirement, "verificationNotApplicable") :-
-  ismsa_securityRequirementReviewed(Requirement),
-  not ismsa_securityRequirementFailing(Requirement),
-  not ismsa_securityRequirementVerificationPending(Requirement, _),
-  not ismsa_securityRequirementVerified(Requirement),
+  ismsa_securityRequirementLinksDecide(Requirement),
+  not ismsa_securityRequirementHasFailingVerification(Requirement),
+  not ismsa_securityRequirementHasPendingVerification(Requirement),
+  not ismsa_securityRequirementHasCompleteVerification(Requirement),
   not ismsa_securityRequirementHasWork(Requirement),
   ismsa_securityRequirementHasVerification(Requirement).
 
+% Step 12
 ismsa_securityRequirementStageCase(Requirement, "nothingYet") :-
-  ismsa_securityRequirementReviewed(Requirement),
-  not ismsa_securityRequirementFailing(Requirement),
-  not ismsa_securityRequirementVerificationPending(Requirement, _),
-  not ismsa_securityRequirementVerified(Requirement),
+  ismsa_securityRequirementLinksDecide(Requirement),
   not ismsa_securityRequirementHasWork(Requirement),
   not ismsa_securityRequirementHasVerification(Requirement).
 
@@ -411,28 +415,27 @@ ismsa_securityRequirementStageText("changesNeeded", "on", "notOk", "A review of 
 ismsa_securityRequirementStageText("notReviewed", "on", "notStarted", "The requirement is in scope, but no review role has answered yet").
 ismsa_securityRequirementStageText("partlyReviewed", "on", "reviewInProgress", "The requirement is under review, but the review roles have not all answered yet").
 
-ismsa_securityRequirementStageText("verificationFailing", "on", "notOk", "The requirement has been reviewed, but a verification is failing").
-ismsa_securityRequirementStageText("verificationFailing", "off", "notOk", "A verification of the requirement is failing").
+ismsa_securityRequirementStageText("verificationFailing", "on", "notOk", "The requirement has been reviewed, but a verification is failing or has failed policy checks").
+ismsa_securityRequirementStageText("verificationFailing", "off", "notOk", "A verification of the requirement is failing or has failed policy checks").
 
 ismsa_securityRequirementStageText("implementationOpen", "on", "implementationInProgress", "The requirement has been reviewed, and the implementation work is under way").
 ismsa_securityRequirementStageText("implementationOpen", "off", "implementationInProgress", "The implementation work is under way").
 
-ismsa_securityRequirementStageText("verified", "on", "ok", "The requirement has been reviewed and verified").
-ismsa_securityRequirementStageText("verified", "off", "ok", "The requirement has been verified").
-
 ismsa_securityRequirementStageText("verificationPending", "on", "verificationInProgress", "The requirement has been reviewed, but a verification is not ready yet").
 ismsa_securityRequirementStageText("verificationPending", "off", "verificationInProgress", "A verification of the requirement is not ready yet").
+
+ismsa_securityRequirementStageText("verified", "on", "ok", "The requirement has been reviewed and verified").
+ismsa_securityRequirementStageText("verified", "off", "ok", "The requirement has been verified").
 
 ismsa_securityRequirementStageText("implementationDone", ("on"; "off"), "toBeVerified", "The implementation work is done, but nothing verifies the requirement yet").
 
 ismsa_securityRequirementStageText("verificationNotApplicable", "on", "contentReady", "The requirement has been reviewed, but everything that verifies it is not applicable").
 ismsa_securityRequirementStageText("verificationNotApplicable", "off", "notStarted", "The requirement is in scope, but everything that verifies it is not applicable").
 
-ismsa_securityRequirementStageText("nothingYet", "on", "contentReady", "The requirement has been reviewed, but nothing implements or verifies it yet").
-ismsa_securityRequirementStageText("nothingYet", "off", "notStarted", "The requirement is in scope, but nothing implements or verifies it yet").
+ismsa_securityRequirementStageText("nothingYet", "on", "contentReady", "The requirement has been reviewed, but nothing implements or verifies it yet, or the only work on it is not applicable").
+ismsa_securityRequirementStageText("nothingYet", "off", "notStarted", "The requirement is in scope, but nothing implements or verifies it yet, or the only work on it is not applicable").
 
 ismsa_securityRequirementReviewMode(Requirement, "on") :-
-  ismsa_securityRequirement(Requirement),
   ismsa_securityRequirementReviewsOn(Requirement).
 
 ismsa_securityRequirementReviewMode(Requirement, "off") :-
@@ -448,15 +451,15 @@ ismsa_securityRequirementStage(Requirement, Stage, Explanation) :-
 % The assessment follows from the stage
 %
 
-ismsa_stageAssessment("notStarted", "notStarted").
-ismsa_stageAssessment("reviewInProgress", "inProgress").
-ismsa_stageAssessment("contentReady", "inProgress").
-ismsa_stageAssessment("implementationInProgress", "inProgress").
-ismsa_stageAssessment("toBeVerified", "inProgress").
-ismsa_stageAssessment("verificationInProgress", "inProgress").
-ismsa_stageAssessment("ok", "ok").
-ismsa_stageAssessment("notOk", "notOk").
-ismsa_stageAssessment("notApplicable", "notApplicable").
+ismsa_securityRequirementStageAssessment("notStarted", "notStarted").
+ismsa_securityRequirementStageAssessment("reviewInProgress", "inProgress").
+ismsa_securityRequirementStageAssessment("contentReady", "inProgress").
+ismsa_securityRequirementStageAssessment("implementationInProgress", "inProgress").
+ismsa_securityRequirementStageAssessment("toBeVerified", "inProgress").
+ismsa_securityRequirementStageAssessment("verificationInProgress", "inProgress").
+ismsa_securityRequirementStageAssessment("ok", "ok").
+ismsa_securityRequirementStageAssessment("notOk", "notOk").
+ismsa_securityRequirementStageAssessment("notApplicable", "notApplicable").
 
 %
 % The calculated fields
@@ -471,7 +474,7 @@ fieldCalculated(Requirement, "ismsa/fieldTypes/securityRequirementStage", Stage)
 fieldCalculated(Requirement, "base/fieldTypes/assessment", Assessment) :-
   ismsa_securityRequirement(Requirement),
   field(Requirement, "ismsa/fieldTypes/securityRequirementStage", Stage),
-  ismsa_stageAssessment(Stage, Assessment).
+  ismsa_securityRequirementStageAssessment(Stage, Assessment).
 
 % An overridden stage has no calculated explanation. Overriding is how a team
 % without a connector tracks the stage by hand, and how a requirement that was
@@ -596,7 +599,7 @@ policyCheckFailure(
   Requirement,
   "Security requirement",
   "Justification missing",
-  "A scoping justification is mandatory for requirements that have been marked out of scope. Set this field",
+  "A scoping justification is mandatory for requirements that have been marked out of scope. Set this field.",
   "base/fieldTypes/justification"
 ) :-
   ismsa_securityRequirementOutOfScope(Requirement),
@@ -605,7 +608,7 @@ policyCheckFailure(
 policyCheckFailure(
   Requirement,
   "Security requirement",
-  "Explanation not given for overridden stage",
+  "Stage explanation not given for overridden stage",
   "The stage field has been overridden, but the stage explanation has not been updated. Explain the stage by overriding the stage explanation field.",
   "base/fieldTypes/assessmentExplanation"
 ) :-
