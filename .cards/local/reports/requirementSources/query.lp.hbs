@@ -24,11 +24,11 @@ resultField(Requirement, "mappingDescription", Description, "shortText") :-
 % The more general requirements that this requirement refines
 
 childResult({{cardKey}}, Requirement, "refines") :-
-  link({{cardKey}}, Requirement, "secdeva/linkTypes/refines").
+  link({{cardKey}}, Requirement, "ismsa/linkTypes/refines").
 
 % The detailed requirements that refine this requirement
 
 childResult({{cardKey}}, Refinement, "refinements") :-
-  link(Refinement, {{cardKey}}, "secdeva/linkTypes/refines").
+  link(Refinement, {{cardKey}}, "ismsa/linkTypes/refines").
 
 orderBy("title", "ASC").

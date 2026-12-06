@@ -32,9 +32,9 @@ secdeva_test_tested("secdeva_test_map_refinement-a1").
 secdeva_test_tested("secdeva_test_map_essential-b").
 
 % secdeva_test_expectLink(SourceIdentifier, DestinationIdentifier, LinkType), in the test project
-secdeva_test_expectLink("secdeva_test_map_refinement-a1", "secdeva_test_map_essential-a", "secdeva/linkTypes/refines").
-secdeva_test_expectLink("secdeva_test_map_refinement-a2", "secdeva_test_map_essential-a", "secdeva/linkTypes/refines").
-secdeva_test_expectLink("secdeva_test_map_refinement-b1", "secdeva_test_map_essential-b", "secdeva/linkTypes/refines").
+secdeva_test_expectLink("secdeva_test_map_refinement-a1", "secdeva_test_map_essential-a", "ismsa/linkTypes/refines").
+secdeva_test_expectLink("secdeva_test_map_refinement-a2", "secdeva_test_map_essential-a", "ismsa/linkTypes/refines").
+secdeva_test_expectLink("secdeva_test_map_refinement-b1", "secdeva_test_map_essential-b", "ismsa/linkTypes/refines").
 secdeva_test_expectLink("secdeva_test_map_essential-a", "secdeva_test_map_compliance-c", "ismsa/linkTypes/implements").
 
 % secdeva_test_expectAssessment(Identifier, Stage, Assessment, Explanation), in the test project.
@@ -86,7 +86,7 @@ secdeva_test_failure(Id, "linked across projects") :-
     field(Card, "base/fieldTypes/identifier", Id),
     secdeva_closestProject(Card, OtherProject),
     OtherProject != Project,
-    link(Card, Essential, "secdeva/linkTypes/refines"),
+    link(Card, Essential, "ismsa/linkTypes/refines"),
     secdeva_closestProject(Essential, Project).
 
 secdeva_test_failure(Id, @concatenate("stage is not ", Expected)) :-

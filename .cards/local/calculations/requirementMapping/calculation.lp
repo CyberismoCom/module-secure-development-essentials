@@ -19,21 +19,15 @@
 %
 % Refinements
 %
+% The link type is ismsa/linkTypes/refines. ismsa counts a refinement as a
+% verification of the requirement that it refines.
 
-link(Refinement, Requirement, "secdeva/linkTypes/refines") :-
+link(Refinement, Requirement, "ismsa/linkTypes/refines") :-
   secdeva_refines(RefinementIdentifier, RequirementIdentifier),
   field(Refinement, "base/fieldTypes/identifier", RefinementIdentifier),
   field(Requirement, "base/fieldTypes/identifier", RequirementIdentifier),
   secdeva_closestProject(Refinement, Project),
   secdeva_closestProject(Requirement, Project).
-
-% A refinement verifies the requirement that it refines. The assessed security
-% requirement of ismsa is then OK only when its refinements are OK or not
-% applicable, and at least one of them, or another verification, is OK.
-
-ismsa_securityRequirementVerification(Requirement, Refinement) :-
-  ismsa_securityRequirement(Requirement),
-  link(Refinement, Requirement, "secdeva/linkTypes/refines").
 
 %
 % Implementations

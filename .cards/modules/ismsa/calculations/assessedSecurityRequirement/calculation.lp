@@ -39,19 +39,27 @@
 % ismsa_securityRequirementStage(Requirement, Stage, Explanation) pairs a stage
 % with its explanation. Each requirement gets exactly one stage.
 %
-% Extension points for other modules
+% Links from people, other modules, and connectors
 %
 % Everything that implements or verifies a requirement reaches it through a
-% link: a card, or an external item from a connector. A person or an AI agent
-% links a card or an external item with "implements" or "evidences". A connector
-% can also emit the link itself, for example when a test carries the card key of
-% the requirement as a tag:
+% link, from a card or from an external item of a connector:
+%
+%   - "implements": implementation work, for example a task or an issue in an
+%     issue tracker. Only the state of the work counts: open or done.
+%   - "evidences": a verification, for example a review, a document, or a test.
+%   - "refines": a detailed security requirement that refines this one, for
+%     example an own component capability that refines an essential security
+%     requirement. A refinement verifies the requirement, so the requirement is
+%     OK only when its refinements are OK or not applicable.
+%
+% A person or an AI agent creates the links. A module or a connector can also
+% emit them as calculated links, for example from mapping facts by identifier,
+% or when a test carries the card key of the requirement as a tag:
 %
 %   link(("my-ci", "test-42"), ismsa_abc123, "ismsa/linkTypes/evidences").
 %
-% Core shows such a link on the card as a calculated link. A module or a
-% connector that matches external items to requirements in another way, for
-% example by the identifier of a standard, emits the same links.
+% Core shows such a link on the card as a calculated link. Other modules add
+% links and not rules: the predicates in this file are internal.
 %
 % A linked card or external item counts by these fields:
 %
@@ -65,22 +73,6 @@
 %
 % An item without either field is open work or a verification that is not
 % ready, for example a test that has not run yet.
-%
-% Rules keyed by the requirement card:
-%
-%   ismsa_securityRequirementVerification(Requirement, Card)
-%     Card verifies Requirement, for example a detailed requirement that refines it
-%     or a test review. This module adds the cards and the external items linked
-%     with "evidences".
-%
-%   ismsa_securityRequirementWork(Requirement, Item)
-%     Item is work that implements Requirement, for example a task or an issue in
-%     an issue tracker. This module adds the cards and the external items linked
-%     with "implements". Only the state of the work counts: open or done.
-%     ismsa_securityRequirementWorkDone(Requirement, Item) says that the work is
-%     finished, and Item is open until then. A module that adds an Item without
-%     an assessment or a workflow state category must also add
-%     ismsa_securityRequirementWorkDone for it.
 %
 % A field
 %
@@ -216,8 +208,8 @@ ismsa_securityRequirementReviewChangesNeeded(Requirement) :-
 %
 % A security requirement that is linked to another one with "implements" is not
 % implementation work, and these rules ignore the link. A detailed requirement
-% verifies a general one instead. The module that has the detailed requirements
-% says so with ismsa_securityRequirementVerification, see above.
+% refines a general one with "refines" instead, and it counts as a
+% verification.
 %
 % A card or an external item without an assessment counts by its workflow state
 % category. A closed one is not applicable when closedNotApplicable holds for it:
@@ -250,12 +242,17 @@ ismsa_securityRequirementWorkExcluded(Requirement, Card) :-
   closedNotApplicable(Card).
 
 %
-% Verifications: cards and external items that verify the requirement
+% Verifications: cards and external items that verify or refine the
+% requirement
 %
 
 ismsa_securityRequirementVerification(Requirement, Card) :-
   ismsa_securityRequirement(Requirement),
   link(Card, Requirement, "ismsa/linkTypes/evidences").
+
+ismsa_securityRequirementVerification(Requirement, Card) :-
+  ismsa_securityRequirement(Requirement),
+  link(Card, Requirement, "ismsa/linkTypes/refines").
 
 ismsa_securityRequirementVerificationComplete(Requirement, Card) :-
   ismsa_securityRequirementVerification(Requirement, Card),
