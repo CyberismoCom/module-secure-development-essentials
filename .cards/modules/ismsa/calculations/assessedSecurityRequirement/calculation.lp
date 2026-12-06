@@ -442,10 +442,39 @@ ismsa_securityRequirementReviewMode(Requirement, "off") :-
   ismsa_securityRequirement(Requirement),
   not ismsa_securityRequirementReviewsOn(Requirement).
 
-ismsa_securityRequirementStage(Requirement, Stage, Explanation) :-
+% A failing verification is named in the explanation, so that the reader finds
+% it. One verification can verify many requirements, and then each of them
+% names it. With more than one failing verification, the explanation names the
+% first by title and counts the others.
+
+ismsa_securityRequirementFailingName(Requirement, Name) :-
+  ismsa_securityRequirementHasFailingVerification(Requirement),
+  Name = #min { Title : ismsa_securityRequirementVerificationFailing(Requirement, Item), field(Item, "title", Title) },
+  Name != #sup.
+
+ismsa_securityRequirementStageDetail(Requirement, @concatenate(": ", Name)) :-
+  ismsa_securityRequirementStageCase(Requirement, "verificationFailing"),
+  ismsa_securityRequirementFailingName(Requirement, Name),
+  #count { Item : ismsa_securityRequirementVerificationFailing(Requirement, Item) } = 1.
+
+ismsa_securityRequirementStageDetail(Requirement, @concatenate(": ", Name, " and ", Others, " more")) :-
+  ismsa_securityRequirementStageCase(Requirement, "verificationFailing"),
+  ismsa_securityRequirementFailingName(Requirement, Name),
+  Count = #count { Item : ismsa_securityRequirementVerificationFailing(Requirement, Item) },
+  Count > 1,
+  Others = Count - 1.
+
+ismsa_securityRequirementStage(Requirement, Stage, @concatenate(Text, Detail)) :-
   ismsa_securityRequirementStageCase(Requirement, Case),
   ismsa_securityRequirementReviewMode(Requirement, Reviews),
-  ismsa_securityRequirementStageText(Case, Reviews, Stage, Explanation).
+  ismsa_securityRequirementStageText(Case, Reviews, Stage, Text),
+  ismsa_securityRequirementStageDetail(Requirement, Detail).
+
+ismsa_securityRequirementStage(Requirement, Stage, Text) :-
+  ismsa_securityRequirementStageCase(Requirement, Case),
+  ismsa_securityRequirementReviewMode(Requirement, Reviews),
+  ismsa_securityRequirementStageText(Case, Reviews, Stage, Text),
+  not ismsa_securityRequirementStageDetail(Requirement, _).
 
 %
 % The assessment follows from the stage

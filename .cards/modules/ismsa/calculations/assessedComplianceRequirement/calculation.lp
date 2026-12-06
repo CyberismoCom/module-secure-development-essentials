@@ -115,6 +115,45 @@ ismsa_requirementImplementationPending(Requirement, Card) :-
   not ismsa_requirementImplementationExcluded(Requirement, Card),
   not ismsa_requirementImplementationFailing(Requirement, Card).
 
+% A pending implementation that has not started: its assessment is "Not started",
+% or it has no assessment and its workflow state is in the category "initial".
+% The requirement has started when something pending has started or something is
+% complete.
+
+ismsa_requirementImplementationNotStarted(Requirement, Card) :-
+  ismsa_requirementImplementationPending(Requirement, Card),
+  field(Card, "base/fieldTypes/assessment", "notStarted").
+
+ismsa_requirementImplementationNotStarted(Requirement, Card) :-
+  ismsa_requirementImplementationPending(Requirement, Card),
+  not field(Card, "base/fieldTypes/assessment", _),
+  field(Card, "workflowStateCategory", "initial").
+
+ismsa_requirementImplementationStarted(Requirement) :-
+  ismsa_requirementImplementationPending(Requirement, Card),
+  not ismsa_requirementImplementationNotStarted(Requirement, Card).
+
+ismsa_requirementImplementationStarted(Requirement) :-
+  ismsa_requirementImplementationComplete(Requirement, _).
+
+% The explanation of a failing requirement names the failing implementation: the
+% first by title, and a count of the others.
+
+ismsa_requirementFailingName(Requirement, Name) :-
+  ismsa_requirementImplementationFailing(Requirement, _),
+  Name = #min { Title : ismsa_requirementImplementationFailing(Requirement, Card), field(Card, "title", Title) },
+  Name != #sup.
+
+ismsa_requirementFailingDetail(Requirement, @concatenate(": ", Name)) :-
+  ismsa_requirementFailingName(Requirement, Name),
+  #count { Card : ismsa_requirementImplementationFailing(Requirement, Card) } = 1.
+
+ismsa_requirementFailingDetail(Requirement, @concatenate(": ", Name, " and ", Others, " more")) :-
+  ismsa_requirementFailingName(Requirement, Name),
+  Count = #count { Card : ismsa_requirementImplementationFailing(Requirement, Card) },
+  Count > 1,
+  Others = Count - 1.
+
 % Not applicable, because the requirement has been marked out of scope
 
 ismsa_assessedRequirementAssessment(Requirement, "notApplicable", "The requirement has been marked out of scope") :-
@@ -128,10 +167,16 @@ ismsa_assessedRequirementAssessment(Requirement, "notOk", "The requirement has f
 
 % Not OK, because something that implements the requirement is failing
 
+ismsa_assessedRequirementAssessment(Requirement, "notOk", @concatenate("The requirement is in scope but the linked implementation is not acceptable", Detail)) :-
+  ismsa_assessedRequirementInScope(Requirement),
+  not base_policyCheckFailure(Requirement, _, _, _),
+  ismsa_requirementFailingDetail(Requirement, Detail).
+
 ismsa_assessedRequirementAssessment(Requirement, "notOk", "The requirement is in scope but the linked implementation is not acceptable") :-
   ismsa_assessedRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
-  ismsa_requirementImplementationFailing(Requirement, _).
+  ismsa_requirementImplementationFailing(Requirement, _),
+  not ismsa_requirementFailingDetail(Requirement, _).
 
 % Not started, because a planned control is not in the home of the requirement. "Open" means
 % that the requirement is not scoped yet, so a requirement in scope is never open.
@@ -150,13 +195,27 @@ ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement 
   not ismsa_requirementImplementation(Requirement, _),
   not ismsa_assessedRequirementMissingPlannedControl(Requirement).
 
-% In progress, because something has been linked, but it is not ready yet
+% In progress, because something has been linked and has started, but it is not
+% ready yet
 
 ismsa_assessedRequirementAssessment(Requirement, "inProgress", "The requirement is in scope, but the linked implementation is not ready yet") :-
   ismsa_assessedRequirementInScope(Requirement),
   not base_policyCheckFailure(Requirement, _, _, _),
   not ismsa_requirementImplementationFailing(Requirement, _),
   ismsa_requirementImplementationPending(Requirement, _),
+  ismsa_requirementImplementationStarted(Requirement),
+  not ismsa_assessedRequirementMissingPlannedControl(Requirement).
+
+% Not started, because something has been linked, but nothing of it has started
+% yet. A new project, where every linked control and security requirement is
+% "Not started", is not shown as in progress.
+
+ismsa_assessedRequirementAssessment(Requirement, "notStarted", "The requirement is in scope, but nothing that implements it has started yet") :-
+  ismsa_assessedRequirementInScope(Requirement),
+  not base_policyCheckFailure(Requirement, _, _, _),
+  not ismsa_requirementImplementationFailing(Requirement, _),
+  ismsa_requirementImplementationPending(Requirement, _),
+  not ismsa_requirementImplementationStarted(Requirement),
   not ismsa_assessedRequirementMissingPlannedControl(Requirement).
 
 % Not started, because everything that was linked to the requirement is out of scope itself

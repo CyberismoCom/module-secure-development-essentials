@@ -17,6 +17,8 @@ secdeva_refines("secdeva_test_map_refinement-a1", "secdeva_test_map_essential-a"
 secdeva_refines("secdeva_test_map_refinement-a2", "secdeva_test_map_essential-a").
 secdeva_refines("secdeva_test_map_refinement-b1", "secdeva_test_map_essential-b").
 secdeva_implements("secdeva_test_map_essential-a", "secdeva_test_map_compliance-c", "Checklist section 1").
+secdeva_refines("secdeva_test_map_refinement-d1", "secdeva_test_map_essential-d").
+secdeva_implements("secdeva_test_map_refinement-d1", "secdeva_test_map_compliance-e", "").
 
 % Test evidence, as a connector would give it. "Mapping test: refinement A1"
 % and "Mapping test: essential B" in the test project link to the two tests
@@ -36,6 +38,8 @@ secdeva_test_expectLink("secdeva_test_map_refinement-a1", "secdeva_test_map_esse
 secdeva_test_expectLink("secdeva_test_map_refinement-a2", "secdeva_test_map_essential-a", "ismsa/linkTypes/refines").
 secdeva_test_expectLink("secdeva_test_map_refinement-b1", "secdeva_test_map_essential-b", "ismsa/linkTypes/refines").
 secdeva_test_expectLink("secdeva_test_map_essential-a", "secdeva_test_map_compliance-c", "ismsa/linkTypes/implements").
+secdeva_test_expectLink("secdeva_test_map_refinement-d1", "secdeva_test_map_essential-d", "ismsa/linkTypes/refines").
+secdeva_test_expectLink("secdeva_test_map_refinement-d1", "secdeva_test_map_compliance-e", "ismsa/linkTypes/implements").
 
 % secdeva_test_expectAssessment(Identifier, Stage, Assessment, Explanation), in the test project.
 % Stage is "" for a card type that has no life cycle stage.
@@ -44,6 +48,12 @@ secdeva_test_expectAssessment("secdeva_test_map_essential-a", "verificationInPro
 secdeva_test_expectAssessment("secdeva_test_map_essential-b", "ok", "ok", "The requirement has been reviewed and verified").
 secdeva_test_expectAssessment("secdeva_test_map_refinement-b1", "notApplicable", "notApplicable", "The requirement has been marked out of scope").
 secdeva_test_expectAssessment("secdeva_test_map_compliance-c", "", "inProgress", "The requirement is in scope, but the linked implementation is not ready yet").
+
+% An old requirement in "Closed as rejected" is closed as not applicable. It
+% does not verify the essential that it refines, and it does not implement the
+% compliance requirement.
+secdeva_test_expectAssessment("secdeva_test_map_essential-d", "contentReady", "inProgress", "The requirement has been reviewed, but everything that verifies it is not applicable").
+secdeva_test_expectAssessment("secdeva_test_map_compliance-e", "", "notStarted", "The requirement is in scope, but everything that was linked to it is out of scope").
 
 % The review of a requirement is optional in ismsa. The fixtures above have the
 % field "Requirement review" overridden with "Four roles". This fixture is in
