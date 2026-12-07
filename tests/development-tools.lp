@@ -355,6 +355,13 @@ secdeva_test_templateControl :-
     field(Control, "cardType", "ismsa/cardTypes/internalControl"),
     not projectCard(Control).
 
+% Like the other controls of the module, the control has a review month, in
+% the template and in the projects.
+secdeva_test_failure("Library", "a control Manage development tools has no review month") :-
+    field(Control, "base/fieldTypes/identifier", "secdeva_control_manage-development-tools"),
+    field(Control, "cardType", "ismsa/cardTypes/internalControl"),
+    not field(Control, "base/fieldTypes/reviewMonth", _).
+
 % Results
 
 result((Subject, Reason)) :- secdeva_test_failure(Subject, Reason).
