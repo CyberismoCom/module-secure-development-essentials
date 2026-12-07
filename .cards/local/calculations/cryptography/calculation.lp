@@ -24,7 +24,11 @@ calculation:
 - shows the policy check failures of the use cases on the document, because
   the use cases are hidden in the navigation tree,
 - shows a policy check failure if an approved document has use cases that are
-  not complete.
+  not complete,
+- locks the use cases of a document that base locks (an approved or archived
+  document with strict document control). The user reopens the document to
+  change its use cases. The rules cannot deny a new use case. A new use case
+  is open, so an approved document then shows that it is not complete.
 *%
 
 base_checklistItem(Item, Checklist) :-
@@ -139,3 +143,35 @@ policyCheckFailure(
         secdeva_cryptographyDocument(Document),
         field(Document, "workflowState", "Approved"),
         not secdeva_cryptographyUseCasesComplete(Document).
+
+% The lock of base (base_documentLocked) covers only the document card. The
+% use cases are a part of the document, so they have the same lock: the
+% content, the title, the fields, the transitions, and the removal of the card.
+
+secdeva_cryptographyUseCaseLocked(Item, "You cannot edit the use cases of an approved document. Reopen the document first.") :-
+    base_projectCardType(Item, "secdeva/cardTypes/cryptographyUseCase"),
+    parent(Item, Document),
+    base_documentLocked(Document, _),
+    field(Document, "workflowState", "Approved").
+
+secdeva_cryptographyUseCaseLocked(Item, "You cannot edit the use cases of an archived document. Reopen the document first.") :-
+    base_projectCardType(Item, "secdeva/cardTypes/cryptographyUseCase"),
+    parent(Item, Document),
+    base_documentLocked(Document, _),
+    field(Document, "workflowState", "Archived").
+
+editingContentDenied(Item, Message) :-
+    secdeva_cryptographyUseCaseLocked(Item, Message).
+
+editingFieldDenied(Item, "title", Message) :-
+    secdeva_cryptographyUseCaseLocked(Item, Message).
+
+editingFieldDenied(Item, Field, Message) :-
+    secdeva_cryptographyUseCaseLocked(Item, Message),
+    customField("secdeva/cardTypes/cryptographyUseCase", Field).
+
+transitionDenied(Item, ("Archive"; "Restore"), Message) :-
+    secdeva_cryptographyUseCaseLocked(Item, Message).
+
+deletingCardDenied(Item, Message) :-
+    secdeva_cryptographyUseCaseLocked(Item, Message).
