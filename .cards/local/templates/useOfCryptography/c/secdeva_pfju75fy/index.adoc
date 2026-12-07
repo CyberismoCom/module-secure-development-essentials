@@ -12,6 +12,8 @@ For each use case:
 . Fill in the details. When the result is OK or Deviation, these rows are required: Use case, Expected usage period, Algorithms, Key length, and Key management.
 . Set the Result. A Deviation or Not applicable result needs a comment.
 
+When a use case is not in use any more, archive it: click its state in the State row and select "Archive". The use case then moves to the list "Archived use cases" under the tables, where you can restore it in the same way.
+
 The document can be approved when each use case has a result, and the required details and comments are filled in.
 
 NOTE: Plan the use of cryptography for the expected usage period. Select algorithms and key lengths that will still be suitable at the end of the usage period, also when new technologies such as quantum computing become available.
