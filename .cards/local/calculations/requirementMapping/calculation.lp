@@ -46,7 +46,7 @@ link(Implementation, Requirement, "ismsa/linkTypes/implements") :-
 % the project. If the project has no card with the identifier, the control of
 % the closest home implements the requirement.
 
-secdeva_implementationInProject(ImplementationIdentifier, Project) :-
+secdeva_implementationInProject(Project, ImplementationIdentifier) :-
   secdeva_implements(ImplementationIdentifier, _, _),
   field(Card, "base/fieldTypes/identifier", ImplementationIdentifier),
   secdeva_closestProject(Card, Project).
@@ -55,7 +55,7 @@ link(Implementation, Requirement, "ismsa/linkTypes/implements") :-
   secdeva_implements(ImplementationIdentifier, RequirementIdentifier, _),
   field(Requirement, "base/fieldTypes/identifier", RequirementIdentifier),
   secdeva_closestProject(Requirement, Project),
-  not secdeva_implementationInProject(ImplementationIdentifier, Project),
+  not secdeva_implementationInProject(Project, ImplementationIdentifier),
   ismsa_closestHome(Requirement, Home),
   field(Implementation, "base/fieldTypes/identifier", ImplementationIdentifier),
   ismsa_closestHome(Implementation, Home),
@@ -70,10 +70,8 @@ link(Implementation, Requirement, "ismsa/linkTypes/implements") :-
 % names it in the explanation.
 
 secdeva_implementationLinked(Requirement, ImplementationIdentifier) :-
-  secdeva_implements(ImplementationIdentifier, RequirementIdentifier, _),
-  field(Requirement, "base/fieldTypes/identifier", RequirementIdentifier),
-  field(Implementation, "base/fieldTypes/identifier", ImplementationIdentifier),
-  link(Implementation, Requirement, "ismsa/linkTypes/implements").
+  link(Implementation, Requirement, "ismsa/linkTypes/implements"),
+  field(Implementation, "base/fieldTypes/identifier", ImplementationIdentifier).
 
 ismsa_missingImplementation(Requirement, ImplementationIdentifier) :-
   secdeva_implements(ImplementationIdentifier, RequirementIdentifier, _),

@@ -9,10 +9,10 @@ This requirement implements these compliance requirements:
 No compliance requirement in this project is linked to this requirement.
 {{/if}}
 
-{{#if refines}}
+{{#if refinedRequirements}}
 This requirement refines:
 
-{{#each refines}}
+{{#each refinedRequirements}}
 * xref:{{this.key}}.adoc[{{this.title}}]
 {{/each}}
 {{/if}}
@@ -22,11 +22,11 @@ These requirements refine this requirement:
 
 [cols="3,1"]
 |===
-| Requirement | Assessment
+| Requirement | Assessment or state
 
 {{#each refinements}}
 | xref:{{this.key}}.adoc[{{this.title}}]
-| {{this.[base/fieldTypes/assessment].displayValue}}
+| {{#if this.[base/fieldTypes/assessment]}}{{this.[base/fieldTypes/assessment].displayValue}}{{else}}{{this.workflowState}}{{/if}}
 {{/each}}
 |===
 {{/if}}

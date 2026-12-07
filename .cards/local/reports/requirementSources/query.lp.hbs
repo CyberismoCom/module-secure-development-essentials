@@ -6,13 +6,9 @@ result({{cardKey}}).
 % item or an ENISA playbook. The description comes from the mapping fact, when
 % there is one.
 
-secdeva_sourceComplianceType("ismsa/cardTypes/assessedComplianceRequirement").
-secdeva_sourceComplianceType("ismsa/cardTypes/complianceRequirement").
-
 childResult({{cardKey}}, Requirement, "complianceRequirements") :-
   link({{cardKey}}, Requirement, "ismsa/linkTypes/implements"),
-  field(Requirement, "cardType", CardType),
-  secdeva_sourceComplianceType(CardType).
+  secdeva_complianceRequirement(Requirement).
 
 resultField(Requirement, "mappingDescription", Description, "shortText") :-
   childResult({{cardKey}}, Requirement, "complianceRequirements"),
@@ -23,7 +19,7 @@ resultField(Requirement, "mappingDescription", Description, "shortText") :-
 
 % The more general requirements that this requirement refines
 
-childResult({{cardKey}}, Requirement, "refines") :-
+childResult({{cardKey}}, Requirement, "refinedRequirements") :-
   link({{cardKey}}, Requirement, "ismsa/linkTypes/refines").
 
 % The detailed requirements that refine this requirement

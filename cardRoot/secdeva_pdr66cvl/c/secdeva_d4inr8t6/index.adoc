@@ -1,0 +1,3 @@
+The cards under this home are fixtures of `tests/requirement-mapping.lp`. The home contains one development project and one central control.
+
+The test file maps the control to the compliance requirement of the project. The project has no card with the identifier of the control, so the rules must link the control of this home to the compliance requirement.

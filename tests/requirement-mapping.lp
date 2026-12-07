@@ -9,7 +9,9 @@ The tests pass when "results" is empty. Each result is one failed assertion.
 The fixtures are under "Test content" > "Test project" > "Testing - requirement
 mapping", and one card under "Layered test project" has the same identifier as
 a refinement in the test project. One fixture is in the security requirement
-register of the test project. Their identifiers start with secdeva_test_map_.
+register of the test project. The fixtures of the central control are under
+"Test content" > "Testing - requirement mapping in an ISMS home". Their
+identifiers start with secdeva_test_map_.
 *%
 
 % Mapping facts, as an extension module would give them
@@ -21,6 +23,8 @@ secdeva_refines("secdeva_test_map_refinement-d1", "secdeva_test_map_essential-d"
 secdeva_implements("secdeva_test_map_refinement-d1", "secdeva_test_map_compliance-e", "").
 secdeva_implements("secdeva_test_map_essential-b", "secdeva_test_map_compliance-f", "").
 secdeva_implements("secdeva_test_map_essential-missing", "secdeva_test_map_compliance-f", "").
+secdeva_implements("secdeva_test_map_refinement-a1", "secdeva_test_map_compliance-c", "").
+secdeva_implements("secdeva_test_map_central-control", "secdeva_test_map_compliance-g", "").
 
 % Test evidence, as a connector would give it. "Mapping test: refinement A1"
 % and "Mapping test: essential B" in the test project link to the two tests
@@ -40,6 +44,7 @@ secdeva_test_expectLink("secdeva_test_map_refinement-a1", "secdeva_test_map_esse
 secdeva_test_expectLink("secdeva_test_map_refinement-a2", "secdeva_test_map_essential-a", "ismsa/linkTypes/refines").
 secdeva_test_expectLink("secdeva_test_map_refinement-b1", "secdeva_test_map_essential-b", "ismsa/linkTypes/refines").
 secdeva_test_expectLink("secdeva_test_map_essential-a", "secdeva_test_map_compliance-c", "ismsa/linkTypes/implements").
+secdeva_test_expectLink("secdeva_test_map_refinement-a1", "secdeva_test_map_compliance-c", "ismsa/linkTypes/implements").
 secdeva_test_expectLink("secdeva_test_map_refinement-d1", "secdeva_test_map_essential-d", "ismsa/linkTypes/refines").
 secdeva_test_expectLink("secdeva_test_map_refinement-d1", "secdeva_test_map_compliance-e", "ismsa/linkTypes/implements").
 secdeva_test_expectLink("secdeva_test_map_essential-b", "secdeva_test_map_compliance-f", "ismsa/linkTypes/implements").
@@ -105,20 +110,40 @@ secdeva_test_linked(Source, Destination, LinkType) :-
     secdeva_test_mapCard(Destination, DestinationCard),
     link(SourceCard, DestinationCard, LinkType).
 
-% A refinement in another project must not refine the essential of the test project
+% The card in another project that has the identifier of refinement A1 must not
+% refine an essential or implement a compliance requirement of the test project
 secdeva_test_failure(Id, "linked across projects") :-
     secdeva_test_mapProject(Project),
     field(Card, "base/fieldTypes/identifier", Id),
     secdeva_closestProject(Card, OtherProject),
     OtherProject != Project,
-    link(Card, Essential, "ismsa/linkTypes/refines"),
-    secdeva_closestProject(Essential, Project).
+    link(Card, Destination, ("ismsa/linkTypes/refines"; "ismsa/linkTypes/implements")),
+    secdeva_closestProject(Destination, Project).
+
+% A central control is in the ISMS home and not in a development project. It
+% implements the compliance requirement of the project in the same home, and
+% nothing is reported as missing.
+secdeva_test_centralControlLinked :-
+    field(Control, "base/fieldTypes/identifier", "secdeva_test_map_central-control"),
+    field(Requirement, "base/fieldTypes/identifier", "secdeva_test_map_compliance-g"),
+    link(Control, Requirement, "ismsa/linkTypes/implements").
+
+secdeva_test_failure("secdeva_test_map_central-control -> secdeva_test_map_compliance-g", "link missing") :-
+    not secdeva_test_centralControlLinked.
+
+secdeva_test_failure("secdeva_test_map_compliance-g", "a mapped implementation is reported missing") :-
+    field(Requirement, "base/fieldTypes/identifier", "secdeva_test_map_compliance-g"),
+    ismsa_missingImplementation(Requirement, _).
 
 secdeva_test_failure(Id, @concatenate("stage is not ", Expected)) :-
     secdeva_test_expectAssessment(Id, Expected, _, _),
     Expected != "",
     secdeva_test_mapCard(Id, Card),
     not field(Card, "ismsa/fieldTypes/securityRequirementStage", Expected).
+
+secdeva_test_failure(Id, "fixture missing") :-
+    secdeva_test_expectAssessment(Id, _, _, _),
+    not secdeva_test_mapCard(Id, _).
 
 secdeva_test_failure(Id, @concatenate("assessment is not ", Expected)) :-
     secdeva_test_expectAssessment(Id, _, Expected, _),

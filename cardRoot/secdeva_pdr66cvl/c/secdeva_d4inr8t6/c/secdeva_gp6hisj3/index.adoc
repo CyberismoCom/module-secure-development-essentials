@@ -1,0 +1,1 @@
+This project is a fixture of `tests/requirement-mapping.lp`. It has only the compliance requirement that the central control of the home implements.
