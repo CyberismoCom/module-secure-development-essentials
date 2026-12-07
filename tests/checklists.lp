@@ -14,7 +14,8 @@ The tests cover:
   approval (secdeva/calculations/technology),
 - the cryptography use cases, which are checklist items of the document about
   the use of cryptography, and the rules that deny "Approve" until the use
-  cases are complete (secdeva/calculations/cryptography).
+  cases are complete (secdeva/calculations/cryptography). The use cases of an
+  archived document are not checked.
 *%
 
 secdeva_test_card(Title, Card) :-
@@ -213,6 +214,49 @@ secdeva_test_failure("CHK6", "unexpected failures on the use case") :-
     secdeva_test_card("CHK6 Cryptography document with a use case that is OK with details", Document),
     secdeva_test_useCase(Document, Item),
     base_policyCheckFailure(Item, _, _, _).
+
+% An archived document: its use cases are not checklist items, so the use
+% case and the document have no failures about the use cases. The use case of CHK8 has the result Deviation without a comment
+% and without details. In a document that is not archived, it has six
+% failures.
+
+secdeva_test_archivedUseCase(Document, Item) :-
+    secdeva_test_card("CHK8 Archived cryptography document with a deviation without a comment and details", Document),
+    parent(Item, Document),
+    base_projectCardType(Item, "secdeva/cardTypes/cryptographyUseCase").
+
+secdeva_test_failure("CHK8", "fixture not found") :-
+    not secdeva_test_card("CHK8 Archived cryptography document with a deviation without a comment and details", _).
+
+secdeva_test_failure("CHK8", "the document is not archived") :-
+    secdeva_test_card("CHK8 Archived cryptography document with a deviation without a comment and details", Document),
+    not field(Document, "workflowState", "Archived").
+
+secdeva_test_failure("CHK8", "the fixture does not have one use case with the result Deviation") :-
+    not 1 #count { Item : secdeva_test_archivedUseCase(_, Item),
+                          field(Item, "base/fieldTypes/checklistResult", "deviation") } 1.
+
+secdeva_test_failure("CHK8", "the use case of an archived document is a checklist item") :-
+    secdeva_test_archivedUseCase(_, Item),
+    base_checklistItem(Item, _).
+
+secdeva_test_failure("CHK8", "the use case is not hidden in the tree") :-
+    secdeva_test_archivedUseCase(_, Item),
+    not hiddenInTreeView(Item).
+
+secdeva_test_failure("CHK8", "unexpected failures on the use case of an archived document") :-
+    secdeva_test_archivedUseCase(_, Item),
+    base_policyCheckFailure(Item, _, _, _).
+
+secdeva_test_failure("CHK8", "unexpected cryptography failures on an archived document") :-
+    secdeva_test_archivedUseCase(Document, _),
+    base_policyCheckFailure(Document, "Cryptography", _, _).
+
+% The rule that denies "Approve" for the use cases applies only to a document
+% with use cases. Base has other rules that deny "Approve".
+secdeva_test_failure("CHK8", "an archived document is a document with use cases") :-
+    secdeva_test_archivedUseCase(Document, _),
+    secdeva_cryptographyDocument(Document).
 
 % Results
 

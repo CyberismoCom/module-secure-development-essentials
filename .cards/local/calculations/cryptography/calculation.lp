@@ -13,6 +13,10 @@ base/cardTypes/checklistItem. The rule below adds the use cases, so that the
 checklist predicates of base apply to them. If base gets a way to register
 other card types as checklist items, use it here.
 
+The use cases of an archived document are not checklist items, so they are
+not checked. A user can archive a draft that is not complete. The report
+still shows the use cases.
+
 The review rules of base apply only to reviews. For the document, this
 calculation:
 - denies "Approve" until each use case has a result, the required comments,
@@ -26,7 +30,8 @@ calculation:
 base_checklistItem(Item, Checklist) :-
     base_projectCardType(Item, "secdeva/cardTypes/cryptographyUseCase"),
     not field(Item, "workflowState", "Archived"),
-    parent(Item, Checklist).
+    parent(Item, Checklist),
+    not field(Checklist, "workflowState", "Archived").
 
 % The document shows the use cases, so they are hidden in the navigation tree,
 % like the other checklist items.
@@ -34,7 +39,8 @@ hiddenInTreeView(Item) :-
     base_projectCardType(Item, "secdeva/cardTypes/cryptographyUseCase").
 
 % A use case that has the result OK or Deviation needs its details. A use case
-% that is Not applicable or Open does not.
+% that is Not applicable or Open does not. A use case that is not a checklist
+% item does not either: it is archived, or its document is archived.
 
 secdeva_cryptographyRequiredField("secdeva/fieldTypes/cryptographyUseCase", "Use case").
 secdeva_cryptographyRequiredField("secdeva/fieldTypes/cryptographyUsagePeriod", "Expected usage period").
@@ -44,10 +50,12 @@ secdeva_cryptographyRequiredField("secdeva/fieldTypes/cryptographyKeyManagement"
 
 secdeva_cryptographyDetailsRequired(Item) :-
     base_projectCardType(Item, "secdeva/cardTypes/cryptographyUseCase"),
+    base_checklistItem(Item, _),
     field(Item, "base/fieldTypes/checklistResult", "ok").
 
 secdeva_cryptographyDetailsRequired(Item) :-
     base_projectCardType(Item, "secdeva/cardTypes/cryptographyUseCase"),
+    base_checklistItem(Item, _),
     field(Item, "base/fieldTypes/checklistResult", "deviation").
 
 policyCheckFailure(

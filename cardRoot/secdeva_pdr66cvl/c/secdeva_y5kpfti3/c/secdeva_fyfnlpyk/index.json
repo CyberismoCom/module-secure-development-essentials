@@ -1,0 +1,12 @@
+{
+    "rank": "0|i",
+    "workflowState": "Archived",
+    "createdAt": "2026-12-07T15:05:34.898Z",
+    "links": [],
+    "cardType": "base/cardTypes/controlledDocument",
+    "title": "CHK8 Archived cryptography document with a deviation without a comment and details",
+    "templateCardKey": "secdeva_pfju75fy",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "secdeva_document_use-of-cryptography",
+    "lastUpdated": "2026-12-07T15:05:34.899Z"
+}
