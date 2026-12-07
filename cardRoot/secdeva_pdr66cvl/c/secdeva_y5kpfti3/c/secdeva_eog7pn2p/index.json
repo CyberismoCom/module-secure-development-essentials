@@ -1,0 +1,12 @@
+{
+    "rank": "0|k",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-07T16:34:40.004Z",
+    "links": [],
+    "cardType": "base/cardTypes/controlledDocument",
+    "title": "CHK10 Cryptography document with a use case not changed after the review",
+    "templateCardKey": "secdeva_pfju75fy",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "secdeva_document_use-of-cryptography",
+    "lastUpdated": "2026-12-07T16:34:40.006Z"
+}

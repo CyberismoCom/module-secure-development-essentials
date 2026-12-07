@@ -24,7 +24,13 @@ calculation:
 - shows the policy check failures of the use cases on the document, because
   the use cases are hidden in the navigation tree,
 - shows a policy check failure if an approved document has use cases that are
-  not complete.
+  not complete,
+- tells the approver when a use case of a draft changed after the last
+  review,
+- locks the use cases of a document that base locks (an approved or archived
+  document with strict document control). The user reopens the document to
+  change its use cases. The rules cannot deny a new use case. A new use case
+  is open, so an approved document then shows that it is not complete.
 *%
 
 base_checklistItem(Item, Checklist) :-
@@ -139,3 +145,65 @@ policyCheckFailure(
         secdeva_cryptographyDocument(Document),
         field(Document, "workflowState", "Approved"),
         not secdeva_cryptographyUseCasesComplete(Document).
+
+% Base tells the approver when a draft changed after its last review. That
+% rule reads lastUpdated of the document card only. A new use case, an edit of
+% a use case, and a transition of a use case change lastUpdated of the use
+% case card, so this rule reads the use cases. Archived use cases count,
+% because "Archive" is a change. The rules cannot see a removed use case.
+
+secdeva_cryptographyUseCaseChangedAfterReview(Document, ReviewTask) :-
+    base_documentCurrentReview(Document, ReviewTask),
+    base_documentClosedReview(Document, ReviewTask, Closed),
+    parent(Item, Document),
+    base_projectCardType(Item, "secdeva/cardTypes/cryptographyUseCase"),
+    field(Item, "lastUpdated", LastUpdated),
+    LastUpdated > Closed.
+
+% Like the rule of base, one current review that is later than all changes is
+% enough.
+secdeva_cryptographyUseCasesUnchangedSinceReview(Document) :-
+    base_documentCurrentReview(Document, ReviewTask),
+    not secdeva_cryptographyUseCaseChangedAfterReview(Document, ReviewTask).
+
+notification(
+    Document,
+    "Cryptography",
+    "Use cases changed after the review",
+    "A use case was added or changed after the last review of this document. Check whether the change needs a new review before approving."
+    ) :-
+        base_documentCurrentReview(Document, _),
+        field(Document, "workflowState", "Draft"),
+        not secdeva_cryptographyUseCasesUnchangedSinceReview(Document).
+
+% The lock of base (base_documentLocked) covers only the document card. The
+% use cases are a part of the document, so they have the same lock: the
+% content, the title, the fields, the transitions, and the removal of the card.
+
+secdeva_cryptographyUseCaseLocked(Item, "You cannot edit the use cases of an approved document. Reopen the document first.") :-
+    base_projectCardType(Item, "secdeva/cardTypes/cryptographyUseCase"),
+    parent(Item, Document),
+    base_documentLocked(Document, _),
+    field(Document, "workflowState", "Approved").
+
+secdeva_cryptographyUseCaseLocked(Item, "You cannot edit the use cases of an archived document. Reopen the document first.") :-
+    base_projectCardType(Item, "secdeva/cardTypes/cryptographyUseCase"),
+    parent(Item, Document),
+    base_documentLocked(Document, _),
+    field(Document, "workflowState", "Archived").
+
+editingContentDenied(Item, Message) :-
+    secdeva_cryptographyUseCaseLocked(Item, Message).
+
+editingFieldDenied(Item, "title", Message) :-
+    secdeva_cryptographyUseCaseLocked(Item, Message).
+
+editingFieldDenied(Item, Field, Message) :-
+    secdeva_cryptographyUseCaseLocked(Item, Message),
+    customField("secdeva/cardTypes/cryptographyUseCase", Field).
+
+transitionDenied(Item, ("Archive"; "Restore"), Message) :-
+    secdeva_cryptographyUseCaseLocked(Item, Message).
+
+deletingCardDenied(Item, Message) :-
+    secdeva_cryptographyUseCaseLocked(Item, Message).
