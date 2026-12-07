@@ -31,6 +31,7 @@ This calculation:
 - shows the policy check failures of the tools on the document,
 - denies "Approve" until the document has a tool and the tools are complete,
 - shows a policy check failure if an approved document is not complete,
+- tells the approver when a tool of a draft changed after the last review,
 - locks the tools of a document that base locks (an approved or archived
   document with strict document control). The user reopens the document to
   change its tools. The rules cannot deny a new tool card. A new tool has no
@@ -145,6 +146,39 @@ policyCheckFailure(
         secdeva_developmentToolsDocument(Document),
         field(Document, "workflowState", "Approved"),
         not secdeva_developmentToolsComplete(Document).
+
+% Base tells the approver when a draft changed after its last review. That
+% rule reads lastUpdated of the document card only. A new tool, an edit of a
+% tool, and a transition of a tool change lastUpdated of the tool card, so this
+% rule reads the tools. Archived tools count, because "Archive" is a change.
+% The rules cannot see a removed tool.
+
+secdeva_developmentToolChangedAfterReview(Document, ReviewTask) :-
+    secdeva_developmentToolsDocument(Document),
+    base_documentCurrentReview(Document, ReviewTask),
+    base_documentClosedReview(Document, ReviewTask, Closed),
+    parent(Tool, Document),
+    base_projectCardType(Tool, "secdeva/cardTypes/developmentTool"),
+    field(Tool, "lastUpdated", LastUpdated),
+    LastUpdated > Closed.
+
+% Like the rule of base, one current review that is later than all changes is
+% enough.
+secdeva_developmentToolsUnchangedSinceReview(Document) :-
+    secdeva_developmentToolsDocument(Document),
+    base_documentCurrentReview(Document, ReviewTask),
+    not secdeva_developmentToolChangedAfterReview(Document, ReviewTask).
+
+notification(
+    Document,
+    "Development tools",
+    "Tools changed after the review",
+    "A development tool was added or changed after the last review of this document. Check whether the change needs a new review before approving."
+    ) :-
+        secdeva_developmentToolsDocument(Document),
+        field(Document, "workflowState", "Draft"),
+        base_documentCurrentReview(Document, _),
+        not secdeva_developmentToolsUnchangedSinceReview(Document).
 
 % The lock of base (base_documentLocked) covers only the document card. The
 % tools are a part of the document, so they have the same lock: the content,

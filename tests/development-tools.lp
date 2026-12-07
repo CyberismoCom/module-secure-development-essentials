@@ -11,8 +11,9 @@ two test projects. The tests find them by title.
 The tests cover secdeva/calculations/developmentTools:
 - the document about the development tools and its tool cards: the required
   details, the rules that deny "Approve", the failure of an approved
-  document that is not complete, and the lock of the tools of an approved or
-  archived document,
+  document that is not complete, the notification about tools that changed
+  after the last review, and the lock of the tools of an approved or archived
+  document,
 - the facts that tell if a project has the control "Manage development tools"
   and if it manages its tools with it,
 - the evidence link from the document to the control,
@@ -229,6 +230,56 @@ secdeva_test_failure("DT4", "the lock message does not name the approved documen
 secdeva_test_failure("DT5", "the lock message does not name the archived document") :-
     secdeva_test_lockTool("DT5 Archived development tools document with a tool without details", Tool),
     not editingContentDenied(Tool, "You cannot edit the tools of an archived document. Reopen the document first.").
+
+% A tool that changed after the last review of a draft. The review tasks of
+% DT6, DT7, and DT8 are closed at 20:00. The tool of DT6 was changed at 21:00,
+% the tool of DT7 was not changed after its creation, and the tool of DT8 was
+% archived at 21:00. The document cards were not changed after the review, so
+% the notification of base does not show.
+
+secdeva_test_expectChanged("DT6 Development tools document with a tool changed after the review", "yes").
+secdeva_test_expectChanged("DT7 Development tools document with a tool not changed after the review", "no").
+secdeva_test_expectChanged("DT8 Development tools document with a tool archived after the review", "yes").
+
+secdeva_test_toolsChangedNotification(Document) :-
+    notification(Document, "Development tools", "Tools changed after the review", _).
+
+secdeva_test_failure(Title, "fixture not found") :-
+    secdeva_test_expectChanged(Title, _),
+    not secdeva_test_card(Title, _).
+
+secdeva_test_failure(Title, "the fixture has no current review") :-
+    secdeva_test_expectChanged(Title, _),
+    secdeva_test_card(Title, Document),
+    not base_documentCurrentReview(Document, _).
+
+secdeva_test_failure(Title, "the fixture does not have one tool card") :-
+    secdeva_test_expectChanged(Title, _),
+    secdeva_test_card(Title, Document),
+    not 1 #count { Tool : parent(Tool, Document),
+                          base_projectCardType(Tool, "secdeva/cardTypes/developmentTool") } 1.
+
+secdeva_test_failure(Title, "the document card changed after the review") :-
+    secdeva_test_expectChanged(Title, _),
+    secdeva_test_card(Title, Document),
+    notification(Document, "Document control", "Changed after the review", _).
+
+secdeva_test_failure(Title, "the notification about changed tools is missing") :-
+    secdeva_test_expectChanged(Title, "yes"),
+    secdeva_test_card(Title, Document),
+    not secdeva_test_toolsChangedNotification(Document).
+
+secdeva_test_failure(Title, "unexpected notification about changed tools") :-
+    secdeva_test_expectChanged(Title, "no"),
+    secdeva_test_card(Title, Document),
+    secdeva_test_toolsChangedNotification(Document).
+
+% A document without a closed review, and an approved document, do not show
+% the notification.
+secdeva_test_failure(Title, "notification about changed tools without a current review of a draft") :-
+    secdeva_test_expectTools(Title, _, _, _, _),
+    secdeva_test_card(Title, Document),
+    secdeva_test_toolsChangedNotification(Document).
 
 % The control in the projects. "Test project" has the control in scope.
 % "Layered test project" has the control out of scope, with the assessment
