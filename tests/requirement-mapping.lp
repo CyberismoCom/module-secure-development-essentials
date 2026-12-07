@@ -61,7 +61,7 @@ secdeva_test_expectAssessment("secdeva_test_map_compliance-e", "", "notStarted",
 % Essential B is OK, and it implements compliance requirement F. A second
 % essential that implements F is not in the project. F must not be OK on
 % essential B alone.
-secdeva_test_expectAssessment("secdeva_test_map_compliance-f", "", "notStarted", "The requirement is in scope, but a mapped security requirement or control is not in this project").
+secdeva_test_expectAssessment("secdeva_test_map_compliance-f", "", "notStarted", "The requirement is in scope, but the planned implementation \"secdeva_test_map_essential-missing\" is missing").
 
 % The other compliance requirements have every mapped card, so nothing is missing
 secdeva_test_failure(Id, "a mapped implementation is reported missing") :-

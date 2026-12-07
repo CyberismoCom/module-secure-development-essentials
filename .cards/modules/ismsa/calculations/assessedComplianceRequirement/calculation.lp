@@ -47,34 +47,52 @@ ismsa_plannedControlInHome(Requirement, ControlIdentifier, Control) :-
 link(Control, Requirement, "ismsa/linkTypes/implements") :-
   ismsa_plannedControlInHome(Requirement, _, Control).
 
-ismsa_assessedRequirementMissingPlannedControl(Requirement) :-
+ismsa_missingPlannedControl(Requirement, ControlIdentifier) :-
   ismsa_assessedRequirement(Requirement),
   field(Requirement, "base/fieldTypes/identifier", RequirementIdentifier),
   ismsa_plannedImplementation(RequirementIdentifier, ControlIdentifier),
   not ismsa_plannedControlInHome(Requirement, ControlIdentifier, _).
 
+ismsa_assessedRequirementMissingPlannedControl(Requirement) :-
+  ismsa_missingPlannedControl(Requirement, _).
+
 %
 % Missing implementation
 %
-% ismsa_missingImplementation(Requirement, Text) says that a card that is planned
-% to implement the requirement is missing. Text completes the explanation "The
-% requirement is in scope, but ...". ismsa derives it for the planned controls
-% above. Other modules derive it for their own mappings, for example secdeva for
-% a mapped security requirement that is not in the project. While anything is
-% missing, the requirement is not OK and not in progress, so that a partial
-% implementation is not assessed as complete.
+% ismsa_missingImplementation(Requirement, Identifier) says that the card with the
+% identifier (base/fieldTypes/identifier) is planned to implement the requirement,
+% but is not where the requirement can use it. Requirement is the card key of an
+% assessed compliance requirement. ismsa derives the fact for the planned controls
+% above. Other modules derive it for their own mappings, for example secdeva for a
+% mapped security requirement that is not in the project. The module that derives
+% the fact decides where the card must be. ismsa decides the effect and writes the
+% explanation: while anything is missing, the requirement is not OK and not in
+% progress, so that a partial implementation is not assessed as complete.
 %
 
-ismsa_missingImplementation(Requirement, "a planned control is not in this home yet") :-
-  ismsa_assessedRequirementMissingPlannedControl(Requirement).
+ismsa_missingImplementation(Requirement, ControlIdentifier) :-
+  ismsa_missingPlannedControl(Requirement, ControlIdentifier).
 
 ismsa_assessedRequirementMissingImplementation(Requirement) :-
   ismsa_assessedRequirement(Requirement),
   ismsa_missingImplementation(Requirement, _).
 
-ismsa_missingImplementationText(Requirement, Text) :-
+ismsa_missingImplementationCount(Requirement, Count) :-
   ismsa_assessedRequirementMissingImplementation(Requirement),
-  Text = #min { Missing : ismsa_missingImplementation(Requirement, Missing) }.
+  Count = #count { Identifier : ismsa_missingImplementation(Requirement, Identifier) }.
+
+ismsa_missingImplementationFirst(Requirement, Identifier) :-
+  ismsa_assessedRequirementMissingImplementation(Requirement),
+  Identifier = #min { Missing : ismsa_missingImplementation(Requirement, Missing) }.
+
+ismsa_missingImplementationText(Requirement, @concatenate("the planned implementation \"", Identifier, "\" is missing")) :-
+  ismsa_missingImplementationCount(Requirement, 1),
+  ismsa_missingImplementationFirst(Requirement, Identifier).
+
+ismsa_missingImplementationText(Requirement, @concatenate("the planned implementations \"", Identifier, "\" and ", Count - 1, " more are missing")) :-
+  ismsa_missingImplementationCount(Requirement, Count),
+  Count > 1,
+  ismsa_missingImplementationFirst(Requirement, Identifier).
 
 %
 % The cards that a requirement is assessed against: the cards that implement it and

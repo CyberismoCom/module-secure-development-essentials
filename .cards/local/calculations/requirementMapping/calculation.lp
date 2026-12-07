@@ -66,7 +66,8 @@ link(Implementation, Requirement, "ismsa/linkTypes/implements") :-
 % closest home. This happens when a team deletes a security requirement, or
 % creates the compliance requirements without it. ismsa then keeps the
 % compliance requirement "Not started", so that it is not OK on the rest of its
-% implementation.
+% implementation. The fact gives the identifier of the missing card, and ismsa
+% names it in the explanation.
 
 secdeva_implementationLinked(Requirement, ImplementationIdentifier) :-
   secdeva_implements(ImplementationIdentifier, RequirementIdentifier, _),
@@ -74,7 +75,7 @@ secdeva_implementationLinked(Requirement, ImplementationIdentifier) :-
   field(Implementation, "base/fieldTypes/identifier", ImplementationIdentifier),
   link(Implementation, Requirement, "ismsa/linkTypes/implements").
 
-ismsa_missingImplementation(Requirement, "a mapped security requirement or control is not in this project") :-
+ismsa_missingImplementation(Requirement, ImplementationIdentifier) :-
   secdeva_implements(ImplementationIdentifier, RequirementIdentifier, _),
   field(Requirement, "base/fieldTypes/identifier", RequirementIdentifier),
   base_projectCardType(Requirement, "ismsa/cardTypes/assessedComplianceRequirement"),
