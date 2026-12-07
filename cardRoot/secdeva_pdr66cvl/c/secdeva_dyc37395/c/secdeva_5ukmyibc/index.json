@@ -1,0 +1,12 @@
+{
+    "rank": "0|f",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-07T16:33:51.648Z",
+    "links": [],
+    "cardType": "base/cardTypes/controlledDocument",
+    "title": "DT6 Development tools document with a tool changed after the review",
+    "templateCardKey": "secdeva_pk5uo56m",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "secdeva_document_development-tools",
+    "lastUpdated": "2026-12-07T16:33:51.650Z"
+}
