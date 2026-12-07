@@ -69,6 +69,11 @@ ismsa_assessedRequirementMissingPlannedControl(Requirement) :-
 % explanation: while anything is missing, the requirement is not OK and not in
 % progress, so that a partial implementation is not assessed as complete.
 %
+% A missing card does not exist, so the explanation takes its name from a template
+% card with the same identifier. A missing card normally comes from a template, for
+% example a control library of ismsa. If no template card has the identifier, the
+% explanation gives the identifier.
+%
 
 ismsa_missingImplementation(Requirement, ControlIdentifier) :-
   ismsa_missingPlannedControl(Requirement, ControlIdentifier).
@@ -81,18 +86,32 @@ ismsa_missingImplementationCount(Requirement, Count) :-
   ismsa_assessedRequirementMissingImplementation(Requirement),
   Count = #count { Identifier : ismsa_missingImplementation(Requirement, Identifier) }.
 
-ismsa_missingImplementationFirst(Requirement, Identifier) :-
+ismsa_missingImplementationHasTemplate(Identifier) :-
+  ismsa_missingImplementation(_, Identifier),
+  templateCard(Template),
+  field(Template, "base/fieldTypes/identifier", Identifier),
+  field(Template, "title", _).
+
+ismsa_missingImplementationName(Identifier, Name) :-
+  ismsa_missingImplementationHasTemplate(Identifier),
+  Name = #min { Title : templateCard(Template), field(Template, "base/fieldTypes/identifier", Identifier), field(Template, "title", Title) }.
+
+ismsa_missingImplementationName(Identifier, Identifier) :-
+  ismsa_missingImplementation(_, Identifier),
+  not ismsa_missingImplementationHasTemplate(Identifier).
+
+ismsa_missingImplementationFirst(Requirement, Name) :-
   ismsa_assessedRequirementMissingImplementation(Requirement),
-  Identifier = #min { Missing : ismsa_missingImplementation(Requirement, Missing) }.
+  Name = #min { Missing : ismsa_missingImplementation(Requirement, Identifier), ismsa_missingImplementationName(Identifier, Missing) }.
 
-ismsa_missingImplementationText(Requirement, @concatenate("the planned implementation \"", Identifier, "\" is missing")) :-
+ismsa_missingImplementationText(Requirement, @concatenate("the planned implementation \"", Name, "\" is missing")) :-
   ismsa_missingImplementationCount(Requirement, 1),
-  ismsa_missingImplementationFirst(Requirement, Identifier).
+  ismsa_missingImplementationFirst(Requirement, Name).
 
-ismsa_missingImplementationText(Requirement, @concatenate("the planned implementations \"", Identifier, "\" and ", Count - 1, " more are missing")) :-
+ismsa_missingImplementationText(Requirement, @concatenate("the planned implementations \"", Name, "\" and ", Count - 1, " more are missing")) :-
   ismsa_missingImplementationCount(Requirement, Count),
   Count > 1,
-  ismsa_missingImplementationFirst(Requirement, Identifier).
+  ismsa_missingImplementationFirst(Requirement, Name).
 
 %
 % The cards that a requirement is assessed against: the cards that implement it and
