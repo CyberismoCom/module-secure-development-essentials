@@ -10,8 +10,9 @@ two test projects. The tests find them by title.
 
 The tests cover secdeva/calculations/developmentTools:
 - the document about the development tools and its tool cards: the required
-  details, the rules that deny "Approve", and the failure of an approved
-  document that is not complete,
+  details, the rules that deny "Approve", the failure of an approved
+  document that is not complete, and the lock of the tools of an approved or
+  archived document,
 - the facts that tell if a project has the control "Manage development tools"
   and if it manages its tools with it,
 - the evidence link from the document to the control,
@@ -153,6 +154,81 @@ secdeva_test_failure("DT5", "unexpected failures on a tool of an archived docume
 secdeva_test_failure("DT5", "unexpected development tool failures on an archived document") :-
     secdeva_test_card("DT5 Archived development tools document with a tool without details", Document),
     base_policyCheckFailure(Document, "Development tools", _, _).
+
+% The tools of an approved or archived document are locked, like the document:
+% the content, the title, the five fields, the transitions "Archive" and
+% "Restore", and the removal of the card. The tools of a draft are not locked.
+
+secdeva_test_expectLock("DT2 Development tools document with a tool without details", "no").
+secdeva_test_expectLock("DT4 Approved development tools document with a tool without details", "yes").
+secdeva_test_expectLock("DT5 Archived development tools document with a tool without details", "yes").
+
+secdeva_test_lockTool(Title, Tool) :-
+    secdeva_test_expectLock(Title, _),
+    secdeva_test_card(Title, Document),
+    secdeva_test_tool(Document, Tool).
+
+secdeva_test_failure(Title, "the fixture has no tool for the lock tests") :-
+    secdeva_test_expectLock(Title, _),
+    not secdeva_test_lockTool(Title, _).
+
+secdeva_test_failure(Title, "the document of the lock test is not locked by base") :-
+    secdeva_test_expectLock(Title, "yes"),
+    secdeva_test_card(Title, Document),
+    not base_documentLocked(Document, _).
+
+secdeva_test_failure(Title, "the content of the tool is not locked") :-
+    secdeva_test_expectLock(Title, "yes"),
+    secdeva_test_lockTool(Title, Tool),
+    not editingContentDenied(Tool, _).
+
+secdeva_test_failure(Title, "expected 6 locked fields on the tool") :-
+    secdeva_test_expectLock(Title, "yes"),
+    secdeva_test_lockTool(Title, Tool),
+    not 6 #count { Field : editingFieldDenied(Tool, Field, _) } 6.
+
+secdeva_test_failure(Title, "the title of the tool is not locked") :-
+    secdeva_test_expectLock(Title, "yes"),
+    secdeva_test_lockTool(Title, Tool),
+    not editingFieldDenied(Tool, "title", _).
+
+secdeva_test_failure(Title, "the approved version of the tool is not locked") :-
+    secdeva_test_expectLock(Title, "yes"),
+    secdeva_test_lockTool(Title, Tool),
+    not editingFieldDenied(Tool, "secdeva/fieldTypes/developmentToolVersion", _).
+
+secdeva_test_failure(Title, "Archive of the tool is not denied") :-
+    secdeva_test_expectLock(Title, "yes"),
+    secdeva_test_lockTool(Title, Tool),
+    not transitionDenied(Tool, "Archive", _).
+
+secdeva_test_failure(Title, "Restore of the tool is not denied") :-
+    secdeva_test_expectLock(Title, "yes"),
+    secdeva_test_lockTool(Title, Tool),
+    not transitionDenied(Tool, "Restore", _).
+
+secdeva_test_failure(Title, "the removal of the tool is not denied") :-
+    secdeva_test_expectLock(Title, "yes"),
+    secdeva_test_lockTool(Title, Tool),
+    not deletingCardDenied(Tool, _).
+
+secdeva_test_toolLockRule(Tool) :- editingContentDenied(Tool, _).
+secdeva_test_toolLockRule(Tool) :- editingFieldDenied(Tool, _, _).
+secdeva_test_toolLockRule(Tool) :- transitionDenied(Tool, _, _).
+secdeva_test_toolLockRule(Tool) :- deletingCardDenied(Tool, _).
+
+secdeva_test_failure(Title, "the tool of a draft is locked") :-
+    secdeva_test_expectLock(Title, "no"),
+    secdeva_test_lockTool(Title, Tool),
+    secdeva_test_toolLockRule(Tool).
+
+secdeva_test_failure("DT4", "the lock message does not name the approved document") :-
+    secdeva_test_lockTool("DT4 Approved development tools document with a tool without details", Tool),
+    not editingContentDenied(Tool, "You cannot edit the tools of an approved document. Reopen the document first.").
+
+secdeva_test_failure("DT5", "the lock message does not name the archived document") :-
+    secdeva_test_lockTool("DT5 Archived development tools document with a tool without details", Tool),
+    not editingContentDenied(Tool, "You cannot edit the tools of an archived document. Reopen the document first.").
 
 % The control in the projects. "Test project" has the control in scope.
 % "Layered test project" has the control out of scope, with the assessment

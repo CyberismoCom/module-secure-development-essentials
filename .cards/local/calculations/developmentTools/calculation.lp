@@ -30,7 +30,11 @@ This calculation:
   document is archived,
 - shows the policy check failures of the tools on the document,
 - denies "Approve" until the document has a tool and the tools are complete,
-- shows a policy check failure if an approved document is not complete.
+- shows a policy check failure if an approved document is not complete,
+- locks the tools of a document that base locks (an approved or archived
+  document with strict document control). The user reopens the document to
+  change its tools. The rules cannot deny a new tool card. A new tool has no
+  details, so an approved document then shows that it is not complete.
 *%
 
 secdeva_developmentToolsControl(Project, Control) :-
@@ -141,3 +145,37 @@ policyCheckFailure(
         secdeva_developmentToolsDocument(Document),
         field(Document, "workflowState", "Approved"),
         not secdeva_developmentToolsComplete(Document).
+
+% The lock of base (base_documentLocked) covers only the document card. The
+% tools are a part of the document, so they have the same lock: the content,
+% the title, the fields, the transitions, and the removal of the card.
+
+secdeva_developmentToolLocked(Tool, "You cannot edit the tools of an approved document. Reopen the document first.") :-
+    base_projectCardType(Tool, "secdeva/cardTypes/developmentTool"),
+    parent(Tool, Document),
+    secdeva_developmentToolsDocument(Document),
+    base_documentLocked(Document, _),
+    field(Document, "workflowState", "Approved").
+
+secdeva_developmentToolLocked(Tool, "You cannot edit the tools of an archived document. Reopen the document first.") :-
+    base_projectCardType(Tool, "secdeva/cardTypes/developmentTool"),
+    parent(Tool, Document),
+    secdeva_developmentToolsDocument(Document),
+    base_documentLocked(Document, _),
+    field(Document, "workflowState", "Archived").
+
+editingContentDenied(Tool, Message) :-
+    secdeva_developmentToolLocked(Tool, Message).
+
+editingFieldDenied(Tool, "title", Message) :-
+    secdeva_developmentToolLocked(Tool, Message).
+
+editingFieldDenied(Tool, Field, Message) :-
+    secdeva_developmentToolLocked(Tool, Message),
+    customField("secdeva/cardTypes/developmentTool", Field).
+
+transitionDenied(Tool, ("Archive"; "Restore"), Message) :-
+    secdeva_developmentToolLocked(Tool, Message).
+
+deletingCardDenied(Tool, Message) :-
+    secdeva_developmentToolLocked(Tool, Message).
