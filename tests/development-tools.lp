@@ -31,6 +31,7 @@ secdeva_test_expectTools("DT1 Development tools document without tools", 0, 0, "
 secdeva_test_expectTools("DT2 Development tools document with a tool without details", 1, 1, "no", "no").
 secdeva_test_expectTools("DT3 Development tools document with a complete tool and an archived tool", 1, 0, "yes", "no").
 secdeva_test_expectTools("DT4 Approved development tools document with a tool without details", 1, 1, "no", "yes").
+secdeva_test_expectTools("DT5 Archived development tools document with a tool without details", 0, 0, "no", "no").
 
 secdeva_test_failure(Title, "fixture not found") :-
     secdeva_test_expectTools(Title, _, _, _, _),
@@ -133,8 +134,29 @@ secdeva_test_failure("DT3", "unexpected development tool failures on the documen
     secdeva_test_card("DT3 Development tools document with a complete tool and an archived tool", Document),
     base_policyCheckFailure(Document, "Development tools", _, _).
 
+% The tools of an archived document are not checked, so the tool and the
+% document have no failures about the tools.
+
+secdeva_test_failure("DT5", "the fixture is not archived") :-
+    secdeva_test_card("DT5 Archived development tools document with a tool without details", Document),
+    not field(Document, "workflowState", "Archived").
+
+secdeva_test_failure("DT5", "the fixture does not have one tool card") :-
+    secdeva_test_card("DT5 Archived development tools document with a tool without details", Document),
+    not 1 #count { Tool : secdeva_test_tool(Document, Tool) } 1.
+
+secdeva_test_failure("DT5", "unexpected failures on a tool of an archived document") :-
+    secdeva_test_card("DT5 Archived development tools document with a tool without details", Document),
+    secdeva_test_tool(Document, Tool),
+    base_policyCheckFailure(Tool, "Development tools", _, _).
+
+secdeva_test_failure("DT5", "unexpected development tool failures on an archived document") :-
+    secdeva_test_card("DT5 Archived development tools document with a tool without details", Document),
+    base_policyCheckFailure(Document, "Development tools", _, _).
+
 % The control in the projects. "Test project" has the control in scope.
-% "Layered test project" has the control out of scope.
+% "Layered test project" has the control out of scope, with the assessment
+% overridden to "ok". The override must not make the tools managed.
 
 secdeva_test_project(Title, Project) :-
     secdeva_test_card(Title, Project),
@@ -155,7 +177,12 @@ secdeva_test_failure("Layered test project", "the control is not found") :-
 secdeva_test_failure("Layered test project", "the control is not out of scope") :-
     secdeva_test_project("Layered test project", Project),
     secdeva_developmentToolsControl(Project, Control),
-    not field(Control, "base/fieldTypes/assessment", "notApplicable").
+    not field(Control, "workflowState", "Out of scope").
+
+secdeva_test_failure("Layered test project", "the assessment of the control is not overridden") :-
+    secdeva_test_project("Layered test project", Project),
+    secdeva_developmentToolsControl(Project, Control),
+    not field(Control, "base/fieldTypes/assessment", "ok").
 
 secdeva_test_failure("Layered test project", "the development tools are managed with a control that is out of scope") :-
     secdeva_test_project("Layered test project", Project),

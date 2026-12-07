@@ -20,11 +20,14 @@ secdeva_developmentToolsControl(Project, Control)
     it to adjust their advice.
 
 secdeva_developmentToolsManaged(Project)
-    Project has the control, and the control is not closed as not applicable.
+    Project has the control, and the control is not in the workflow state
+    "Out of scope". The rule reads the workflow state and not the assessment,
+    because a user can override the assessment.
 
 This calculation:
 - hides the tool cards in the navigation tree, because the document shows them,
-- requires the details of each tool that is not archived,
+- requires the details of each tool that is not archived, unless the
+  document is archived,
 - shows the policy check failures of the tools on the document,
 - denies "Approve" until the document has a tool and the tools are complete,
 - shows a policy check failure if an approved document is not complete.
@@ -37,9 +40,11 @@ secdeva_developmentToolsControl(Project, Control) :-
 
 secdeva_developmentToolsManaged(Project) :-
     secdeva_developmentToolsControl(Project, Control),
-    not field(Control, "base/fieldTypes/assessment", "notApplicable").
+    not field(Control, "workflowState", "Out of scope").
 
-% The document and its tools. Archived tools are left out.
+% The document and its tools. Archived tools are left out. All the tools of an
+% archived document are left out too, because a user can archive a draft that
+% is not complete. The report still shows them.
 
 secdeva_developmentToolsDocument(Document) :-
     field(Document, "base/fieldTypes/identifier", "secdeva_document_development-tools"),
@@ -48,7 +53,8 @@ secdeva_developmentToolsDocument(Document) :-
 secdeva_developmentTool(Tool, Document) :-
     base_projectCardType(Tool, "secdeva/cardTypes/developmentTool"),
     not field(Tool, "workflowState", "Archived"),
-    parent(Tool, Document).
+    parent(Tool, Document),
+    not field(Document, "workflowState", "Archived").
 
 hiddenInTreeView(Tool) :-
     base_projectCardType(Tool, "secdeva/cardTypes/developmentTool").
