@@ -125,6 +125,18 @@ base_documentReviewExpired(Document) :-
     @daysSince(LastReviewed) > ReviewPeriod :
     base_documentReviewDate(Document, _, LastReviewed).
 
+% A draft has an expired review when all its checked reviews that have a
+% review date are older than the review period. These are the reviews of the
+% current approval, so an earlier review with a newer date does not count.
+base_documentDraftReviewExpired(Document) :-
+    base_documentCheckedReview(Document, ReviewTask),
+    base_documentReviewDate(Document, ReviewTask, _),
+    field(Document, "workflowState", "Draft"),
+    field(Document, "base/fieldTypes/reviewPeriod", ReviewPeriod),
+    @daysSince(LastReviewed) > ReviewPeriod :
+    base_documentCheckedReview(Document, Other),
+    base_documentReviewDate(Document, Other, LastReviewed).
+
 % Approval
 
 transitionDenied(Document, "Approve", "Add a review task before approving") :-
@@ -185,11 +197,20 @@ transitionDenied(Document, "Approve", "Fill in the information classification fi
     base_document(Document),
     not field(Document, "base/fieldTypes/informationClassification", _).
 
-% The same condition as the policy check "Review has expired". Without this
-% denial, the document fails that check as soon as it is approved.
+% Only for the card types that have a review period field. Without a review
+% period, the expiry of the review cannot be checked.
+transitionDenied(Document, "Approve", "Fill in the review period field before approving") :-
+    base_document(Document),
+    base_projectCardType(Document, CardType),
+    customField(CardType, "base/fieldTypes/reviewPeriod"),
+    not field(Document, "base/fieldTypes/reviewPeriod", _).
+
+% Without this denial, the document can fail the policy check "Review has
+% expired" as soon as it is approved. The draft counts only the reviews of
+% the current approval. The approved document counts all reviews, because it
+% does not know when it was last reopened.
 transitionDenied(Document, "Approve", "The review has expired. Complete a new review before approving") :-
-    base_documentReviewExpired(Document),
-    field(Document, "workflowState", "Draft").
+    base_documentDraftReviewExpired(Document).
 
 onTransitionSetField(Document, "Approve", Document, "base/fieldTypes/approvalDate", @today) :-
     base_document(Document).
@@ -205,6 +226,10 @@ transitionDenied(Document, "Archive", "Fill in the owner field before archiving"
 transitionDenied(Document, "Archive", "Fill in the approver field before archiving") :-
     base_document(Document),
     not field(Document, "base/fieldTypes/approver", _).
+
+transitionDenied(Document, "Archive", "Fill in the information classification field before archiving") :-
+    base_document(Document),
+    not field(Document, "base/fieldTypes/informationClassification", _).
 
 transitionDenied(Document, "Archive", "Fill in the review period field before archiving") :-
     base_document(Document),
@@ -238,10 +263,15 @@ editingFieldDenied(Document, Field, Message) :-
     not onTransitionSetField(Document, "Approve", Document, Field, _).
 
 % The approval date is a record of the approval, so it is locked for strict
-% and relaxed documents. "Approve" must still set it, so the lock of an
-% approved document starts when the date is on the day of the last
-% transition or later. During "Approve", the date is missing or from an
-% earlier approval.
+% and relaxed documents in all states. "Approve" must still set it. Core sets
+% the field after the document is approved, so the lock of the draft does not
+% stop it. The lock of an approved document starts when the date is on the
+% day of the last transition or later. During "Approve", the date is missing
+% or from an earlier approval.
+editingFieldDenied(Document, "base/fieldTypes/approvalDate", "You cannot edit the approval date") :-
+    base_document(Document),
+    field(Document, "workflowState", "Draft").
+
 editingFieldDenied(Document, "base/fieldTypes/approvalDate", "You cannot edit the approval date") :-
     base_document(Document),
     field(Document, "workflowState", "Approved"),
