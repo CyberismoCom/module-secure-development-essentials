@@ -16,7 +16,8 @@ The tests cover:
   the use of cryptography, and the rules that deny "Approve" until the use
   cases are complete (secdeva/calculations/cryptography). The use cases of an
   archived document are not checked. The use cases of an approved or archived
-  document are locked.
+  document are locked. A draft shows a notification when a use case changed
+  after the last review.
 *%
 
 secdeva_test_card(Title, Card) :-
@@ -340,6 +341,60 @@ secdeva_test_failure("CHK7", "the lock message does not name the approved docume
 secdeva_test_failure("CHK8", "the lock message does not name the archived document") :-
     secdeva_test_lockUseCase("CHK8 Archived cryptography document with a deviation without a comment and details", Item),
     not editingContentDenied(Item, "You cannot edit the use cases of an archived document. Reopen the document first.").
+
+% A use case that changed after the last review of a draft. The review tasks
+% of CHK9, CHK10, and CHK11 are closed at 20:00. The use case of CHK9 was
+% changed at 21:00, the use case of CHK10 was not changed after its creation,
+% and the use case of CHK11 was archived at 21:00. The document cards were not
+% changed after the review, so the notification of base does not show.
+
+secdeva_test_expectChanged("CHK9 Cryptography document with a use case changed after the review", "yes").
+secdeva_test_expectChanged("CHK10 Cryptography document with a use case not changed after the review", "no").
+secdeva_test_expectChanged("CHK11 Cryptography document with a use case archived after the review", "yes").
+
+secdeva_test_useCasesChangedNotification(Document) :-
+    notification(Document, "Cryptography", "Use cases changed after the review", _).
+
+secdeva_test_failure(Title, "fixture not found") :-
+    secdeva_test_expectChanged(Title, _),
+    not secdeva_test_card(Title, _).
+
+secdeva_test_failure(Title, "the fixture has no current review") :-
+    secdeva_test_expectChanged(Title, _),
+    secdeva_test_card(Title, Document),
+    not base_documentCurrentReview(Document, _).
+
+secdeva_test_failure(Title, "the fixture does not have one use case") :-
+    secdeva_test_expectChanged(Title, _),
+    secdeva_test_card(Title, Document),
+    not 1 #count { Item : parent(Item, Document),
+                          base_projectCardType(Item, "secdeva/cardTypes/cryptographyUseCase") } 1.
+
+secdeva_test_failure(Title, "the document card changed after the review") :-
+    secdeva_test_expectChanged(Title, _),
+    secdeva_test_card(Title, Document),
+    notification(Document, "Document control", "Changed after the review", _).
+
+secdeva_test_failure(Title, "the notification about changed use cases is missing") :-
+    secdeva_test_expectChanged(Title, "yes"),
+    secdeva_test_card(Title, Document),
+    not secdeva_test_useCasesChangedNotification(Document).
+
+secdeva_test_failure(Title, "unexpected notification about changed use cases") :-
+    secdeva_test_expectChanged(Title, "no"),
+    secdeva_test_card(Title, Document),
+    secdeva_test_useCasesChangedNotification(Document).
+
+% A document without a closed review, and an approved or archived document, do
+% not show the notification.
+secdeva_test_failure(Title, "notification about changed use cases without a current review of a draft") :-
+    secdeva_test_expectDocument(Title, _, _, _),
+    secdeva_test_card(Title, Document),
+    secdeva_test_useCasesChangedNotification(Document).
+
+secdeva_test_failure("CHK8", "notification about changed use cases on an archived document") :-
+    secdeva_test_card("CHK8 Archived cryptography document with a deviation without a comment and details", Document),
+    secdeva_test_useCasesChangedNotification(Document).
 
 % Results
 
