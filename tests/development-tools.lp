@@ -1,0 +1,206 @@
+%* Assertion tests for the development tools of secdeva
+
+Run from the project root:
+
+    cyberismo calc run tests/development-tools.lp
+
+The tests pass when "results" is empty. Each result is one failed assertion.
+The fixtures are under "Test content" > "Development tool tests", and in the
+two test projects. The tests find them by title.
+
+The tests cover secdeva/calculations/developmentTools:
+- the document about the development tools and its tool cards: the required
+  details, the rules that deny "Approve", and the failure of an approved
+  document that is not complete,
+- the facts that tell if a project has the control "Manage development tools"
+  and if it manages its tools with it,
+- the evidence link from the document to the control,
+- the library part that adds the control.
+*%
+
+secdeva_test_card(Title, Card) :-
+    field(Card, "title", Title),
+    projectCard(Card).
+
+% secdeva_test_expectTools(Title, Tools, Missing, Complete, ApprovedFailure):
+% the number of tools that are not archived, the number of tools with missing
+% details, whether the document is complete, and whether the document has the
+% failure "Incomplete development tools in an approved document".
+
+secdeva_test_expectTools("DT1 Development tools document without tools", 0, 0, "no", "no").
+secdeva_test_expectTools("DT2 Development tools document with a tool without details", 1, 1, "no", "no").
+secdeva_test_expectTools("DT3 Development tools document with a complete tool and an archived tool", 1, 0, "yes", "no").
+secdeva_test_expectTools("DT4 Approved development tools document with a tool without details", 1, 1, "no", "yes").
+
+secdeva_test_failure(Title, "fixture not found") :-
+    secdeva_test_expectTools(Title, _, _, _, _),
+    not secdeva_test_card(Title, _).
+
+secdeva_test_failure(Title, "not a development tools document") :-
+    secdeva_test_expectTools(Title, _, _, _, _),
+    secdeva_test_card(Title, Document),
+    not secdeva_developmentToolsDocument(Document).
+
+secdeva_test_failure(Title, "wrong number of tools") :-
+    secdeva_test_expectTools(Title, Tools, _, _, _),
+    secdeva_test_card(Title, Document),
+    not secdeva_developmentToolCount(Document, Tools).
+
+secdeva_test_failure(Title, "wrong number of tools with missing details") :-
+    secdeva_test_expectTools(Title, _, Missing, _, _),
+    secdeva_test_card(Title, Document),
+    not secdeva_developmentToolDetailsMissingCount(Document, Missing).
+
+secdeva_test_failure(Title, "document is not complete") :-
+    secdeva_test_expectTools(Title, _, _, "yes", _),
+    secdeva_test_card(Title, Document),
+    not secdeva_developmentToolsComplete(Document).
+
+secdeva_test_failure(Title, "document is complete") :-
+    secdeva_test_expectTools(Title, _, _, "no", _),
+    secdeva_test_card(Title, Document),
+    secdeva_developmentToolsComplete(Document).
+
+% Approve is denied exactly when the document is not complete.
+
+secdeva_test_failure(Title, "Approve is not denied") :-
+    secdeva_test_expectTools(Title, _, _, "no", _),
+    secdeva_test_card(Title, Document),
+    not transitionDenied(Document, "Approve", _).
+
+secdeva_test_toolsApproveDenied(Document) :-
+    transitionDenied(Document, "Approve", "Add at least one development tool before approving.").
+secdeva_test_toolsApproveDenied(Document) :-
+    transitionDenied(Document, "Approve", "Complete the development tools before approving: 1 tool(s) with missing details.").
+
+secdeva_test_failure(Title, "Approve is denied for the tools") :-
+    secdeva_test_expectTools(Title, _, _, "yes", _),
+    secdeva_test_card(Title, Document),
+    secdeva_test_toolsApproveDenied(Document).
+
+secdeva_test_failure("DT1", "the message about a document without tools is missing") :-
+    secdeva_test_card("DT1 Development tools document without tools", Document),
+    not transitionDenied(Document, "Approve", "Add at least one development tool before approving.").
+
+secdeva_test_failure("DT2", "the message about missing details is missing") :-
+    secdeva_test_card("DT2 Development tools document with a tool without details", Document),
+    not transitionDenied(Document, "Approve", "Complete the development tools before approving: 1 tool(s) with missing details.").
+
+secdeva_test_failure(Title, "approved document failure missing") :-
+    secdeva_test_expectTools(Title, _, _, _, "yes"),
+    secdeva_test_card(Title, Document),
+    not base_policyCheckFailure(Document, "Development tools", "Incomplete development tools in an approved document", _).
+
+secdeva_test_failure(Title, "unexpected approved document failure") :-
+    secdeva_test_expectTools(Title, _, _, _, "no"),
+    secdeva_test_card(Title, Document),
+    base_policyCheckFailure(Document, "Development tools", "Incomplete development tools in an approved document", _).
+
+% Tools: hidden in the tree, four required details, and the document shows the
+% failures of its tools. An archived tool has no failures and is not counted.
+
+secdeva_test_tool(Document, Tool) :-
+    secdeva_test_expectTools(Title, _, _, _, _),
+    secdeva_test_card(Title, Document),
+    parent(Tool, Document),
+    base_projectCardType(Tool, "secdeva/cardTypes/developmentTool").
+
+secdeva_test_failure(Title, "tool is not hidden in the tree") :-
+    secdeva_test_expectTools(Title, _, _, _, _),
+    secdeva_test_card(Title, Document),
+    secdeva_test_tool(Document, Tool),
+    not hiddenInTreeView(Tool).
+
+secdeva_test_failure("DT2", "expected 4 missing details on the tool") :-
+    secdeva_test_card("DT2 Development tools document with a tool without details", Document),
+    secdeva_test_tool(Document, Tool),
+    not 4 #count { Title : base_policyCheckFailure(Tool, "Development tools", Title, _) } 4.
+
+secdeva_test_failure("DT2", "the document does not show the failures of the tool") :-
+    secdeva_test_card("DT2 Development tools document with a tool without details", Document),
+    not base_policyCheckFailure(Document, "Development tools", "Approved version is a required field", _).
+
+secdeva_test_failure("DT3", "the fixture does not have two tool cards") :-
+    secdeva_test_card("DT3 Development tools document with a complete tool and an archived tool", Document),
+    not 2 #count { Tool : secdeva_test_tool(Document, Tool) } 2.
+
+secdeva_test_failure("DT3", "unexpected failures on a tool") :-
+    secdeva_test_card("DT3 Development tools document with a complete tool and an archived tool", Document),
+    secdeva_test_tool(Document, Tool),
+    base_policyCheckFailure(Tool, _, _, _).
+
+secdeva_test_failure("DT3", "unexpected development tool failures on the document") :-
+    secdeva_test_card("DT3 Development tools document with a complete tool and an archived tool", Document),
+    base_policyCheckFailure(Document, "Development tools", _, _).
+
+% The control in the projects. "Test project" has the control in scope.
+% "Layered test project" has the control out of scope.
+
+secdeva_test_project(Title, Project) :-
+    secdeva_test_card(Title, Project),
+    base_projectCardType(Project, "secdeva/cardTypes/project2").
+
+secdeva_test_failure("Test project", "the control is not found") :-
+    secdeva_test_project("Test project", Project),
+    not secdeva_developmentToolsControl(Project, _).
+
+secdeva_test_failure("Test project", "the development tools are not managed") :-
+    secdeva_test_project("Test project", Project),
+    not secdeva_developmentToolsManaged(Project).
+
+secdeva_test_failure("Layered test project", "the control is not found") :-
+    secdeva_test_project("Layered test project", Project),
+    not secdeva_developmentToolsControl(Project, _).
+
+secdeva_test_failure("Layered test project", "the control is not out of scope") :-
+    secdeva_test_project("Layered test project", Project),
+    secdeva_developmentToolsControl(Project, Control),
+    not field(Control, "base/fieldTypes/assessment", "notApplicable").
+
+secdeva_test_failure("Layered test project", "the development tools are managed with a control that is out of scope") :-
+    secdeva_test_project("Layered test project", Project),
+    secdeva_developmentToolsManaged(Project).
+
+secdeva_test_failure("Projects", "a test project is missing") :-
+    not 2 #count { Project : secdeva_test_project("Test project", Project);
+                   Project : secdeva_test_project("Layered test project", Project) } 2.
+
+% The document is evidence of the control of its own project only.
+
+secdeva_test_failure("DT3", "the document is not evidence of the control") :-
+    secdeva_test_card("DT3 Development tools document with a complete tool and an archived tool", Document),
+    secdeva_test_project("Test project", Project),
+    secdeva_developmentToolsControl(Project, Control),
+    not link(Document, Control, "ismsa/linkTypes/evidences").
+
+secdeva_test_failure("DT3", "the document is evidence of the control of another project") :-
+    secdeva_test_card("DT3 Development tools document with a complete tool and an archived tool", Document),
+    secdeva_test_project("Layered test project", Project),
+    secdeva_developmentToolsControl(Project, Control),
+    link(Document, Control, "ismsa/linkTypes/evidences").
+
+secdeva_test_failure("DT2", "a document outside a project is evidence of a control") :-
+    secdeva_test_card("DT2 Development tools document with a tool without details", Document),
+    link(Document, _, "ismsa/linkTypes/evidences").
+
+% The control is in a template of its own, and the template is a part of the
+% secure development library for the register of the design controls.
+
+secdeva_test_failure("Library", "the library part of the control is missing") :-
+    not secdeva_installableExtension(
+        "secdeva_register_design-controls",
+        "the secure development library",
+        "secdeva/templates/secureDevelopmentTools",
+        _).
+
+secdeva_test_failure("Library", "the template does not have the control") :-
+    not secdeva_test_templateControl.
+
+secdeva_test_templateControl :-
+    field(Control, "base/fieldTypes/identifier", "secdeva_control_manage-development-tools"),
+    field(Control, "cardType", "ismsa/cardTypes/internalControl"),
+    not projectCard(Control).
+
+% Results
+
+result((Subject, Reason)) :- secdeva_test_failure(Subject, Reason).

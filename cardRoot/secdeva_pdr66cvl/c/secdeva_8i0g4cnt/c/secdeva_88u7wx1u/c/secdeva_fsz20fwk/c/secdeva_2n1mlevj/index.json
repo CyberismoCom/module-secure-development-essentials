@@ -1,0 +1,14 @@
+{
+    "rank": "0|b",
+    "workflowState": "Active",
+    "createdAt": "2026-12-07T12:21:32.249Z",
+    "links": [],
+    "cardType": "secdeva/cardTypes/developmentTool",
+    "title": "Static code analyser",
+    "templateCardKey": "secdeva_iufbyh2m",
+    "lastUpdated": "2026-12-07T12:21:32.251Z",
+    "secdeva/fieldTypes/developmentToolPurpose": "Static code analysis of the product source code in the build pipeline.",
+    "secdeva/fieldTypes/developmentToolVersion": "4.2.1",
+    "secdeva/fieldTypes/developmentToolVersionControl": "The build pipeline uses a container image that pins the version.",
+    "secdeva/fieldTypes/developmentToolValidation": "A new version is run against the reference project, and the findings are compared with the earlier version."
+}

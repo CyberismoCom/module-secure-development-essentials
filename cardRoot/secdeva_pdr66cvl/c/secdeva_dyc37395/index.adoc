@@ -1,0 +1,5 @@
+The child cards of this page are test fixtures for the document about the development tools and its tool cards (`secdeva/calculations/developmentTools`). The assertions are in `tests/development-tools.lp`. They find the fixtures by title, so the fixtures can be made again without changes to the tests.
+
+The fixture "DT3" is not on this page. It is in the Design phase of "Test project", because the tests need a document in a project that has the control "Manage development tools". "Test project" has the control. "Layered test project" has the control too, and there it is marked out of scope.
+
+The fixtures were made from the templates of the module. The fields of the tools, the workflow state of "DT4", and the workflow state of the archived tool of "DT3" were set in the files, not in the app.
