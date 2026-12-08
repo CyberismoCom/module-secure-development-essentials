@@ -22,7 +22,7 @@ secdeva_projectSetUpStep(2, "Describe the product").
 secdeva_projectSetUpStep(3, "Set the owner of the project").
 secdeva_projectSetUpStep(4, "Choose the adoption step").
 secdeva_projectSetUpStep(5, "Answer the questions about the work").
-secdeva_projectSetUpStep(6, "Finish the set-up and add the libraries").
+secdeva_projectSetUpStep(6, "Add the libraries and finish the set-up").
 
 secdeva_projectSetUpStepDone(Project, 1) :-
   secdeva_project2(Project),

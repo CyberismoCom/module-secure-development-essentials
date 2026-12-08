@@ -11,21 +11,21 @@
 {{#report}}
   "name": "base/reports/stepsWidget",
   "title": "Your next steps",
-  "legend": "{{#if this.oneLeft}}One activity is left.{{else}}{{this.remaining}} activities are left.{{/if}} Click a step to open it. \"All activities\" below lists every activity.",
+  "legend": "{{#if this.oneLeft}}One activity is left.{{else}}{{this.remaining}} activities are left.{{/if}}",
   "nextLabel": "next",
   "steps": [{{#each this.next}}{"label": "{{{jsonEscape this.dashboardLabel}}}", "status": "{{this.dashboardStatus}}", "cardKey": "{{this.key}}"}{{#unless @last}}, {{/unless}}{{/each}}]
 {{/report}}
 {{else}}
-All activities of the current adoption step are done. Keep the activities up to date, and fix what needs attention below. When you are ready, raise the adoption step.
+All activities of the current adoption step are done. When you are ready, raise the adoption step.
 {{/if}}
 
 .All activities
 [%collapsible]
 ====
-The activities of the current adoption step, in the order to do them. An activity is done when it is OK or not needed.
+Do the activities in this order. An activity is done when it is OK or not needed.
 
 Adoption step: {{#field}}"field": "base/fieldTypes/adoptionStep", "display": "inline", "showLabel": false{{/field}} +
-The project adds its security activities in three steps. Raise the step when the activities of the current step are in place.
+Raise the step when the activities of the current step are done.
 
 {{#each this.allSteps}}
 * {{#if this.dashboardDone}}[x]{{else}}[ ]{{/if}} {{#xref}}"cardKey": "{{this.key}}"{{/xref}}
@@ -37,10 +37,10 @@ The project has no activities at its adoption step.
 
 *Needs attention*
 
-* {{#if this.attentionCount}}*{{#if (eq this.attentionCount 1)}}One activity needs{{else}}{{this.attentionCount}} activities need{{/if}} attention.*{{else}}No activity needs attention.{{/if}}
+* {{#if this.attentionCount}}*{{#if (eq this.attentionCount 1)}}One activity needs{{else}}{{this.attentionCount}} activities need{{/if}} attention.*{{else}}No activities need attention.{{/if}}
 * {{#if this.openIssues}}*{{#if (eq this.openIssues 1)}}One security issue is{{else}}{{this.openIssues}} security issues are{{/if}} open.*{{else}}No security issues are open.{{/if}}
 * {{#if this.policyFailures}}*{{#if (eq this.policyFailures 1)}}One policy check fails.{{else}}{{this.policyFailures}} policy checks fail.{{/if}}*{{else}}No policy checks fail.{{/if}}
-* {{#if this.reviewDue}}*A periodic review is due.* The last one was {{this.daysSinceReview}} days ago, and the review period is {{this.reviewPeriod}} days.{{else}}{{#if this.reviewDueIn}}The next periodic review is due in {{this.reviewDueIn}} days.{{else}}{{#if (eq this.reviewDueIn 0)}}The next periodic review is due today.{{else}}No periodic review is done yet.{{/if}}{{/if}}{{/if}}
+* {{#if this.reviewDue}}*A periodic review is due.* The last one was {{this.daysSinceReview}} days ago, and the review period is {{this.reviewPeriod}} days.{{else}}{{#if (eq this.reviewDueIn 1)}}The next periodic review is due tomorrow.{{else}}{{#if this.reviewDueIn}}The next periodic review is due in {{this.reviewDueIn}} days.{{else}}{{#if (eq this.reviewDueIn 0)}}The next periodic review is due today.{{else}}No periodic review is done yet.{{/if}}{{/if}}{{/if}}{{/if}}
 
 {{#if this.attention}}
 .Activities that need attention

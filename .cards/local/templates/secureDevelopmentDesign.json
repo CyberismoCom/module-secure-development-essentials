@@ -1,6 +1,6 @@
 {
     "name": "secdeva/templates/secureDevelopmentDesign",
     "displayName": "Secure development library - Design",
-    "description": "Design controls for teams that write or change software",
+    "description": "Design activities for teams that write or change software",
     "category": "Secure development library"
 }
