@@ -31,19 +31,21 @@ The project does not have all the practices of the secure development library. I
   "actions": [
     {{#quoted}}
     setField({{{cardKey}}}, "secdeva/fieldTypes/projectWritesSoftware", "yes").
+    transition({{{cardKey}}}, "Activate") :- field({{{cardKey}}}, "workflowState", "Draft").
     create(Register, Template) :- secdeva_projectLibraryPartToAdd({{{cardKey}}}, Template, Register).
     {{/quoted}}
   ]
 {{/action}}
 {{else}}
 * [ ] *Does the team write or change software for this product?* +
-This is the last step. The project has the core practices that every product needs. A "yes" also adds the secure development library to the phases: the practices for teams that write or change software. In the app, one click on a button answers the question and finishes the guided set-up. This page then shows the dashboard of the project.{{#if this.otherStepsOpen}} The steps above that are not done show as a notice on the dashboard.{{/if}} The answer is the field "Writes software" of this card.
+This is the last step. The project has the core practices that every product needs. A "yes" also adds the secure development library to the phases: the practices for teams that write or change software. In the app, one click on a button answers the question, finishes the guided set-up, and activates this card. This page then shows the dashboard of the project.{{#if this.otherStepsOpen}} The steps above that are not done show as a notice on the dashboard.{{/if}} The answer is the field "Writes software" of this card.
 +
 {{#action}}
   "buttonLabel": "Yes, add the secure development library and finish the set-up",
   "actions": [
     {{#quoted}}
     setField({{{cardKey}}}, "secdeva/fieldTypes/projectWritesSoftware", "yes").
+    transition({{{cardKey}}}, "Activate") :- field({{{cardKey}}}, "workflowState", "Draft").
     create(Register, Template) :- secdeva_projectLibraryPartToAdd({{{cardKey}}}, Template, Register).
     {{/quoted}}
   ]
@@ -53,6 +55,7 @@ This is the last step. The project has the core practices that every product nee
   "actions": [
     {{#quoted}}
     setField({{{cardKey}}}, "secdeva/fieldTypes/projectWritesSoftware", "no").
+    transition({{{cardKey}}}, "Activate") :- field({{{cardKey}}}, "workflowState", "Draft").
     {{/quoted}}
   ]
 {{/action}}
