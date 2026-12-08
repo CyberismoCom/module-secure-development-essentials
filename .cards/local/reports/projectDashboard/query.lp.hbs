@@ -13,8 +13,19 @@ resultField(result, "dashboardView", "true", "shortText") :-
   secdeva_dashboardProject(Project),
   secdeva_projectDashboardView(Project).
 
-% Needs attention: open security issues, policy check failures, and the
-% periodic review
+% Needs attention: the activities of the adoption step that are not OK, open
+% security issues, policy check failures, and the periodic review
+
+childResult(result, Control, "attention") :-
+  secdeva_dashboardProject(Project),
+  secdeva_projectStepIndex(Project, _, Control),
+  field(Control, "base/fieldTypes/assessment", "notOk").
+
+order(2, "attention", 1, "dashboardOrder", "ASC").
+
+resultField(result, "attentionCount", N, "integer") :-
+  secdeva_dashboardProject(_),
+  N = #count { Control : childResult(result, Control, "attention") }.
 
 resultField(result, "openIssues", N, "integer") :-
   secdeva_dashboardProject(Project),
@@ -119,7 +130,7 @@ resultField(result, "anyStep", "true", "shortText") :-
   secdeva_dashboardProject(Project),
   secdeva_projectStepKey(Project, _, _).
 
-% All steps, for the checklist
+% All activities, for the checklist
 
 childResult(result, Control, "allSteps") :-
   secdeva_dashboardProject(Project),

@@ -2,13 +2,13 @@
 
 {{#unless this.uninstalledExtensions}}
 
-There are no uninstalled extensions available.
+All libraries are in the project.
 
 {{/unless}}
 
 {{#each this.uninstalledExtensions}}
 
-Add new content under {{#xref}}"cardKey": "{{this.extensibleCard}}"{{/xref}} from {{this.moduleDescription}}:
+Add the activities of {{this.moduleDescription}} under {{#xref}}"cardKey": "{{this.extensibleCard}}"{{/xref}}:
 
 {{#createCards}}
   "cardKey": "{{this.extensibleCard}}",
@@ -20,18 +20,18 @@ Add new content under {{#xref}}"cardKey": "{{this.extensibleCard}}"{{/xref}} fro
 
 {{#if this.installedExtensions}}
 
-.Extensions that have been installed
+.Libraries in the project
 [%collapsible]
 =====
 {{#each this.installedExtensions}}
 
-Content from {{this.moduleDescription}} has been added under {{#xref}}"cardKey": "{{this.extensibleCard}}"{{/xref}}.
+The activities of {{this.moduleDescription}} are under {{#xref}}"cardKey": "{{this.extensibleCard}}"{{/xref}}.
 
 {{/each}}
 =====
 {{else}}
 
-No extensions have been installed.
+The project has no library yet.
 
 {{/if}}
 {{/each}}

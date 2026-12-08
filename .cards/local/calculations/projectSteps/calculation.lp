@@ -21,7 +21,7 @@ secdeva_projectSetUpStep(1, "Give the project the name of the product").
 secdeva_projectSetUpStep(2, "Describe the product").
 secdeva_projectSetUpStep(3, "Set the owner of the project").
 secdeva_projectSetUpStep(4, "Choose the adoption step").
-secdeva_projectSetUpStep(5, "Choose the practices for the kind of work").
+secdeva_projectSetUpStep(5, "Choose the activities for the kind of work").
 
 secdeva_projectSetUpStepDone(Project, 1) :-
   secdeva_project2(Project),
@@ -136,7 +136,7 @@ secdeva_projectFirstStep(3, "secdeva_control_security-context", "Describe the se
 secdeva_projectFirstStep(4, "secdeva_control_threat-models", "Model the threats").
 secdeva_projectFirstStep(5, "secdeva_control_high-level-risks", "Assess the risks").
 secdeva_projectFirstStep(6, "secdeva_control_security-requirements", "Write the security requirements").
-secdeva_projectFirstStep(7, "secdeva_control_scope-secure-development-activities", "Choose the practices for the project").
+secdeva_projectFirstStep(7, "secdeva_control_scope-secure-development-activities", "Choose the activities for the project").
 
 % The phase of a control: the phase that its phase register belongs to
 % (secdeva_copyProgressMetric/2 in secdeva/calculations/progress).

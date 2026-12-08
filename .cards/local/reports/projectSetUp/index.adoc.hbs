@@ -16,18 +16,18 @@ Click the title and write the name of the product, for example "Acme gateway".{{
 {{#if this.descriptionDone}}* [x]{{else}}* [ ]{{/if}} *Description:* {{#field}}"field": "secdeva/fieldTypes/description", "display": "inline", "showLabel": false{{/field}}{{#unless this.descriptionDone}} +
 In one or two sentences: what the product is, who uses it, and what it must protect.{{/unless}}
 {{#if this.ownerDone}}* [x]{{else}}* [ ]{{/if}} *Owner:* {{#field}}"field": "base/fieldTypes/owner", "display": "inline", "showLabel": false{{/field}}{{#unless this.ownerDone}} +
-The person who is responsible for the security of the product. The practices of the project get this owner.{{/unless}}
+The person who is responsible for the security of the product. The activities of the project get this owner.{{/unless}}
 {{#if this.levelDone}}* [x]{{else}}* [ ]{{/if}} *Adoption step:* {{#field}}"field": "base/fieldTypes/adoptionStep", "display": "inline", "showLabel": false{{/field}}{{#unless this.levelDone}} +
-Step 1 has the essential practices, and it is recommended to start with it. You can raise the step later.{{/unless}}
+Step 1 has the essential activities, and it is recommended to start with it. You can raise the step later.{{/unless}}
 {{#if this.softwareDone}}
 * [x] *Does the team write or change software for this product?* {{#field}}"field": "secdeva/fieldTypes/projectWritesSoftware", "display": "inline", "showLabel": false{{/field}}
 {{else}}
 {{#if this.softwareAnswered}}
 * [ ] *Does the team write or change software for this product?* {{#field}}"field": "secdeva/fieldTypes/projectWritesSoftware", "display": "inline", "showLabel": false{{/field}} +
-The project does not have all the practices of the secure development library. In the app, one click on *Add the missing practices* adds them, and you stay on this page.
+The project does not have all the activities of the secure development library. In the app, one click on *Add the missing activities* adds them, and you stay on this page.
 +
 {{#action}}
-  "buttonLabel": "Add the missing practices",
+  "buttonLabel": "Add the missing activities",
   "actions": [
     {{#quoted}}
     setField({{{cardKey}}}, "secdeva/fieldTypes/projectWritesSoftware", "yes").
@@ -38,7 +38,7 @@ The project does not have all the practices of the secure development library. I
 {{/action}}
 {{else}}
 * [ ] *Does the team write or change software for this product?* +
-This is the last step. The project has the core practices that every product needs. A "yes" also adds the secure development library to the phases: the practices for teams that write or change software. In the app, one click on a button answers the question, finishes the guided set-up, and activates this card. This page then shows the dashboard of the project.{{#if this.otherStepsOpen}} The steps above that are not done show as a notice on the dashboard.{{/if}} The answer is the field "Writes software" of this card.
+This is the last step. The project has the core activities that every product needs. A "yes" also adds the secure development library to the phases: the activities for teams that write or change software. In the app, one click on a button answers the question, finishes the guided set-up, and activates this card. This page then shows the dashboard of the project.{{#if this.otherStepsOpen}} The steps above that are not done show as a notice on the dashboard.{{/if}} The answer is the field "Writes software" of this card.
 +
 {{#action}}
   "buttonLabel": "Yes, add the secure development library and finish the set-up",
@@ -51,7 +51,7 @@ This is the last step. The project has the core practices that every product nee
   ]
 {{/action}}
 {{#action}}
-  "buttonLabel": "No, finish the set-up with the core practices",
+  "buttonLabel": "No, finish the set-up with the core activities",
   "actions": [
     {{#quoted}}
     setField({{{cardKey}}}, "secdeva/fieldTypes/projectWritesSoftware", "no").

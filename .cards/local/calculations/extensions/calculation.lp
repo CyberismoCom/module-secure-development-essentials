@@ -29,35 +29,35 @@ secdeva_installableExtension(
     "secdeva_register_design-controls",
     "the secure development library",
     "secdeva/templates/secureDevelopmentDesign",
-    "Add the secure development design controls"
+    "Add the secure development design activities"
 ).
 
 secdeva_installableExtension(
     "secdeva_register_implementation-controls",
     "the secure development library",
     "secdeva/templates/secureDevelopmentImplementation",
-    "Add the secure development implementation controls"
+    "Add the secure development implementation activities"
 ).
 
 secdeva_installableExtension(
     "secdeva_register_releases-controls",
     "the secure development library",
     "secdeva/templates/secureDevelopmentReleases",
-    "Add the secure development release controls"
+    "Add the secure development release activities"
 ).
 
 secdeva_installableExtension(
     "secdeva_register_verification-controls",
     "the secure development library",
     "secdeva/templates/secureDevelopmentVerification",
-    "Add the secure development verification controls"
+    "Add the secure development verification activities"
 ).
 
 secdeva_installableExtension(
     "secdeva_register_design-controls",
     "the secure development library",
     "secdeva/templates/secureDevelopmentTools",
-    "Add the control Manage development tools"
+    "Add the activity Manage development tools"
 ).
 
 %

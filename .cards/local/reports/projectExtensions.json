@@ -1,5 +1,5 @@
 {
     "name": "secdeva/reports/projectExtensions",
-    "displayName": "Installable extensions",
-    "description": "Provide a way to instantiate available extensions from other modules for the entire project, on the project dashboard and in the Status and next steps card of older projects."
+    "displayName": "Libraries",
+    "description": "Lists the libraries of the project, with a button that adds each library that is not in the project yet. Used on the project dashboard and in the Status and next steps card of older projects."
 }
