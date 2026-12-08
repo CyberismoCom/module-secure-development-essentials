@@ -46,7 +46,7 @@ This phase has no activities on the adoption step of the project. Higher adoptio
 {{#each this.active}}
 [.{{this.tone}}]
 ====
-[.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* *{{#xref}} "cardKey": "{{this.key}}" {{/xref}}*
+[.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* *{{#xref}} "cardKey": "{{this.key}}" {{/xref}}*{{#if this.nextStep}} _(the next step of the project)_{{/if}}
 
 {{{this.[base/fieldTypes/assessmentExplanation]}}}
 
@@ -93,6 +93,18 @@ This phase has no activities on the adoption step of the project. Higher adoptio
 ====
 {{#each this.done}}
 * [.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
+{{/each}}
+====
+{{/if}}
+
+{{#if this.later}}
+.Activities on higher adoption steps ({{this.laterCount}})
+[%collapsible]
+====
+The project does not need these activities on its adoption step. To add them, select a higher adoption step on the project page.
+
+{{#each this.later}}
+* {{#xref}} "cardKey": "{{this.key}}" {{/xref}} ({{this.[base/fieldTypes/adoptionStep].displayValue}})
 {{/each}}
 ====
 {{/if}}

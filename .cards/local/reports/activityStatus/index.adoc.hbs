@@ -3,6 +3,10 @@
 ====
 [.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* {{{this.[base/fieldTypes/assessmentExplanation]}}}
 
+{{#if this.notDone}}
+The activity is done when it has all its planned evidence and all its evidence is OK.
+
+{{/if}}
 {{#each this.ownFailures}}
 * [.badge.danger]*{{../notOkLabel}}* {{{this.message}}}
 {{/each}}
@@ -38,6 +42,26 @@
 
 {{/each}}
 --
+{{/if}}
+
+{{#if this.replace}}
+.Replace evidence
+[%collapsible]
+=====
+The activity already has this evidence. Create a new card only when the existing one is out of date, for example for the review of the next year.
+
+[.actions]
+--
+{{#each this.replace}}
+{{#createCards}}
+  "template": "{{this.template}}",
+  "buttonLabel": "{{this.buttonLabel}}",
+  "cardKey": "{{this.parent}}"
+{{/createCards}}
+
+{{/each}}
+--
+=====
 {{/if}}
 {{/if}}
 

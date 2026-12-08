@@ -8,6 +8,13 @@ resultField({{cardKey}}, "tone", Tone, "shortText") :-
   field({{cardKey}}, "base/fieldTypes/assessment", Assessment),
   secdeva_assessmentTone(Assessment, Tone).
 
+% An activity that is in scope and not done yet gets a line on how to finish it
+
+resultField({{cardKey}}, "notDone", "true", "shortText") :-
+  field({{cardKey}}, "workflowState", "In scope"),
+  field({{cardKey}}, "base/fieldTypes/assessment", Assessment),
+  not secdeva_projectStepDoneValue(Assessment).
+
 % The status of each piece of counted evidence
 
 childResultCollection({{cardKey}}, "evidence") :- secdeva_activity({{cardKey}}).
@@ -89,17 +96,29 @@ resultField(("missing", Identifier), "title", Title, "shortText") :-
 order(2, "missing", 1, "title", "ASC").
 
 % A button for each piece of planned evidence. A review or a threat model can have more
-% than one card, so the button stays after the first card exists.
+% than one card, so the button stays after the first card exists. The page shows the
+% buttons for missing evidence first, and the buttons that replace existing evidence
+% apart, so that the user does not create a duplicate by mistake.
 
 childResultCollection({{cardKey}}, "create") :- secdeva_activity({{cardKey}}).
+childResultCollection({{cardKey}}, "replace") :- secdeva_activity({{cardKey}}).
 
-childResult({{cardKey}}, ("create", Identifier), "create") :-
-  secdeva_activityCreate({{cardKey}}, Identifier, _, _, _).
+secdeva_activityCreateGroup(Identifier, "create") :-
+  secdeva_activityCreate({{cardKey}}, Identifier, _, _, _),
+  secdeva_activityMissingEvidence({{cardKey}}, Identifier, _).
+secdeva_activityCreateGroup(Identifier, "replace") :-
+  secdeva_activityCreate({{cardKey}}, Identifier, _, _, _),
+  not secdeva_activityMissingEvidence({{cardKey}}, Identifier, _).
 
-resultFields(("create", Identifier),
+childResult({{cardKey}}, (Group, Identifier), Group) :-
+  secdeva_activityCreateGroup(Identifier, Group).
+
+resultFields((Group, Identifier),
   "template", Template, "shortText",
   "buttonLabel", ButtonLabel, "shortText",
   "parent", Phase, "shortText") :-
+  secdeva_activityCreateGroup(Identifier, Group),
   secdeva_activityCreate({{cardKey}}, Identifier, Template, ButtonLabel, Phase).
 
 order(2, "create", 1, "buttonLabel", "ASC").
+order(2, "replace", 1, "buttonLabel", "ASC").

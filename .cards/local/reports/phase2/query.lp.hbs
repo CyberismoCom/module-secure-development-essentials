@@ -38,10 +38,39 @@ resultFields(Card,
     secdeva_phaseActivity(Card, Assessment, _, TreeRank),
     secdeva_assessmentTone(Assessment, Tone).
 
+% The first open step of the project, as on the dashboard
+% (secdeva_projectNextStep/3), gets a marker when it is in this phase.
+
+resultField(Card, "nextStep", "true", "shortText") :-
+    secdeva_phaseStepControl(Project, Card, _),
+    secdeva_projectNextStep(Project, 1, Card).
+
 % Both lists follow the order of the navigation tree.
 
 order(2, "active", 1, "treeRank", "ASC").
 order(2, "done", 1, "treeRank", "ASC").
+
+% The activities of the phase on a higher adoption step than the project. The
+% page lists them in a collapsed list, so that the user can see what a higher
+% step adds.
+
+secdeva_phaseLaterActivity(Card, TreeRank) :-
+    secdeva_projectControlPhase(Project, Card, {{cardKey}}, _),
+    base_greaterAdoptionStep(Card, Project),
+    secdeva_projectTreeRank(Project, Card, TreeRank).
+
+childResultCollection(result, "later").
+
+childResult(result, Card, "later") :-
+    secdeva_phaseLaterActivity(Card, _).
+
+resultField(Card, "treeRank", TreeRank, "shortText") :-
+    secdeva_phaseLaterActivity(Card, TreeRank).
+
+order(2, "later", 1, "treeRank", "ASC").
+
+resultField(result, "laterCount", N, "integer") :-
+    N = #count { Card : secdeva_phaseLaterActivity(Card, _) }.
 
 % The counts for the summary widget, and the labels of the assessment values
 
