@@ -1,5 +1,23 @@
 {{#each results}}
 
+{{#if this.noControls}}
+
+This project has no activities in this phase yet.{{#if this.extensions}} In the app, each button below adds the activities of a library to this phase.{{/if}}
+
+{{#each this.extensions}}
+{{#action}}
+  "buttonLabel": "{{this.buttonLabel}}",
+  "actions": [
+    {{#quoted}}
+    create({{this.register}}, "{{this.template}}") :- secdeva_extensionToAdd(_, "{{this.template}}", {{this.register}}).
+    {{/quoted}}
+  ]
+{{/action}}
+
+{{/each}}
+
+{{/if}}
+
 {{#if this.tasks_step1}}
 
 .Adoption step 1. Complete these controls first.
