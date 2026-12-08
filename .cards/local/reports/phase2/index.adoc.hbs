@@ -20,7 +20,17 @@ This project has no practices in this phase yet.{{#if this.extensions}} A librar
 
 {{#if this.total}}
 
-*{{this.doneCount}} of {{this.total}} {{#if (eq this.total 1)}}activity{{else}}activities{{/if}} done.* [.badge.danger]*Not OK: {{this.attentionCount}}* [.badge.warning]*In progress: {{this.progressCount}}* [.badge.neutral]*Not started: {{this.notStartedCount}}* [.badge.success]*Done: {{this.doneCount}}*
+{{#report}}
+  "name": "base/reports/statusSummaryWidget",
+  "title": "{{this.doneCount}} of {{this.total}} {{#if (eq this.total 1)}}activity{{else}}activities{{/if}} done",
+  "segments": [
+    { "label": "Not OK", "count": {{this.attentionCount}}, "colour": "red" },
+    { "label": "In progress", "count": {{this.progressCount}}, "colour": "yellow" },
+    { "label": "Not started", "count": {{this.notStartedCount}}, "colour": "lightGrey" },
+    { "label": "OK", "count": {{this.okCount}}, "colour": "green" },
+    { "label": "Not needed", "count": {{this.notNeededCount}}, "colour": "grey" }
+  ]
+{{/report}}
 
 {{/if}}
 

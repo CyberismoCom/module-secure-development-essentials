@@ -55,6 +55,12 @@ resultField(result, "notStartedCount", N, "integer") :-
     N = #count { Card : secdeva_phaseActivity(Card, "notStarted", _) }.
 resultField(result, "doneCount", N, "integer") :-
     N = #count { Card : secdeva_phaseActivity(Card, "done", _) }.
+resultField(result, "okCount", N, "integer") :-
+    N = #count { Card : secdeva_phaseActivity(Card, "done", _),
+        field(Card, "base/fieldTypes/assessment", "ok") }.
+resultField(result, "notNeededCount", N, "integer") :-
+    N = #count { Card : secdeva_phaseActivity(Card, "done", _),
+        field(Card, "base/fieldTypes/assessment", "notApplicable") }.
 
 resultField(Card, "tone", Tone, "shortText") :-
     secdeva_phaseActivity(Card, _, _),
