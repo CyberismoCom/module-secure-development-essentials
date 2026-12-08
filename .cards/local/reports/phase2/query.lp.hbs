@@ -2,7 +2,9 @@ selectAll.
 
 result(result).
 
-% The activities of the phase: secdeva_phaseActivity(Card, Assessment, Group, StepOrder)
+% The activities of the phase: secdeva_phaseActivity(Card, Assessment, Group, TreeRank).
+% They are the controls of the phase at the adoption step of the project, as on
+% the dashboard (secdeva_projectPhaseStep/3 in secdeva/calculations/projectSteps).
 
 secdeva_phaseControl(Card) :-
     ancestor(Card, ControlRegister),
@@ -12,17 +14,12 @@ secdeva_phaseControl(Card) :-
     secdeva_closestProject(Card, Project),
     field(Card, "cardType", "ismsa/cardTypes/internalControl").
 
-secdeva_phaseStepOrder(Card, 1) :-
-    secdeva_phaseControl(Card), field(Card, "base/fieldTypes/adoptionStep", "step1").
-secdeva_phaseStepOrder(Card, 1) :-
-    secdeva_phaseControl(Card), not field(Card, "base/fieldTypes/adoptionStep", _).
-secdeva_phaseStepOrder(Card, 2) :-
-    secdeva_phaseControl(Card), field(Card, "base/fieldTypes/adoptionStep", "step2").
-secdeva_phaseStepOrder(Card, 3) :-
-    secdeva_phaseControl(Card), field(Card, "base/fieldTypes/adoptionStep", "step3").
+secdeva_phaseStepControl(Card, TreeRank) :-
+    secdeva_projectPhaseStep(Project, {{cardKey}}, Card),
+    secdeva_projectTreeRank(Project, Card, TreeRank).
 
 % An activity is active until it is OK or not applicable. The page lists the
-% active activities first, the ones that need attention at the top.
+% active activities first, and the done ones in a collapsed list.
 
 secdeva_phaseGroup("notOk", "active").
 secdeva_phaseGroup("inProgress", "active").
@@ -31,9 +28,8 @@ secdeva_phaseGroup("open", "active").
 secdeva_phaseGroup("ok", "done").
 secdeva_phaseGroup("notApplicable", "done").
 
-secdeva_phaseActivity(Card, Assessment, Group, StepOrder) :-
-    secdeva_phaseControl(Card),
-    secdeva_phaseStepOrder(Card, StepOrder),
+secdeva_phaseActivity(Card, Assessment, Group, TreeRank) :-
+    secdeva_phaseStepControl(Card, TreeRank),
     field(Card, "base/fieldTypes/assessment", Assessment),
     secdeva_phaseGroup(Assessment, Group).
 
@@ -45,28 +41,14 @@ childResult(result, Card, Group) :-
 
 resultFields(Card,
     "tone", Tone, "shortText",
-    "assessmentOrder", AssessmentOrder, "integer",
-    "stepOrder", StepOrder, "integer") :-
-    secdeva_phaseActivity(Card, Assessment, _, StepOrder),
-    secdeva_assessmentTone(Assessment, Tone),
-    secdeva_assessmentOrder(Assessment, AssessmentOrder).
+    "treeRank", TreeRank, "shortText") :-
+    secdeva_phaseActivity(Card, Assessment, _, TreeRank),
+    secdeva_assessmentTone(Assessment, Tone).
 
-field(Card, "compoundRank", Rank) :-
-    card(Card),
-    not parent(Card, _),
-    field(Card, "rank", Rank).
+% Both lists follow the order of the navigation tree.
 
-field(Card, "compoundRank", @concatenate(ParentRank, " - ", Rank)) :-
-    card(Card),
-    parent(Card, Parent),
-    field(Card, "rank", Rank),
-    field(Parent, "compoundRank", ParentRank).
-
-order(2, "active", 1, "assessmentOrder", "ASC").
-order(2, "active", 2, "stepOrder", "ASC").
-order(2, "active", 3, "compoundRank", "ASC").
-order(2, "done", 1, "stepOrder", "ASC").
-order(2, "done", 2, "compoundRank", "ASC").
+order(2, "active", 1, "treeRank", "ASC").
+order(2, "done", 1, "treeRank", "ASC").
 
 % The counts for the summary widget, and the labels of the assessment values
 
