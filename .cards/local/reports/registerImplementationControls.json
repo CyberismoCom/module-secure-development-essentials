@@ -1,6 +1,6 @@
 {
     "name": "secdeva/reports/registerImplementationControls",
-    "displayName": "Register - Implementation controls",
+    "displayName": "Register - Implementation activities",
     "description": "Produces the contents of the implementation controls register",
     "category": "Secure development"
 }

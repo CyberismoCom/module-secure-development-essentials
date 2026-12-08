@@ -4,7 +4,7 @@
     "createdAt": "2026-11-08T17:59:44.563Z",
     "links": [],
     "cardType": "secdeva/cardTypes/complianceControlRegister",
-    "title": "Compliance controls",
+    "title": "Compliance requirements",
     "templateCardKey": "secdeva_4ltajgyn",
     "base/fieldTypes/informationClassification": "internal",
     "ismsa/fieldTypes/progress": "compliance-progress",

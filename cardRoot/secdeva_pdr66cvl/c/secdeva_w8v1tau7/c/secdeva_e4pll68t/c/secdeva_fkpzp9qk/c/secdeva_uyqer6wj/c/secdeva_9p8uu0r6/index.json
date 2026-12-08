@@ -1,6 +1,6 @@
 {
     "rank": "0|a",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "createdAt": "2026-11-08T17:59:44.563Z",
     "links": [],
     "cardType": "ismsa/cardTypes/internalControl",
@@ -11,6 +11,6 @@
     "ismsa/fieldTypes/internalControlReviewPeriod": "3months",
     "base/fieldTypes/reviewMonth": "march",
     "base/fieldTypes/identifier": "secdeva_control_vulnerability-management",
-    "lastUpdated": "2026-11-08T17:59:45.848Z",
+    "lastUpdated": "2026-12-08T21:06:50.375Z",
     "lastTransitioned": "2026-11-08T17:59:45.848Z"
 }

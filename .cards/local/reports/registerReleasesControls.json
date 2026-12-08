@@ -1,6 +1,6 @@
 {
     "name": "secdeva/reports/registerReleasesControls",
-    "displayName": "Register - Releases controls",
+    "displayName": "Register - Releases activities",
     "description": "Produces the contents of the releases controls register",
     "category": "Secure development"
 }

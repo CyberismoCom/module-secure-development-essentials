@@ -1,13 +1,13 @@
 {
     "rank": "0|j",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "createdAt": "2026-12-06T19:05:03.666Z",
     "links": [],
     "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
     "title": "Mapping test: compliance requirement E, implemented only by a rejected requirement",
     "templateCardKey": "ismsa_q7ilpcij",
     "base/fieldTypes/informationClassification": "internal",
-    "lastUpdated": "2026-12-06T19:05:03.667Z",
+    "lastUpdated": "2026-12-08T21:06:50.406Z",
     "base/fieldTypes/identifier": "secdeva_test_map_compliance-e",
     "base/fieldTypes/owner": "owner@example.com"
 }

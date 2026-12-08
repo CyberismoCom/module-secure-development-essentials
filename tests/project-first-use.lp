@@ -68,7 +68,7 @@ assessment.
 
 % The projects
 
-secdeva_test_project(secdeva_test_new, "Untitled development project").
+secdeva_test_project(secdeva_test_new, "Untitled security project").
 secdeva_test_project(secdeva_test_old, "Untitled development project").
 secdeva_test_project(secdeva_test_ready, "Acme gateway").
 secdeva_test_project(secdeva_test_noLevel, "Acme sensor").

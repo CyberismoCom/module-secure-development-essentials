@@ -1,5 +1,5 @@
 {
     "name": "secdeva/calculations/scoping",
-    "displayName": "Scoping",
-    "description": "Maps workflow states to scoping statuses for secure development tasks"
+    "displayName": "Choice of activities",
+    "description": "Maps the workflow states of secure development tasks to the statuses of the choice of activities"
 }

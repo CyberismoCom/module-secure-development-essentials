@@ -1,6 +1,6 @@
 {
     "name": "secdeva/reports/registerOperationsControls",
-    "displayName": "Register - Operations controls",
+    "displayName": "Register - Operations activities",
     "description": "Produces the contents of the operations controls register",
     "category": "Secure development"
 }
