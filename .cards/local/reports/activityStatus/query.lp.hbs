@@ -1,0 +1,85 @@
+selectAll.
+
+% The activity
+
+result({{cardKey}}) :- secdeva_activity({{cardKey}}).
+
+resultField({{cardKey}}, "tone", Tone, "shortText") :-
+  field({{cardKey}}, "base/fieldTypes/assessment", Assessment),
+  secdeva_assessmentTone(Assessment, Tone).
+
+% The status of each linked evidence
+
+childResultCollection({{cardKey}}, "evidence") :- secdeva_activity({{cardKey}}).
+
+childResult({{cardKey}}, Evidence, "evidence") :-
+  secdeva_activityEvidence({{cardKey}}, Evidence, _, _).
+
+resultField(Evidence, "tone", Tone, "shortText") :-
+  secdeva_activityEvidence({{cardKey}}, Evidence, Assessment, _),
+  secdeva_assessmentTone(Assessment, Tone).
+
+% Evidence that needs attention comes first
+
+secdeva_activityStatusOrder("notOk", 1).
+secdeva_activityStatusOrder("inProgress", 2).
+secdeva_activityStatusOrder("notStarted", 3).
+secdeva_activityStatusOrder("open", 4).
+secdeva_activityStatusOrder("ok", 5).
+secdeva_activityStatusOrder("notApplicable", 6).
+
+resultField(Evidence, "order", Order, "integer") :-
+  secdeva_activityEvidence({{cardKey}}, Evidence, Assessment, _),
+  secdeva_activityStatusOrder(Assessment, Order).
+
+order(2, "evidence", 1, "order", "ASC").
+order(2, "evidence", 2, "title", "ASC").
+
+% The register items that fail policy checks. The keys of the failures have
+% their own tag, so that they do not collide with other result keys.
+
+childResultCollection(Register, "failures") :-
+  secdeva_activityEvidence({{cardKey}}, Register, _, _),
+  secdeva_register(Register).
+
+childResult(Register, ("failure", Item, Title), "failures") :-
+  secdeva_activityItemFailure({{cardKey}}, Register, Item, Title, _).
+
+resultField(("failure", Item, Title), "item", Item, "shortText") :-
+  secdeva_activityItemFailure({{cardKey}}, _, Item, Title, _).
+
+resultField(("failure", Item, Title), "itemTitle", ItemTitle, "shortText") :-
+  secdeva_activityItemFailure({{cardKey}}, _, Item, Title, _),
+  field(Item, "title", ItemTitle).
+
+resultField(("failure", Item, Title), "message", Message, "shortText") :-
+  secdeva_activityItemFailure({{cardKey}}, _, Item, Title, Message).
+
+order(3, "failures", 1, "itemTitle", "ASC").
+
+% The planned evidence that is missing, with the template to create it
+
+childResultCollection({{cardKey}}, "missing") :- secdeva_activity({{cardKey}}).
+
+childResult({{cardKey}}, ("missing", Identifier), "missing") :-
+  secdeva_activityMissingEvidence({{cardKey}}, Identifier, _).
+
+resultField(("missing", Identifier), "title", Title, "shortText") :-
+  secdeva_activityMissingEvidence({{cardKey}}, Identifier, Title).
+
+resultField(("missing", Identifier), "template", Template, "shortText") :-
+  secdeva_activityMissingEvidence({{cardKey}}, Identifier, _),
+  secdeva_evidenceTemplate(Identifier, Template, _, _).
+
+resultField(("missing", Identifier), "buttonLabel", ButtonLabel, "shortText") :-
+  secdeva_activityMissingEvidence({{cardKey}}, Identifier, _),
+  secdeva_evidenceTemplate(Identifier, _, ButtonLabel, _).
+
+resultField(("missing", Identifier), "parent", Phase, "shortText") :-
+  secdeva_activityMissingEvidence({{cardKey}}, Identifier, _),
+  secdeva_evidenceTemplate(Identifier, _, _, PhaseIdentifier),
+  secdeva_closestProject({{cardKey}}, Project),
+  secdeva_closestProject(Phase, Project),
+  field(Phase, "base/fieldTypes/identifier", PhaseIdentifier).
+
+order(2, "missing", 1, "title", "ASC").

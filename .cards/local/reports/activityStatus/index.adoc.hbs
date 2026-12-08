@@ -1,0 +1,42 @@
+{{#each results}}
+[.{{this.tone}}]
+====
+[.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* {{{this.[base/fieldTypes/assessmentExplanation]}}}
+
+{{#if (eq this.workflowState "Open")}}
+Decide whether this activity is in scope, and select the matching workflow transition.
+{{else}}
+{{#unless (eq this.workflowState "Out of scope")}}
+{{#each this.evidence}}
+* [.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* xref:{{this.key}}.adoc[{{{this.title}}}]{{#if this.[base/fieldTypes/assessmentExplanation]}}: {{{this.[base/fieldTypes/assessmentExplanation]}}}{{/if}}
+{{#each this.failures}}
+** xref:{{this.item}}.adoc[{{{this.itemTitle}}}]: {{{this.message}}}
+{{/each}}
+{{/each}}
+{{#each this.missing}}
+* [.badge.neutral]*Missing* {{{this.title}}}
+{{/each}}
+
+{{#if this.missing}}
+[.actions]
+--
+{{#each this.missing}}
+{{#if this.template}}
+{{#createCards}}
+  "template": "{{this.template}}",
+  "buttonLabel": "{{this.buttonLabel}}",
+  "cardKey": "{{this.parent}}"
+{{/createCards}}
+{{/if}}
+{{/each}}
+--
+{{/if}}
+{{/unless}}
+{{/if}}
+====
+{{else}}
+{{#report}}
+  "name": "secdeva/reports/internalControlAssessment",
+  "cardKey": "{{cardKey}}"
+{{/report}}
+{{/each}}
