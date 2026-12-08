@@ -1,10 +1,9 @@
 %
 % Steps of a development project
 %
-% The project card shows the steps in two views: the set-up checklist
-% (secdeva/reports/projectSetUp) until the project is set up, and then the
-% dashboard (secdeva/reports/projectDashboard). Both use the facts of this
-% calculation, so that they always agree.
+% The project card shows the set-up checklist (secdeva/reports/projectSetUp)
+% or the dashboard (secdeva/reports/projectDashboard). Both use the facts of
+% this calculation, so that they always agree.
 %
 % The steps are only for projects made from secdeva/templates/project2.
 %
@@ -43,18 +42,14 @@ secdeva_projectSetUpStepDone(Project, 4) :-
   secdeva_project2(Project),
   field(Project, "base/fieldTypes/adoptionStep", _).
 
-% Step 5 asks if the team writes or changes software. The step is done when
-% the question has an answer. Projects made before the split have the library
-% and no answer, so the library counts as the answer.
-%
-% A "yes" adds the secure development library. The buttons of the set-up
-% checklist and of the dashboard set the answer and add the library in one
-% action. The step does not wait for the library: when a part is missing,
-% both views show a notice with a button that adds it. So a later "yes" in
-% the field does not take the project back to the set-up view.
+% Step 5 is the software question. It is done when the question has an answer
+% and the project has the library that the answer requires. A project made
+% before the split has the library and no answer, so the library counts as
+% the answer.
 
 secdeva_projectSetUpStepDone(Project, 5) :-
-  secdeva_projectSoftwareAnswered(Project).
+  secdeva_projectSoftwareAnswered(Project),
+  not secdeva_projectLibraryMissing(Project).
 
 secdeva_projectSoftwareAnswered(Project) :-
   secdeva_project2(Project),
@@ -68,61 +63,61 @@ secdeva_projectSetUp(Project) :-
   secdeva_projectSetUpStepDone(Project, N) : secdeva_projectSetUpStep(N, _).
 
 %
+% The view of the project card
+%
+% A project shows the set-up until it is set up or the software question has
+% an answer. Then it shows the dashboard, and it does not go back to the
+% set-up: other users work in the project, and their view must not change
+% when someone clears a field (as in ismsa_homeDashboardView/1). Open set-up
+% steps then show as a notice above the dashboard.
+%
+
+secdeva_projectDashboardView(Project) :-
+  secdeva_projectSetUp(Project).
+
+secdeva_projectDashboardView(Project) :-
+  secdeva_projectSoftwareAnswered(Project).
+
+secdeva_projectSetUpNotice(Project) :-
+  secdeva_projectDashboardView(Project),
+  not secdeva_projectSetUp(Project).
+
+%
 % The secure development library
 %
-% secdeva_projectLibraryRegister(Project, Template, Register, ButtonLabel):
-% the phase register of the project that a template of the library adds
-% controls to.
+% A "yes" to the software question requires the library, as the answers
+% decide the libraries of an ISMS home (ismsa_libraryRequired/2). A project
+% without an answer requires it when it has a part of it: a project made
+% before the split has the library and no answer. The buttons create the parts that
+% are not added (secdeva_extensionToAdd/3 in secdeva/calculations/extensions),
+% so a second click creates nothing.
+%
+% secdeva_projectLibraryPartToAdd(Project, Template, Register)
 %
 
-secdeva_projectLibraryTemplate(Template, RegisterIdentifier, ButtonLabel) :-
-  secdeva_installableExtension(RegisterIdentifier, "the secure development library", Template, ButtonLabel).
-
-secdeva_projectLibraryRegister(Project, Template, Register, ButtonLabel) :-
-  secdeva_project2(Project),
-  secdeva_projectLibraryTemplate(Template, RegisterIdentifier, ButtonLabel),
-  field(Register, "base/fieldTypes/identifier", RegisterIdentifier),
-  secdeva_closestProject(Register, Project).
-
-% A template is added when a card under its register was created from it.
-% Projects made before the split have the same template card keys, so their
-% controls count as added.
-
-secdeva_projectLibraryAdded(Project, Template) :-
-  secdeva_projectLibraryRegister(Project, Template, Register, _),
-  ancestor(Card, Register),
-  field(Card, "templateCardKey", TemplateCard),
-  ancestor(TemplateCard, Template).
+secdeva_projectLibraryPart(Template) :-
+  secdeva_installableExtension(_, "the secure development library", Template, _).
 
 secdeva_projectHasLibrary(Project) :-
-  secdeva_projectLibraryAdded(Project, _).
-
-% secdeva_projectLibraryPartMissing(Project, Template, Register): a part of
-% the library that the project does not have, and the register that it
-% belongs to. The action buttons create cards only for these parts, so a
-% second click cannot make copies.
-
-secdeva_projectLibraryPartMissing(Project, Template, Register) :-
-  secdeva_projectLibraryRegister(Project, Template, Register, _),
-  not secdeva_projectLibraryAdded(Project, Template).
-
-secdeva_projectLibraryComplete(Project) :-
-  secdeva_projectHasLibrary(Project),
-  not secdeva_projectLibraryPartMissing(Project, _, _).
-
-% The project wants the library after a "yes", and when it has a part of it.
-% The library is missing when the project wants it and a part is not added.
-
-secdeva_projectLibraryWanted(Project) :-
   secdeva_project2(Project),
+  secdeva_projectLibraryPart(Template),
+  secdeva_extensionAdded(Project, Template).
+
+secdeva_projectLibraryPartToAdd(Project, Template, Register) :-
+  secdeva_project2(Project),
+  secdeva_projectLibraryPart(Template),
+  secdeva_extensionToAdd(Project, Template, Register).
+
+secdeva_projectLibraryRequired(Project) :-
   field(Project, "secdeva/fieldTypes/projectWritesSoftware", "yes").
 
-secdeva_projectLibraryWanted(Project) :-
-  secdeva_projectHasLibrary(Project).
+secdeva_projectLibraryRequired(Project) :-
+  secdeva_projectHasLibrary(Project),
+  not field(Project, "secdeva/fieldTypes/projectWritesSoftware", _).
 
 secdeva_projectLibraryMissing(Project) :-
-  secdeva_projectLibraryWanted(Project),
-  secdeva_projectLibraryPartMissing(Project, _, _).
+  secdeva_projectLibraryRequired(Project),
+  secdeva_projectLibraryPartToAdd(Project, _, _).
 
 %
 % Control steps
@@ -232,12 +227,6 @@ secdeva_projectOpenStepCount(Project, N) :-
   secdeva_project2(Project),
   N = #count { C : secdeva_projectStepOpen(Project, C) }.
 
-% The first steps are done when no first step is open.
-
-secdeva_projectFirstStepsDone(Project) :-
-  secdeva_project2(Project),
-  not secdeva_projectStepOpen(Project, C) : secdeva_projectStepKey(Project, C, (0, _, _)).
-
 %
 % Phases
 %
@@ -280,19 +269,14 @@ secdeva_projectPhaseTarget(Project, Phase, Phase) :-
 %
 % The tree
 %
-% A new project shows only the project card in the tree until it is set up.
-% The children stay reachable by link and by search.
+% A new project shows only the project card in the tree while the card shows
+% the set-up. The children stay reachable by link and by search. Only the
+% projects with the field "Guided set-up" are hidden: new projects get the
+% field from the template, so the tree of an older project does not change.
 %
-% Only the projects with the field "Guided set-up" are hidden. New projects
-% get the field from the template. Older projects do not have it, so their
-% tree does not change, even when they have no owner or description.
-%
-
-secdeva_guidedProject(Project) :-
-  secdeva_project2(Project),
-  field(Project, "secdeva/fieldTypes/guidedSetUp", "true").
 
 hiddenInTreeView(Card) :-
-  secdeva_guidedProject(Project),
-  parent(Card, Project),
-  not secdeva_projectSetUp(Project).
+  secdeva_project2(Project),
+  field(Project, "secdeva/fieldTypes/guidedSetUp", "true"),
+  not secdeva_projectDashboardView(Project),
+  parent(Card, Project).

@@ -1,12 +1,19 @@
+% The set-up of a project card, as one checklist. On a card that shows the
+% dashboard, the checklist is a notice above it (secdeva_projectSetUpNotice/1
+% in secdeva/calculations/projectSteps).
+
 result(result).
 
-secdeva_setUpProject(Project) :-
-  secdeva_closestProject({{cardKey}}, Project),
-  secdeva_project2(Project).
+secdeva_setUpProject({{cardKey}}) :-
+  secdeva_project2({{cardKey}}).
 
 resultField(result, "setUp", "true", "shortText") :-
   secdeva_setUpProject(Project),
   secdeva_projectSetUp(Project).
+
+resultField(result, "notice", "true", "shortText") :-
+  secdeva_setUpProject(Project),
+  secdeva_projectSetUpNotice(Project).
 
 resultField(result, "stepCount", N, "integer") :-
   secdeva_setUpProject(_),
@@ -20,15 +27,13 @@ secdeva_setUpStepName(1, "nameDone").
 secdeva_setUpStepName(2, "descriptionDone").
 secdeva_setUpStepName(3, "ownerDone").
 secdeva_setUpStepName(4, "levelDone").
-secdeva_setUpStepName(5, "practicesDone").
+secdeva_setUpStepName(5, "softwareDone").
 
 resultField(result, Name, "true", "shortText") :-
   secdeva_setUpProject(Project),
   secdeva_setUpStepName(S, Name),
   secdeva_projectSetUpStepDone(Project, S).
 
-% A part of the secure development library is missing
-
-resultField(result, "libraryMissing", "true", "shortText") :-
+resultField(result, "softwareAnswered", "true", "shortText") :-
   secdeva_setUpProject(Project),
-  secdeva_projectLibraryMissing(Project).
+  secdeva_projectSoftwareAnswered(Project).

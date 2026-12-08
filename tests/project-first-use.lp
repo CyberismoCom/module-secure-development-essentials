@@ -7,31 +7,37 @@ Run from the project root:
 
 The tests pass when "results" is empty. Each result is one failed assertion.
 
-The fixtures are facts in this file: seven development projects, each with
+The fixtures are facts in this file: eight development projects, each with
 two phases, the phase registers, and a few internal controls with a given
 assessment.
 
 * secdeva_test_new: a new project with the field "Guided set-up". It is not
-  set up, so its children are hidden in the tree.
+  set up and has no answer, so it shows the set-up, and its children are
+  hidden in the tree.
 * secdeva_test_old: an older project without the field. It is not set up
   either, but its tree does not change.
 * secdeva_test_ready: a guided project that is set up. It has the controls
   for the next steps, the phase progress, and the tile targets.
 * secdeva_test_noLevel: a guided project with every field except the
-  adoption step. It is not set up, so its children are hidden too.
+  adoption step, as when someone clears the adoption step after the set-up.
+  It is not set up, but it has an answer, so it keeps the dashboard and
+  shows the notice.
 * secdeva_test_yes: a guided project with every field and the answer "yes"
-  to the software question, but without the secure development library. It
-  is set up, because the question has an answer. The library is missing, and
-  the design part and the tools part are the only parts that an action
-  button can add, because the project has no other library register.
+  to the software question, but without the secure development library. The
+  library is missing, so step 5 is open, and the project shows the dashboard
+  with the notice. The design part and the tools part are the only parts
+  that a button can add, because the project has no other library register.
 * secdeva_test_lib: like secdeva_test_yes, with all library registers and
   one control from each part of the library (the template card keys of
-  secdeva/templates/secureDevelopment*). The library is complete, so an
-  action button adds nothing.
+  secdeva/templates/secureDevelopment*). The library is complete, so the
+  project is set up, and a button adds nothing.
 * secdeva_test_part: a guided project with every field, no answer, all
   library registers, and only the implementation part of the library. The
-  part counts as the answer, so the project is set up. The library is
-  missing, and an action button adds the four other parts.
+  part counts as the answer, but the library is missing. The project shows
+  the dashboard with the notice, and a button adds the four other parts.
+* secdeva_test_noPart: like secdeva_test_part, with the answer "no". The
+  answer decides, so the library is not required, and the project is set
+  up without the other parts.
 * secdeva_test_ready and secdeva_test_noLevel answer "no". The library is
   not missing in them, because they do not want it.
 *%
@@ -45,6 +51,7 @@ secdeva_test_project(secdeva_test_noLevel, "Acme sensor").
 secdeva_test_project(secdeva_test_yes, "Acme controller").
 secdeva_test_project(secdeva_test_lib, "Acme hub").
 secdeva_test_project(secdeva_test_part, "Acme relay").
+secdeva_test_project(secdeva_test_noPart, "Acme bridge").
 
 secdeva_test_card(P, "secdeva/cardTypes/project2") :- secdeva_test_project(P, _).
 field(P, "title", T) :- secdeva_test_project(P, T).
@@ -61,19 +68,22 @@ field(secdeva_test_noLevel, "base/fieldTypes/owner", "owner@example.com").
 secdeva_test_complete(secdeva_test_yes).
 secdeva_test_complete(secdeva_test_lib).
 secdeva_test_complete(secdeva_test_part).
+secdeva_test_complete(secdeva_test_noPart).
 field(P, "secdeva/fieldTypes/description", "A device.") :- secdeva_test_complete(P).
 field(P, "base/fieldTypes/owner", "owner@example.com") :- secdeva_test_complete(P).
 
 field(secdeva_test_ready, "secdeva/fieldTypes/projectWritesSoftware", "no").
 field(secdeva_test_noLevel, "secdeva/fieldTypes/projectWritesSoftware", "no").
+field(secdeva_test_noPart, "secdeva/fieldTypes/projectWritesSoftware", "no").
 field(P, "secdeva/fieldTypes/projectWritesSoftware", "yes") :-
-  secdeva_test_complete(P), P != secdeva_test_part.
+  secdeva_test_complete(P), P != secdeva_test_part, P != secdeva_test_noPart.
 
 % The library registers of secdeva_test_lib and secdeva_test_part. The design
 % register is in the fixtures of every project.
 
 secdeva_test_libraryProject(secdeva_test_lib).
 secdeva_test_libraryProject(secdeva_test_part).
+secdeva_test_libraryProject(secdeva_test_noPart).
 
 secdeva_test_libraryRegister("secdeva_register_implementation-controls").
 secdeva_test_libraryRegister("secdeva_register_releases-controls").
@@ -96,6 +106,7 @@ secdeva_test_libraryControl(secdeva_test_lib, "secdeva_register_verification-con
 secdeva_test_libraryControl(secdeva_test_lib, design, secdeva_2b7juhs8).
 secdeva_test_libraryControl(secdeva_test_lib, design, secdeva_6hi0ey5v).
 secdeva_test_libraryControl(secdeva_test_part, "secdeva_register_implementation-controls", secdeva_c0wtj0ci).
+secdeva_test_libraryControl(secdeva_test_noPart, "secdeva_register_implementation-controls", secdeva_c0wtj0ci).
 
 secdeva_test_card((P, control, K), "ismsa/cardTypes/internalControl") :- secdeva_test_libraryControl(P, _, K).
 parent((P, control, K), (P, register, I)) :- secdeva_test_libraryControl(P, I, K).
@@ -150,8 +161,7 @@ secdeva_test_failure(Subject, Reason) :- secdeva_test_failure_(Subject, Reason).
 
 secdeva_test_expectSetUp(secdeva_test_ready).
 secdeva_test_expectSetUp(secdeva_test_lib).
-secdeva_test_expectSetUp(secdeva_test_yes).
-secdeva_test_expectSetUp(secdeva_test_part).
+secdeva_test_expectSetUp(secdeva_test_noPart).
 
 secdeva_test_failure_(P, "is set up, but should not be") :-
   secdeva_test_project(P, _), secdeva_projectSetUp(P), not secdeva_test_expectSetUp(P).
@@ -163,38 +173,57 @@ secdeva_test_expectSetUpStepDone(secdeva_test_noLevel, 1).
 secdeva_test_expectSetUpStepDone(secdeva_test_noLevel, 2).
 secdeva_test_expectSetUpStepDone(secdeva_test_noLevel, 3).
 secdeva_test_expectSetUpStepDone(secdeva_test_noLevel, 5).
-secdeva_test_expectSetUpStepDone(secdeva_test_yes, 1..5).
-secdeva_test_expectSetUpStepDone(secdeva_test_part, 1..5).
+secdeva_test_expectSetUpStepDone(secdeva_test_yes, 1..4).
+secdeva_test_expectSetUpStepDone(secdeva_test_part, 1..4).
 
 secdeva_test_failure_((P, N), "set-up step should be done") :-
   secdeva_test_expectSetUpStepDone(P, N), not secdeva_projectSetUpStepDone(P, N).
 secdeva_test_failure_((P, N), "set-up step should not be done") :-
   secdeva_projectSetUpStepDone(P, N),
-  P != secdeva_test_ready, P != secdeva_test_old, P != secdeva_test_lib,
+  P != secdeva_test_ready, P != secdeva_test_old, P != secdeva_test_lib, P != secdeva_test_noPart,
   secdeva_test_project(P, _),
   not secdeva_test_expectSetUpStepDone(P, N).
+
+% The view: the dashboard after the set-up or after an answer, and the
+% notice when a set-up step is open in the dashboard view
+
+secdeva_test_expectDashboard(secdeva_test_ready).
+secdeva_test_expectDashboard(secdeva_test_lib).
+secdeva_test_expectDashboard(secdeva_test_noLevel).
+secdeva_test_expectDashboard(secdeva_test_yes).
+secdeva_test_expectDashboard(secdeva_test_part).
+secdeva_test_expectDashboard(secdeva_test_noPart).
+
+secdeva_test_expectNotice(secdeva_test_noLevel).
+secdeva_test_expectNotice(secdeva_test_yes).
+secdeva_test_expectNotice(secdeva_test_part).
+
+secdeva_test_failure_(P, "should show the dashboard") :-
+  secdeva_test_expectDashboard(P), not secdeva_projectDashboardView(P).
+secdeva_test_failure_(P, "should show the set-up") :-
+  secdeva_test_project(P, _), secdeva_projectDashboardView(P), not secdeva_test_expectDashboard(P).
+secdeva_test_failure_(P, "should show the notice") :-
+  secdeva_test_expectNotice(P), not secdeva_projectSetUpNotice(P).
+secdeva_test_failure_(P, "should not show the notice") :-
+  secdeva_test_project(P, _), secdeva_projectSetUpNotice(P), not secdeva_test_expectNotice(P).
 
 % The tree
 
 secdeva_test_expectHidden(secdeva_test_new).
-secdeva_test_expectHidden(secdeva_test_noLevel).
 
 % The library
 
-secdeva_test_failure_(secdeva_test_lib, "the library should be complete") :-
-  not secdeva_projectLibraryComplete(secdeva_test_lib).
-secdeva_test_failure_(P, "the library should not be complete") :-
-  secdeva_test_project(P, _), secdeva_projectLibraryComplete(P), P != secdeva_test_lib.
 secdeva_test_failure_(P, "should not have the library") :-
   secdeva_test_project(P, _), secdeva_projectHasLibrary(P),
-  P != secdeva_test_lib, P != secdeva_test_part.
+  P != secdeva_test_lib, P != secdeva_test_part, P != secdeva_test_noPart.
 secdeva_test_failure_(secdeva_test_lib, "the library should have five parts") :-
-  not 5 #count { T : secdeva_projectLibraryAdded(secdeva_test_lib, T) } 5.
+  not 5 #count { T : secdeva_projectLibraryPart(T), secdeva_extensionAdded(secdeva_test_lib, T) } 5.
 secdeva_test_failure_(secdeva_test_part, "the library should have one part") :-
-  not 1 #count { T : secdeva_projectLibraryAdded(secdeva_test_part, T) } 1.
+  not 1 #count { T : secdeva_projectLibraryPart(T), secdeva_extensionAdded(secdeva_test_part, T) } 1.
 
-% The library is missing after a "yes" and when the project has only a part
-% of it. It is not missing after a "no" or without an answer.
+% The library is missing after a "yes", and when a project without an answer
+% has only a part of it. It is not missing after a "no", also when the project
+% has a part of it.
 
 secdeva_test_expectMissing(secdeva_test_yes).
 secdeva_test_expectMissing(secdeva_test_part).
@@ -218,7 +247,7 @@ secdeva_test_expectAdd(secdeva_test_part, "secdeva/templates/secureDevelopmentRe
 secdeva_test_expectAdd(secdeva_test_part, "secdeva/templates/secureDevelopmentVerification", "secdeva_register_verification-controls").
 
 secdeva_test_add(P, Template, RegisterIdentifier) :-
-  secdeva_projectLibraryPartMissing(P, Template, Register),
+  secdeva_projectLibraryPartToAdd(P, Template, Register),
   field(Register, "base/fieldTypes/identifier", RegisterIdentifier),
   parent(Register, P).
 
@@ -229,7 +258,7 @@ secdeva_test_failure_((P, Template, I), "the part should not be added by the act
   secdeva_test_expectMissing(P),
   not secdeva_test_expectAdd(P, Template, I).
 secdeva_test_failure_((P, Template), "a complete library should add nothing") :-
-  secdeva_projectLibraryPartMissing(secdeva_test_lib, Template, _), P = secdeva_test_lib.
+  secdeva_projectLibraryPartToAdd(secdeva_test_lib, Template, _), P = secdeva_test_lib.
 
 secdeva_test_failure_(P, "the children should be hidden") :-
   secdeva_test_expectHidden(P),
@@ -256,9 +285,6 @@ secdeva_test_failure_(secdeva_test_ready, "open step count should be 3") :-
 
 secdeva_test_failure_(ready_threats, "the label of a first step should be its short label") :-
   not secdeva_projectStepLabel(secdeva_test_ready, ready_threats, "Model the threats").
-
-secdeva_test_failure_(secdeva_test_ready, "the first steps are not done") :-
-  secdeva_projectFirstStepsDone(secdeva_test_ready).
 
 % Phase progress and tile targets
 

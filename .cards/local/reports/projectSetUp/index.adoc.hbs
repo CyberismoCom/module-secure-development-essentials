@@ -1,6 +1,14 @@
 {{#each results}}
 {{#unless this.setUp}}
+{{#if this.notice}}
+[NOTE]
+====
+*The set-up of this project has open steps* ({{this.doneCount}} of {{this.stepCount}} done)
+{{else}}
 *Set up the project* ({{this.doneCount}} of {{this.stepCount}} done)
+
+When these steps are done, the project shows its dashboard and its phases.
+{{/if}}
 
 [.steps]
 {{#if this.nameDone}}* [x]{{else}}* [ ]{{/if}} *Name:* {{#field}}"field": "title", "display": "inline", "showLabel": false{{/field}}{{#unless this.nameDone}} +
@@ -11,65 +19,48 @@ In one or two sentences: what the product is, who uses it, and what it must prot
 The person who is responsible for the security of the product. The practices of the project get this owner.{{/unless}}
 {{#if this.levelDone}}* [x]{{else}}* [ ]{{/if}} *Adoption step:* {{#field}}"field": "base/fieldTypes/adoptionStep", "display": "inline", "showLabel": false{{/field}}{{#unless this.levelDone}} +
 Step 1 has the essential practices, and it is recommended to start with it. You can raise the step later.{{/unless}}
-{{#if this.practicesDone}}* [x]{{else}}* [ ]{{/if}} *Does the team write or change software for this product?*{{#if this.practicesDone}} {{#field}}"field": "secdeva/fieldTypes/projectWritesSoftware", "display": "inline", "showLabel": false{{/field}}{{else}} +
-The project has the core practices that every product needs. A "yes" also adds the secure development library to the phases: the practices for teams that write or change software. The answer is the field "Writes software" of this card.{{/if}}
-{{#unless this.practicesDone}}
-
+{{#if this.softwareDone}}
+* [x] *Does the team write or change software for this product?* {{#field}}"field": "secdeva/fieldTypes/projectWritesSoftware", "display": "inline", "showLabel": false{{/field}}
+{{else}}
+{{#if this.softwareAnswered}}
+* [ ] *Does the team write or change software for this product?* {{#field}}"field": "secdeva/fieldTypes/projectWritesSoftware", "display": "inline", "showLabel": false{{/field}} +
+The project does not have all the practices of the secure development library. In the app, one click on *Add the missing practices* adds them, and you stay on this page.
++
+{{#action}}
+  "buttonLabel": "Add the missing practices",
+  "actions": [
+    {{#quoted}}
+    setField({{{cardKey}}}, "secdeva/fieldTypes/projectWritesSoftware", "yes").
+    create(Register, Template) :- secdeva_projectLibraryPartToAdd({{{cardKey}}}, Template, Register).
+    {{/quoted}}
+  ]
+{{/action}}
+{{else}}
+* [ ] *Does the team write or change software for this product?* +
+The project has the core practices that every product needs. A "yes" also adds the secure development library to the phases: the practices for teams that write or change software. In the app, one click on a button answers the question, and you stay on this page. The answer is the field "Writes software" of this card.
++
 {{#action}}
   "buttonLabel": "Yes, add the secure development library",
   "actions": [
     {{#quoted}}
-    setField(Project, "secdeva/fieldTypes/projectWritesSoftware", "yes") :-
-      actionCard(Card),
-      secdeva_closestProject(Card, Project),
-      secdeva_project2(Project).
-    {{/quoted}},
-    {{#quoted}}
-    create(Register, Template) :-
-      actionCard(Card),
-      secdeva_closestProject(Card, Project),
-      secdeva_projectLibraryPartMissing(Project, Template, Register).
+    setField({{{cardKey}}}, "secdeva/fieldTypes/projectWritesSoftware", "yes").
+    create(Register, Template) :- secdeva_projectLibraryPartToAdd({{{cardKey}}}, Template, Register).
     {{/quoted}}
   ]
 {{/action}}
-
 {{#action}}
   "buttonLabel": "No, the core practices are enough",
   "actions": [
     {{#quoted}}
-    setField(Project, "secdeva/fieldTypes/projectWritesSoftware", "no") :-
-      actionCard(Card),
-      secdeva_closestProject(Card, Project),
-      secdeva_project2(Project).
+    setField({{{cardKey}}}, "secdeva/fieldTypes/projectWritesSoftware", "no").
     {{/quoted}}
   ]
 {{/action}}
-
-{{/unless}}
-{{#if this.libraryMissing}}
-
-NOTE: Some practices of the secure development library are not in this project yet.
-
-{{#action}}
-  "buttonLabel": "Add the missing practices of the library",
-  "actions": [
-    {{#quoted}}
-    setField(Project, "secdeva/fieldTypes/projectWritesSoftware", "yes") :-
-      actionCard(Card),
-      secdeva_closestProject(Card, Project),
-      secdeva_project2(Project).
-    {{/quoted}},
-    {{#quoted}}
-    create(Register, Template) :-
-      actionCard(Card),
-      secdeva_closestProject(Card, Project),
-      secdeva_projectLibraryPartMissing(Project, Template, Register).
-    {{/quoted}}
-  ]
-{{/action}}
-
 {{/if}}
+{{/if}}
+{{#if this.notice}}
 
-When these steps are done, the project shows its dashboard and its phases.
+====
+{{/if}}
 {{/unless}}
 {{/each}}

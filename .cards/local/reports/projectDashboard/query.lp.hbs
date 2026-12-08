@@ -9,22 +9,18 @@ secdeva_dashboardProject(Project) :-
 childObject(result, Project, "project") :-
   secdeva_dashboardProject(Project).
 
-resultField(result, "setUp", "true", "shortText") :-
+resultField(result, "dashboardView", "true", "shortText") :-
   secdeva_dashboardProject(Project),
-  secdeva_projectSetUp(Project).
+  secdeva_projectDashboardView(Project).
 
 resultField(result, "statusNextSteps", Card, "shortText") :-
   secdeva_dashboardProject(Project),
   secdeva_closestProject(Card, Project),
   field(Card, "base/fieldTypes/identifier", "secdeva_status-and-next-steps").
 
-resultField(result, "hasLibrary", "true", "shortText") :-
+resultField(result, "libraryPartToAdd", "true", "shortText") :-
   secdeva_dashboardProject(Project),
-  secdeva_projectHasLibrary(Project).
-
-resultField(result, "libraryMissing", "true", "shortText") :-
-  secdeva_dashboardProject(Project),
-  secdeva_projectLibraryMissing(Project).
+  secdeva_projectLibraryPartToAdd(Project, _, _).
 
 % The phases, with the share of their steps that are done
 

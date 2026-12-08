@@ -32,6 +32,7 @@ secdeva_splitExpect("secdeva_control_product-documentation-review", "secdeva/tem
 secdeva_splitExpect("secdeva_control_integrity-protection-of-release", "secdeva/templates/secureDevelopmentReleases").
 secdeva_splitExpect("secdeva_control_basic-input-validation-testing", "secdeva/templates/secureDevelopmentVerification").
 secdeva_splitExpect("secdeva_control_error-handling-testing", "secdeva/templates/secureDevelopmentVerification").
+secdeva_splitExpect("secdeva_control_manage-development-tools", "secdeva/templates/secureDevelopmentTools").
 
 % secdeva_splitKey(Identifier, TemplateCardKey): a control that moved keeps
 % its template card key. Projects created before the split have cards with
@@ -52,6 +53,7 @@ secdeva_splitTemplate("secdeva/templates/secureDevelopmentDesign").
 secdeva_splitTemplate("secdeva/templates/secureDevelopmentImplementation").
 secdeva_splitTemplate("secdeva/templates/secureDevelopmentReleases").
 secdeva_splitTemplate("secdeva/templates/secureDevelopmentVerification").
+secdeva_splitTemplate("secdeva/templates/secureDevelopmentTools").
 
 secdeva_splitLibraryTemplate(Template) :-
     secdeva_splitTemplate(Template),
