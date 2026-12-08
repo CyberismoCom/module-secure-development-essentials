@@ -48,13 +48,19 @@ assessment.
   button can add the other parts, so the library is missing, step 6 is open,
   and the notice shows no button.
 * secdeva_test_ready, secdeva_test_noLevel, and secdeva_test_reopened answer
-  "no".
-* secdeva_test_ready has a subproject in its design register, with a control
+  "no". The library is not missing in them, because they do not want it.
+* secdeva_test_ready has a subproject in its design register. The subproject
+  has its own design phase and its own foundation register, with a control
   of the design part. The control belongs to the subproject, so the library
-  part is not added to secdeva_test_ready.
+  part is not added to secdeva_test_ready. The control is only in the
+  foundation phase of the subproject, also though the design register of
+  secdeva_test_ready is above it.
+* secdeva_test_ready has a group in its design register, with an open
+  control. The group comes after the other controls of the register, so the
+  control is the last step, also though its own rank is the same as the rank
+  of ready_design.
 * secdeva_test_lib has a control in a group below its foundation register.
-  The control still belongs to the foundation phase. The library is
-  not missing in them, because they do not want it.
+  The control still belongs to the foundation phase.
 * All projects except secdeva_test_new, secdeva_test_old, secdeva_test_yes,
   and secdeva_test_reopened are active: the button of the last step
   activates a project.
@@ -147,8 +153,29 @@ secdeva_test_libraryControl(secdeva_test_blocked, design, secdeva_6hi0ey5v).
 
 secdeva_test_card(ready_sub, "secdeva/cardTypes/project2").
 parent(ready_sub, (secdeva_test_ready, register, design)).
+secdeva_test_card((ready_sub, phase, P), "secdeva/cardTypes/phase") :- secdeva_test_phase(P, _, _, _).
+parent((ready_sub, phase, P), ready_sub) :- secdeva_test_phase(P, _, _, _).
+field((ready_sub, phase, P), "base/fieldTypes/identifier", I) :- secdeva_test_phase(P, _, I, _).
+secdeva_test_card((ready_sub, register, foundation), "ismsa/cardTypes/register").
+parent((ready_sub, register, foundation), ready_sub).
+field((ready_sub, register, foundation), "rank", "0|b").
+field((ready_sub, register, foundation), "base/fieldTypes/identifier", "secdeva_register_foundation-controls").
 secdeva_test_card(ready_subControl, "ismsa/cardTypes/internalControl").
-parent(ready_subControl, ready_sub).
+parent(ready_subControl, (ready_sub, register, foundation)).
+field(ready_subControl, "rank", "0|a").
+field(ready_subControl, "base/fieldTypes/assessment", "notStarted").
+
+% A group after the other controls of the design register of
+% secdeva_test_ready, with an open control. The rank of the control is the
+% same as the rank of ready_design.
+
+secdeva_test_card(ready_group, "base/cardTypes/page").
+parent(ready_group, (secdeva_test_ready, register, design)).
+field(ready_group, "rank", "0|d").
+secdeva_test_card(ready_grouped, "ismsa/cardTypes/internalControl").
+parent(ready_grouped, ready_group).
+field(ready_grouped, "rank", "0|b").
+field(ready_grouped, "base/fieldTypes/assessment", "notStarted").
 field(ready_subControl, "templateCardKey", secdeva_2b7juhs8).
 
 % A group below the foundation register of secdeva_test_lib, with a control
@@ -327,20 +354,26 @@ secdeva_test_failure_(P, "the children should not be hidden") :-
   parent(C, P), hiddenInTreeView(C).
 
 % Next steps of the ready project: the open first step first, then the other
-% open controls in the order of the phase registers and their ranks. Done and
-% not needed controls are not steps.
+% open controls in the order of the navigation tree. Done and not needed
+% controls are not steps.
 
 secdeva_test_expectNext(1, ready_threats).
 secdeva_test_expectNext(2, ready_other).
 secdeva_test_expectNext(3, ready_design).
+secdeva_test_expectNext(4, ready_grouped).
 
 secdeva_test_failure_((I, C), "should be next step number I") :-
   secdeva_test_expectNext(I, C), not secdeva_projectNextStep(secdeva_test_ready, I, C).
 secdeva_test_failure_((I, C), "is a next step, but should not be") :-
   secdeva_projectNextStep(secdeva_test_ready, I, C), not secdeva_test_expectNext(I, C).
 
-secdeva_test_failure_(secdeva_test_ready, "open step count should be 3") :-
-  not secdeva_projectOpenStepCount(secdeva_test_ready, 3).
+secdeva_test_failure_(secdeva_test_ready, "open step count should be 4") :-
+  not secdeva_projectOpenStepCount(secdeva_test_ready, 4).
+
+secdeva_test_failure_(secdeva_test_ready, "the step indexes should be unique") :-
+  secdeva_projectStepIndex(secdeva_test_ready, I, C1),
+  secdeva_projectStepIndex(secdeva_test_ready, I, C2),
+  C1 != C2.
 
 secdeva_test_failure_(ready_threats, "the label of a first step should be its short label") :-
   not secdeva_projectStepLabel(secdeva_test_ready, ready_threats, "Model the threats").
@@ -348,7 +381,7 @@ secdeva_test_failure_(ready_threats, "the label of a first step should be its sh
 % Phase progress
 
 secdeva_test_expectPhase(foundation, 50).
-secdeva_test_expectPhase(design, 33).
+secdeva_test_expectPhase(design, 25).
 
 secdeva_test_failure_(Name, "phase progress") :-
   secdeva_test_expectPhase(Name, V),
@@ -374,6 +407,14 @@ secdeva_test_failure_(secdeva_test_blocked, "should have nothing to add") :-
 
 secdeva_test_failure_(lib_grouped, "should be in the foundation phase") :-
   not secdeva_projectControlPhase(secdeva_test_lib, lib_grouped, (secdeva_test_lib, phase, foundation), _).
+
+% A control of a subproject is only in the phase of its own register, also
+% when a register of the outer project is above it.
+
+secdeva_test_failure_(ready_subControl, "should be in the foundation phase of the subproject only") :-
+  not 1 #count { Phase : secdeva_projectControlPhase(_, ready_subControl, Phase, _) } 1.
+secdeva_test_failure_(ready_subControl, "should be in the foundation phase of the subproject") :-
+  not secdeva_projectControlPhase(ready_sub, ready_subControl, (ready_sub, phase, foundation), _).
 
 % A project without an adoption step fails a policy check. The projects in
 % Draft and the projects with a step do not.

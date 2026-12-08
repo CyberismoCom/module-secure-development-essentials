@@ -196,6 +196,7 @@ secdeva_projectControlPhase(Project, Control, Phase, RegisterRank) :-
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
   secdeva_closestProject(Control, Project),
   ancestor(Control, Register),
+  secdeva_closestProject(Register, Project),
   field(Register, "base/fieldTypes/identifier", RegisterIdentifier),
   field(Register, "rank", RegisterRank),
   secdeva_copyProgressMetric(RegisterIdentifier, PhaseIdentifier),
@@ -208,27 +209,43 @@ secdeva_projectStepControl(Project, Control) :-
   secdeva_projectControlPhase(Project, Control, _, _),
   not base_greaterAdoptionStep(Control, Project).
 
+% The tree rank of a card of the project: the ranks from the project down to
+% the card, as in the navigation tree. The separator " - " sorts before every
+% character of a rank, so the text order is the tree order. The cards of a
+% subproject have their own tree rank.
+
+secdeva_projectTreeRank(Project, Card, Rank) :-
+  secdeva_project2(Project),
+  parent(Card, Project),
+  not secdeva_project2(Card),
+  field(Card, "rank", Rank).
+
+secdeva_projectTreeRank(Project, Card, @concatenate(ParentRank, " - ", Rank)) :-
+  secdeva_projectTreeRank(Project, Parent, ParentRank),
+  parent(Card, Parent),
+  not secdeva_project2(Card),
+  field(Card, "rank", Rank).
+
 % The position of a step: (0, Ordinal, Ordinal) for a first step, and (1,
-% Register rank, Control rank) for the others. Both tuples have three
-% elements, because Clingo orders tuples of different lengths by their length
-% first. Tuples of the same length are ordered element by element.
+% Tree rank, Control) for the others. The control makes each position
+% unique. Both tuples have three elements, because Clingo orders tuples of
+% different lengths by their length first. Tuples of the same length are
+% ordered element by element.
 
 secdeva_projectStepKey(Project, Control, (0, Ordinal, Ordinal)) :-
   secdeva_projectStepControl(Project, Control),
   field(Control, "base/fieldTypes/identifier", Identifier),
   secdeva_projectFirstStep(Ordinal, Identifier, _).
 
-secdeva_projectStepKey(Project, Control, (1, RegisterRank, Rank)) :-
+secdeva_projectStepKey(Project, Control, (1, TreeRank, Control)) :-
   secdeva_projectStepControl(Project, Control),
-  secdeva_projectControlPhase(Project, Control, _, RegisterRank),
-  field(Control, "rank", Rank),
+  secdeva_projectTreeRank(Project, Control, TreeRank),
   field(Control, "base/fieldTypes/identifier", Identifier),
   not secdeva_projectFirstStep(_, Identifier, _).
 
-secdeva_projectStepKey(Project, Control, (1, RegisterRank, Rank)) :-
+secdeva_projectStepKey(Project, Control, (1, TreeRank, Control)) :-
   secdeva_projectStepControl(Project, Control),
-  secdeva_projectControlPhase(Project, Control, _, RegisterRank),
-  field(Control, "rank", Rank),
+  secdeva_projectTreeRank(Project, Control, TreeRank),
   not field(Control, "base/fieldTypes/identifier", _).
 
 % The label of a step: the short label of a first step, or the title of the

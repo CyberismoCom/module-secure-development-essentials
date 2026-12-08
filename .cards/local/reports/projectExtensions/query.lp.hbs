@@ -15,6 +15,13 @@ secdeva_peLibrary(Project, Library) :-
   secdeva_installableExtension(_, Library, Template, _),
   secdeva_extensionPoint(Project, Template, _).
 
+% A library that the answers of the set-up require, also when the project has
+% none of its registers.
+
+secdeva_peLibrary(Project, Library) :-
+  secdeva_extensionsProject(Project),
+  secdeva_projectLibraryRequired(Project, Library).
+
 secdeva_peOpen(Project, Library) :-
   secdeva_peLibrary(Project, Library),
   secdeva_libraryPartToAdd(Project, Library, _, _).
