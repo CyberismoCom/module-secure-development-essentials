@@ -1,0 +1,5 @@
+Fixture for `tests/requirement-mapping.lp`. The requirement has no override of "Requirement review". The register above it has the value "Four roles", so the field shows "Four roles" as a calculated value, and the review table shows. No review role has answered, so the expected stage is "Not started".
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}
