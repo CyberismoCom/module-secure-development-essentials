@@ -14,7 +14,9 @@ The tests cover:
 - the status and the explanation of each piece of linked evidence,
 - the register items that fail policy checks, for the risk register,
 - the planned evidence that is missing, and the template to create it,
-- the tone of each assessment value.
+- the tone of each assessment value,
+- the tree, which hides the evidence but not the registers, the threat
+  models, the activities, or the phases.
 *%
 
 secdeva_test_activity(ProjectTitle, Title, Control) :-
@@ -155,5 +157,43 @@ secdeva_test_failure(Assessment, "the assessment has more than one tone") :-
     secdeva_assessmentTone(Assessment, T1),
     secdeva_assessmentTone(Assessment, T2),
     T1 != T2.
+
+% The tree
+%
+% The evidence of an activity is hidden in the tree, for example the development
+% tools document DT3. Registers and threat models stay. No activity and no phase
+% is hidden, so the progress of the phases does not change.
+
+secdeva_test_failure(Title, "the evidence is shown in the tree") :-
+    secdeva_test_hiddenEvidence(Title),
+    secdeva_test_card(Title, Card),
+    not hiddenInTreeView(Card).
+
+secdeva_test_hiddenEvidence("DT3 Development tools document with a complete tool and an archived tool").
+
+secdeva_test_failure(Title, "a register is hidden in the tree") :-
+    secdeva_register(Register),
+    secdeva_closestProject(Register, Project),
+    field(Project, "title", "Test project"),
+    hiddenInTreeView(Register),
+    field(Register, "title", Title).
+
+secdeva_test_failure(Title, "a threat model is hidden in the tree") :-
+    base_projectCardType(ThreatModel, "secdeva/cardTypes/threatModel"),
+    link(ThreatModel, _, "ismsa/linkTypes/evidences"),
+    hiddenInTreeView(ThreatModel),
+    field(ThreatModel, "title", Title).
+
+secdeva_test_failure(Title, "an activity is hidden in the tree") :-
+    secdeva_test_activity("Test project", Title, Control),
+    hiddenInTreeView(Control).
+
+secdeva_test_failure(Title, "a phase is hidden in the tree") :-
+    field(Phase, "base/fieldTypes/identifier", Identifier),
+    secdeva_copyProgressMetric(_, Identifier),
+    secdeva_closestProject(Phase, Project),
+    field(Project, "title", "Test project"),
+    hiddenInTreeView(Phase),
+    field(Phase, "title", Title).
 
 result((Subject, Reason)) :- secdeva_test_failure(Subject, Reason).

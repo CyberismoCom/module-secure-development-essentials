@@ -120,3 +120,21 @@ secdeva_assessmentTone("notStarted", "neutral").
 secdeva_assessmentTone("open", "neutral").
 secdeva_assessmentTone("ok", "success").
 secdeva_assessmentTone("notApplicable", "neutral").
+
+%
+% The tree
+%
+% The tree does not show the evidence of the activities: reviews and documents,
+% with their child cards. Dated reviews would otherwise fill the tree. The
+% activity pages and the phase pages link to the evidence, and search finds it.
+% Registers and threat models stay in the tree, because users work in them.
+%
+% The progress of the phases does not change, because it is calculated from
+% the activities in the control registers.
+%
+
+hiddenInTreeView(Evidence) :-
+  secdeva_activity(Control),
+  link(Evidence, Control, "ismsa/linkTypes/evidences"),
+  not secdeva_register(Evidence),
+  not base_projectCardType(Evidence, "secdeva/cardTypes/threatModel").
