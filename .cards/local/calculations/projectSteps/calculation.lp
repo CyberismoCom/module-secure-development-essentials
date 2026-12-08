@@ -261,8 +261,7 @@ secdeva_projectOpenStepCount(Project, N) :-
 %
 % The dashboard shows one progress tile for each phase: the share of the
 % steps of the phase that are done, in per cent. A phase with no steps at
-% the adoption step has no value. A click opens the first open step of the
-% phase, or the phase card when all are done.
+% the adoption step has no value. A click opens the phase card.
 %
 
 secdeva_projectPhase(Project, Phase) :-
@@ -280,20 +279,6 @@ secdeva_projectPhaseProgress(Project, Phase, Value) :-
   Total > 0,
   Done = #count { C : secdeva_projectPhaseStep(Project, Phase, C), secdeva_projectStepDone(Project, C) },
   Value = 100 * Done / Total.
-
-secdeva_projectPhaseFirstOpenKey(Project, Phase, Key) :-
-  secdeva_projectPhase(Project, Phase),
-  Key = #min { K : secdeva_projectPhaseStep(Project, Phase, C), secdeva_projectStepOpen(Project, C), secdeva_projectStepKey(Project, C, K) },
-  Key != #sup.
-
-secdeva_projectPhaseTarget(Project, Phase, Control) :-
-  secdeva_projectPhaseFirstOpenKey(Project, Phase, Key),
-  secdeva_projectPhaseStep(Project, Phase, Control),
-  secdeva_projectStepKey(Project, Control, Key).
-
-secdeva_projectPhaseTarget(Project, Phase, Phase) :-
-  secdeva_projectPhase(Project, Phase),
-  not secdeva_projectPhaseFirstOpenKey(Project, Phase, _).
 
 %
 % The tree

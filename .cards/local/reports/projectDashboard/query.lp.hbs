@@ -79,10 +79,6 @@ field(Phase, "dashboardValue", Value) :-
   secdeva_dashboardProject(Project),
   secdeva_projectPhaseProgress(Project, Phase, Value).
 
-field(Phase, "dashboardTarget", Target) :-
-  secdeva_dashboardProject(Project),
-  secdeva_projectPhaseTarget(Project, Phase, Target).
-
 order(2, "phases", 1, "rank", "ASC").
 
 % The next five steps

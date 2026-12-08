@@ -4,8 +4,7 @@
 {{#report}}
   "name": "base/reports/progressTilesWidget",
   "title": "Progress",
-  "legend": "Activities done or not needed in each phase. Click a tile to open the next one.",
-  "tiles": [{{#each this.phases}}{"label": "{{{jsonEscape this.title}}}", "value": {{#if this.dashboardValue}}{{this.dashboardValue}}{{else}}{{#if (eq this.dashboardValue 0)}}0{{else}}null{{/if}}{{/if}}, "cardKey": "{{this.dashboardTarget}}"}{{#unless @last}}, {{/unless}}{{/each}}]
+  "tiles": [{{#each this.phases}}{"label": "{{{jsonEscape this.title}}}", "value": {{#if this.dashboardValue}}{{this.dashboardValue}}{{else}}{{#if (eq this.dashboardValue 0)}}0{{else}}null{{/if}}{{/if}}, "cardKey": "{{this.key}}"}{{#unless @last}}, {{/unless}}{{/each}}]
 {{/report}}
 
 {{#if this.next}}

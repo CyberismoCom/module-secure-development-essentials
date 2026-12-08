@@ -17,7 +17,7 @@ assessment.
 * secdeva_test_old: an older project without the field. It is not set up
   either, but its tree does not change.
 * secdeva_test_ready: a guided project that is set up. It has the controls
-  for the next steps, the phase progress, and the tile targets.
+  for the next steps, and the phase progress.
 * secdeva_test_noLevel: an active guided project with every field except
   the adoption step, as when someone clears the adoption step after the
   set-up. It is not set up, but it is active, so it keeps the dashboard and
@@ -295,19 +295,14 @@ secdeva_test_failure_(secdeva_test_ready, "open step count should be 3") :-
 secdeva_test_failure_(ready_threats, "the label of a first step should be its short label") :-
   not secdeva_projectStepLabel(secdeva_test_ready, ready_threats, "Model the threats").
 
-% Phase progress and tile targets
+% Phase progress
 
-secdeva_test_expectPhase(foundation, 50, ready_other).
-secdeva_test_expectPhase(design, 33, ready_threats).
+secdeva_test_expectPhase(foundation, 50).
+secdeva_test_expectPhase(design, 33).
 
 secdeva_test_failure_(Name, "phase progress") :-
-  secdeva_test_expectPhase(Name, V, _),
+  secdeva_test_expectPhase(Name, V),
   secdeva_test_phaseCard(secdeva_test_ready, Name, Phase),
   not secdeva_projectPhaseProgress(secdeva_test_ready, Phase, V).
-
-secdeva_test_failure_(Name, "tile target") :-
-  secdeva_test_expectPhase(Name, _, Target),
-  secdeva_test_phaseCard(secdeva_test_ready, Name, Phase),
-  not secdeva_projectPhaseTarget(secdeva_test_ready, Phase, Target).
 
 result((Subject, Reason)) :- secdeva_test_failure(Subject, Reason).
