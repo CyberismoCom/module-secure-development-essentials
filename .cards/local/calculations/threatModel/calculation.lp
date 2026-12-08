@@ -23,6 +23,45 @@ link(Asset, SecurityIssue, "ismsa/linkTypes/presentsRisk") :-
     base_projectCardType(SecurityIssue, "secdeva/cardTypes/securityIssue"),
     secdeva_threatModelComponent(Asset).
 
+% secdeva_threatModelAsset(ThreatModel, Asset): Asset is an element of the
+% threat model ThreatModel. A project can have more than one threat model, so
+% the threat model page uses this predicate and not the whole asset register.
+
+secdeva_threatModelAsset(ThreatModel, Asset) :-
+    base_projectCardType(ThreatModel, "secdeva/cardTypes/threatModel"),
+    secdeva_threatModelComponent(Asset),
+    secdeva_modelOf(Asset, ThreatModel).
+
+% secdeva_threatModelRisk(ThreatModel, Risk): Risk affects an element of the
+% threat model ThreatModel, or the threat model itself.
+
+secdeva_threatModelRisk(ThreatModel, Risk) :-
+    secdeva_threatModelAsset(ThreatModel, Asset),
+    link(Asset, Risk, "ismsa/linkTypes/presentsRisk"),
+    base_projectCardType(Risk, "ismsa/cardTypes/risk").
+
+secdeva_threatModelRisk(ThreatModel, Risk) :-
+    base_projectCardType(ThreatModel, "secdeva/cardTypes/threatModel"),
+    link(ThreatModel, Risk, "ismsa/linkTypes/presentsRisk"),
+    base_projectCardType(Risk, "ismsa/cardTypes/risk").
+
+% Each threat model of a project should name its scope in the title, so that
+% users can tell the threat models apart.
+
+notification(
+    ThreatModel,
+    "Threat model control",
+    "Another threat model has the same title",
+    "This project has more than one threat model with this title. Change the title so that it names the scope of this threat model."
+    ) :-
+        base_projectCardType(ThreatModel, "secdeva/cardTypes/threatModel"),
+        base_projectCardType(Other, "secdeva/cardTypes/threatModel"),
+        ThreatModel != Other,
+        field(ThreatModel, "title", Title),
+        field(Other, "title", Title),
+        secdeva_closestProject(ThreatModel, Project),
+        secdeva_closestProject(Other, Project).
+
 % Defining ismsa_asset for threat model components makes them work correctly in assets-risks-controls diagrams
 
 ismsa_asset(Card, "Process") :-

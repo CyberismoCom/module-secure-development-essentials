@@ -39,5 +39,6 @@ To run the tests:
 . `cyberismo validate`
 . Render the assertion reports and check that they report no failed test cases. Their pages are _Testing - solution structure_ and _Testing - threat modelling_; for example, with the CLI, `cyberismo report <parameters file>`, where the parameters file is `{"name": "secdeva/reports/testingThreatModelling", "parameters": {"name": "secdeva/reports/testingThreatModelling", "cardKey": "secdeva_b4xs25d7"}}`, where the card key is the page that shows the report.
 . Run the assertion tests of the checklists: `cyberismo calc run tests/checklists.lp`. The tests pass when the "results" array is empty. The fixtures are on the page _Checklist tests_.
+. Run the assertion tests of the other calculations in the same way: `tests/development-tools.lp`, `tests/requirement-mapping.lp`, `tests/requirement-review-setting.lp`, and `tests/threat-models.lp`. Each file says where its fixtures are.
 . Run the assertion tests of the graph models: `node tests/run-graph-tests.mjs`. The graph models are not part of the project's calculations, so assertion reports cannot test them; see `tests/run-graph-tests.mjs` for how the test cases in `tests/graphModels` are written.
 . Check the rendered diagrams on the page _Testing - dataflow diagrams_ against the checklists on the page.

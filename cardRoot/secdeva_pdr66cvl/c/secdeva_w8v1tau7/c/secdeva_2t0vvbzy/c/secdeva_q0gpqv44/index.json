@@ -1,0 +1,12 @@
+{
+    "rank": "0|d",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-08T10:59:35.472Z",
+    "links": [],
+    "cardType": "secdeva/cardTypes/threatModel",
+    "title": "Threat model - Layered test project",
+    "templateCardKey": "secdeva_ncnm6dgu",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "secdeva_document_threat-model",
+    "lastUpdated": "2026-12-08T10:59:35.695Z"
+}
