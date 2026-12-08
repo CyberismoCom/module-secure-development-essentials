@@ -69,10 +69,6 @@ resultField(result, "reviewDueIn", Period - Days, "integer") :-
   resultField(result, "reviewPeriod", Period, _),
   Days <= Period.
 
-resultField(result, "libraryPartToAdd", "true", "shortText") :-
-  secdeva_dashboardProject(Project),
-  secdeva_projectLibraryPartOpen(Project, "the secure development library", _, _).
-
 % The phases, with the share of their steps that are done
 
 childResult(result, Phase, "phases") :-

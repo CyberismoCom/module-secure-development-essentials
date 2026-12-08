@@ -139,8 +139,7 @@ secdeva_projectLibraryRequired(Project, Library) :-
 
 secdeva_projectLibraryPartOpen(Project, Library, Template, Register) :-
   secdeva_project2(Project),
-  secdeva_installableExtension(_, Library, Template, _),
-  secdeva_extensionToAdd(Project, Template, Register).
+  secdeva_libraryPartToAdd(Project, Library, Template, Register).
 
 secdeva_projectLibraryPartToAdd(Project, Template, Register) :-
   secdeva_projectLibraryRequired(Project, Library),

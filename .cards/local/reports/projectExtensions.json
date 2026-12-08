@@ -1,5 +1,5 @@
 {
     "name": "secdeva/reports/projectExtensions",
     "displayName": "Libraries",
-    "description": "Lists the libraries of the project, with a button that adds each library that is not in the project yet. Used on the project dashboard and in the Status and next steps card of older projects."
+    "description": "Lists the libraries of the project, with one button for each library that the project does not have in full. Used on the project dashboard and in the Status and next steps card of older projects."
 }

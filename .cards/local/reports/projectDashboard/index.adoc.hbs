@@ -23,7 +23,10 @@ All activities of the current adoption step are done. Keep the activities up to 
 .All activities
 [%collapsible]
 ====
-The activities of the current adoption step, *{{this.project.[base/fieldTypes/adoptionStep].displayValue}}*, in the order to do them. An activity is done when it is OK or not needed.
+The activities of the current adoption step, in the order to do them. An activity is done when it is OK or not needed.
+
+Adoption step: {{#field}}"field": "base/fieldTypes/adoptionStep", "display": "inline", "showLabel": false{{/field}} +
+The project adds its security activities in three steps. Raise the step when the activities of the current step are in place.
 
 {{#each this.allSteps}}
 * {{#if this.dashboardDone}}[x]{{else}}[ ]{{/if}} {{#xref}}"cardKey": "{{this.key}}"{{/xref}}
@@ -83,51 +86,5 @@ To do a review, see {{#report}}"name": "secdeva/reports/xref", "identifier": "se
   "name": "secdeva/reports/projectExtensions"
 {{/report}}
 ======
-
-.How this project is organised
-[%collapsible]
-====
-The project follows the life cycle of the product. Foundation comes first, and then the development cycle repeats for each release.
-
-[mermaid]
-----
-flowchart LR
-    F[Foundation] --> D[Design]
-    D --> I[Implementation]
-    I --> V[Verification]
-    V --> R[Releases]
-    R --> O[Operations]
-    O --> D
-----
-
-Each phase holds the activities of that stage. An activity (an internal control) tells what to do, and its evidence shows that it is done:
-
-* *Foundation*: assign the security roles, and make sure that the team has the competence for them.
-* *Design*: describe the security context, model the threats and the risks, and write the security requirements.
-* *Implementation*: manage the security issues, and document the attack surface of what is built. With the secure development library, also find security defects as the code is written.
-* *Verification*: test the security, and check that the requirements are met.
-* *Releases*: pass the release security gate, and document each release. With the secure development library, also protect the integrity of each release.
-* *Operations*: track the vulnerabilities and updates of third-party components, and keep the environments protected.
-
-Every project has the core activities. A library adds the activities for one kind of work. The secure development library adds the activities for teams that write or change software.{{#if this.libraryPartToAdd}} This project does not have all of it. When the team starts to write or change software, one click on *Add the secure development library* in the app adds what is missing and answers "yes" to the software question, which is the field "Writes software" of this card.
-
-{{#action}}
-  "buttonLabel": "Add the secure development library",
-  "actions": [
-    {{#quoted}}
-    setField({{{cardKey}}}, "secdeva/fieldTypes/projectWritesSoftware", "yes").
-    create(Register, Template) :- secdeva_projectLibraryPartOpen({{{cardKey}}}, "the secure development library", Template, Register).
-    {{/quoted}}
-  ]
-{{/action}}
-
-{{/if}}
-
-The activities are grouped in three adoption steps, so that you can start small:
-
-* *Step 1*: the essential activities. Start here.
-* *Step 2*: strengthened activities, when step 1 is in place.
-* *Step 3*: advanced activities, to meet the standards.
-====
 {{/if}}
 {{/each}}

@@ -86,3 +86,11 @@ secdeva_extensionAdded(Project, Template) :-
 secdeva_extensionToAdd(Project, Template, Card) :-
     secdeva_extensionPoint(Project, Template, Card),
     not secdeva_extensionAdded(Project, Template).
+
+% secdeva_libraryPartToAdd(Project, Library, Template, Card): a part of a
+% library that the project does not have. One button adds all parts of a
+% library.
+
+secdeva_libraryPartToAdd(Project, Library, Template, Card) :-
+    secdeva_installableExtension(_, Library, Template, _),
+    secdeva_extensionToAdd(Project, Template, Card).
