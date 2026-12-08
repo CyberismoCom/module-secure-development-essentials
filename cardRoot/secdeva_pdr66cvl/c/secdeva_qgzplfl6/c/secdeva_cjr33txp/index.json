@@ -1,0 +1,17 @@
+{
+    "rank": "0|s",
+    "workflowState": "In scope",
+    "createdAt": "2026-12-08T08:17:20.745Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
+    "title": "Review setting test: requirement outside the register with its own setting",
+    "templateCardKey": "ismsa_zp2gja5c",
+    "ismsa/fieldTypes/architectureReview": "open",
+    "ismsa/fieldTypes/testReview": "open",
+    "ismsa/fieldTypes/securityReview": "open",
+    "ismsa/fieldTypes/productOwnerReview": "open",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-08T08:17:20.747Z",
+    "base/fieldTypes/identifier": "secdeva_test_review_outside-override",
+    "ismsa/fieldTypes/requirementReview": "notInUse"
+}

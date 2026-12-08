@@ -169,11 +169,14 @@ secdeva_test_failure(Id, "test evidence reached another project") :-
     OtherProject != Project,
     not field(Card, "ismsa/fieldTypes/securityRequirementStage", "contentReady").
 
-% No fixture may fail a policy check, for example for a missing review record
+% No fixture may fail a policy check, for example for a missing review record.
+% One fixture of tests/requirement-review-setting.lp fails the check of the
+% review setting on purpose.
 secdeva_test_failure(Id, @concatenate("policy check failed: ", Title)) :-
     field(Card, "base/fieldTypes/identifier", Id),
     field(Card, "cardType", "ismsa/cardTypes/assessedSecurityRequirement"),
     secdeva_closestProject(Card, _),
-    base_policyCheckFailure(Card, _, Title, _).
+    base_policyCheckFailure(Card, _, Title, _),
+    Title != "Requirement review differs from the register".
 
 result((Subject, Reason)) :- secdeva_test_failure(Subject, Reason).
