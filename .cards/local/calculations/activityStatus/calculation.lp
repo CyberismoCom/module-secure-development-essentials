@@ -1,0 +1,122 @@
+%
+% Activity status
+%
+% These rules explain why an activity (an internal control) of a development project
+% has its assessment. The phase pages and the activity reports use them to show what
+% needs attention, without a visit to each evidence card.
+%
+% Only activities of a development project (secdeva/cardTypes/project2) are covered.
+%
+
+% secdeva_activity(Control) means that Control is an activity in a development project
+
+secdeva_activity(Control) :-
+  base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
+  secdeva_closestProject(Control, Project),
+  base_projectCardType(Project, "secdeva/cardTypes/project2").
+
+%
+% The status of each piece of linked evidence
+%
+% secdeva_activityEvidence(Control, Evidence, Assessment, Explanation). The evidence
+% card types of secdeva and ismsa have an assessment. The tests check that each linked
+% evidence has a row.
+%
+
+secdeva_activityEvidence(Control, Evidence, Assessment, Explanation) :-
+  secdeva_activity(Control),
+  link(Evidence, Control, "ismsa/linkTypes/evidences"),
+  field(Evidence, "base/fieldTypes/assessment", Assessment),
+  field(Evidence, "base/fieldTypes/assessmentExplanation", Explanation).
+
+secdeva_activityEvidence(Control, Evidence, Assessment, "") :-
+  secdeva_activity(Control),
+  link(Evidence, Control, "ismsa/linkTypes/evidences"),
+  field(Evidence, "base/fieldTypes/assessment", Assessment),
+  not field(Evidence, "base/fieldTypes/assessmentExplanation", _).
+
+%
+% Register items that need attention
+%
+% secdeva_activityItemFailure(Control, Register, Item, Title, Message) means that the
+% register Register is evidence of Control, and that its member Item fails the policy
+% check Title with the message Message.
+%
+
+secdeva_activityItemFailure(Control, Register, Item, Title, Message) :-
+  secdeva_activity(Control),
+  link(Register, Control, "ismsa/linkTypes/evidences"),
+  secdeva_register(Register),
+  secdeva_registerMember(Item, Register),
+  base_policyCheckFailure(Item, _, Title, Message).
+
+%
+% Planned evidence that is missing
+%
+% secdeva_activityMissingEvidence(Control, EvidenceIdentifier, Title) means that the
+% project has no card for the planned evidence EvidenceIdentifier of Control.
+%
+
+secdeva_activityHasEvidence(Control, EvidenceIdentifier) :-
+  secdeva_activity(Control),
+  link(Evidence, Control, "ismsa/linkTypes/evidences"),
+  field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier).
+
+secdeva_activityMissingEvidence(Control, EvidenceIdentifier, Title) :-
+  secdeva_activity(Control),
+  field(Control, "base/fieldTypes/identifier", ControlIdentifier),
+  secdeva_evidence(ControlIdentifier, EvidenceIdentifier, Title),
+  not secdeva_activityHasEvidence(Control, EvidenceIdentifier).
+
+%
+% Templates for creating planned evidence
+%
+% secdeva_evidenceTemplate(EvidenceIdentifier, Template, ButtonLabel, PhaseIdentifier)
+% means that the evidence EvidenceIdentifier is created from Template under the phase
+% PhaseIdentifier, with a button labelled ButtonLabel. Registers are part of the project
+% template, so they have no row here.
+%
+
+secdeva_evidenceTemplate("secdeva_review_attack-surface", "secdeva/templates/attackSurfaceAnalysis", "Create an attack surface analysis document", "secdeva_phase_verification").
+secdeva_evidenceTemplate("secdeva_review_project-role-assignments", "secdeva/templates/roleAssignments", "Create role assignments", "secdeva_phase_foundation").
+secdeva_evidenceTemplate("secdeva_document_attack-surface", "secdeva/templates/attackSurfaceSpecification", "Create an attack surface specification", "secdeva_phase_implementation").
+secdeva_evidenceTemplate("secdeva_document_security-context", "secdeva/templates/securityContext", "Create a security context document", "secdeva_phase_design").
+secdeva_evidenceTemplate("secdeva_review_competence", "secdeva/templates/competenceReview", "Create a competence review", "secdeva_phase_foundation").
+secdeva_evidenceTemplate("secdeva_review_project-structure", "secdeva/templates/projectStructureReview", "Create a project structure review", "secdeva_phase_design").
+secdeva_evidenceTemplate("secdeva_review_software-update-management", "secdeva/templates/softwareUpdateManagement", "Create a review of software update management", "secdeva_phase_operations").
+secdeva_evidenceTemplate("secdeva_review_3rd-party-technologies", "secdeva/templates/reviewOf3rdPartyTechnologies", "Create a review of third-party technologies management", "secdeva_phase_design").
+secdeva_evidenceTemplate("secdeva_review_vulnerability-management", "secdeva/templates/vulnerabilityManagement", "Create a review of vulnerability management", "secdeva_phase_operations").
+secdeva_evidenceTemplate("secdeva_document_development-tools", "secdeva/templates/developmentTools", "Create a document about the development tools", "secdeva_phase_design").
+secdeva_evidenceTemplate("secdeva_review_risk-management", "secdeva/templates/riskManagementReview", "Create a review of risk management", "secdeva_phase_design").
+secdeva_evidenceTemplate("secdeva_review_manage-defects", "secdeva/templates/defectManagementReview", "Create a review of security issue management", "secdeva_phase_implementation").
+secdeva_evidenceTemplate("secdeva_document_threat-model", "secdeva/templates/threatModel2", "Create a threat model", "secdeva_phase_design").
+secdeva_evidenceTemplate("secdeva_test_penetration", "secdeva/templates/penetrationTest", "Create a penetration test", "secdeva_phase_verification").
+secdeva_evidenceTemplate("secdeva_review_protect-environments", "secdeva/templates/environmentProtectionReview", "Create a review of protecting environments", "secdeva_phase_operations").
+secdeva_evidenceTemplate("secdeva_review_integrity-protection-of-release", "secdeva/templates/releaseIntegrityProtectionReview", "Create a review of release integrity protection", "secdeva_phase_releases").
+secdeva_evidenceTemplate("secdeva_review_manual-code-review", "secdeva/templates/reviewOfManualCodeReview", "Create a review of manual code review practices", "secdeva_phase_implementation").
+secdeva_evidenceTemplate("secdeva_review_privacy-by-design", "secdeva/templates/privacyByDesignReview", "Create a privacy by design review", "secdeva_phase_design").
+secdeva_evidenceTemplate("secdeva_review_product-documentation", "secdeva/templates/productDocumentationReview", "Create a product documentation review", "secdeva_phase_implementation").
+secdeva_evidenceTemplate("secdeva_review_security-design", "secdeva/templates/securityDesignReview", "Create a security design review", "secdeva_phase_design").
+secdeva_evidenceTemplate("secdeva_test_known-vulnerability", "secdeva/templates/knownVulnerabilityScan", "Create a review of known vulnerability scanning", "secdeva_phase_verification").
+secdeva_evidenceTemplate("secdeva_review_process-scoping", "secdeva/templates/scopingReview", "Create a review of process scoping", "secdeva_phase_design").
+secdeva_evidenceTemplate("secdeva_test_error-handling", "secdeva/templates/errorHandlingTest", "Create a review of error handling testing", "secdeva_phase_verification").
+secdeva_evidenceTemplate("secdeva_test_basic-input-validation", "secdeva/templates/basicInputValidationTest", "Create a review of basic input validation testing", "secdeva_phase_verification").
+secdeva_evidenceTemplate("secdeva_review_risk-mitigation-testing", "secdeva/templates/riskMitigationTestingReview", "Create a review of risk mitigation testing", "secdeva_phase_verification").
+secdeva_evidenceTemplate("secdeva_review_security-requirement-testing", "secdeva/templates/securityRequirementTestingReview", "Create a review of security requirement testing", "secdeva_phase_verification").
+secdeva_evidenceTemplate("secdeva_document_use-of-cryptography", "secdeva/templates/useOfCryptography", "Create a document about the use of cryptography", "secdeva_phase_design").
+secdeva_evidenceTemplate("secdeva_review_static-code-analysis", "secdeva/templates/reviewOfStaticCodeAnalysis", "Create a review of static code analysis", "secdeva_phase_implementation").
+secdeva_evidenceTemplate("secdeva_review_requirement-management", "secdeva/templates/requirementManagementReview", "Create a review of security requirement management", "secdeva_phase_design").
+
+%
+% Tones for the content styles
+%
+% secdeva_assessmentTone(Assessment, Tone) maps an assessment value to the role that
+% the reports use to show it.
+%
+
+secdeva_assessmentTone("notOk", "danger").
+secdeva_assessmentTone("inProgress", "warning").
+secdeva_assessmentTone("notStarted", "neutral").
+secdeva_assessmentTone("open", "neutral").
+secdeva_assessmentTone("ok", "success").
+secdeva_assessmentTone("notApplicable", "neutral").
