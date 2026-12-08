@@ -111,6 +111,23 @@ secdeva_test_failure("Ensure competence", "missing competence review is not list
     secdeva_test_activity("Test project", "Ensure competence", Control),
     not secdeva_activityMissingEvidence(Control, "secdeva_review_competence", "Competence review").
 
+% The activity lists missing evidence when the control misses planned evidence,
+% so that the status block and the assessment of the control agree.
+
+secdeva_test_failure(Title, "the activity lists missing evidence, but the control misses none") :-
+    secdeva_activityMissingEvidence(Control, _, _),
+    link(_, Control, "ismsa/linkTypes/evidences"),
+    not ismsa_internalControlMissingEvidence(Control),
+    field(Control, "title", Title).
+
+secdeva_test_failure(Title, "the control misses planned evidence, but the activity lists none") :-
+    secdeva_activity(Control),
+    ismsa_internalControlMissingEvidence(Control),
+    field(Control, "base/fieldTypes/identifier", Identifier),
+    secdeva_evidence(Identifier, _, _),
+    not secdeva_activityMissingEvidence(Control, _, _),
+    field(Control, "title", Title).
+
 secdeva_test_failure(EvidenceIdentifier, "missing evidence has no template") :-
     secdeva_activityMissingEvidence(_, EvidenceIdentifier, _),
     not secdeva_evidenceTemplate(EvidenceIdentifier, _, _, _).

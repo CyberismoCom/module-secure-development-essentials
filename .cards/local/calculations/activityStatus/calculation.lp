@@ -54,12 +54,14 @@ secdeva_activityItemFailure(Control, Register, Item, Title, Message) :-
 % Planned evidence that is missing
 %
 % secdeva_activityMissingEvidence(Control, EvidenceIdentifier, Title) means that the
-% project has no card for the planned evidence EvidenceIdentifier of Control.
+% project has no counted card for the planned evidence EvidenceIdentifier of Control.
+% Evidence that does not count, such as an archived document or a superseded review,
+% does not fill the plan (secdeva_countedEvidence in secdeva/calculations/evidence).
 %
 
 secdeva_activityHasEvidence(Control, EvidenceIdentifier) :-
   secdeva_activity(Control),
-  link(Evidence, Control, "ismsa/linkTypes/evidences"),
+  secdeva_countedEvidence(Control, Evidence),
   field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier).
 
 secdeva_activityMissingEvidence(Control, EvidenceIdentifier, Title) :-
