@@ -32,6 +32,11 @@ The project adds its security activities in three steps. Step 1 has the essentia
 {{else}}
 * [ ] *Finish the set-up:* {{#if this.libraries}}the button adds {{#each this.libraries}}{{this.name}}{{#unless @last}} and {{/unless}}{{/each}}.{{else}}the answers need no library.{{/if}}
 {{/if}}
+{{#each this.libraries}}{{#if this.blocked}}
++
+The project does not have the register of some activities of {{this.name}}. Restore the register, and then add the activities.
+{{/if}}{{/each}}
+{{#if this.showButton}}
 +
 {{#action}}
   "buttonLabel": "{{#if this.notice}}Add the missing activities{{else}}{{#if this.oneLibrary}}Add the library and finish the set-up{{else}}{{#if this.libraries}}Add the libraries and finish the set-up{{else}}Finish the set-up{{/if}}{{/if}}{{/if}}",
@@ -39,9 +44,11 @@ The project adds its security activities in three steps. Step 1 has the essentia
     {{#quoted}}
     create(Register, Template) :- secdeva_projectLibraryPartToAdd({{{cardKey}}}, Template, Register).
     transition({{{cardKey}}}, "Activate") :- field({{{cardKey}}}, "workflowState", "Draft").
+    setField({{{cardKey}}}, "secdeva/fieldTypes/guidedSetUp", "false").
     {{/quoted}}
   ]
 {{/action}}
+{{/if}}
 {{else}}
 * [ ] *{{#if this.notice}}Libraries{{else}}Finish the set-up{{/if}}:* answer the questions first.
 {{/if}}

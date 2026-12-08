@@ -14,12 +14,17 @@
 {{/action}}
 {{/each}}
 
+{{#each this.librariesBlocked}}
+
+The project does not have the register of some activities of {{this.name}}. Restore the register, and then add the activities.
+{{/each}}
+
 {{#each this.librariesInProject}}
 
 The project has {{this.name}}.
 {{/each}}
-{{#unless this.librariesToAdd}}{{#unless this.librariesInProject}}
+{{#unless this.librariesToAdd}}{{#unless this.librariesInProject}}{{#unless this.librariesBlocked}}
 
 The project has no libraries.
-{{/unless}}{{/unless}}
+{{/unless}}{{/unless}}{{/unless}}
 {{/each}}

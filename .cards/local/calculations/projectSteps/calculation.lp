@@ -51,7 +51,7 @@ secdeva_projectSetUpStepDone(Project, 5) :-
 
 secdeva_projectSetUpStepDone(Project, 6) :-
   secdeva_project2(Project),
-  not field(Project, "workflowState", "Draft"),
+  not secdeva_projectSetUpView(Project),
   not secdeva_projectLibraryMissing(Project).
 
 secdeva_projectSetUp(Project) :-
@@ -62,15 +62,22 @@ secdeva_projectSetUp(Project) :-
 % The view of the project card
 %
 % The card shows the set-up while it is in the state Draft. The button of the
-% last step activates it, and then the card shows the dashboard. A cleared
-% field does not take it back to the set-up: other users work in the project,
-% and their view must not change (as in ismsa_homeDashboardView/1). Open
-% set-up steps then show as a notice above the dashboard.
+% last step activates it and sets the field "Guided set-up" to false, and then
+% the card shows the dashboard. A cleared field does not take it back to the
+% set-up: other users work in the project, and their view must not change (as
+% in ismsa_homeDashboardView/1). Open set-up steps then show as a notice above
+% the dashboard. For the same reason, a project that someone reopens (Draft
+% again) keeps the dashboard and its tree.
 %
+
+secdeva_projectSetUpView(Project) :-
+  secdeva_project2(Project),
+  field(Project, "workflowState", "Draft"),
+  not field(Project, "secdeva/fieldTypes/guidedSetUp", "false").
 
 secdeva_projectDashboardView(Project) :-
   secdeva_project2(Project),
-  not field(Project, "workflowState", "Draft").
+  not secdeva_projectSetUpView(Project).
 
 secdeva_projectSetUpNotice(Project) :-
   secdeva_projectDashboardView(Project),
@@ -148,6 +155,19 @@ secdeva_projectLibraryPartToAdd(Project, Template, Register) :-
 secdeva_projectLibraryMissing(Project) :-
   secdeva_projectLibraryPartToAdd(Project, _, _).
 
+% secdeva_projectLibraryPartBlocked(Project, Library, Template): a part of a
+% library that no button can add, because the project does not have the
+% register of the part. A required library with such a part is missing too.
+
+secdeva_projectLibraryPartBlocked(Project, Library, Template) :-
+  secdeva_project2(Project),
+  secdeva_installableExtension(_, Library, Template, _),
+  not secdeva_extensionPoint(Project, Template, _).
+
+secdeva_projectLibraryMissing(Project) :-
+  secdeva_projectLibraryRequired(Project, Library),
+  secdeva_projectLibraryPartBlocked(Project, Library, _).
+
 %
 % Control steps
 %
@@ -168,13 +188,14 @@ secdeva_projectFirstStep(6, "secdeva_control_security-requirements", "Write the 
 secdeva_projectFirstStep(7, "secdeva_control_scope-secure-development-activities", "Choose the activities for the project").
 
 % The phase of a control: the phase that its phase register belongs to
-% (secdeva_copyProgressMetric/2 in secdeva/calculations/progress).
+% (secdeva_copyProgressMetric/2 in secdeva/calculations/progress). A control
+% can be in a group below the register, as on the phase page.
 
 secdeva_projectControlPhase(Project, Control, Phase, RegisterRank) :-
   secdeva_project2(Project),
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
   secdeva_closestProject(Control, Project),
-  parent(Control, Register),
+  ancestor(Control, Register),
   field(Register, "base/fieldTypes/identifier", RegisterIdentifier),
   field(Register, "rank", RegisterRank),
   secdeva_copyProgressMetric(RegisterIdentifier, PhaseIdentifier),
@@ -290,7 +311,6 @@ secdeva_projectPhaseProgress(Project, Phase, Value) :-
 %
 
 hiddenInTreeView(Card) :-
-  secdeva_project2(Project),
+  secdeva_projectSetUpView(Project),
   field(Project, "secdeva/fieldTypes/guidedSetUp", "true"),
-  not secdeva_projectDashboardView(Project),
   parent(Card, Project).

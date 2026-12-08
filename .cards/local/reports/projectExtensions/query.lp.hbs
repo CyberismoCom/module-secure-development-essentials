@@ -27,9 +27,21 @@ secdeva_pePartly(Project, Library) :-
 childResult(result, ("library", Library), "librariesToAdd") :-
   secdeva_peOpen(_, Library).
 
+% A library with a part whose register is missing. No button can add that
+% part.
+
+secdeva_peBlocked(Project, Library) :-
+  secdeva_peLibrary(Project, Library),
+  secdeva_installableExtension(_, Library, Template, _),
+  not secdeva_extensionPoint(Project, Template, _).
+
+childResult(result, ("library", Library), "librariesBlocked") :-
+  secdeva_peBlocked(_, Library).
+
 childResult(result, ("library", Library), "librariesInProject") :-
   secdeva_peLibrary(Project, Library),
-  not secdeva_peOpen(Project, Library).
+  not secdeva_peOpen(Project, Library),
+  not secdeva_peBlocked(Project, Library).
 
 resultField(("library", Library), "name", Library, "shortText") :-
   childResult(result, ("library", Library), _).

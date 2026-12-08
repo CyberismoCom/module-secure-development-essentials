@@ -65,8 +65,9 @@ secdeva_installableExtension(
 %
 % secdeva_extensionPoint(Project, Template, Card): the card of the project
 % that the template extends.
-% secdeva_extensionAdded(Project, Template): a card under the extension point
-% was created from the template. The "templateCardKey" field holds the key as
+% secdeva_extensionAdded(Project, Template): a card of the project under the
+% extension point was created from the template. A card of a subproject under
+% the extension point does not count. The "templateCardKey" field holds the key as
 % a constant, like the card keys in ancestor/2 (cyberismo 1.5.0 and later).
 % secdeva_extensionToAdd(Project, Template, Card): the template is not added,
 % and a button can create it under Card.
@@ -80,6 +81,7 @@ secdeva_extensionPoint(Project, Template, Card) :-
 secdeva_extensionAdded(Project, Template) :-
     secdeva_extensionPoint(Project, Template, Point),
     ancestor(Card, Point),
+    secdeva_closestProject(Card, Project),
     field(Card, "templateCardKey", TemplateCard),
     ancestor(TemplateCard, Template).
 

@@ -57,8 +57,32 @@ childResult(result, Library, "libraries") :-
   secdeva_projectLibraryRequired(Project, Library),
   secdeva_projectLibraryPartOpen(Project, Library, _, _).
 
+childResult(result, Library, "libraries") :-
+  secdeva_setUpProject(Project),
+  secdeva_projectLibraryRequired(Project, Library),
+  secdeva_projectLibraryPartBlocked(Project, Library, _).
+
 resultField(Library, "name", Library, "shortText") :-
   childResult(result, Library, "libraries").
+
+% A part of a library that the project cannot get, because its register is
+% missing
+
+resultField(Library, "blocked", "true", "shortText") :-
+  childResult(result, Library, "libraries"),
+  secdeva_setUpProject(Project),
+  secdeva_projectLibraryPartBlocked(Project, Library, _).
+
+% The button of the last step. In the notice, it shows only when it can add a
+% part.
+
+resultField(result, "showButton", "true", "shortText") :-
+  secdeva_setUpProject(Project),
+  not secdeva_projectSetUpNotice(Project).
+
+resultField(result, "showButton", "true", "shortText") :-
+  secdeva_setUpProject(Project),
+  secdeva_projectLibraryPartToAdd(Project, _, _).
 
 order(2, "libraries", 1, "name", "ASC").
 

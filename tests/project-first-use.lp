@@ -7,7 +7,7 @@ Run from the project root:
 
 The tests pass when "results" is empty. Each result is one failed assertion.
 
-The fixtures are facts in this file: eight development projects, each with
+The fixtures are facts in this file: ten development projects, each with
 two phases, the phase registers, and a few internal controls with a given
 assessment.
 
@@ -40,10 +40,24 @@ assessment.
 * secdeva_test_noPart: like secdeva_test_part, with the answer "no". The
   answer decides, so the library is not required, and the project is set
   up without the other parts.
-* secdeva_test_ready and secdeva_test_noLevel answer "no". The library is
+* secdeva_test_reopened: like secdeva_test_ready, after its set-up was
+  finished ("Guided set-up" is false) and someone reopened it (Draft). It
+  keeps the dashboard without the notice, and its tree does not change.
+* secdeva_test_blocked: an active project with the answer "yes", the design
+  part and the tools part, but without the other library registers. No
+  button can add the other parts, so the library is missing, step 6 is open,
+  and the notice shows no button.
+* secdeva_test_ready, secdeva_test_noLevel, and secdeva_test_reopened answer
+  "no".
+* secdeva_test_ready has a subproject in its design register, with a control
+  of the design part. The control belongs to the subproject, so the library
+  part is not added to secdeva_test_ready.
+* secdeva_test_lib has a control in a group below its foundation register.
+  The control still belongs to the foundation phase. The library is
   not missing in them, because they do not want it.
-* All projects except secdeva_test_new, secdeva_test_old, and secdeva_test_yes
-  are active: the button of the last step activates a project.
+* All projects except secdeva_test_new, secdeva_test_old, secdeva_test_yes,
+  and secdeva_test_reopened are active: the button of the last step
+  activates a project.
 *%
 
 % The projects
@@ -56,17 +70,21 @@ secdeva_test_project(secdeva_test_yes, "Acme controller").
 secdeva_test_project(secdeva_test_lib, "Acme hub").
 secdeva_test_project(secdeva_test_part, "Acme relay").
 secdeva_test_project(secdeva_test_noPart, "Acme bridge").
+secdeva_test_project(secdeva_test_reopened, "Acme router").
+secdeva_test_project(secdeva_test_blocked, "Acme switch").
 
 secdeva_test_card(P, "secdeva/cardTypes/project2") :- secdeva_test_project(P, _).
 field(P, "title", T) :- secdeva_test_project(P, T).
 field(P, "base/fieldTypes/adoptionStep", "step1") :-
   secdeva_test_project(P, _), P != secdeva_test_noLevel.
 field(P, "secdeva/fieldTypes/guidedSetUp", "true") :-
-  secdeva_test_project(P, _), P != secdeva_test_old.
+  secdeva_test_project(P, _), P != secdeva_test_old, P != secdeva_test_reopened.
+field(secdeva_test_reopened, "secdeva/fieldTypes/guidedSetUp", "false").
 
 secdeva_test_draft(secdeva_test_new).
 secdeva_test_draft(secdeva_test_old).
 secdeva_test_draft(secdeva_test_yes).
+secdeva_test_draft(secdeva_test_reopened).
 field(P, "workflowState", "Draft") :- secdeva_test_draft(P).
 field(P, "workflowState", "Active") :- secdeva_test_project(P, _), not secdeva_test_draft(P).
 
@@ -74,17 +92,21 @@ field(secdeva_test_ready, "secdeva/fieldTypes/description", "A gateway for build
 field(secdeva_test_ready, "base/fieldTypes/owner", "owner@example.com").
 field(secdeva_test_noLevel, "secdeva/fieldTypes/description", "A sensor.").
 field(secdeva_test_noLevel, "base/fieldTypes/owner", "owner@example.com").
+field(secdeva_test_reopened, "secdeva/fieldTypes/description", "A router.").
+field(secdeva_test_reopened, "base/fieldTypes/owner", "owner@example.com").
 
 secdeva_test_complete(secdeva_test_yes).
 secdeva_test_complete(secdeva_test_lib).
 secdeva_test_complete(secdeva_test_part).
 secdeva_test_complete(secdeva_test_noPart).
+secdeva_test_complete(secdeva_test_blocked).
 field(P, "secdeva/fieldTypes/description", "A device.") :- secdeva_test_complete(P).
 field(P, "base/fieldTypes/owner", "owner@example.com") :- secdeva_test_complete(P).
 
 field(secdeva_test_ready, "secdeva/fieldTypes/projectWritesSoftware", "no").
 field(secdeva_test_noLevel, "secdeva/fieldTypes/projectWritesSoftware", "no").
 field(secdeva_test_noPart, "secdeva/fieldTypes/projectWritesSoftware", "no").
+field(secdeva_test_reopened, "secdeva/fieldTypes/projectWritesSoftware", "no").
 field(P, "secdeva/fieldTypes/projectWritesSoftware", "yes") :-
   secdeva_test_complete(P), P != secdeva_test_part, P != secdeva_test_noPart.
 
@@ -117,6 +139,26 @@ secdeva_test_libraryControl(secdeva_test_lib, design, secdeva_2b7juhs8).
 secdeva_test_libraryControl(secdeva_test_lib, design, secdeva_6hi0ey5v).
 secdeva_test_libraryControl(secdeva_test_part, "secdeva_register_implementation-controls", secdeva_c0wtj0ci).
 secdeva_test_libraryControl(secdeva_test_noPart, "secdeva_register_implementation-controls", secdeva_c0wtj0ci).
+secdeva_test_libraryControl(secdeva_test_blocked, design, secdeva_2b7juhs8).
+secdeva_test_libraryControl(secdeva_test_blocked, design, secdeva_6hi0ey5v).
+
+% A subproject in the design register of secdeva_test_ready, with a control
+% of the design part of the library
+
+secdeva_test_card(ready_sub, "secdeva/cardTypes/project2").
+parent(ready_sub, (secdeva_test_ready, register, design)).
+secdeva_test_card(ready_subControl, "ismsa/cardTypes/internalControl").
+parent(ready_subControl, ready_sub).
+field(ready_subControl, "templateCardKey", secdeva_2b7juhs8).
+
+% A group below the foundation register of secdeva_test_lib, with a control
+
+secdeva_test_card(lib_group, "base/cardTypes/page").
+parent(lib_group, (secdeva_test_lib, register, foundation)).
+secdeva_test_card(lib_grouped, "ismsa/cardTypes/internalControl").
+parent(lib_grouped, lib_group).
+field(lib_grouped, "rank", "0|a").
+field(lib_grouped, "base/fieldTypes/assessment", "notStarted").
 
 secdeva_test_card((P, control, K), "ismsa/cardTypes/internalControl") :- secdeva_test_libraryControl(P, _, K).
 parent((P, control, K), (P, register, I)) :- secdeva_test_libraryControl(P, I, K).
@@ -172,6 +214,7 @@ secdeva_test_failure(Subject, Reason) :- secdeva_test_failure_(Subject, Reason).
 secdeva_test_expectSetUp(secdeva_test_ready).
 secdeva_test_expectSetUp(secdeva_test_lib).
 secdeva_test_expectSetUp(secdeva_test_noPart).
+secdeva_test_expectSetUp(secdeva_test_reopened).
 
 secdeva_test_failure_(P, "is set up, but should not be") :-
   secdeva_test_project(P, _), secdeva_projectSetUp(P), not secdeva_test_expectSetUp(P).
@@ -185,12 +228,14 @@ secdeva_test_expectSetUpStepDone(secdeva_test_noLevel, 3).
 secdeva_test_expectSetUpStepDone(secdeva_test_noLevel, 5..6).
 secdeva_test_expectSetUpStepDone(secdeva_test_yes, 1..5).
 secdeva_test_expectSetUpStepDone(secdeva_test_part, 1..5).
+secdeva_test_expectSetUpStepDone(secdeva_test_blocked, 1..5).
 
 secdeva_test_failure_((P, N), "set-up step should be done") :-
   secdeva_test_expectSetUpStepDone(P, N), not secdeva_projectSetUpStepDone(P, N).
 secdeva_test_failure_((P, N), "set-up step should not be done") :-
   secdeva_projectSetUpStepDone(P, N),
   P != secdeva_test_ready, P != secdeva_test_old, P != secdeva_test_lib, P != secdeva_test_noPart,
+  P != secdeva_test_reopened,
   secdeva_test_project(P, _),
   not secdeva_test_expectSetUpStepDone(P, N).
 
@@ -202,9 +247,12 @@ secdeva_test_expectDashboard(secdeva_test_lib).
 secdeva_test_expectDashboard(secdeva_test_noLevel).
 secdeva_test_expectDashboard(secdeva_test_part).
 secdeva_test_expectDashboard(secdeva_test_noPart).
+secdeva_test_expectDashboard(secdeva_test_reopened).
+secdeva_test_expectDashboard(secdeva_test_blocked).
 
 secdeva_test_expectNotice(secdeva_test_noLevel).
 secdeva_test_expectNotice(secdeva_test_part).
+secdeva_test_expectNotice(secdeva_test_blocked).
 
 secdeva_test_failure_(P, "should show the dashboard") :-
   secdeva_test_expectDashboard(P), not secdeva_projectDashboardView(P).
@@ -224,7 +272,8 @@ secdeva_test_expectHidden(secdeva_test_yes).
 
 secdeva_test_failure_(P, "should not have the library") :-
   secdeva_test_project(P, _), secdeva_projectHasLibraryPart(P, _),
-  P != secdeva_test_lib, P != secdeva_test_part, P != secdeva_test_noPart.
+  P != secdeva_test_lib, P != secdeva_test_part, P != secdeva_test_noPart,
+  P != secdeva_test_blocked.
 secdeva_test_failure_(secdeva_test_lib, "the library should have five parts") :-
   not 5 #count { T : secdeva_installableExtension(_, "the secure development library", T, _), secdeva_extensionAdded(secdeva_test_lib, T) } 5.
 secdeva_test_failure_(secdeva_test_part, "the library should have one part") :-
@@ -236,6 +285,7 @@ secdeva_test_failure_(secdeva_test_part, "the library should have one part") :-
 
 secdeva_test_expectMissing(secdeva_test_yes).
 secdeva_test_expectMissing(secdeva_test_part).
+secdeva_test_expectMissing(secdeva_test_blocked).
 
 secdeva_test_failure_(P, "the library should be missing") :-
   secdeva_test_expectMissing(P), not secdeva_projectLibraryMissing(P).
@@ -306,3 +356,21 @@ secdeva_test_failure_(Name, "phase progress") :-
   not secdeva_projectPhaseProgress(secdeva_test_ready, Phase, V).
 
 result((Subject, Reason)) :- secdeva_test_failure(Subject, Reason).
+
+% Parts that no button can add, because their register is missing. The
+% fixtures have the design register only, except in the library projects.
+
+secdeva_test_failure_(P, "should have three blocked parts") :-
+  secdeva_test_blocked_(P),
+  not 3 #count { T : secdeva_projectLibraryPartBlocked(P, _, T) } 3.
+secdeva_test_blocked_(secdeva_test_yes).
+secdeva_test_blocked_(secdeva_test_blocked).
+secdeva_test_failure_(P, "should have no blocked part") :-
+  secdeva_test_libraryProject(P), secdeva_projectLibraryPartBlocked(P, _, _).
+secdeva_test_failure_(secdeva_test_blocked, "should have nothing to add") :-
+  secdeva_projectLibraryPartToAdd(secdeva_test_blocked, _, _).
+
+% A grouped control belongs to the phase of its register.
+
+secdeva_test_failure_(lib_grouped, "should be in the foundation phase") :-
+  not secdeva_projectControlPhase(secdeva_test_lib, lib_grouped, (secdeva_test_lib, phase, foundation), _).
