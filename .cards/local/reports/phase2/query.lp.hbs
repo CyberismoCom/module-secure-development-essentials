@@ -7,6 +7,7 @@ childResult(result, Card, "tasks_step1") :-
     field(ControlRegister, "base/fieldTypes/identifier", "{{controls}}"),
     secdeva_closestProject(ControlRegister, Project),
     secdeva_closestProject({{cardKey}}, Project),
+    secdeva_closestProject(Card, Project),
     field(Card, "cardType", "ismsa/cardTypes/internalControl"),
     field(Card, "base/fieldTypes/adoptionStep", "step1").
 
@@ -15,6 +16,7 @@ childResult(result, Card, "tasks_step1") :-
     field(ControlRegister, "base/fieldTypes/identifier", "{{controls}}"),
     secdeva_closestProject(ControlRegister, Project),
     secdeva_closestProject({{cardKey}}, Project),
+    secdeva_closestProject(Card, Project),
     field(Card, "cardType", "ismsa/cardTypes/internalControl"),
     not field(Card, "base/fieldTypes/adoptionStep", _).
 
@@ -23,6 +25,7 @@ childResult(result, Card, "tasks_step2") :-
     field(ControlRegister, "base/fieldTypes/identifier", "{{controls}}"),
     secdeva_closestProject(ControlRegister, Project),
     secdeva_closestProject({{cardKey}}, Project),
+    secdeva_closestProject(Card, Project),
     field(Card, "cardType", "ismsa/cardTypes/internalControl"),
     field(Card, "base/fieldTypes/adoptionStep", "step2").
 
@@ -31,6 +34,7 @@ childResult(result, Card, "tasks_step3") :-
     field(ControlRegister, "base/fieldTypes/identifier", "{{controls}}"),
     secdeva_closestProject(ControlRegister, Project),
     secdeva_closestProject({{cardKey}}, Project),
+    secdeva_closestProject(Card, Project),
     field(Card, "cardType", "ismsa/cardTypes/internalControl"),
     field(Card, "base/fieldTypes/adoptionStep", "step3").
 
