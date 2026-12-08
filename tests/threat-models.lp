@@ -12,20 +12,27 @@ The fixtures are the three threat models under "Layered test project" >
   the risk "TMS1 Risk of the historian in the layered threat model",
 - secdeva_i9b6gtui "Threat model - Grouped test project", the web model,
 - secdeva_q0gpqv44 "Threat model - Layered test project", an empty model with
-  the same title as the first one.
-Two models have the same title, so the tests find the models by card key.
+  the same title as the first one,
+- secdeva_tobdkenb "Threat model - Layered test project", an archived model
+  with the same title.
+The project card "Layered test project" has the risk "TMS2 Risk of the whole
+layered test project". Three models have the same title, so the tests find
+the models by card key.
 
 The tests cover secdeva/calculations/threatModel:
 - secdeva_threatModelAsset: the assets of a threat model are its own
   elements, and not the elements of another threat model in the project,
 - secdeva_threatModelRisk: the risks of a threat model are the risks of its
-  own elements,
-- the notification about two threat models with the same title.
+  own elements and the risks of its project,
+- the notification about two threat models with the same title, which leaves
+  out archived threat models,
+- the assessment of an archived threat model.
 *%
 
 secdeva_test_model("layered", secdeva_8jhxubhd).
 secdeva_test_model("grouped", secdeva_i9b6gtui).
 secdeva_test_model("duplicate", secdeva_q0gpqv44).
+secdeva_test_model("archived", secdeva_tobdkenb).
 
 secdeva_test_card(Title, Card) :-
     field(Card, "title", Title),
@@ -90,6 +97,20 @@ secdeva_test_failure((Name, Risk), "the risk of another threat model is a risk o
     Name != "layered",
     secdeva_threatModelRisk(Model, Card).
 
+% The risk of the project belongs to all threat models of the project.
+
+secdeva_test_projectRisk("TMS2 Risk of the whole layered test project").
+
+secdeva_test_failure(Risk, "fixture risk not found") :-
+    secdeva_test_projectRisk(Risk),
+    not secdeva_test_card(Risk, _).
+
+secdeva_test_failure((Name, Risk), "the risk of the project is not a risk of the threat model") :-
+    secdeva_test_projectRisk(Risk),
+    secdeva_test_card(Risk, Card),
+    secdeva_test_model(Name, Model),
+    not secdeva_threatModelRisk(Model, Card).
+
 % The notification about the same title is on the two models that share the
 % title, and not on the grouped model.
 
@@ -107,6 +128,16 @@ secdeva_test_failure("duplicate", "no notification about the same title") :-
 secdeva_test_failure("grouped", "a notification about the same title, but the title is unique") :-
     secdeva_test_model("grouped", Model),
     secdeva_test_sameTitleNotification(Model).
+
+secdeva_test_failure("archived", "a notification about the same title on an archived threat model") :-
+    secdeva_test_model("archived", Model),
+    secdeva_test_sameTitleNotification(Model).
+
+% An archived threat model is not applicable, like an archived document.
+
+secdeva_test_failure("archived", "the assessment is not notApplicable") :-
+    secdeva_test_model("archived", Model),
+    not field(Model, "base/fieldTypes/assessment", "notApplicable").
 
 % Results
 

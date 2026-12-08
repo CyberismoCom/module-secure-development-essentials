@@ -33,7 +33,8 @@ secdeva_threatModelAsset(ThreatModel, Asset) :-
     secdeva_modelOf(Asset, ThreatModel).
 
 % secdeva_threatModelRisk(ThreatModel, Risk): Risk affects an element of the
-% threat model ThreatModel, or the threat model itself.
+% threat model ThreatModel, the threat model itself, or the project of the
+% threat model. A risk of the project affects all threat models of the project.
 
 secdeva_threatModelRisk(ThreatModel, Risk) :-
     secdeva_threatModelAsset(ThreatModel, Asset),
@@ -45,8 +46,15 @@ secdeva_threatModelRisk(ThreatModel, Risk) :-
     link(ThreatModel, Risk, "ismsa/linkTypes/presentsRisk"),
     base_projectCardType(Risk, "ismsa/cardTypes/risk").
 
+secdeva_threatModelRisk(ThreatModel, Risk) :-
+    base_projectCardType(ThreatModel, "secdeva/cardTypes/threatModel"),
+    secdeva_closestProject(ThreatModel, Project),
+    link(Project, Risk, "ismsa/linkTypes/presentsRisk"),
+    base_projectCardType(Risk, "ismsa/cardTypes/risk").
+
 % Each threat model of a project should name its scope in the title, so that
-% users can tell the threat models apart.
+% users can tell the threat models apart. An archived threat model does not
+% count, because a new version of a threat model often keeps the old title.
 
 notification(
     ThreatModel,
@@ -57,6 +65,8 @@ notification(
         base_projectCardType(ThreatModel, "secdeva/cardTypes/threatModel"),
         base_projectCardType(Other, "secdeva/cardTypes/threatModel"),
         ThreatModel != Other,
+        not field(ThreatModel, "workflowState", "Archived"),
+        not field(Other, "workflowState", "Archived"),
         field(ThreatModel, "title", Title),
         field(Other, "title", Title),
         secdeva_closestProject(ThreatModel, Project),
@@ -253,6 +263,20 @@ field(ThreatModel, "base/fieldTypes/assessmentExplanation", "One or more review 
     not field(ThreatModel, "workflowState", "Archived"),
     not base_policyCheckFailure(ThreatModel, _, _, _),
     ismsa_reviewTaskPolicyFailure(ThreatModel).
+
+% Assessment: "notApplicable" when the threat model is archived, like an archived
+% controlled document in ismsa/calculations/documentAssessment. Without this rule
+% an archived threat model has no assessment at all.
+
+field(ThreatModel, "base/fieldTypes/assessment", "notApplicable") :-
+    base_projectCardType(ThreatModel, "secdeva/cardTypes/threatModel"),
+    field(ThreatModel, "workflowState", "Archived"),
+    not base_policyCheckFailure(ThreatModel, _, _, _).
+
+field(ThreatModel, "base/fieldTypes/assessmentExplanation", "The threat model has been archived") :-
+    base_projectCardType(ThreatModel, "secdeva/cardTypes/threatModel"),
+    field(ThreatModel, "workflowState", "Archived"),
+    not base_policyCheckFailure(ThreatModel, _, _, _).
 
 % Assessment: "ok" when the document is approved and has no policy check failures
 

@@ -1,0 +1,94 @@
+{{#graph}}
+  "model": "secdeva/graphModels/assetsRisksControls",
+  "view": "ismsa/graphViews/risk"
+{{/graph}}
+
+== Risk description
+
+=== Related assets
+
+This risk is related to the development project or its results.
+
+#TODO: If necessary, link the more detailed assets in the threat model or the asset register that this risk affects.#
+
+{{#createLinks}}
+  "buttonLabel": "Link affected assets",
+  "linkType": "ismsa/linkTypes/presentsRisk",
+  "direction": "inbound",
+  "query": {{#quoted}}
+result(X) :- secdeva_closestProject({{{@root.cardKey}}}, Project), secdeva_closestProject(X, Project), secdeva_dataflowElement(X).
+result(X) :- secdeva_closestProject({{{@root.cardKey}}}, Project), secdeva_closestProject(X, Project), base_projectCardType(X, ("secdeva/cardTypes/threatModel"; "ismsa/cardTypes/asset"; "ismsa/cardTypes/assetData"; "ismsa/cardTypes/assetDevice"; "ismsa/cardTypes/assetInformationSystem"; "ismsa/cardTypes/assetSupplier")).
+select(1, "results", "title").
+select(1, "results", "cardType").
+order(1, "results", 1, "title", "ASC").
+{{/quoted}}
+{{/createLinks}}
+
+=== Threat
+
+#TODO: Describe the threat#
+
+=== Potential vulnerabilities
+
+#TODO:# Link the security issues that may increase this risk.
+
+{{#createLinks}}
+  "buttonLabel": "Link security issues",
+  "linkType": "secdeva/linkTypes/increasesRisk",
+  "direction": "inbound",
+  "query": {{#quoted}}
+result(X) :- secdeva_closestProject({{{@root.cardKey}}}, Project), secdeva_closestProject(X, Project), base_projectCardType(X, "secdeva/cardTypes/securityIssue").
+select(1, "results", "title").
+select(1, "results", "cardType").
+order(1, "results", 1, "title", "ASC").
+{{/quoted}}
+{{/createLinks}}
+
+=== Consequences
+
+#TODO# Describe potential consequences.
+
+* #Consequence 1#
+* #Consequence 2#
+* #Consequence 3#
+
+== Risk analysis
+
+=== Existing risk mitigations
+
+#TODO:# Describe possible existing security requirements, tasks, and controls. Link the security requirements and tasks that mitigate this risk, if applicable.
+
+{{#createLinks}}
+  "buttonLabel": "Link existing mitigations",
+  "linkType": "ismsa/linkTypes/mitigates",
+  "direction": "inbound",
+  "query": {{#quoted}}
+result(X) :- secdeva_closestProject({{{@root.cardKey}}}, Project), secdeva_closestProject(X, Project), base_projectCardType(X, ("secdeva/cardTypes/requirement"; "base/cardTypes/task"; "base/cardTypes/monthlyTask"; "base/cardTypes/quarterlyTask"; "base/cardTypes/annualTask")).
+select(1, "results", "title").
+select(1, "results", "cardType").
+order(1, "results", 1, "title", "ASC").
+{{/quoted}}
+{{/createLinks}}
+
+=== Justification for initial risk level
+
+#TODO:# Add justifications for the initial likelihood and the initial impact.
+
+== Risk treatment
+
+=== Risk treatment plan
+
+#TODO:# Create or link security requirements to the treatment plan as needed.
+
+{{#report}}
+  "name": "secdeva/reports/createSecurityRequirementForRisk"
+{{/report}}
+
+=== Justification for the residual risk
+
+#TODO:# Add justifications for the residual likelihood and the residual impact.
+
+== Risk monitoring
+
+When reviewing a risk that needs monitoring, evaluate the effectiveness of current controls.
+Consider the impacts of any significant incidents or other significant changes, and update this section accordingly.
