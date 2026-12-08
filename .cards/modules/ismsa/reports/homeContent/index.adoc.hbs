@@ -7,12 +7,16 @@
 {{/report}}
 
 {{/if}}
+{{#if this.scopeDescription}}
 {{#field}}
   "field": "ismsa/fieldTypes/homeScopeDescription"
 {{/field}}
 
+{{/if}}
+{{#if this.owner}}
 The owner of this home is {{#field}}"field": "base/fieldTypes/owner", "display": "inline", "showLabel": false{{/field}}.
 
+{{/if}}
 {{#report}}
   "name": "ismsa/reports/homeDashboard"
 {{/report}}
@@ -75,7 +79,7 @@ This home is a starter kit. It sets up the security work that is done once for i
 | Certification: Statement of Applicability, internal audit, full management review, corrective actions, and the full Annex A. These are in the ISO/IEC 27001 extension.
 
 | EU AI Act
-| The obligations of an organisation that uses AI: AI literacy (Article 4), the prohibited practices (Article 5), transparency (Article 50), and the deployers of high-risk AI systems (Article 26), at a basic level, with the AI use basics library. The library works without the other libraries
+| The obligations of an organisation that uses AI: AI literacy (Article 4), the prohibited practices (Article 5), transparency (Article 50), and the deployers of high-risk AI systems (Article 26), at a basic level, with the AI use basics library. The library comes with asset and risk management
 | The obligations of the providers of AI systems, and AI in the products. The AI management system of ISO/IEC 42001.
 |===
 
@@ -125,7 +129,7 @@ This home is a starter kit. It sets up the security work that is done once for i
 | Certification: Statement of Applicability, internal audit, full management review, corrective actions, and the full Annex A. These are in the ISO/IEC 27001 extension.
 
 | EU AI Act
-| The obligations of an organisation that uses AI: AI literacy (Article 4), the prohibited practices (Article 5), transparency (Article 50), and the deployers of high-risk AI systems (Article 26), at a basic level, with the AI use basics library. The library works without the other libraries
+| The obligations of an organisation that uses AI: AI literacy (Article 4), the prohibited practices (Article 5), transparency (Article 50), and the deployers of high-risk AI systems (Article 26), at a basic level, with the AI use basics library. The library comes with asset and risk management
 | The obligations of the providers of AI systems, and AI in the products. The AI management system of ISO/IEC 42001.
 |===
 

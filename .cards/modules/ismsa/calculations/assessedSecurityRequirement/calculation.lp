@@ -217,12 +217,14 @@ ismsa_securityRequirementWork(Requirement, Item) :-
 
 %
 % Verifications: cards and external items that verify or refine the
-% requirement
+% requirement. A superseded review does not count (see
+% ismsa/calculations/supersededReview).
 %
 
 ismsa_securityRequirementVerification(Requirement, Item) :-
   ismsa_securityRequirement(Requirement),
-  link(Item, Requirement, "ismsa/linkTypes/evidences").
+  link(Item, Requirement, "ismsa/linkTypes/evidences"),
+  not ismsa_supersededReview(Requirement, Item).
 
 ismsa_securityRequirementVerification(Requirement, Item) :-
   ismsa_securityRequirement(Requirement),

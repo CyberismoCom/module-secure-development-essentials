@@ -115,7 +115,8 @@ ismsa_missingImplementationText(Requirement, @concatenate("the planned implement
 
 %
 % The cards that a requirement is assessed against: the cards that implement it and
-% the evidence that has been linked to it directly.
+% the evidence that has been linked to it directly. A superseded review does not
+% count (see ismsa/calculations/supersededReview).
 %
 
 ismsa_requirementImplementation(Requirement, Card) :-
@@ -124,7 +125,8 @@ ismsa_requirementImplementation(Requirement, Card) :-
 
 ismsa_requirementImplementation(Requirement, Card) :-
   ismsa_assessedRequirement(Requirement),
-  link(Card, Requirement, "ismsa/linkTypes/evidences").
+  link(Card, Requirement, "ismsa/linkTypes/evidences"),
+  not ismsa_supersededReview(Requirement, Card).
 
 % An implementation is complete when it has been assessed as OK. Cards and external
 % items that do not carry an assessment of their own, such as tasks and Jira issues,

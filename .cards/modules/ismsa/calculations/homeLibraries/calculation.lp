@@ -13,15 +13,17 @@
 %
 % Installation
 %
-% Each part of a library is a template. Its button is shown on the home card of the new home,
-% and the part is ticked when a card with the example identifier is in the home.
+% Each part of a library is a template. A part is in the home when a card with the example
+% identifier is in the home.
 %
 
 % A library brings its controls to the control register and its registers to the home card.
 % The planned evidence, such as the processes, is created with the buttons in the controls.
-% Until one button can create cards in several places, a library has one button for each part.
+% A library has one button on the home card of the new home. The button adds all parts of the
+% library that are missing, each to its extension point (the action macro, since 2026-12-02).
 % The report ismsa/reports/installLibraries shows the buttons of the libraries that the answers
-% on the home card require (ismsa/calculations/libraryChoice).
+% on the home card require (ismsa/calculations/libraryChoice). The button label of a fact is
+% used only by ismsa/reports/installExtension, on the registers of the old home.
 
 % The security response and compliance basics library has the six basic central controls. A
 % team under an existing ISMS that already does them can leave this library out.
@@ -83,9 +85,11 @@ ismsa_installableExtension(
 ).
 
 % The AI use basics library (2026-11-25) has its controls, the register "AI tools", and the EU AI
-% Act requirements. The library works without the other libraries (2026-11-27). The register
-% goes under the supporting assets of the asset register when the home has one, and to the home
-% card when it has none (ismsa_libraryFallbackPoint/2 in ismsa/calculations/extensions).
+% Act requirements. The register goes under the supporting assets of the asset register. So the
+% library includes the asset and risk management library, which brings the asset register
+% (2026-12-06).
+
+ismsa_libraryIncludes("the AI use basics library", "the asset and risk management library").
 
 ismsa_installableExtension(
     "ismsa_register_central-controls",
@@ -102,8 +106,6 @@ ismsa_installableExtension(
     "Add the AI tools register",
     "ismsa_register_ai-tools"
 ).
-
-ismsa_libraryFallbackPoint("ismsa/templates/aiToolRegister", "ismsa_home").
 
 ismsa_installableExtension(
     "ismsa_register_compliance",
@@ -148,7 +150,7 @@ ismsa_libraryCoverage("the NIS2 basics library",
     "The extra duties of the national law, for example the sector rules and the details of the registration. Check the national law.").
 
 ismsa_libraryCoverage("the AI use basics library",
-    "The safe use of AI tools: the AI policy, a register of the AI tools with their assessment, a yearly review, AI literacy, and a checklist of the EU AI Act obligations for an organisation that uses AI (Articles 4, 5, 26, and 50). The library works without the other libraries.",
+    "The safe use of AI tools: the AI policy, a register of the AI tools with their assessment, a yearly review, AI literacy, and a checklist of the EU AI Act obligations for an organisation that uses AI (Articles 4, 5, 26, and 50). The AI tools are in the asset register, so the library comes with asset and risk management.",
     "AI in the products of the organisation, and the obligations of the providers of AI systems. Do them in the development projects. The AI management system of ISO/IEC 42001 is not covered.").
 
 % The compliance register of the old home template has the same identifier as in the new home.

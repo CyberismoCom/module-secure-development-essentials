@@ -54,8 +54,8 @@ ismsa_homeSetUp(Home) :-
 % that, also when the home still stores an older answer to it. For example, a home answers "no"
 % to the asset risks and later "yes" to the ISMS, which includes the asset risks.
 
-ismsa_homeShownAnswer(Home, Question, "included in the ISMS") :-
-    ismsa_questionIncluded(Home, Question, _).
+ismsa_homeShownAnswer(Home, Question, @concatenate("included in ", In)) :-
+    ismsa_questionIncluded(Home, Question, In).
 
 ismsa_homeShownAnswer(Home, Question, "yes") :-
     ismsa_homeAnswer(Home, Question, "yes"),
@@ -103,72 +103,35 @@ ismsa_homeSetUpStepNext(Home, N) :-
 %
 % The libraries in the set-up
 %
-% The set-up shows one button: the next part of the libraries that the answers need. The parts
-% come in the order of the libraries (ismsa_libraryRank/2), and within a library the controls
-% first, then the registers on the home card, the requirements, and the other parts. Some parts
-% can be added only after an earlier part, because their target is a register of the earlier
-% part.
+% The set-up and the set-up notice show one button that adds every missing part of every library
+% that the answers need (the action macro in ismsa/reports/homeSetUp). The button runs its
+% program three times, as the buttons of the libraries do. It adds the parts that the buttons of the
+% required libraries add (ismsa_libraryButtonPartToAdd/5 in ismsa/calculations/extensions).
 %
-% ismsa_libraryPartKind(Home, Template, Kind): 1 controls, 2 registers, 3 requirements, 4 other
+% ismsa_requiredLibraryPartToAdd(Home, Template, Target, Order)
 %
 
-ismsa_homeMissingPart(Home, Library, Template, Label, Target) :-
-    ismsa_newHome(Home),
+ismsa_requiredLibraryPartToAdd(Home, Template, Target, Order) :-
     ismsa_libraryRequired(Home, Library),
-    ismsa_libraryPart(Home, Library, Template, Label, Target),
-    not ismsa_libraryPartInstalled(Home, Template).
+    ismsa_libraryButtonPartToAdd(Home, Library, Template, Target, Order).
 
-ismsa_libraryPartKind(Home, Template, 1) :-
-    ismsa_homeMissingPart(Home, _, Template, _, Target),
-    field(Target, "base/fieldTypes/identifier", "ismsa_register_central-controls").
+% A required library that is not in the home in full is in one of two groups:
+%
+% ismsa_requiredLibraryToAdd(Home, Library): the button adds a part of the library, or of a
+% library that it includes. The label of the button counts these libraries. A library that is
+% added has no such part.
+% ismsa_requiredLibraryBlocked(Home, Library): the library has no part to add, because the home
+% does not have the register that its content goes to. The set-up names these libraries in a
+% warning, also when the button can add other libraries.
 
-ismsa_libraryPartKind(Home, Template, 2) :-
-    ismsa_homeMissingPart(Home, _, Template, _, Home).
-
-ismsa_libraryPartKind(Home, Template, 3) :-
-    ismsa_homeMissingPart(Home, _, Template, _, Target),
-    field(Target, "base/fieldTypes/identifier", "ismsa_register_compliance").
-
-ismsa_libraryPartKind(Home, Template, 4) :-
-    ismsa_homeMissingPart(Home, _, Template, _, _),
-    not ismsa_libraryPartKind(Home, Template, 1),
-    not ismsa_libraryPartKind(Home, Template, 2),
-    not ismsa_libraryPartKind(Home, Template, 3).
-
-ismsa_homeMissingPartOrder(Home, Template, Key) :-
-    ismsa_homeMissingPart(Home, Library, Template, _, _),
-    ismsa_libraryRank(Library, Rank),
-    ismsa_libraryPartKind(Home, Template, Kind),
-    Key = 10 * Rank + Kind.
-
-ismsa_homeNextPartKey(Home, Key) :-
-    ismsa_homeMissingPartOrder(Home, _, _),
-    Key = #min { K : ismsa_homeMissingPartOrder(Home, _, K) }.
-
-ismsa_homeNextPartLabel(Home, Label) :-
-    ismsa_homeNextPartKey(Home, Key),
-    Label = #min { L : ismsa_homeMissingPartOrder(Home, T, Key), ismsa_homeMissingPart(Home, _, T, L, _) }.
-
-% ismsa_homeNextLibraryPart(Home, Template, ButtonLabel, Target)
-
-ismsa_homeNextLibraryPart(Home, Template, Label, Target) :-
-    ismsa_homeNextPartKey(Home, Key),
-    ismsa_homeNextPartLabel(Home, Label),
-    ismsa_homeMissingPartOrder(Home, Template, Key),
-    ismsa_homeMissingPart(Home, _, Template, Label, Target).
-
-% The number of parts that are left, also the parts whose target is not in the home yet
-
-ismsa_homePartLeft(Home, Template) :-
-    ismsa_newHome(Home),
+ismsa_requiredLibraryToAdd(Home, Library) :-
     ismsa_libraryRequired(Home, Library),
-    ismsa_installableExtension(_, Library, Template, _, _),
-    ismsa_libraryOfferedInHome(Template, Home),
-    not ismsa_libraryPartInstalled(Home, Template).
+    ismsa_libraryButtonPartToAdd(Home, Library, _, _, _).
 
-ismsa_homeLibraryPartsLeft(Home, N) :-
-    ismsa_newHome(Home),
-    N = #count { T : ismsa_homePartLeft(Home, T) }.
+ismsa_requiredLibraryBlocked(Home, Library) :-
+    ismsa_libraryRequired(Home, Library),
+    not ismsa_libraryAdded(Home, Library),
+    not ismsa_requiredLibraryToAdd(Home, Library).
 
 %
 % Control steps
