@@ -41,6 +41,10 @@ This project has no practices in this phase yet.{{#if this.extensions}} A librar
 
 {{{this.[base/fieldTypes/assessmentExplanation]}}}
 
+{{#if (eq this.workflowState "Open")}}
+Decide whether this activity is in scope: {{#field}}"cardKey": "{{this.key}}", "field": "workflowState", "display": "inline"{{/field}}
+{{/if}}
+
 {{#each this.items}}
 * [.badge.{{this.tone}}]*{{this.label}}* xref:{{this.card}}.adoc[{{{this.title}}}]{{#if this.explanation}}: {{{this.explanation}}}{{/if}}
 {{/each}}

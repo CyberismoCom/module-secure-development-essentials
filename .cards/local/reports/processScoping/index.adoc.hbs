@@ -9,14 +9,14 @@ The following tables do not include internal controls on higher adoption steps. 
 {{#if open}}
 === Internal controls that have not been scoped
 
-[cols="3,2,4"]
+[cols="3,4,2"]
 |===
-| Control | Workflow state  | Scoping justification
+| Control | Scoping justification | Workflow state
 
 {{#each open}}
 | {{#xref}}"cardKey": "{{this.key}}"{{/xref}}
-| {{this.workflowState}}
-| {{this.[base/fieldTypes/justification]}}
+| {{#field}}"cardKey": "{{this.key}}", "field": "base/fieldTypes/justification", "display": "inline"{{/field}}
+| {{#field}}"cardKey": "{{this.key}}", "field": "workflowState", "display": "inline"{{/field}}
 
 {{/each}}
 |===
@@ -26,14 +26,14 @@ The following tables do not include internal controls on higher adoption steps. 
 {{#if inScope}}
 === Internal controls that are in scope
 
-[cols="3,2,4"]
+[cols="3,4,2"]
 |===
-| Control | Workflow state  | Scoping justification
+| Control | Scoping justification | Workflow state
 
 {{#each inScope}}
 | {{#xref}}"cardKey": "{{this.key}}"{{/xref}}
-| {{this.workflowState}}
-| {{this.[base/fieldTypes/justification]}}
+| {{#field}}"cardKey": "{{this.key}}", "field": "base/fieldTypes/justification", "display": "inline"{{/field}}
+| {{#field}}"cardKey": "{{this.key}}", "field": "workflowState", "display": "inline"{{/field}}
 
 {{/each}}
 |===
@@ -43,14 +43,14 @@ The following tables do not include internal controls on higher adoption steps. 
 {{#if outOfScope}}
 === Internal controls that are out of scope
 
-[cols="3,2,4"]
+[cols="3,4,2"]
 |===
-| Control | Workflow state  | Scoping justification
+| Control | Scoping justification | Workflow state
 
 {{#each outOfScope}}
 | {{#xref}}"cardKey": "{{this.key}}"{{/xref}}
-| {{this.workflowState}}
-| {{this.[base/fieldTypes/justification]}}
+| {{#field}}"cardKey": "{{this.key}}", "field": "base/fieldTypes/justification", "display": "inline"{{/field}}
+| {{#field}}"cardKey": "{{this.key}}", "field": "workflowState", "display": "inline"{{/field}}
 
 {{/each}}
 |===

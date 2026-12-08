@@ -159,14 +159,25 @@ secdeva_assessmentOrder("notApplicable", 6).
 %
 % The tree
 %
-% The tree does not show the evidence of the activities: reviews and documents,
-% with their child cards. Dated reviews would otherwise fill the tree. The
-% activity pages and the phase pages link to the evidence, and search finds it.
-% Registers and threat models stay in the tree, because users work in them.
+% The phase pages are the way to the activities, so the tree does not show the
+% phase registers under the internal controls register, nor the activities in
+% them. The internal controls register stays: users scope the activities on it.
+%
+% The tree also does not show the evidence of the activities: reviews and
+% documents, with their child cards. Dated reviews would otherwise fill the
+% tree. The activity pages and the phase pages link to the evidence, and search
+% finds it. Registers and threat models stay in the tree, because users work in
+% them.
 %
 % The progress of the phases does not change, because it is calculated from
-% the activities in the control registers.
+% the activities in the phase registers, whether the tree shows them or not.
 %
+
+hiddenInTreeView(PhaseRegister) :-
+  base_projectCardType(ControlRegister, "secdeva/cardTypes/internalControlRegister"),
+  parent(PhaseRegister, ControlRegister),
+  secdeva_closestProject(PhaseRegister, Project),
+  base_projectCardType(Project, "secdeva/cardTypes/project2").
 
 hiddenInTreeView(Evidence) :-
   secdeva_activity(Control),

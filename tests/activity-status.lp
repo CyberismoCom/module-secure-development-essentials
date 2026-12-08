@@ -16,8 +16,8 @@ The tests cover:
 - the register items that fail policy checks, for the risk register,
 - the planned evidence that is missing, and the template to create it,
 - the tone of each assessment value,
-- the tree, which hides the evidence but not the registers, the threat
-  models, the activities, or the phases.
+- the tree, which hides the phase registers with their activities and the
+  evidence, but not the other registers, the threat models, or the phases.
 *%
 
 secdeva_test_activity(ProjectTitle, Title, Control) :-
@@ -238,9 +238,24 @@ secdeva_test_failure(Assessment, "the assessment has more than one tone") :-
 
 % The tree
 %
-% The evidence of an activity is hidden in the tree, for example the development
-% tools document DT3. Registers and threat models stay. No activity and no phase
-% is hidden, so the progress of the phases does not change.
+% The phase registers under the internal controls register are hidden in the
+% tree, and so are the activities in them. The internal controls register stays,
+% because users scope the activities on it. The evidence of an activity is
+% hidden too, for example the development tools document DT3. Other registers
+% and threat models stay. No phase page is hidden, and each phase keeps its
+% progress.
+
+secdeva_test_failure(Title, "a phase register is shown in the tree") :-
+    secdeva_copyProgressMetric(Identifier, _),
+    field(Register, "base/fieldTypes/identifier", Identifier),
+    secdeva_closestProject(Register, Project),
+    field(Project, "title", "Test project"),
+    not hiddenInTreeView(Register),
+    field(Register, "title", Title).
+
+secdeva_test_failure(Title, "an activity is shown in the tree") :-
+    secdeva_test_activity("Test project", Title, Control),
+    not hiddenInTreeView(Control).
 
 secdeva_test_failure(Title, "the evidence is shown in the tree") :-
     secdeva_test_hiddenEvidence(Title),
@@ -262,16 +277,27 @@ secdeva_test_failure(Title, "a threat model is hidden in the tree") :-
     hiddenInTreeView(ThreatModel),
     field(ThreatModel, "title", Title).
 
-secdeva_test_failure(Title, "an activity is hidden in the tree") :-
-    secdeva_test_activity("Test project", Title, Control),
-    hiddenInTreeView(Control).
-
 secdeva_test_failure(Title, "a phase is hidden in the tree") :-
-    field(Phase, "base/fieldTypes/identifier", Identifier),
+    secdeva_test_phasePage(Phase, Title),
+    hiddenInTreeView(Phase).
+
+secdeva_test_failure(Title, "a phase with activities on the adoption step has no progress") :-
+    secdeva_test_phasePage(Phase, Title),
+    field(Phase, "base/fieldTypes/identifier", PhaseIdentifier),
+    secdeva_copyProgressMetric(RegisterIdentifier, PhaseIdentifier),
+    field(Register, "base/fieldTypes/identifier", RegisterIdentifier),
+    secdeva_closestProject(Register, Project),
+    secdeva_closestProject(Phase, Project),
+    ancestor(Control, Register),
+    secdeva_activity(Control),
+    not base_greaterAdoptionStep(Control, Project),
+    not field(Phase, "base/fieldTypes/progress", _).
+
+secdeva_test_phasePage(Phase, Title) :-
     secdeva_copyProgressMetric(_, Identifier),
+    field(Phase, "base/fieldTypes/identifier", Identifier),
     secdeva_closestProject(Phase, Project),
     field(Project, "title", "Test project"),
-    hiddenInTreeView(Phase),
     field(Phase, "title", Title).
 
 result((Subject, Reason)) :- secdeva_test_failure(Subject, Reason).

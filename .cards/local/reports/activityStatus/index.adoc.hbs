@@ -4,7 +4,9 @@
 [.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* {{{this.[base/fieldTypes/assessmentExplanation]}}}
 
 {{#if (eq this.workflowState "Open")}}
-Decide whether this activity is in scope, and select the matching workflow transition.
+Decide whether this activity is in scope: {{#field}}"cardKey": "{{this.key}}", "field": "workflowState", "display": "inline"{{/field}}
+
+Before you mark it out of scope, write the scoping justification: {{#field}}"cardKey": "{{this.key}}", "field": "base/fieldTypes/justification", "display": "inline"{{/field}}
 {{else}}
 {{#unless (eq this.workflowState "Out of scope")}}
 {{#each this.evidence}}
