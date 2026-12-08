@@ -4,9 +4,37 @@
 [.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* {{{this.[base/fieldTypes/assessmentExplanation]}}}
 
 {{#if (eq this.workflowState "Open")}}
-Decide whether this activity is in scope: {{#field}}"cardKey": "{{this.key}}", "field": "workflowState", "display": "inline"{{/field}}
+Decide whether this activity is needed in this project.
 
-Before you mark it out of scope, write the scoping justification: {{#field}}"cardKey": "{{this.key}}", "field": "base/fieldTypes/justification", "display": "inline"{{/field}}
+[.actions]
+--
+{{#action}}
+  "buttonLabel": "Mark as needed",
+  "actions": [
+    {{#quoted}}
+    transition({{this.key}}, "Mark in scope").
+    {{/quoted}}
+  ]
+{{/action}}
+
+--
+
+If it is not needed, write why: {{#field}}"cardKey": "{{this.key}}", "field": "base/fieldTypes/justification", "display": "inline"{{/field}}
+
+{{#if this.[base/fieldTypes/justification]}}
+[.actions]
+--
+{{#action}}
+  "buttonLabel": "Mark as not needed",
+  "actions": [
+    {{#quoted}}
+    transition({{this.key}}, "Mark out of scope").
+    {{/quoted}}
+  ]
+{{/action}}
+
+--
+{{/if}}
 {{else}}
 {{#unless (eq this.workflowState "Out of scope")}}
 {{#each this.evidence}}
