@@ -90,9 +90,9 @@ link(Evidence, Task, "ismsa/linkTypes/evidences") :-
   field(Task, "base/fieldTypes/identifier", "secdeva_control_high-level-risks"),
   base_projectCardType(Evidence, "ismsa/cardTypes/risk").
 
-% A control misses evidence when some, but not all, of its planned evidence is counted.
-% Evidence that does not apply, for example an archived document or threat model, does
-% not count. ismsa/calculations/internalControl covers the case of no counted evidence.
+% A control with linked evidence misses evidence when some of its planned evidence is not
+% counted. Evidence that does not apply, for example an archived document or threat model,
+% does not count. ismsa/calculations/internalControl covers the case of no links.
 % ismsa_internalControlCountedEvidence leaves out superseded reviews. A newer ismsa also
 % leaves out the evidence with the assessment "notApplicable". secdeva_countedEvidence
 % leaves it out too, so that the rule works also with an older ismsa.
@@ -104,6 +104,6 @@ secdeva_countedEvidence(Task, Evidence) :-
 ismsa_internalControlMissingEvidence(Task) :-
   secdeva_evidence(TaskIdentifier, EvidenceIdentifier, _),
   field(Task, "base/fieldTypes/identifier", TaskIdentifier),
-  secdeva_countedEvidence(Task, _),
+  link(_, Task, "ismsa/linkTypes/evidences"),
   not field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier) :
   secdeva_countedEvidence(Task, Evidence).
