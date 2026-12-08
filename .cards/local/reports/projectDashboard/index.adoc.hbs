@@ -32,7 +32,11 @@ Raise the step when the activities of the current step are done.
 {{/each}}
 ====
 {{else}}
+{{#if this.noLevel}}
+The project has no adoption step, so it has no activities. Set the adoption step: {{#field}}"field": "base/fieldTypes/adoptionStep", "display": "inline", "showLabel": false{{/field}}
+{{else}}
 The project has no activities at its adoption step.
+{{/if}}
 {{/if}}
 
 *Needs attention*

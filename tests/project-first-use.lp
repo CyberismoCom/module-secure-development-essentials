@@ -374,3 +374,12 @@ secdeva_test_failure_(secdeva_test_blocked, "should have nothing to add") :-
 
 secdeva_test_failure_(lib_grouped, "should be in the foundation phase") :-
   not secdeva_projectControlPhase(secdeva_test_lib, lib_grouped, (secdeva_test_lib, phase, foundation), _).
+
+% A project without an adoption step fails a policy check. The projects in
+% Draft and the projects with a step do not.
+
+secdeva_test_failure_(secdeva_test_noLevel, "should fail the adoption step check") :-
+  not policyCheckFailure(secdeva_test_noLevel, "Secure development", "Adoption step is a required field", _, "base/fieldTypes/adoptionStep").
+secdeva_test_failure_(P, "should not fail the adoption step check") :-
+  secdeva_test_project(P, _), P != secdeva_test_noLevel,
+  policyCheckFailure(P, "Secure development", "Adoption step is a required field", _, _).

@@ -115,6 +115,10 @@ resultField(result, "oneLeft", "true", "shortText") :-
   secdeva_dashboardProject(Project),
   secdeva_projectOpenStepCount(Project, 1).
 
+resultField(result, "noLevel", "true", "shortText") :-
+  secdeva_dashboardProject(Project),
+  not field(Project, "base/fieldTypes/adoptionStep", _).
+
 resultField(result, "anyStep", "true", "shortText") :-
   secdeva_dashboardProject(Project),
   secdeva_projectStepKey(Project, _, _).
