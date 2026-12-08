@@ -18,94 +18,116 @@ This project has no practices in this phase yet.{{#if this.extensions}} A librar
 
 {{/if}}
 
-{{#if this.tasks_step1}}
+{{#if this.total}}
 
-.Adoption step 1. Complete these controls first.
-[cols="2,3,3"]
-|===
-| Internal control | Assessment | Evidence
+*{{this.doneCount}} of {{this.total}} {{#if (eq this.total 1)}}activity{{else}}activities{{/if}} done.* [.badge.danger]*Not OK: {{this.attentionCount}}* [.badge.warning]*In progress: {{this.progressCount}}* [.badge.neutral]*Not started: {{this.notStartedCount}}* [.badge.success]*Done: {{this.doneCount}}*
 
-{{#each this.tasks_step1}}
-
-{{#if (eq this.[base/fieldTypes/assessment].value "ok")}}
-a| * [x] {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
-{{else if (eq this.[base/fieldTypes/assessment].value "notApplicable")}}
-a| * [x] {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
-{{else}}
-a| * [ ] {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
 {{/if}}
-| *{{this.[base/fieldTypes/assessment].displayValue}}*: {{this.[base/fieldTypes/assessmentExplanation]}}
-{{#if (eq this.[base/fieldTypes/assessment].value "notApplicable")}}
-| Not required
-{{else}}
-a|
-{{#each this.evidence}} 
-* {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
+
+{{#each this.attention}}
+[.{{this.tone}}]
+====
+[.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* *{{#xref}} "cardKey": "{{this.key}}" {{/xref}}*
+
+{{{this.[base/fieldTypes/assessmentExplanation]}}}
+
+{{#each this.items}}
+* [.badge.{{this.tone}}]*{{this.label}}* xref:{{this.card}}.adoc[{{{this.title}}}]{{#if this.explanation}}: {{{this.explanation}}}{{/if}}
 {{/each}}
-{{/if}}
+{{#each this.missing}}
+* [.badge.neutral]*Missing* {{{this.title}}}
 {{/each}}
-|===
 
-{{/if}}
-
-{{#if this.tasks_step2}}
-
-.Adoption step 2. Complete these controls after adoption step 1.
-[cols="2,3,3"]
-|===
-| Internal control | Assessment | Evidence
-
-{{#each this.tasks_step2}}
-
-{{#if (eq this.[base/fieldTypes/assessment].value "ok")}}
-a| * [x] {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
-{{else if (eq this.[base/fieldTypes/assessment].value "notApplicable")}}
-a| * [x] {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
-{{else}}
-a| * [ ] {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
-{{/if}}
-| *{{this.[base/fieldTypes/assessment].displayValue}}*: {{this.[base/fieldTypes/assessmentExplanation]}}
-{{#if (eq this.[base/fieldTypes/assessment].value "notApplicable")}}
-| Not required
-{{else}}
-a|
-{{#each this.evidence}} 
-* {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
-{{/each}}
+{{#if this.missing}}
+[.actions]
+--
+{{#each this.missing}}
+{{#if this.template}}
+{{#createCards}}
+  "template": "{{this.template}}",
+  "buttonLabel": "{{this.buttonLabel}}",
+  "cardKey": "{{this.parent}}"
+{{/createCards}}
 {{/if}}
 {{/each}}
-|===
-
+--
 {{/if}}
+====
 
-{{#if this.tasks_step3}}
-
-.Adoption step 3. Complete these controls after adoption step 2.
-[cols="2,3,3"]
-|===
-| Internal control | Assessment | Evidence
-
-{{#each this.tasks_step3}}
-
-{{#if (eq this.[base/fieldTypes/assessment].value "ok")}}
-a| * [x] {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
-{{else if (eq this.[base/fieldTypes/assessment].value "notApplicable")}}
-a| * [x] {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
-{{else}}
-a| * [ ] {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
-{{/if}}
-| *{{this.[base/fieldTypes/assessment].displayValue}}*: {{this.[base/fieldTypes/assessmentExplanation]}}
-{{#if (eq this.[base/fieldTypes/assessment].value "notApplicable")}}
-| Not required
-{{else}}
-a|
-{{#each this.evidence}} 
-* {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
 {{/each}}
+
+{{#each this.progress}}
+[.{{this.tone}}]
+====
+[.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* *{{#xref}} "cardKey": "{{this.key}}" {{/xref}}*
+
+{{{this.[base/fieldTypes/assessmentExplanation]}}}
+
+{{#each this.items}}
+* [.badge.{{this.tone}}]*{{this.label}}* xref:{{this.card}}.adoc[{{{this.title}}}]{{#if this.explanation}}: {{{this.explanation}}}{{/if}}
+{{/each}}
+{{#each this.missing}}
+* [.badge.neutral]*Missing* {{{this.title}}}
+{{/each}}
+
+{{#if this.missing}}
+[.actions]
+--
+{{#each this.missing}}
+{{#if this.template}}
+{{#createCards}}
+  "template": "{{this.template}}",
+  "buttonLabel": "{{this.buttonLabel}}",
+  "cardKey": "{{this.parent}}"
+{{/createCards}}
 {{/if}}
 {{/each}}
-|===
+--
+{{/if}}
+====
 
+{{/each}}
+
+{{#each this.notStarted}}
+[.{{this.tone}}]
+====
+[.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* *{{#xref}} "cardKey": "{{this.key}}" {{/xref}}*
+
+{{{this.[base/fieldTypes/assessmentExplanation]}}}
+
+{{#each this.items}}
+* [.badge.{{this.tone}}]*{{this.label}}* xref:{{this.card}}.adoc[{{{this.title}}}]{{#if this.explanation}}: {{{this.explanation}}}{{/if}}
+{{/each}}
+{{#each this.missing}}
+* [.badge.neutral]*Missing* {{{this.title}}}
+{{/each}}
+
+{{#if this.missing}}
+[.actions]
+--
+{{#each this.missing}}
+{{#if this.template}}
+{{#createCards}}
+  "template": "{{this.template}}",
+  "buttonLabel": "{{this.buttonLabel}}",
+  "cardKey": "{{this.parent}}"
+{{/createCards}}
+{{/if}}
+{{/each}}
+--
+{{/if}}
+====
+
+{{/each}}
+
+{{#if this.done}}
+.Done and not needed ({{this.doneCount}})
+[%collapsible]
+====
+{{#each this.done}}
+* [.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
+{{/each}}
+====
 {{/if}}
 
 {{/each}}

@@ -2,6 +2,13 @@
 
 The Design phase builds security into the product architecture. Its controls run throughout active development — revisit them whenever the design evolves or new components are introduced.
 
+=== Activities
+
+{{#report}}
+  "name": "secdeva/reports/phase2",
+  "controls": "secdeva_register_design-controls"
+{{/report}}
+
 .*What this phase covers*
 [%collapsible]
 ====
@@ -30,13 +37,6 @@ The controls listed below are the authoritative scope of this phase. Installed e
 
 Fixing security weaknesses in design is far less costly than fixing them in production. Threat modeling and security requirements give the team a shared understanding of what needs protection and how — reducing surprises later in verification and operations.
 
-=== Controls
-
-{{#report}}
-  "name": "secdeva/reports/phase2",
-  "controls": "secdeva_register_design-controls"
-{{/report}}
-
 === Design documentation in the registers
 
 Many design-related aspects are documented in the following registers:
@@ -61,5 +61,3 @@ TIP: If you need to document architecture or design decisions, see {{#report}}"n
 {{#report}}
     "name": "secdeva/reports/designSpecifications"
 {{/report}}
-
-

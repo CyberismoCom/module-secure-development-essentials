@@ -2,6 +2,13 @@
 
 The Implementation phase catches security problems while code is being written, and documents what is actually being built so that it can be verified later.
 
+=== Activities
+
+{{#report}}
+  "name": "secdeva/reports/phase2",
+  "controls": "secdeva_register_implementation-controls"
+{{/report}}
+
 .*What this phase covers*
 [%collapsible]
 ====
@@ -24,10 +31,3 @@ The controls listed below are the authoritative scope of this phase. Installed e
 === Why it matters
 
 The earlier a vulnerability is found, the cheaper it is to fix. Automated analysis and manual review form complementary detection layers — tools catch common patterns at scale, while human reviewers spot logic and design flaws. Managing security issues ensures nothing slips through unresolved, and documenting what was built gives verification something concrete to test against.
-
-=== Controls
-
-{{#report}}
-  "name": "secdeva/reports/phase2",
-  "controls": "secdeva_register_implementation-controls"
-{{/report}}
