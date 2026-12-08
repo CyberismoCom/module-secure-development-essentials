@@ -1,23 +1,23 @@
 == Introduction
 
-Internal controls are the security practices and activities your team performs throughout the development lifecycle. They define *what* you do to build securely — from code reviews and dependency checks to release verification and incident response processes.
+Internal controls are the security practices of your team, such as code reviews, dependency checks, and release verification. The project pages call them activities.
 
-This register organises controls by development phase so you can see which practices apply at each stage. Use it to track adoption, identify gaps, and demonstrate to stakeholders that security is built into your process.
+Each phase page lists the activities of its phase, with the status of each activity and the next thing to do. Open an activity from its phase page:
 
-Internal controls by development phase:
+* *Foundation*: assign security responsibilities and make sure that the team has the competence to act on them.
+* *Design*: establish the security context, model threats and risks, and derive security requirements.
+* *Implementation*: find security defects as code is written, and document what is being built.
+* *Verification*: test security and validate that the requirements are met.
+* *Releases*: pass the release security gate, protect the integrity of releases, and document each release.
+* *Operations*: track third-party vulnerabilities and updates, and keep environments protected.
 
-* *Foundation* — Assign security responsibilities and ensure that the team has the competence to act on them.
-* *Design* — Establish the security context, model threats and risks, and derive security requirements.
-* *Implementation* — Find security defects as code is written, and document what is being built.
-* *Verification* — Conduct security testing and validate that requirements are met.
-* *Releases* — Pass the release security gate, protect release integrity, and document the release.
-* *Operations* — Track third-party vulnerabilities and updates, and keep environments protected.
+Use this page to decide which activities the project needs. The tables below list all activities of the project by their scoping decision.
 
 == Process scoping
 
-Process scoping refers to deciding which internal controls are applicable for the development project.
+Process scoping means deciding which activities the development project needs.
 
-Select the workflow state of each control in the tables below. Before you mark a control out of scope, write its scoping justification.
+In the tables below, select the workflow state of each activity: In scope when the project needs it, or Out of scope when it does not. Before you mark an activity out of scope, write its scoping justification.
 
 {{#report}}
   "name": "secdeva/reports/processScoping"

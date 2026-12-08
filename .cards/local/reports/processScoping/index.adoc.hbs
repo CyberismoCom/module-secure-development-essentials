@@ -2,16 +2,16 @@
 Adoption step of this project (you can change it here): {{#field}}"cardKey": "{{this.project.key}}", "field": "base/fieldTypes/adoptionStep", "display": "inline"{{/field}}
 
 {{#unless (eq this.project.[base/fieldTypes/adoptionStep].value "step3")}}
-The following tables do not include internal controls on higher adoption steps. To include them, select a higher adoption step.
+The following tables do not include activities on higher adoption steps. To include them, select a higher adoption step.
 {{/unless}}
 
 
 {{#if open}}
-=== Internal controls that have not been scoped
+=== Activities that have not been scoped
 
 [cols="3,4,2"]
 |===
-| Control | Scoping justification | Workflow state
+| Activity | Scoping justification | Workflow state
 
 {{#each open}}
 | {{#xref}}"cardKey": "{{this.key}}"{{/xref}}
@@ -24,11 +24,11 @@ The following tables do not include internal controls on higher adoption steps. 
 {{/if}}
 
 {{#if inScope}}
-=== Internal controls that are in scope
+=== Activities that are in scope
 
 [cols="3,4,2"]
 |===
-| Control | Scoping justification | Workflow state
+| Activity | Scoping justification | Workflow state
 
 {{#each inScope}}
 | {{#xref}}"cardKey": "{{this.key}}"{{/xref}}
@@ -41,11 +41,11 @@ The following tables do not include internal controls on higher adoption steps. 
 {{/if}}
 
 {{#if outOfScope}}
-=== Internal controls that are out of scope
+=== Activities that are out of scope
 
 [cols="3,4,2"]
 |===
-| Control | Scoping justification | Workflow state
+| Activity | Scoping justification | Workflow state
 
 {{#each outOfScope}}
 | {{#xref}}"cardKey": "{{this.key}}"{{/xref}}
