@@ -1,0 +1,5 @@
+The planned review is passed. The planned threat model is archived and has no classification, so it fails a policy check. It does not apply, so planned evidence is missing, and the control is not Not OK.
+
+{{#report}}
+  "name": "ismsa/reports/evidenceAssessments"
+{{/report}}

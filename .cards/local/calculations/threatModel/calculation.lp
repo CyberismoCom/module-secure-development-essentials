@@ -241,11 +241,13 @@ field(ThreatModel, "base/fieldTypes/assessmentExplanation", "The threat model is
 field(ThreatModel, "base/fieldTypes/assessment", "notOk") :-
     base_projectCardType(ThreatModel, "secdeva/cardTypes/threatModel"),
     not field(ThreatModel, "workflowStateCategory", "initial"),
+    not field(ThreatModel, "workflowState", "Archived"),
     base_policyCheckFailure(ThreatModel, _, _, _).
 
 field(ThreatModel, "base/fieldTypes/assessmentExplanation", "The threat model has policy check failures") :-
     base_projectCardType(ThreatModel, "secdeva/cardTypes/threatModel"),
     not field(ThreatModel, "workflowStateCategory", "initial"),
+    not field(ThreatModel, "workflowState", "Archived"),
     base_policyCheckFailure(ThreatModel, _, _, _).
 
 field(ThreatModel, "base/fieldTypes/assessment", "notOk") :-
@@ -266,17 +268,18 @@ field(ThreatModel, "base/fieldTypes/assessmentExplanation", "One or more review 
 
 % Assessment: "notApplicable" when the threat model is archived, like an archived
 % controlled document in ismsa/calculations/documentAssessment. Without this rule
-% an archived threat model has no assessment at all.
+% an archived threat model has no assessment at all. An archived threat model is
+% "notApplicable" also when it fails policy checks, so that it does not make the
+% control "Manage threat models" "notOk". The failures still show on the threat
+% model. The "notOk" rules above leave archived threat models out.
 
 field(ThreatModel, "base/fieldTypes/assessment", "notApplicable") :-
     base_projectCardType(ThreatModel, "secdeva/cardTypes/threatModel"),
-    field(ThreatModel, "workflowState", "Archived"),
-    not base_policyCheckFailure(ThreatModel, _, _, _).
+    field(ThreatModel, "workflowState", "Archived").
 
 field(ThreatModel, "base/fieldTypes/assessmentExplanation", "The threat model has been archived") :-
     base_projectCardType(ThreatModel, "secdeva/cardTypes/threatModel"),
-    field(ThreatModel, "workflowState", "Archived"),
-    not base_policyCheckFailure(ThreatModel, _, _, _).
+    field(ThreatModel, "workflowState", "Archived").
 
 % Assessment: "ok" when the document is approved and has no policy check failures
 

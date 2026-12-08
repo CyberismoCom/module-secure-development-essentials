@@ -1,0 +1,20 @@
+{
+    "cardType": "secdeva/cardTypes/threatModel",
+    "title": "PE4 Archived threat model without a classification",
+    "workflowState": "Archived",
+    "rank": "0|b",
+    "base/fieldTypes/identifier": "secdeva_test_pe_threat-model",
+    "base/fieldTypes/owner": "a@example.com",
+    "base/fieldTypes/approver": "b@example.com",
+    "base/fieldTypes/approvalDate": "2026-12-01",
+    "lastUpdated": "2026-12-08T10:00:00.000Z",
+    "links": [
+        {
+            "linkType": "ismsa/linkTypes/evidences",
+            "cardKey": "secdeva_pyg3qfcw"
+        }
+    ],
+    "templateCardKey": "secdeva_ncnm6dgu",
+    "createdAt": "2026-12-08T10:00:00.000Z",
+    "lastTransitioned": "2026-12-08T10:00:00.000Z"
+}
