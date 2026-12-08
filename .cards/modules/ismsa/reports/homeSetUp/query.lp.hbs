@@ -1,5 +1,5 @@
 % The set-up of a home card, as one checklist with the action of each step in place (E10, set-up
-% in place, 2026-11-26). The steps and the next library part are in ismsa/calculations/homeSteps,
+% in place, 2026-11-26). The steps and the library parts to add are in ismsa/calculations/homeSteps,
 % and the answers in ismsa/calculations/libraryChoice.
 %
 % With the parameter "notice", the report shows only the open steps, as a notice. The home card
@@ -40,7 +40,7 @@ resultField(result, Flag, "yes", "shortText") :-
     ismsa_homeSetUpStepDone(Home, Step).
 
 % The questions, with the same texts as in the section "Libraries" of the home card and in the
-% descriptions of the answer fields. The section "Libraries" also has the effect of each answer.
+% descriptions of the answer fields. The section "Libraries" also has the diagram of the libraries.
 %
 % ismsa_hsQuestion(Rank, Question, Label, Text)
 
@@ -75,9 +75,9 @@ resultField(("question", Q), "field", Field, "shortText") :-
     ismsa_hsQuestion(_, Q, _, _),
     ismsa_homeQuestion(Q, Field).
 
-resultField(("question", Q), "included", Text, "shortText") :-
+resultField(("question", Q), "included", In, "shortText") :-
     ismsa_hsHome(Home),
-    ismsa_questionIncluded(Home, Q, Text).
+    ismsa_questionIncluded(Home, Q, In).
 
 resultField(("question", Q), "recommended", "yes", "shortText") :-
     ismsa_hsHome(Home),
@@ -89,7 +89,7 @@ resultField(("question", Q), "answer", Text, "shortText") :-
     ismsa_hsHome(Home),
     ismsa_homeShownAnswer(Home, Q, Text).
 
-% The libraries that the answers need, and the next part to add
+% The libraries that the answers need
 
 childResultCollection(result, "libraries").
 
@@ -100,17 +100,17 @@ childResult(result, ("library", L), "libraries") :-
 resultField(("library", L), "title", Title, "shortText") :-
     ismsa_hsHome(Home),
     ismsa_libraryRequired(Home, L),
-    ismsa_choiceLibrary(L, Title).
+    ismsa_libraryTitle(L, Title).
+
+% A library without a rank comes last, as in the order of the parts that the button creates.
+
+ismsa_hsRank(L, Rank) :-
+    ismsa_hsHome(Home),
+    ismsa_libraryRequired(Home, L),
+    Rank = #min { R : ismsa_libraryRank(L, R); 1000 }.
 
 resultField(("library", L), "rank", Rank, "integer") :-
-    ismsa_hsHome(Home),
-    ismsa_libraryRequired(Home, L),
-    ismsa_libraryRank(L, Rank).
-
-resultField(("library", L), "added", "yes", "shortText") :-
-    ismsa_hsHome(Home),
-    ismsa_libraryRequired(Home, L),
-    ismsa_libraryAdded(Home, L).
+    ismsa_hsRank(L, Rank).
 
 % The chosen libraries that are not added in full, for the notice
 
@@ -123,14 +123,17 @@ childResult(result, ("missing", L), "missingLibraries") :-
 
 resultField(("missing", L), "title", Title, "shortText") :-
     childResult(result, ("missing", L), "missingLibraries"),
-    ismsa_choiceLibrary(L, Title).
+    ismsa_libraryTitle(L, Title).
 
 resultField(("missing", L), "rank", Rank, "integer") :-
     childResult(result, ("missing", L), "missingLibraries"),
-    ismsa_libraryRank(L, Rank).
+    ismsa_hsRank(L, Rank).
+
+ismsa_hsMissingCount(N) :-
+    N = #count { L : childResult(result, ("missing", L), "missingLibraries") }.
 
 resultField(result, "oneMissing", "yes", "shortText") :-
-    1 = #count { L : childResult(result, ("missing", L), "missingLibraries") }.
+    ismsa_hsMissingCount(1).
 
 resultField(result, "libraryCount", N, "integer") :-
     ismsa_hsHome(Home),
@@ -140,30 +143,63 @@ resultField(result, "oneLibrary", "yes", "shortText") :-
     ismsa_hsHome(Home),
     1 = #count { L : ismsa_libraryRequired(Home, L) }.
 
+resultField(result, "twoLibraries", "yes", "shortText") :-
+    ismsa_hsHome(Home),
+    2 = #count { L : ismsa_libraryRequired(Home, L) }.
+
 resultField(result, "noLibraries", "yes", "shortText") :-
     ismsa_hsHome(Home),
     not ismsa_libraryRequired(Home, _).
 
-resultField(result, "partsLeft", N, "integer") :-
-    ismsa_hsHome(Home),
-    ismsa_homeLibraryPartsLeft(Home, N).
+% The button that adds the libraries (the action macro in the content template). It shows when
+% a part can be added. The label counts the chosen libraries that the button adds
+% (ismsa_requiredLibraryToAdd/2 in ismsa/calculations/homeSteps).
 
-resultField(result, "onePartLeft", "yes", "shortText") :-
+ismsa_hsAddCount(N) :-
     ismsa_hsHome(Home),
-    ismsa_homeLibraryPartsLeft(Home, 1).
+    N = #count { L : ismsa_requiredLibraryToAdd(Home, L) }.
 
-resultField(result, "nextTemplate", Template, "shortText") :-
-    ismsa_hsHome(Home),
-    ismsa_homeNextLibraryPart(Home, Template, _, _).
+resultField(result, "canAdd", "yes", "shortText") :-
+    ismsa_hsAddCount(N),
+    N > 0.
 
-resultField(result, "nextLabel", Label, "shortText") :-
-    ismsa_hsHome(Home),
-    ismsa_homeNextLibraryPart(Home, _, Label, _).
+resultField(result, "addLabel", "Add the library", "shortText") :-
+    ismsa_hsAddCount(1).
 
-resultField(result, "nextTarget", Target, "shortText") :-
+resultField(result, "addLabel", @concatenate("Add the ", N, " libraries"), "shortText") :-
+    ismsa_hsAddCount(N),
+    N > 1.
+
+% The chosen libraries that the button cannot add, because the home does not have the register
+% that their content goes to (ismsa_requiredLibraryBlocked/2). The template names them in a
+% warning next to the button.
+
+childResultCollection(result, "blockedLibraries").
+
+childResult(result, ("blocked", L), "blockedLibraries") :-
     ismsa_hsHome(Home),
-    ismsa_homeNextLibraryPart(Home, _, _, Target).
+    ismsa_requiredLibraryBlocked(Home, L).
+
+resultField(("blocked", L), "title", Title, "shortText") :-
+    childResult(result, ("blocked", L), "blockedLibraries"),
+    ismsa_libraryTitle(L, Title).
+
+resultField(("blocked", L), "rank", Rank, "integer") :-
+    childResult(result, ("blocked", L), "blockedLibraries"),
+    ismsa_hsRank(L, Rank).
+
+ismsa_hsBlockedCount(N) :-
+    ismsa_hsHome(Home),
+    N = #count { L : ismsa_requiredLibraryBlocked(Home, L) }.
+
+resultField(result, "anyBlocked", "yes", "shortText") :-
+    ismsa_hsBlockedCount(N),
+    N > 0.
+
+resultField(result, "oneBlocked", "yes", "shortText") :-
+    ismsa_hsBlockedCount(1).
 
 order(2, "questions", 1, "rank", "ASC").
 order(2, "libraries", 1, "rank", "ASC").
 order(2, "missingLibraries", 1, "rank", "ASC").
+order(2, "blockedLibraries", 1, "rank", "ASC").

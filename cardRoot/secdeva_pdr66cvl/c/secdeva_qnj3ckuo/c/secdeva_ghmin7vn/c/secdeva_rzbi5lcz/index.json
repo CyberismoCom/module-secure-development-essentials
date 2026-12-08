@@ -1,0 +1,20 @@
+{
+    "cardType": "base/cardTypes/review",
+    "title": "PE1 Review",
+    "workflowState": "Passed",
+    "rank": "0|a",
+    "base/fieldTypes/identifier": "secdeva_test_pe_review",
+    "base/fieldTypes/owner": "a@example.com",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-08T10:00:00.000Z",
+    "links": [
+        {
+            "linkType": "ismsa/linkTypes/evidences",
+            "cardKey": "secdeva_ghmin7vn"
+        }
+    ],
+    "templateCardKey": "secdeva_release02",
+    "createdAt": "2026-12-08T10:00:00.000Z",
+    "lastTransitioned": "2026-12-08T10:00:00.000Z",
+    "base/fieldTypes/lastReviewed": "2026-12-08"
+}

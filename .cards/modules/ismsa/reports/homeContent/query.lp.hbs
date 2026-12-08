@@ -10,3 +10,12 @@ resultField(result, "dashboard", "yes", "shortText") :-
 
 resultField(result, "notice", "yes", "shortText") :-
     ismsa_homeSetUpNotice({{cardKey}}).
+
+% The dashboard shows the scope description and the owner when the home has them. An empty one is
+% an open set-up step, and the notice has its field.
+
+resultField(result, "scopeDescription", "yes", "shortText") :-
+    field({{cardKey}}, "ismsa/fieldTypes/homeScopeDescription", _).
+
+resultField(result, "owner", "yes", "shortText") :-
+    field({{cardKey}}, "base/fieldTypes/owner", _).
