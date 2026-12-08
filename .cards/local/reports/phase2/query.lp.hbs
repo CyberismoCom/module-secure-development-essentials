@@ -2,7 +2,7 @@ selectAll.
 
 result(result).
 
-% The activities of the phase: secdeva_phaseActivity(Card, Group, StepOrder)
+% The activities of the phase: secdeva_phaseActivity(Card, Assessment, Group, StepOrder)
 
 secdeva_phaseControl(Card) :-
     ancestor(Card, ControlRegister),
@@ -20,55 +20,35 @@ secdeva_phaseStepOrder(Card, 2) :-
 secdeva_phaseStepOrder(Card, 3) :-
     secdeva_phaseControl(Card), field(Card, "base/fieldTypes/adoptionStep", "step3").
 
-% The groups, in the order of the page. "attention" holds the activities that
-% are Not OK, "progress" those in progress, "notStarted" those that are not
-% started or not scoped, and "done" those that are OK or not applicable.
+% An activity is active until it is OK or not applicable. The page lists the
+% active activities first, the ones that need attention at the top.
 
-secdeva_phaseGroup("notOk", "attention").
-secdeva_phaseGroup("inProgress", "progress").
-secdeva_phaseGroup("notStarted", "notStarted").
-secdeva_phaseGroup("open", "notStarted").
+secdeva_phaseGroup("notOk", "active").
+secdeva_phaseGroup("inProgress", "active").
+secdeva_phaseGroup("notStarted", "active").
+secdeva_phaseGroup("open", "active").
 secdeva_phaseGroup("ok", "done").
 secdeva_phaseGroup("notApplicable", "done").
 
-secdeva_phaseActivity(Card, Group, StepOrder) :-
+secdeva_phaseActivity(Card, Assessment, Group, StepOrder) :-
     secdeva_phaseControl(Card),
     secdeva_phaseStepOrder(Card, StepOrder),
     field(Card, "base/fieldTypes/assessment", Assessment),
     secdeva_phaseGroup(Assessment, Group).
 
-childResultCollection(result, "attention").
-childResultCollection(result, "progress").
-childResultCollection(result, "notStarted").
+childResultCollection(result, "active").
 childResultCollection(result, "done").
 
 childResult(result, Card, Group) :-
-    secdeva_phaseActivity(Card, Group, _).
+    secdeva_phaseActivity(Card, _, Group, _).
 
-resultField(result, "total", N, "integer") :-
-    N = #count { Card : secdeva_phaseActivity(Card, _, _) }.
-resultField(result, "attentionCount", N, "integer") :-
-    N = #count { Card : secdeva_phaseActivity(Card, "attention", _) }.
-resultField(result, "progressCount", N, "integer") :-
-    N = #count { Card : secdeva_phaseActivity(Card, "progress", _) }.
-resultField(result, "notStartedCount", N, "integer") :-
-    N = #count { Card : secdeva_phaseActivity(Card, "notStarted", _) }.
-resultField(result, "doneCount", N, "integer") :-
-    N = #count { Card : secdeva_phaseActivity(Card, "done", _) }.
-resultField(result, "okCount", N, "integer") :-
-    N = #count { Card : secdeva_phaseActivity(Card, "done", _),
-        field(Card, "base/fieldTypes/assessment", "ok") }.
-resultField(result, "notNeededCount", N, "integer") :-
-    N = #count { Card : secdeva_phaseActivity(Card, "done", _),
-        field(Card, "base/fieldTypes/assessment", "notApplicable") }.
-
-resultField(Card, "tone", Tone, "shortText") :-
-    secdeva_phaseActivity(Card, _, _),
-    field(Card, "base/fieldTypes/assessment", Assessment),
-    secdeva_assessmentTone(Assessment, Tone).
-
-resultField(Card, "stepOrder", StepOrder, "integer") :-
-    secdeva_phaseActivity(Card, _, StepOrder).
+resultFields(Card,
+    "tone", Tone, "shortText",
+    "assessmentOrder", AssessmentOrder, "integer",
+    "stepOrder", StepOrder, "integer") :-
+    secdeva_phaseActivity(Card, Assessment, _, StepOrder),
+    secdeva_assessmentTone(Assessment, Tone),
+    secdeva_assessmentOrder(Assessment, AssessmentOrder).
 
 field(Card, "compoundRank", Rank) :-
     card(Card),
@@ -81,88 +61,72 @@ field(Card, "compoundRank", @concatenate(ParentRank, " - ", Rank)) :-
     field(Card, "rank", Rank),
     field(Parent, "compoundRank", ParentRank).
 
-order(2, "attention", 1, "stepOrder", "ASC").
-order(2, "attention", 2, "compoundRank", "ASC").
-order(2, "progress", 1, "stepOrder", "ASC").
-order(2, "progress", 2, "compoundRank", "ASC").
-order(2, "notStarted", 1, "stepOrder", "ASC").
-order(2, "notStarted", 2, "compoundRank", "ASC").
+order(2, "active", 1, "assessmentOrder", "ASC").
+order(2, "active", 2, "stepOrder", "ASC").
+order(2, "active", 3, "compoundRank", "ASC").
 order(2, "done", 1, "stepOrder", "ASC").
 order(2, "done", 2, "compoundRank", "ASC").
 
-% What needs attention in an activity that is not done: the evidence that is
-% not OK or not ready, the register items that fail policy checks, and the
-% planned evidence that is missing. The keys are tuples, so that they do not
-% collide with the keys of the activities.
+% The counts for the summary widget, and the labels of the assessment values
 
-secdeva_phaseLabel("open", "Open").
-secdeva_phaseLabel("notStarted", "Not started").
-secdeva_phaseLabel("inProgress", "In progress").
-secdeva_phaseLabel("notOk", "Not OK").
+resultField(result, "total", N, "integer") :-
+    N = #count { Card : secdeva_phaseActivity(Card, _, _, _) }.
+resultField(result, "doneCount", N, "integer") :-
+    N = #count { Card : secdeva_phaseActivity(Card, _, "done", _) }.
+resultField(result, @concatenate("count_", Assessment), N, "integer") :-
+    field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", _),
+    N = #count { Card : secdeva_phaseActivity(Card, Assessment, _, _) }.
+resultField(result, "notStartedCount", N, "integer") :-
+    N = #count { Card : secdeva_phaseActivity(Card, "notStarted", _, _);
+                 Card : secdeva_phaseActivity(Card, "open", _, _) }.
+resultField(result, @concatenate("label_", Assessment), Label, "shortText") :-
+    field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", Label).
 
-secdeva_phaseOpenActivity(Card) :-
-    secdeva_phaseActivity(Card, Group, _),
-    Group != "done".
+% What needs attention in an active activity: the evidence that is not OK or not
+% ready, and the register items that fail policy checks. The keys are tuples, so
+% that they do not collide with the keys of the activities.
 
-childResultCollection(Card, "items") :- secdeva_phaseOpenActivity(Card).
+childResultCollection(Card, "items") :- secdeva_phaseActivity(Card, _, "active", _).
 
 secdeva_phaseItem(Card, ("evidence", Card, Evidence), 1, Evidence, Assessment, Explanation) :-
-    secdeva_phaseOpenActivity(Card),
+    secdeva_phaseActivity(Card, _, "active", _),
     secdeva_activityEvidence(Card, Evidence, Assessment, Explanation),
-    Assessment != "ok",
-    Assessment != "notApplicable",
+    secdeva_phaseGroup(Assessment, "active"),
     not secdeva_activityItemFailure(Card, Evidence, _, _, _).
 
 secdeva_phaseItem(Card, ("item", Card, Item, Title), 2, Item, "notOk", Message) :-
-    secdeva_phaseOpenActivity(Card),
+    secdeva_phaseActivity(Card, _, "active", _),
     secdeva_activityItemFailure(Card, _, Item, Title, Message).
 
 childResult(Card, Key, "items") :-
     secdeva_phaseItem(Card, Key, _, _, _, _).
 
 resultField(Key, "order", Order, "integer") :-
-    secdeva_phaseItem(_, Key, Order, Target, Assessment, Explanation),
-    field(Target, "title", Title),
-    secdeva_phaseLabel(Assessment, Label),
-    secdeva_assessmentTone(Assessment, Tone).
-
+    secdeva_phaseItem(_, Key, Order, _, _, _).
 resultField(Key, "card", Target, "shortText") :-
-    secdeva_phaseItem(_, Key, Order, Target, Assessment, Explanation),
-    field(Target, "title", Title),
-    secdeva_phaseLabel(Assessment, Label),
-    secdeva_assessmentTone(Assessment, Tone).
-
+    secdeva_phaseItem(_, Key, _, Target, _, _).
 resultField(Key, "title", Title, "shortText") :-
-    secdeva_phaseItem(_, Key, Order, Target, Assessment, Explanation),
-    field(Target, "title", Title),
-    secdeva_phaseLabel(Assessment, Label),
-    secdeva_assessmentTone(Assessment, Tone).
-
+    secdeva_phaseItem(_, Key, _, Target, _, _),
+    field(Target, "title", Title).
 resultField(Key, "label", Label, "shortText") :-
-    secdeva_phaseItem(_, Key, Order, Target, Assessment, Explanation),
-    field(Target, "title", Title),
-    secdeva_phaseLabel(Assessment, Label),
-    secdeva_assessmentTone(Assessment, Tone).
-
+    secdeva_phaseItem(_, Key, _, _, Assessment, _),
+    field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", Label).
 resultField(Key, "tone", Tone, "shortText") :-
-    secdeva_phaseItem(_, Key, Order, Target, Assessment, Explanation),
-    field(Target, "title", Title),
-    secdeva_phaseLabel(Assessment, Label),
+    secdeva_phaseItem(_, Key, _, _, Assessment, _),
     secdeva_assessmentTone(Assessment, Tone).
-
 resultField(Key, "explanation", Explanation, "shortText") :-
-    secdeva_phaseItem(_, Key, Order, Target, Assessment, Explanation),
-    field(Target, "title", Title),
-    secdeva_phaseLabel(Assessment, Label),
-    secdeva_assessmentTone(Assessment, Tone).
+    secdeva_phaseItem(_, Key, _, _, _, Explanation).
 
 order(3, "items", 1, "order", "ASC").
 order(3, "items", 2, "title", "ASC").
 
-childResultCollection(Card, "missing") :- secdeva_phaseOpenActivity(Card).
+% The planned evidence that is missing, with a button to create it. Only an
+% activity that is in scope has missing evidence.
+
+childResultCollection(Card, "missing") :- secdeva_phaseActivity(Card, _, "active", _).
 
 childResult(Card, ("missing", Card, Identifier), "missing") :-
-    secdeva_phaseOpenActivity(Card),
+    secdeva_phaseActivity(Card, _, "active", _),
     field(Card, "workflowState", "In scope"),
     secdeva_activityMissingEvidence(Card, Identifier, _).
 
@@ -175,10 +139,7 @@ resultFields(("missing", Card, Identifier),
     "buttonLabel", ButtonLabel, "shortText",
     "parent", Phase, "shortText") :-
     childResult(Card, ("missing", Card, Identifier), "missing"),
-    secdeva_evidenceTemplate(Identifier, Template, ButtonLabel, PhaseIdentifier),
-    secdeva_closestProject(Card, Project),
-    secdeva_closestProject(Phase, Project),
-    field(Phase, "base/fieldTypes/identifier", PhaseIdentifier).
+    secdeva_activityCreate(Card, Identifier, Template, ButtonLabel, Phase).
 
 order(3, "missing", 1, "title", "ASC").
 

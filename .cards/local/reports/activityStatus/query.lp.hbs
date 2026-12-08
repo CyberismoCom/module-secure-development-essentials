@@ -21,16 +21,9 @@ resultField(Evidence, "tone", Tone, "shortText") :-
 
 % Evidence that needs attention comes first
 
-secdeva_activityStatusOrder("notOk", 1).
-secdeva_activityStatusOrder("inProgress", 2).
-secdeva_activityStatusOrder("notStarted", 3).
-secdeva_activityStatusOrder("open", 4).
-secdeva_activityStatusOrder("ok", 5).
-secdeva_activityStatusOrder("notApplicable", 6).
-
 resultField(Evidence, "order", Order, "integer") :-
   secdeva_activityEvidence({{cardKey}}, Evidence, Assessment, _),
-  secdeva_activityStatusOrder(Assessment, Order).
+  secdeva_assessmentOrder(Assessment, Order).
 
 order(2, "evidence", 1, "order", "ASC").
 order(2, "evidence", 2, "title", "ASC").
@@ -57,7 +50,16 @@ resultField(("failure", Item, Title), "message", Message, "shortText") :-
 
 order(3, "failures", 1, "itemTitle", "ASC").
 
-% The planned evidence that is missing, with the template to create it
+% Evidence that no longer counts, such as an archived document or a superseded review
+
+childResultCollection({{cardKey}}, "earlier") :- secdeva_activity({{cardKey}}).
+
+childResult({{cardKey}}, Evidence, "earlier") :-
+  secdeva_activityEarlierEvidence({{cardKey}}, Evidence).
+
+order(2, "earlier", 1, "title", "ASC").
+
+% The planned evidence that is missing
 
 childResultCollection({{cardKey}}, "missing") :- secdeva_activity({{cardKey}}).
 
@@ -67,19 +69,20 @@ childResult({{cardKey}}, ("missing", Identifier), "missing") :-
 resultField(("missing", Identifier), "title", Title, "shortText") :-
   secdeva_activityMissingEvidence({{cardKey}}, Identifier, Title).
 
-resultField(("missing", Identifier), "template", Template, "shortText") :-
-  secdeva_activityMissingEvidence({{cardKey}}, Identifier, _),
-  secdeva_evidenceTemplate(Identifier, Template, _, _).
-
-resultField(("missing", Identifier), "buttonLabel", ButtonLabel, "shortText") :-
-  secdeva_activityMissingEvidence({{cardKey}}, Identifier, _),
-  secdeva_evidenceTemplate(Identifier, _, ButtonLabel, _).
-
-resultField(("missing", Identifier), "parent", Phase, "shortText") :-
-  secdeva_activityMissingEvidence({{cardKey}}, Identifier, _),
-  secdeva_evidenceTemplate(Identifier, _, _, PhaseIdentifier),
-  secdeva_closestProject({{cardKey}}, Project),
-  secdeva_closestProject(Phase, Project),
-  field(Phase, "base/fieldTypes/identifier", PhaseIdentifier).
-
 order(2, "missing", 1, "title", "ASC").
+
+% A button for each planned evidence. A review or a threat model can have more
+% than one card, so the button stays after the first card exists.
+
+childResultCollection({{cardKey}}, "create") :- secdeva_activity({{cardKey}}).
+
+childResult({{cardKey}}, ("create", Identifier), "create") :-
+  secdeva_activityCreate({{cardKey}}, Identifier, _, _, _).
+
+resultFields(("create", Identifier),
+  "template", Template, "shortText",
+  "buttonLabel", ButtonLabel, "shortText",
+  "parent", Phase, "shortText") :-
+  secdeva_activityCreate({{cardKey}}, Identifier, Template, ButtonLabel, Phase).
+
+order(2, "create", 1, "buttonLabel", "ASC").

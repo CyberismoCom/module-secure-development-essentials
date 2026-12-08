@@ -16,24 +16,34 @@ secdeva_activity(Control) :-
   base_projectCardType(Project, "secdeva/cardTypes/project2").
 
 %
-% The status of each piece of linked evidence
+% The status of the evidence
 %
-% secdeva_activityEvidence(Control, Evidence, Assessment, Explanation). The evidence
-% card types of secdeva and ismsa have an assessment. The tests check that each linked
-% evidence has a row.
+% secdeva_activityEvidence(Control, Evidence, Assessment, Explanation): Evidence counts
+% for Control, and has the assessment Assessment with the explanation Explanation.
+% Evidence counts when it applies and no later review replaces it
+% (secdeva_countedEvidence in secdeva/calculations/evidence).
+%
+% secdeva_activityEarlierEvidence(Control, Evidence): Evidence is linked to Control, but
+% it does not count, for example a superseded review or an archived document. The
+% activity page lists it, because the tree does not show it.
 %
 
 secdeva_activityEvidence(Control, Evidence, Assessment, Explanation) :-
   secdeva_activity(Control),
-  link(Evidence, Control, "ismsa/linkTypes/evidences"),
+  secdeva_countedEvidence(Control, Evidence),
   field(Evidence, "base/fieldTypes/assessment", Assessment),
   field(Evidence, "base/fieldTypes/assessmentExplanation", Explanation).
 
 secdeva_activityEvidence(Control, Evidence, Assessment, "") :-
   secdeva_activity(Control),
-  link(Evidence, Control, "ismsa/linkTypes/evidences"),
+  secdeva_countedEvidence(Control, Evidence),
   field(Evidence, "base/fieldTypes/assessment", Assessment),
   not field(Evidence, "base/fieldTypes/assessmentExplanation", _).
+
+secdeva_activityEarlierEvidence(Control, Evidence) :-
+  secdeva_activity(Control),
+  link(Evidence, Control, "ismsa/linkTypes/evidences"),
+  not secdeva_countedEvidence(Control, Evidence).
 
 %
 % Register items that need attention
@@ -109,6 +119,19 @@ secdeva_evidenceTemplate("secdeva_document_use-of-cryptography", "secdeva/templa
 secdeva_evidenceTemplate("secdeva_review_static-code-analysis", "secdeva/templates/reviewOfStaticCodeAnalysis", "Create a review of static code analysis", "secdeva_phase_implementation").
 secdeva_evidenceTemplate("secdeva_review_requirement-management", "secdeva/templates/requirementManagementReview", "Create a review of security requirement management", "secdeva_phase_design").
 
+% secdeva_activityCreate(Control, EvidenceIdentifier, Template, ButtonLabel, Phase) means
+% that a button labelled ButtonLabel creates the planned evidence EvidenceIdentifier of
+% Control from Template, under the phase card Phase of the same project.
+
+secdeva_activityCreate(Control, EvidenceIdentifier, Template, ButtonLabel, Phase) :-
+  secdeva_activity(Control),
+  field(Control, "base/fieldTypes/identifier", ControlIdentifier),
+  secdeva_evidence(ControlIdentifier, EvidenceIdentifier, _),
+  secdeva_evidenceTemplate(EvidenceIdentifier, Template, ButtonLabel, PhaseIdentifier),
+  secdeva_closestProject(Control, Project),
+  secdeva_closestProject(Phase, Project),
+  field(Phase, "base/fieldTypes/identifier", PhaseIdentifier).
+
 %
 % Tones for the content styles
 %
@@ -122,6 +145,16 @@ secdeva_assessmentTone("notStarted", "neutral").
 secdeva_assessmentTone("open", "neutral").
 secdeva_assessmentTone("ok", "success").
 secdeva_assessmentTone("notApplicable", "neutral").
+
+% secdeva_assessmentOrder(Assessment, Order) gives the order in which the reports
+% list assessment values: the ones that need attention come first.
+
+secdeva_assessmentOrder("notOk", 1).
+secdeva_assessmentOrder("inProgress", 2).
+secdeva_assessmentOrder("notStarted", 3).
+secdeva_assessmentOrder("open", 4).
+secdeva_assessmentOrder("ok", 5).
+secdeva_assessmentOrder("notApplicable", 6).
 
 %
 % The tree

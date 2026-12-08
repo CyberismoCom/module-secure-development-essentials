@@ -2,7 +2,6 @@
   "name": "secdeva/reports/activityStatus"
 {{/report}}
 
-
 The goal of the known vulnerability scanning is to detect known security issues from the hardware devices, host and application software.
 
 == How to decide if this control is required
@@ -16,13 +15,6 @@ When preparing for a product release, known vulnerability scanning should be per
 == How to implement
 
 Create a review of known vulnerability scanning and follow the instructions in the template.
-
-{{#report}}
-  "name": "secdeva/reports/createReview",
-  "template": "secdeva/templates/knownVulnerabilityScan",
-  "buttonLabel": "Create a review of known vulnerability scanning",
-  "phase": "secdeva_phase_verification"
-{{/report}}
 
 Known vulnerability scanning should take into account the different layers:
 

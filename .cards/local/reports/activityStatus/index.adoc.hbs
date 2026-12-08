@@ -17,19 +17,27 @@ Decide whether this activity is in scope, and select the matching workflow trans
 * [.badge.neutral]*Missing* {{{this.title}}}
 {{/each}}
 
-{{#if this.missing}}
+{{#if this.create}}
 [.actions]
 --
-{{#each this.missing}}
-{{#if this.template}}
+{{#each this.create}}
 {{#createCards}}
   "template": "{{this.template}}",
   "buttonLabel": "{{this.buttonLabel}}",
   "cardKey": "{{this.parent}}"
 {{/createCards}}
-{{/if}}
 {{/each}}
 --
+{{/if}}
+
+{{#if this.earlier}}
+.Earlier evidence that does not count
+[%collapsible]
+=====
+{{#each this.earlier}}
+* xref:{{this.key}}.adoc[{{{this.title}}}] ({{this.workflowState}})
+{{/each}}
+=====
 {{/if}}
 {{/unless}}
 {{/if}}
