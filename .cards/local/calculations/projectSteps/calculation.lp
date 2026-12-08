@@ -21,7 +21,8 @@ secdeva_projectSetUpStep(1, "Give the project the name of the product").
 secdeva_projectSetUpStep(2, "Describe the product").
 secdeva_projectSetUpStep(3, "Set the owner of the project").
 secdeva_projectSetUpStep(4, "Choose the adoption step").
-secdeva_projectSetUpStep(5, "Choose the activities for the kind of work").
+secdeva_projectSetUpStep(5, "Answer the questions about the work").
+secdeva_projectSetUpStep(6, "Finish the set-up and add the libraries").
 
 secdeva_projectSetUpStepDone(Project, 1) :-
   secdeva_project2(Project),
@@ -42,21 +43,16 @@ secdeva_projectSetUpStepDone(Project, 4) :-
   secdeva_project2(Project),
   field(Project, "base/fieldTypes/adoptionStep", _).
 
-% Step 5 is the software question. It is done when the question has an answer
-% and the project has the library that the answer requires. A project made
-% before the split has the library and no answer, so the library counts as
-% the answer.
-
 secdeva_projectSetUpStepDone(Project, 5) :-
-  secdeva_projectSoftwareAnswered(Project),
-  not secdeva_projectLibraryMissing(Project).
+  secdeva_projectQuestionsAnswered(Project).
 
-secdeva_projectSoftwareAnswered(Project) :-
+% The button of step 6 activates the card. The step stays open while a
+% library that the answers need is missing.
+
+secdeva_projectSetUpStepDone(Project, 6) :-
   secdeva_project2(Project),
-  field(Project, "secdeva/fieldTypes/projectWritesSoftware", _).
-
-secdeva_projectSoftwareAnswered(Project) :-
-  secdeva_projectHasLibrary(Project).
+  not field(Project, "workflowState", "Draft"),
+  not secdeva_projectLibraryMissing(Project).
 
 secdeva_projectSetUp(Project) :-
   secdeva_project2(Project),
@@ -65,58 +61,92 @@ secdeva_projectSetUp(Project) :-
 %
 % The view of the project card
 %
-% A project shows the set-up until it is set up or the software question has
-% an answer. Then it shows the dashboard, and it does not go back to the
-% set-up: other users work in the project, and their view must not change
-% when someone clears a field (as in ismsa_homeDashboardView/1). Open set-up
-% steps then show as a notice above the dashboard.
+% The card shows the set-up while it is in the state Draft. The button of the
+% last step activates it, and then the card shows the dashboard. A cleared
+% field does not take it back to the set-up: other users work in the project,
+% and their view must not change (as in ismsa_homeDashboardView/1). Open
+% set-up steps then show as a notice above the dashboard.
 %
 
 secdeva_projectDashboardView(Project) :-
-  secdeva_projectSetUp(Project).
-
-secdeva_projectDashboardView(Project) :-
-  secdeva_projectSoftwareAnswered(Project).
+  secdeva_project2(Project),
+  not field(Project, "workflowState", "Draft").
 
 secdeva_projectSetUpNotice(Project) :-
   secdeva_projectDashboardView(Project),
   not secdeva_projectSetUp(Project).
 
 %
-% The secure development library
+% The questions
 %
-% A "yes" to the software question requires the library, as the answers
-% decide the libraries of an ISMS home (ismsa_libraryRequired/2). A project
-% without an answer requires it when it has a part of it: a project made
-% before the split has the library and no answer. The buttons create the parts that
-% are not added (secdeva_extensionToAdd/3 in secdeva/calculations/extensions),
-% so a second click creates nothing.
+% Each question is a yes or no field of the project card. A "yes" requires a
+% library. A module that adds a library to project2 can add its question with
+% these two facts.
 %
-% secdeva_projectLibraryPartToAdd(Project, Template, Register)
+% secdeva_projectQuestion(Ordinal, Field, Text)
+% secdeva_projectQuestionAdds(Field, Library): Library is the name in
+% secdeva_installableExtension/4.
 %
 
-secdeva_projectLibraryPart(Template) :-
-  secdeva_installableExtension(_, "the secure development library", Template, _).
+secdeva_projectQuestion(1, "secdeva/fieldTypes/projectWritesSoftware",
+  "Does the team write or change software for this product?").
+secdeva_projectQuestionAdds("secdeva/fieldTypes/projectWritesSoftware",
+  "the secure development library").
 
-secdeva_projectHasLibrary(Project) :-
+% A project made before the split has the library and no answer, so a part of
+% the library counts as the answer.
+
+secdeva_projectQuestionAnswered(Project, Field) :-
   secdeva_project2(Project),
-  secdeva_projectLibraryPart(Template),
+  secdeva_projectQuestion(_, Field, _),
+  field(Project, Field, _).
+
+secdeva_projectQuestionAnswered(Project, Field) :-
+  secdeva_projectQuestionAdds(Field, Library),
+  secdeva_projectHasLibraryPart(Project, Library).
+
+secdeva_projectQuestionsAnswered(Project) :-
+  secdeva_project2(Project),
+  secdeva_projectQuestionAnswered(Project, Field) : secdeva_projectQuestion(_, Field, _).
+
+%
+% The libraries
+%
+% The answers decide the libraries, as in an ISMS home
+% (ismsa_libraryRequired/2). A project without an answer requires a library
+% when it has a part of it. The buttons create the parts that are not added
+% (secdeva_extensionToAdd/3 in secdeva/calculations/extensions), so a second
+% click creates nothing.
+%
+
+secdeva_projectHasLibraryPart(Project, Library) :-
+  secdeva_project2(Project),
+  secdeva_installableExtension(_, Library, Template, _),
   secdeva_extensionAdded(Project, Template).
 
-secdeva_projectLibraryPartToAdd(Project, Template, Register) :-
+secdeva_projectLibraryRequired(Project, Library) :-
   secdeva_project2(Project),
-  secdeva_projectLibraryPart(Template),
+  secdeva_projectQuestionAdds(Field, Library),
+  field(Project, Field, "yes").
+
+secdeva_projectLibraryRequired(Project, Library) :-
+  secdeva_projectQuestionAdds(Field, Library),
+  secdeva_projectHasLibraryPart(Project, Library),
+  not field(Project, Field, _).
+
+% secdeva_projectLibraryPartOpen(Project, Library, Template, Register): a part
+% of a library that the project does not have, whatever the answers.
+
+secdeva_projectLibraryPartOpen(Project, Library, Template, Register) :-
+  secdeva_project2(Project),
+  secdeva_installableExtension(_, Library, Template, _),
   secdeva_extensionToAdd(Project, Template, Register).
 
-secdeva_projectLibraryRequired(Project) :-
-  field(Project, "secdeva/fieldTypes/projectWritesSoftware", "yes").
-
-secdeva_projectLibraryRequired(Project) :-
-  secdeva_projectHasLibrary(Project),
-  not field(Project, "secdeva/fieldTypes/projectWritesSoftware", _).
+secdeva_projectLibraryPartToAdd(Project, Template, Register) :-
+  secdeva_projectLibraryRequired(Project, Library),
+  secdeva_projectLibraryPartOpen(Project, Library, Template, Register).
 
 secdeva_projectLibraryMissing(Project) :-
-  secdeva_projectLibraryRequired(Project),
   secdeva_projectLibraryPartToAdd(Project, _, _).
 
 %

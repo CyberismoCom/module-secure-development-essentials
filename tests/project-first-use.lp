@@ -11,35 +11,39 @@ The fixtures are facts in this file: eight development projects, each with
 two phases, the phase registers, and a few internal controls with a given
 assessment.
 
-* secdeva_test_new: a new project with the field "Guided set-up". It is not
-  set up and has no answer, so it shows the set-up, and its children are
-  hidden in the tree.
+* secdeva_test_new: a new project with the field "Guided set-up", in the
+  state Draft. It is not set up and has no answer, so it shows the set-up,
+  and its children are hidden in the tree.
 * secdeva_test_old: an older project without the field. It is not set up
   either, but its tree does not change.
 * secdeva_test_ready: a guided project that is set up. It has the controls
   for the next steps, the phase progress, and the tile targets.
-* secdeva_test_noLevel: a guided project with every field except the
-  adoption step, as when someone clears the adoption step after the set-up.
-  It is not set up, but it has an answer, so it keeps the dashboard and
+* secdeva_test_noLevel: an active guided project with every field except
+  the adoption step, as when someone clears the adoption step after the
+  set-up. It is not set up, but it is active, so it keeps the dashboard and
   shows the notice.
-* secdeva_test_yes: a guided project with every field and the answer "yes"
-  to the software question, but without the secure development library. The
-  library is missing, so step 5 is open, and the project shows the dashboard
-  with the notice. The design part and the tools part are the only parts
-  that a button can add, because the project has no other library register.
+* secdeva_test_yes: a guided project in the state Draft with every field and
+  the answer "yes" to the software question, but without the secure
+  development library. Steps 1 to 5 are done. The last step is open, so the
+  project shows the set-up with the button. The design part and the tools
+  part are the only parts that the button can add, because the project has
+  no other library register.
 * secdeva_test_lib: like secdeva_test_yes, with all library registers and
   one control from each part of the library (the template card keys of
   secdeva/templates/secureDevelopment*). The library is complete, so the
   project is set up, and a button adds nothing.
 * secdeva_test_part: a guided project with every field, no answer, all
   library registers, and only the implementation part of the library. The
-  part counts as the answer, but the library is missing. The project shows
-  the dashboard with the notice, and a button adds the four other parts.
+  part counts as the answer, but the library is missing, so step 6 is open.
+  The project is active, so it shows the dashboard with the notice, and a
+  button adds the four other parts.
 * secdeva_test_noPart: like secdeva_test_part, with the answer "no". The
   answer decides, so the library is not required, and the project is set
   up without the other parts.
 * secdeva_test_ready and secdeva_test_noLevel answer "no". The library is
   not missing in them, because they do not want it.
+* All projects except secdeva_test_new, secdeva_test_old, and secdeva_test_yes
+  are active: the button of the last step activates a project.
 *%
 
 % The projects
@@ -59,6 +63,12 @@ field(P, "base/fieldTypes/adoptionStep", "step1") :-
   secdeva_test_project(P, _), P != secdeva_test_noLevel.
 field(P, "secdeva/fieldTypes/guidedSetUp", "true") :-
   secdeva_test_project(P, _), P != secdeva_test_old.
+
+secdeva_test_draft(secdeva_test_new).
+secdeva_test_draft(secdeva_test_old).
+secdeva_test_draft(secdeva_test_yes).
+field(P, "workflowState", "Draft") :- secdeva_test_draft(P).
+field(P, "workflowState", "Active") :- secdeva_test_project(P, _), not secdeva_test_draft(P).
 
 field(secdeva_test_ready, "secdeva/fieldTypes/description", "A gateway for building automation devices.").
 field(secdeva_test_ready, "base/fieldTypes/owner", "owner@example.com").
@@ -172,9 +182,9 @@ secdeva_test_expectSetUpStepDone(secdeva_test_new, 4).
 secdeva_test_expectSetUpStepDone(secdeva_test_noLevel, 1).
 secdeva_test_expectSetUpStepDone(secdeva_test_noLevel, 2).
 secdeva_test_expectSetUpStepDone(secdeva_test_noLevel, 3).
-secdeva_test_expectSetUpStepDone(secdeva_test_noLevel, 5).
-secdeva_test_expectSetUpStepDone(secdeva_test_yes, 1..4).
-secdeva_test_expectSetUpStepDone(secdeva_test_part, 1..4).
+secdeva_test_expectSetUpStepDone(secdeva_test_noLevel, 5..6).
+secdeva_test_expectSetUpStepDone(secdeva_test_yes, 1..5).
+secdeva_test_expectSetUpStepDone(secdeva_test_part, 1..5).
 
 secdeva_test_failure_((P, N), "set-up step should be done") :-
   secdeva_test_expectSetUpStepDone(P, N), not secdeva_projectSetUpStepDone(P, N).
@@ -184,18 +194,16 @@ secdeva_test_failure_((P, N), "set-up step should not be done") :-
   secdeva_test_project(P, _),
   not secdeva_test_expectSetUpStepDone(P, N).
 
-% The view: the dashboard after the set-up or after an answer, and the
-% notice when a set-up step is open in the dashboard view
+% The view: the dashboard when the project is active, and the notice when a
+% set-up step is open in the dashboard view
 
 secdeva_test_expectDashboard(secdeva_test_ready).
 secdeva_test_expectDashboard(secdeva_test_lib).
 secdeva_test_expectDashboard(secdeva_test_noLevel).
-secdeva_test_expectDashboard(secdeva_test_yes).
 secdeva_test_expectDashboard(secdeva_test_part).
 secdeva_test_expectDashboard(secdeva_test_noPart).
 
 secdeva_test_expectNotice(secdeva_test_noLevel).
-secdeva_test_expectNotice(secdeva_test_yes).
 secdeva_test_expectNotice(secdeva_test_part).
 
 secdeva_test_failure_(P, "should show the dashboard") :-
@@ -210,16 +218,17 @@ secdeva_test_failure_(P, "should not show the notice") :-
 % The tree
 
 secdeva_test_expectHidden(secdeva_test_new).
+secdeva_test_expectHidden(secdeva_test_yes).
 
 % The library
 
 secdeva_test_failure_(P, "should not have the library") :-
-  secdeva_test_project(P, _), secdeva_projectHasLibrary(P),
+  secdeva_test_project(P, _), secdeva_projectHasLibraryPart(P, _),
   P != secdeva_test_lib, P != secdeva_test_part, P != secdeva_test_noPart.
 secdeva_test_failure_(secdeva_test_lib, "the library should have five parts") :-
-  not 5 #count { T : secdeva_projectLibraryPart(T), secdeva_extensionAdded(secdeva_test_lib, T) } 5.
+  not 5 #count { T : secdeva_installableExtension(_, "the secure development library", T, _), secdeva_extensionAdded(secdeva_test_lib, T) } 5.
 secdeva_test_failure_(secdeva_test_part, "the library should have one part") :-
-  not 1 #count { T : secdeva_projectLibraryPart(T), secdeva_extensionAdded(secdeva_test_part, T) } 1.
+  not 1 #count { T : secdeva_installableExtension(_, "the secure development library", T, _), secdeva_extensionAdded(secdeva_test_part, T) } 1.
 
 % The library is missing after a "yes", and when a project without an answer
 % has only a part of it. It is not missing after a "no", also when the project

@@ -27,23 +27,40 @@ secdeva_setUpStepName(1, "nameDone").
 secdeva_setUpStepName(2, "descriptionDone").
 secdeva_setUpStepName(3, "ownerDone").
 secdeva_setUpStepName(4, "levelDone").
-secdeva_setUpStepName(5, "softwareDone").
+secdeva_setUpStepName(5, "answersDone").
+secdeva_setUpStepName(6, "finishDone").
 
 resultField(result, Name, "true", "shortText") :-
   secdeva_setUpProject(Project),
   secdeva_setUpStepName(S, Name),
   secdeva_projectSetUpStepDone(Project, S).
 
-% A step before the software question is open. The text of the last step says
-% that the open steps show as a notice on the dashboard (as in the set-up of an
-% ISMS home, ismsa/reports/homeSetUp).
+% The questions, each with its field
 
-resultField(result, "otherStepsOpen", "true", "shortText") :-
-  secdeva_setUpProject(Project),
-  secdeva_projectSetUpStep(S, _),
-  S < 5,
-  not secdeva_projectSetUpStepDone(Project, S).
+childResult(result, Field, "questions") :-
+  secdeva_setUpProject(_),
+  secdeva_projectQuestion(_, Field, _).
 
-resultField(result, "softwareAnswered", "true", "shortText") :-
+resultFields(Field,
+  "text", Text, "shortText",
+  "field", Field, "shortText",
+  "order", Order, "integer") :-
+  secdeva_setUpProject(_),
+  secdeva_projectQuestion(Order, Field, Text).
+
+order(2, "questions", 1, "order", "ASC").
+
+% The libraries that the button of the last step adds
+
+childResult(result, Library, "libraries") :-
   secdeva_setUpProject(Project),
-  secdeva_projectSoftwareAnswered(Project).
+  secdeva_projectLibraryRequired(Project, Library),
+  secdeva_projectLibraryPartOpen(Project, Library, _, _).
+
+resultField(Library, "name", Library, "shortText") :-
+  childResult(result, Library, "libraries").
+
+order(2, "libraries", 1, "name", "ASC").
+
+resultField(result, "oneLibrary", "true", "shortText") :-
+  1 = #count { Library : childResult(result, Library, "libraries") }.

@@ -84,7 +84,6 @@ To do a review, see {{#report}}"name": "secdeva/reports/xref", "identifier": "se
 {{/report}}
 ======
 
-{{/if}}
 .How this project is organised
 [%collapsible]
 ====
@@ -110,19 +109,19 @@ Each phase holds the activities of that stage. An activity (an internal control)
 * *Releases*: pass the release security gate, and document each release. With the secure development library, also protect the integrity of each release.
 * *Operations*: track the vulnerabilities and updates of third-party components, and keep the environments protected.
 
-Every project has the core activities. A library adds the activities for one kind of work. The secure development library adds the activities for teams that write or change software.{{#if this.dashboardView}}{{#if this.libraryPartToAdd}} This project does not have all of it. When the team starts to write or change software, one click on *Add the secure development library* in the app adds what is missing and answers "yes" to the software question, which is the field "Writes software" of this card.
+Every project has the core activities. A library adds the activities for one kind of work. The secure development library adds the activities for teams that write or change software.{{#if this.libraryPartToAdd}} This project does not have all of it. When the team starts to write or change software, one click on *Add the secure development library* in the app adds what is missing and answers "yes" to the software question, which is the field "Writes software" of this card.
 
 {{#action}}
   "buttonLabel": "Add the secure development library",
   "actions": [
     {{#quoted}}
     setField({{{cardKey}}}, "secdeva/fieldTypes/projectWritesSoftware", "yes").
-    create(Register, Template) :- secdeva_projectLibraryPartToAdd({{{cardKey}}}, Template, Register).
+    create(Register, Template) :- secdeva_projectLibraryPartOpen({{{cardKey}}}, "the secure development library", Template, Register).
     {{/quoted}}
   ]
 {{/action}}
 
-{{/if}}{{/if}}
+{{/if}}
 
 The activities are grouped in three adoption steps, so that you can start small:
 
@@ -130,4 +129,5 @@ The activities are grouped in three adoption steps, so that you can start small:
 * *Step 2*: strengthened activities, when step 1 is in place.
 * *Step 3*: advanced activities, to meet the standards.
 ====
+{{/if}}
 {{/each}}

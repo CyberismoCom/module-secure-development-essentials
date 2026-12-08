@@ -19,46 +19,31 @@ In one or two sentences: what the product is, who uses it, and what it must prot
 The person who is responsible for the security of the product. The activities of the project get this owner.{{/unless}}
 {{#if this.levelDone}}* [x]{{else}}* [ ]{{/if}} *Adoption step:* {{#field}}"field": "base/fieldTypes/adoptionStep", "display": "inline", "showLabel": false{{/field}}{{#unless this.levelDone}} +
 Step 1 has the essential activities, and it is recommended to start with it. You can raise the step later.{{/unless}}
-{{#if this.softwareDone}}
-* [x] *Does the team write or change software for this product?* {{#field}}"field": "secdeva/fieldTypes/projectWritesSoftware", "display": "inline", "showLabel": false{{/field}}
+{{#if this.answersDone}}* [x]{{else}}* [ ]{{/if}} *Questions:*{{#unless this.answersDone}} the answers decide which libraries the project gets.{{/unless}}
+{{#each this.questions}}
+** {{this.text}} {{#field}}"field": "{{this.field}}", "display": "inline", "showLabel": false{{/field}}
+{{/each}}
+{{#if this.finishDone}}
+* [x] *Finish the set-up*
 {{else}}
-{{#if this.softwareAnswered}}
-* [ ] *Does the team write or change software for this product?* {{#field}}"field": "secdeva/fieldTypes/projectWritesSoftware", "display": "inline", "showLabel": false{{/field}} +
-The project does not have all the activities of the secure development library. In the app, one click on *Add the missing activities* adds them, and you stay on this page.
+{{#if this.answersDone}}
+{{#if this.notice}}
+* [ ] *Libraries:* the project does not have all the activities of {{#each this.libraries}}{{this.name}}{{#unless @last}} and {{/unless}}{{/each}}.
+{{else}}
+* [ ] *Finish the set-up:* {{#if this.libraries}}the answers add {{#each this.libraries}}{{this.name}}{{#unless @last}} and {{/unless}}{{/each}}.{{else}}the answers add no library.{{/if}}
+{{/if}}
 +
 {{#action}}
-  "buttonLabel": "Add the missing activities",
+  "buttonLabel": "{{#if this.notice}}Add the missing activities{{else}}{{#if this.oneLibrary}}Add the library and finish the set-up{{else}}{{#if this.libraries}}Add the libraries and finish the set-up{{else}}Finish the set-up{{/if}}{{/if}}{{/if}}",
   "actions": [
     {{#quoted}}
-    setField({{{cardKey}}}, "secdeva/fieldTypes/projectWritesSoftware", "yes").
-    transition({{{cardKey}}}, "Activate") :- field({{{cardKey}}}, "workflowState", "Draft").
     create(Register, Template) :- secdeva_projectLibraryPartToAdd({{{cardKey}}}, Template, Register).
+    transition({{{cardKey}}}, "Activate") :- field({{{cardKey}}}, "workflowState", "Draft").
     {{/quoted}}
   ]
 {{/action}}
 {{else}}
-* [ ] *Does the team write or change software for this product?* +
-This is the last step. The project has the core activities that every product needs. A "yes" also adds the secure development library to the phases: the activities for teams that write or change software. In the app, one click on a button answers the question, finishes the guided set-up, and activates this card. This page then shows the dashboard of the project.{{#if this.otherStepsOpen}} The steps above that are not done show as a notice on the dashboard.{{/if}} The answer is the field "Writes software" of this card.
-+
-{{#action}}
-  "buttonLabel": "Yes, add the secure development library and finish the set-up",
-  "actions": [
-    {{#quoted}}
-    setField({{{cardKey}}}, "secdeva/fieldTypes/projectWritesSoftware", "yes").
-    transition({{{cardKey}}}, "Activate") :- field({{{cardKey}}}, "workflowState", "Draft").
-    create(Register, Template) :- secdeva_projectLibraryPartToAdd({{{cardKey}}}, Template, Register).
-    {{/quoted}}
-  ]
-{{/action}}
-{{#action}}
-  "buttonLabel": "No, finish the set-up with the core activities",
-  "actions": [
-    {{#quoted}}
-    setField({{{cardKey}}}, "secdeva/fieldTypes/projectWritesSoftware", "no").
-    transition({{{cardKey}}}, "Activate") :- field({{{cardKey}}}, "workflowState", "Draft").
-    {{/quoted}}
-  ]
-{{/action}}
+* [ ] *Finish the set-up:* this step opens when the questions are answered.
 {{/if}}
 {{/if}}
 {{#if this.notice}}
