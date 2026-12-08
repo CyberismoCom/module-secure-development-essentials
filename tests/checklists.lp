@@ -14,7 +14,10 @@ The tests cover:
   approval (secdeva/calculations/technology),
 - the cryptography use cases, which are checklist items of the document about
   the use of cryptography, and the rules that deny "Approve" until the use
-  cases are complete (secdeva/calculations/cryptography).
+  cases are complete (secdeva/calculations/cryptography). The use cases of an
+  archived document are not checked. The use cases of an approved or archived
+  document are locked. A draft shows a notification when a use case changed
+  after the last review.
 *%
 
 secdeva_test_card(Title, Card) :-
@@ -67,10 +70,20 @@ secdeva_test_expectUnanswered("CHK1 Technology with open checks", "no").
 secdeva_test_expectUnanswered("CHK2 Technology with all checks answered and a deviation", "no").
 secdeva_test_expectUnanswered("CHK3 Approved technology with an open check", "yes").
 
+% The number of items of a checklist that need a comment and have none: an
+% answered item that is not complete.
+secdeva_test_commentMissingCount(Checklist, Count) :-
+    base_checklist(Checklist),
+    Count = #count {
+        Item : base_checklistItem(Item, Checklist),
+               not base_checklistItemResult(Item, "open"),
+               not base_checklistItemComplete(Item)
+    }.
+
 secdeva_test_approveDenied(Card) :-
     base_projectCardType(Card, "secdeva/cardTypes/technology"),
     base_checklistItemCount(Card, "open", Open),
-    base_checklistCommentMissingCount(Card, Missing),
+    secdeva_test_commentMissingCount(Card, Missing),
     transitionDenied(Card, "Approve", Message),
     Message = @concatenate(
         "Answer all checks of the checklist before approving: ",
@@ -129,7 +142,7 @@ secdeva_test_useCaseApproveDenied(Document) :-
         Open, " open, ", Missing, " comment(s) missing, ",
         Details, " use case(s) with missing details."),
     base_checklistItemCount(Document, "open", Open),
-    base_checklistCommentMissingCount(Document, Missing),
+    secdeva_test_commentMissingCount(Document, Missing),
     secdeva_cryptographyDetailsMissingCount(Document, Details).
 
 secdeva_test_failure(Title, "fixture not found") :-
@@ -203,6 +216,185 @@ secdeva_test_failure("CHK6", "unexpected failures on the use case") :-
     secdeva_test_card("CHK6 Cryptography document with a use case that is OK with details", Document),
     secdeva_test_useCase(Document, Item),
     base_policyCheckFailure(Item, _, _, _).
+
+% An archived document: its use cases are not checklist items, so the use
+% case and the document have no failures about the use cases. The use case of CHK8 has the result Deviation without a comment
+% and without details. In a document that is not archived, it has six
+% failures.
+
+secdeva_test_archivedUseCase(Document, Item) :-
+    secdeva_test_card("CHK8 Archived cryptography document with a deviation without a comment and details", Document),
+    parent(Item, Document),
+    base_projectCardType(Item, "secdeva/cardTypes/cryptographyUseCase").
+
+secdeva_test_failure("CHK8", "fixture not found") :-
+    not secdeva_test_card("CHK8 Archived cryptography document with a deviation without a comment and details", _).
+
+secdeva_test_failure("CHK8", "the document is not archived") :-
+    secdeva_test_card("CHK8 Archived cryptography document with a deviation without a comment and details", Document),
+    not field(Document, "workflowState", "Archived").
+
+secdeva_test_failure("CHK8", "the fixture does not have one use case with the result Deviation") :-
+    not 1 #count { Item : secdeva_test_archivedUseCase(_, Item),
+                          field(Item, "base/fieldTypes/checklistResult", "deviation") } 1.
+
+secdeva_test_failure("CHK8", "the use case of an archived document is a checklist item") :-
+    secdeva_test_archivedUseCase(_, Item),
+    base_checklistItem(Item, _).
+
+secdeva_test_failure("CHK8", "the use case is not hidden in the tree") :-
+    secdeva_test_archivedUseCase(_, Item),
+    not hiddenInTreeView(Item).
+
+secdeva_test_failure("CHK8", "unexpected failures on the use case of an archived document") :-
+    secdeva_test_archivedUseCase(_, Item),
+    base_policyCheckFailure(Item, _, _, _).
+
+secdeva_test_failure("CHK8", "unexpected cryptography failures on an archived document") :-
+    secdeva_test_archivedUseCase(Document, _),
+    base_policyCheckFailure(Document, "Cryptography", _, _).
+
+% The rule that denies "Approve" for the use cases applies only to a document
+% with use cases. Base has other rules that deny "Approve".
+secdeva_test_failure("CHK8", "an archived document is a document with use cases") :-
+    secdeva_test_archivedUseCase(Document, _),
+    secdeva_cryptographyDocument(Document).
+
+% The use cases of an approved or archived document are locked, like the
+% document: the content, the title, the ten fields, the transitions "Archive"
+% and "Restore", and the removal of the card. The use cases of a draft are not
+% locked.
+
+secdeva_test_expectLock("CHK4 Cryptography document with an open use case", "no").
+secdeva_test_expectLock("CHK7 Approved cryptography document with an open use case", "yes").
+secdeva_test_expectLock("CHK8 Archived cryptography document with a deviation without a comment and details", "yes").
+
+secdeva_test_lockUseCase(Title, Item) :-
+    secdeva_test_expectLock(Title, _),
+    secdeva_test_card(Title, Document),
+    parent(Item, Document),
+    base_projectCardType(Item, "secdeva/cardTypes/cryptographyUseCase").
+
+secdeva_test_failure(Title, "the fixture has no use case for the lock tests") :-
+    secdeva_test_expectLock(Title, _),
+    not secdeva_test_lockUseCase(Title, _).
+
+secdeva_test_failure(Title, "the document of the lock test is not locked by base") :-
+    secdeva_test_expectLock(Title, "yes"),
+    secdeva_test_card(Title, Document),
+    not base_documentLocked(Document, _).
+
+secdeva_test_failure(Title, "the content of the use case is not locked") :-
+    secdeva_test_expectLock(Title, "yes"),
+    secdeva_test_lockUseCase(Title, Item),
+    not editingContentDenied(Item, _).
+
+secdeva_test_failure(Title, "expected 11 locked fields on the use case") :-
+    secdeva_test_expectLock(Title, "yes"),
+    secdeva_test_lockUseCase(Title, Item),
+    not 11 #count { Field : editingFieldDenied(Item, Field, _) } 11.
+
+secdeva_test_failure(Title, "the title of the use case is not locked") :-
+    secdeva_test_expectLock(Title, "yes"),
+    secdeva_test_lockUseCase(Title, Item),
+    not editingFieldDenied(Item, "title", _).
+
+secdeva_test_failure(Title, "the algorithms of the use case are not locked") :-
+    secdeva_test_expectLock(Title, "yes"),
+    secdeva_test_lockUseCase(Title, Item),
+    not editingFieldDenied(Item, "secdeva/fieldTypes/cryptographyAlgorithms", _).
+
+secdeva_test_failure(Title, "the result of the use case is not locked") :-
+    secdeva_test_expectLock(Title, "yes"),
+    secdeva_test_lockUseCase(Title, Item),
+    not editingFieldDenied(Item, "base/fieldTypes/checklistResult", _).
+
+secdeva_test_failure(Title, "Archive of the use case is not denied") :-
+    secdeva_test_expectLock(Title, "yes"),
+    secdeva_test_lockUseCase(Title, Item),
+    not transitionDenied(Item, "Archive", _).
+
+secdeva_test_failure(Title, "Restore of the use case is not denied") :-
+    secdeva_test_expectLock(Title, "yes"),
+    secdeva_test_lockUseCase(Title, Item),
+    not transitionDenied(Item, "Restore", _).
+
+secdeva_test_failure(Title, "the removal of the use case is not denied") :-
+    secdeva_test_expectLock(Title, "yes"),
+    secdeva_test_lockUseCase(Title, Item),
+    not deletingCardDenied(Item, _).
+
+secdeva_test_useCaseLockRule(Item) :- editingContentDenied(Item, _).
+secdeva_test_useCaseLockRule(Item) :- editingFieldDenied(Item, _, _).
+secdeva_test_useCaseLockRule(Item) :- transitionDenied(Item, _, _).
+secdeva_test_useCaseLockRule(Item) :- deletingCardDenied(Item, _).
+
+secdeva_test_failure(Title, "the use case of a draft is locked") :-
+    secdeva_test_expectLock(Title, "no"),
+    secdeva_test_lockUseCase(Title, Item),
+    secdeva_test_useCaseLockRule(Item).
+
+secdeva_test_failure("CHK7", "the lock message does not name the approved document") :-
+    secdeva_test_lockUseCase("CHK7 Approved cryptography document with an open use case", Item),
+    not editingContentDenied(Item, "You cannot edit the use cases of an approved document. Reopen the document first.").
+
+secdeva_test_failure("CHK8", "the lock message does not name the archived document") :-
+    secdeva_test_lockUseCase("CHK8 Archived cryptography document with a deviation without a comment and details", Item),
+    not editingContentDenied(Item, "You cannot edit the use cases of an archived document. Reopen the document first.").
+
+% A use case that changed after the last review of a draft. The review tasks
+% of CHK9, CHK10, and CHK11 are closed at 20:00. The use case of CHK9 was
+% changed at 21:00, the use case of CHK10 was not changed after its creation,
+% and the use case of CHK11 was archived at 21:00. The document cards were not
+% changed after the review, so the notification of base does not show.
+
+secdeva_test_expectChanged("CHK9 Cryptography document with a use case changed after the review", "yes").
+secdeva_test_expectChanged("CHK10 Cryptography document with a use case not changed after the review", "no").
+secdeva_test_expectChanged("CHK11 Cryptography document with a use case archived after the review", "yes").
+
+secdeva_test_useCasesChangedNotification(Document) :-
+    notification(Document, "Cryptography", "Use cases changed after the review", _).
+
+secdeva_test_failure(Title, "fixture not found") :-
+    secdeva_test_expectChanged(Title, _),
+    not secdeva_test_card(Title, _).
+
+secdeva_test_failure(Title, "the fixture has no current review") :-
+    secdeva_test_expectChanged(Title, _),
+    secdeva_test_card(Title, Document),
+    not base_documentCurrentReview(Document, _).
+
+secdeva_test_failure(Title, "the fixture does not have one use case") :-
+    secdeva_test_expectChanged(Title, _),
+    secdeva_test_card(Title, Document),
+    not 1 #count { Item : parent(Item, Document),
+                          base_projectCardType(Item, "secdeva/cardTypes/cryptographyUseCase") } 1.
+
+secdeva_test_failure(Title, "the document card changed after the review") :-
+    secdeva_test_expectChanged(Title, _),
+    secdeva_test_card(Title, Document),
+    notification(Document, "Document control", "Changed after the review", _).
+
+secdeva_test_failure(Title, "the notification about changed use cases is missing") :-
+    secdeva_test_expectChanged(Title, "yes"),
+    secdeva_test_card(Title, Document),
+    not secdeva_test_useCasesChangedNotification(Document).
+
+secdeva_test_failure(Title, "unexpected notification about changed use cases") :-
+    secdeva_test_expectChanged(Title, "no"),
+    secdeva_test_card(Title, Document),
+    secdeva_test_useCasesChangedNotification(Document).
+
+% A document without a closed review, and an approved or archived document, do
+% not show the notification.
+secdeva_test_failure(Title, "notification about changed use cases without a current review of a draft") :-
+    secdeva_test_expectDocument(Title, _, _, _),
+    secdeva_test_card(Title, Document),
+    secdeva_test_useCasesChangedNotification(Document).
+
+secdeva_test_failure("CHK8", "notification about changed use cases on an archived document") :-
+    secdeva_test_card("CHK8 Archived cryptography document with a deviation without a comment and details", Document),
+    secdeva_test_useCasesChangedNotification(Document).
 
 % Results
 

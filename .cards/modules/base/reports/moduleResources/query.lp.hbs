@@ -2,67 +2,81 @@
 % the name of the resource folder, for example "cardTypes". The module is the
 % "module" parameter, or the prefix of the current project.
 
-base_moduleResource(R) :- cardType(R), @resourceType(R) = "{{type}}".
-base_moduleResource(R) :- template(R), @resourceType(R) = "{{type}}".
-base_moduleResource(R) :- report(R), @resourceType(R) = "{{type}}".
-base_moduleResource(R) :- workflow(R), @resourceType(R) = "{{type}}".
-base_moduleResource(R) :- fieldType(R), @resourceType(R) = "{{type}}".
-base_moduleResource(R) :- linkType(R), @resourceType(R) = "{{type}}".
-base_moduleResource(R) :- skill(R), @resourceType(R) = "{{type}}".
+base_moduleResource(Resource) :- cardType(Resource), @resourceType(Resource) = "{{type}}".
+base_moduleResource(Resource) :- template(Resource), @resourceType(Resource) = "{{type}}".
+base_moduleResource(Resource) :- report(Resource), @resourceType(Resource) = "{{type}}".
+base_moduleResource(Resource) :- workflow(Resource), @resourceType(Resource) = "{{type}}".
+base_moduleResource(Resource) :- fieldType(Resource), @resourceType(Resource) = "{{type}}".
+base_moduleResource(Resource) :- linkType(Resource), @resourceType(Resource) = "{{type}}".
+base_moduleResource(Resource) :- skill(Resource), @resourceType(Resource) = "{{type}}".
 
 {{#if module}}
-base_documentedModule("{{module}}").
+base_selectedModule("{{module}}").
 {{else}}
-base_documentedModule(P) :- project(P).
+base_selectedModule(Prefix) :- project(Prefix).
 {{/if}}
 
-result(R) :-
-    base_moduleResource(R),
-    base_documentedModule(M),
+result(Resource) :-
+    base_moduleResource(Resource),
+    base_selectedModule(Module),
 {{#if category}}
-    field(R, "category", "{{category}}"),
+    field(Resource, "category", "{{category}}"),
 {{/if}}
-    @resourcePrefix(R) = M.
+    @resourcePrefix(Resource) = Module.
 
-resultField(R, "displayName", D, "shortText") :- result(R), field(R, "displayName", D).
-resultField(R, "displayName", @resourceIdentifier(R), "shortText") :-
-    result(R), not field(R, "displayName", _).
-resultField(R, "description", D, "shortText") :- result(R), field(R, "description", D).
-resultField(R, "category", C, "shortText") :- result(R), field(R, "category", C).
+resultField(Resource, "displayName", Name, "shortText") :-
+    result(Resource), field(Resource, "displayName", Name).
+resultField(Resource, "displayName", @resourceIdentifier(Resource), "shortText") :-
+    result(Resource), not field(Resource, "displayName", _).
+resultField(Resource, "description", Description, "shortText") :-
+    result(Resource), field(Resource, "description", Description).
+resultField(Resource, "category", Category, "shortText") :-
+    result(Resource), field(Resource, "category", Category).
 
 % Card types: the workflow
-resultField(R, "workflow", WN, "shortText") :-
-    result(R), cardType(R), field(R, "workflow", W), field(W, "displayName", WN).
-resultField(R, "workflow", W, "shortText") :-
-    result(R), cardType(R), field(R, "workflow", W), not field(W, "displayName", _).
+resultField(CardType, "workflow", Name, "shortText") :-
+    result(CardType), cardType(CardType),
+    field(CardType, "workflow", Workflow), field(Workflow, "displayName", Name).
+resultField(CardType, "workflow", Workflow, "shortText") :-
+    result(CardType), cardType(CardType),
+    field(CardType, "workflow", Workflow), not field(Workflow, "displayName", _).
 
 {{#if fields}}
 % Card types: the visible fields, in the order of the card type
-childResult(R, ("field", R, F), "fields") :-
-    result(R), cardType(R), field((R, F), "index", _).
-resultField(("field", R, F), "displayName", FN, "shortText") :-
-    childResult(R, ("field", R, F), "fields"), field(F, "displayName", FN).
-resultField(("field", R, F), "displayName", F, "shortText") :-
-    childResult(R, ("field", R, F), "fields"), not field(F, "displayName", _).
-resultField(("field", R, F), "index", I, "integer") :-
-    childResult(R, ("field", R, F), "fields"), field((R, F), "index", I).
+childResult(CardType, ("field", CardType, Field), "fields") :-
+    result(CardType), cardType(CardType), field((CardType, Field), "index", _).
+resultField(("field", CardType, Field), "displayName", Name, "shortText") :-
+    childResult(CardType, ("field", CardType, Field), "fields"),
+    field(Field, "displayName", Name).
+resultField(("field", CardType, Field), "displayName", Field, "shortText") :-
+    childResult(CardType, ("field", CardType, Field), "fields"),
+    not field(Field, "displayName", _).
+resultField(("field", CardType, Field), "index", Index, "integer") :-
+    childResult(CardType, ("field", CardType, Field), "fields"),
+    field((CardType, Field), "index", Index).
 order(2, "fields", 1, "index", "ASC").
 {{/if}}
 
 % Templates: the card types of all cards in the template
-childResult(R, ("cardType", R, CT), "cardTypes") :-
-    result(R), template(R), ancestor(Card, R), field(Card, "cardType", CT).
-resultField(("cardType", R, CT), "displayName", CTN, "shortText") :-
-    childResult(R, ("cardType", R, CT), "cardTypes"), field(CT, "displayName", CTN).
-resultField(("cardType", R, CT), "displayName", CT, "shortText") :-
-    childResult(R, ("cardType", R, CT), "cardTypes"), not field(CT, "displayName", _).
+childResult(Template, ("cardType", Template, CardType), "cardTypes") :-
+    result(Template), template(Template),
+    ancestor(Card, Template), field(Card, "cardType", CardType).
+resultField(("cardType", Template, CardType), "displayName", Name, "shortText") :-
+    childResult(Template, ("cardType", Template, CardType), "cardTypes"),
+    field(CardType, "displayName", Name).
+resultField(("cardType", Template, CardType), "displayName", CardType, "shortText") :-
+    childResult(Template, ("cardType", Template, CardType), "cardTypes"),
+    not field(CardType, "displayName", _).
 
 % Field types: the data type
-resultField(R, "dataType", D, "shortText") :- result(R), fieldType(R), field(R, "dataType", D).
+resultField(FieldType, "dataType", DataType, "shortText") :-
+    result(FieldType), fieldType(FieldType), field(FieldType, "dataType", DataType).
 
 % Link types: the names of the link in both directions
-resultField(R, "outbound", D, "shortText") :- result(R), linkType(R), field(R, "outboundDisplayName", D).
-resultField(R, "inbound", D, "shortText") :- result(R), linkType(R), field(R, "inboundDisplayName", D).
+resultField(LinkType, "outbound", Name, "shortText") :-
+    result(LinkType), linkType(LinkType), field(LinkType, "outboundDisplayName", Name).
+resultField(LinkType, "inbound", Name, "shortText") :-
+    result(LinkType), linkType(LinkType), field(LinkType, "inboundDisplayName", Name).
 
 order(2, "cardTypes", 1, "displayName", "ASC").
 orderBy("displayName", "ASC").

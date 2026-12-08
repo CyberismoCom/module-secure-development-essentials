@@ -22,8 +22,8 @@ assessment.
 * secdeva_test_yes: a guided project with every field and the answer "yes"
   to the software question, but without the secure development library. It
   is set up, because the question has an answer. The library is missing, and
-  the design part is the only part that an action button can add, because
-  the project has no other library register.
+  the design part and the tools part are the only parts that an action
+  button can add, because the project has no other library register.
 * secdeva_test_lib: like secdeva_test_yes, with all library registers and
   one control from each part of the library (the template card keys of
   secdeva/templates/secureDevelopment*). The library is complete, so an
@@ -31,7 +31,7 @@ assessment.
 * secdeva_test_part: a guided project with every field, no answer, all
   library registers, and only the implementation part of the library. The
   part counts as the answer, so the project is set up. The library is
-  missing, and an action button adds the three other parts.
+  missing, and an action button adds the four other parts.
 * secdeva_test_ready and secdeva_test_noLevel answer "no". The library is
   not missing in them, because they do not want it.
 *%
@@ -94,11 +94,12 @@ secdeva_test_libraryControl(secdeva_test_lib, "secdeva_register_implementation-c
 secdeva_test_libraryControl(secdeva_test_lib, "secdeva_register_releases-controls", secdeva_8nil3vzn).
 secdeva_test_libraryControl(secdeva_test_lib, "secdeva_register_verification-controls", secdeva_hm5obl63).
 secdeva_test_libraryControl(secdeva_test_lib, design, secdeva_2b7juhs8).
+secdeva_test_libraryControl(secdeva_test_lib, design, secdeva_6hi0ey5v).
 secdeva_test_libraryControl(secdeva_test_part, "secdeva_register_implementation-controls", secdeva_c0wtj0ci).
 
-secdeva_test_card((P, control, I), "ismsa/cardTypes/internalControl") :- secdeva_test_libraryControl(P, I, _).
-parent((P, control, I), (P, register, I)) :- secdeva_test_libraryControl(P, I, _).
-field((P, control, I), "templateCardKey", K) :- secdeva_test_libraryControl(P, I, K).
+secdeva_test_card((P, control, K), "ismsa/cardTypes/internalControl") :- secdeva_test_libraryControl(P, _, K).
+parent((P, control, K), (P, register, I)) :- secdeva_test_libraryControl(P, I, K).
+field((P, control, K), "templateCardKey", K) :- secdeva_test_libraryControl(P, _, K).
 
 % Two phases and their registers in each project
 
@@ -187,8 +188,8 @@ secdeva_test_failure_(P, "the library should not be complete") :-
 secdeva_test_failure_(P, "should not have the library") :-
   secdeva_test_project(P, _), secdeva_projectHasLibrary(P),
   P != secdeva_test_lib, P != secdeva_test_part.
-secdeva_test_failure_(secdeva_test_lib, "the library should have four parts") :-
-  not 4 #count { T : secdeva_projectLibraryAdded(secdeva_test_lib, T) } 4.
+secdeva_test_failure_(secdeva_test_lib, "the library should have five parts") :-
+  not 5 #count { T : secdeva_projectLibraryAdded(secdeva_test_lib, T) } 5.
 secdeva_test_failure_(secdeva_test_part, "the library should have one part") :-
   not 1 #count { T : secdeva_projectLibraryAdded(secdeva_test_part, T) } 1.
 
@@ -210,7 +211,9 @@ secdeva_test_failure_(P, "the library should not be missing") :-
 % secdeva_test_expectAdd(Project, Template, RegisterIdentifier)
 
 secdeva_test_expectAdd(secdeva_test_yes, "secdeva/templates/secureDevelopmentDesign", "secdeva_register_design-controls").
+secdeva_test_expectAdd(secdeva_test_yes, "secdeva/templates/secureDevelopmentTools", "secdeva_register_design-controls").
 secdeva_test_expectAdd(secdeva_test_part, "secdeva/templates/secureDevelopmentDesign", "secdeva_register_design-controls").
+secdeva_test_expectAdd(secdeva_test_part, "secdeva/templates/secureDevelopmentTools", "secdeva_register_design-controls").
 secdeva_test_expectAdd(secdeva_test_part, "secdeva/templates/secureDevelopmentReleases", "secdeva_register_releases-controls").
 secdeva_test_expectAdd(secdeva_test_part, "secdeva/templates/secureDevelopmentVerification", "secdeva_register_verification-controls").
 

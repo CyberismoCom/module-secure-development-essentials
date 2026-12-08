@@ -21,7 +21,9 @@
 % ).
 
 % The secure development library: controls for teams that write or change
-% software. The core controls are in secdeva/templates/project2.
+% software. The core controls are in secdeva/templates/project2. The control
+% "Manage development tools" is in a template of its own, so that a project
+% that was created before the control existed gets a button that adds it.
 
 secdeva_installableExtension(
     "secdeva_register_design-controls",
@@ -49,4 +51,11 @@ secdeva_installableExtension(
     "the secure development library",
     "secdeva/templates/secureDevelopmentVerification",
     "Add the secure development verification controls"
+).
+
+secdeva_installableExtension(
+    "secdeva_register_design-controls",
+    "the secure development library",
+    "secdeva/templates/secureDevelopmentTools",
+    "Add the control Manage development tools"
 ).

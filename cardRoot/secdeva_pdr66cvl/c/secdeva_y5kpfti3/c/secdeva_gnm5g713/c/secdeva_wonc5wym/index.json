@@ -1,0 +1,12 @@
+{
+    "rank": "0|a",
+    "workflowState": "Closed as done",
+    "createdAt": "2026-12-07T16:34:38.930Z",
+    "links": [],
+    "cardType": "base/cardTypes/reviewTask",
+    "title": "Document review - Use of cryptography",
+    "templateCardKey": "secdeva_bjszxudg",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-07T20:00:00.000Z",
+    "lastTransitioned": "2026-12-07T20:00:00.000Z"
+}
