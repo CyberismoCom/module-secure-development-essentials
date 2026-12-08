@@ -34,6 +34,16 @@ resultField(result, Name, "true", "shortText") :-
   secdeva_setUpStepName(S, Name),
   secdeva_projectSetUpStepDone(Project, S).
 
+% A step before the software question is open. The text of the last step says
+% that the open steps show as a notice on the dashboard (as in the set-up of an
+% ISMS home, ismsa/reports/homeSetUp).
+
+resultField(result, "otherStepsOpen", "true", "shortText") :-
+  secdeva_setUpProject(Project),
+  secdeva_projectSetUpStep(S, _),
+  S < 5,
+  not secdeva_projectSetUpStepDone(Project, S).
+
 resultField(result, "softwareAnswered", "true", "shortText") :-
   secdeva_setUpProject(Project),
   secdeva_projectSoftwareAnswered(Project).
