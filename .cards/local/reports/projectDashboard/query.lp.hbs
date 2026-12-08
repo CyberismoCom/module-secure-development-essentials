@@ -13,10 +13,50 @@ resultField(result, "dashboardView", "true", "shortText") :-
   secdeva_dashboardProject(Project),
   secdeva_projectDashboardView(Project).
 
-resultField(result, "statusNextSteps", Card, "shortText") :-
+% Needs attention: open security issues, policy check failures, and the
+% periodic review
+
+resultField(result, "openIssues", N, "integer") :-
   secdeva_dashboardProject(Project),
-  secdeva_closestProject(Card, Project),
-  field(Card, "base/fieldTypes/identifier", "secdeva_status-and-next-steps").
+  N = #count { Issue :
+    field(Issue, "cardType", "secdeva/cardTypes/securityIssue"),
+    secdeva_closestProject(Issue, Project),
+    not field(Issue, "workflowStateCategory", "closed"),
+    not field(Issue, "workflowState", "Fix deferred") }.
+
+resultField(result, "policyFailures", N, "integer") :-
+  secdeva_dashboardProject(Project),
+  N = #count { Card, Title :
+    base_policyCheckFailure(Card, _, Title, _),
+    secdeva_closestProject(Card, Project) }.
+
+secdeva_dashboardReviewRegister(Register) :-
+  secdeva_dashboardProject(Project),
+  secdeva_closestProject(Register, Project),
+  field(Register, "base/fieldTypes/identifier", "secdeva_register_periodic-reviews").
+
+resultField(result, "reviewPeriod", Period, "integer") :-
+  secdeva_dashboardReviewRegister(Register),
+  field(Register, "base/fieldTypes/reviewPeriod", Period).
+
+resultField(result, "daysSinceReview", Days, "integer") :-
+  secdeva_dashboardReviewRegister(Register),
+  Days = #min { D :
+    secdeva_registerMember(Review, Register),
+    not field(Review, "workflowState", "Draft"),
+    field(Review, "base/fieldTypes/lastReviewed", LastReviewed),
+    D = @daysSince(LastReviewed) },
+  Days != #sup.
+
+resultField(result, "reviewDue", "true", "shortText") :-
+  resultField(result, "daysSinceReview", Days, _),
+  resultField(result, "reviewPeriod", Period, _),
+  Days > Period.
+
+resultField(result, "reviewDueIn", Period - Days, "integer") :-
+  resultField(result, "daysSinceReview", Days, _),
+  resultField(result, "reviewPeriod", Period, _),
+  Days <= Period.
 
 resultField(result, "libraryPartToAdd", "true", "shortText") :-
   secdeva_dashboardProject(Project),
