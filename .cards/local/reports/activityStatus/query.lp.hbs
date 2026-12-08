@@ -8,7 +8,7 @@ resultField({{cardKey}}, "tone", Tone, "shortText") :-
   field({{cardKey}}, "base/fieldTypes/assessment", Assessment),
   secdeva_assessmentTone(Assessment, Tone).
 
-% The status of each linked evidence
+% The status of each piece of counted evidence
 
 childResultCollection({{cardKey}}, "evidence") :- secdeva_activity({{cardKey}}).
 
@@ -25,28 +25,45 @@ resultField(Evidence, "order", Order, "integer") :-
   secdeva_activityEvidence({{cardKey}}, Evidence, Assessment, _),
   secdeva_assessmentOrder(Assessment, Order).
 
+resultField(Evidence, "order", 7, "integer") :-
+  secdeva_activityEvidence({{cardKey}}, Evidence, "", _).
+
 order(2, "evidence", 1, "order", "ASC").
 order(2, "evidence", 2, "title", "ASC").
 
+% The policy check failures of the activity itself
+
+childResultCollection({{cardKey}}, "ownFailures") :- secdeva_activity({{cardKey}}).
+
+childResult({{cardKey}}, ("ownFailure", Title, Message), "ownFailures") :-
+  secdeva_activityOwnFailure({{cardKey}}, Title, Message).
+
+resultField(("ownFailure", Title, Message), "message", Message, "shortText") :-
+  secdeva_activityOwnFailure({{cardKey}}, Title, Message).
+
+order(2, "ownFailures", 1, "message", "ASC").
+
+resultField({{cardKey}}, "notOkLabel", Label, "shortText") :-
+  secdeva_activity({{cardKey}}),
+  field(("base/fieldTypes/assessment", "notOk"), "enumDisplayValue", Label).
+
 % The register items that fail policy checks. The keys of the failures have
-% their own tag, so that they do not collide with other result keys.
+% their own tag, and they name the register, the item, and the check, so that
+% they do not collide with each other or with other result keys.
 
 childResultCollection(Register, "failures") :-
   secdeva_activityEvidence({{cardKey}}, Register, _, _),
   secdeva_register(Register).
 
-childResult(Register, ("failure", Item, Title), "failures") :-
-  secdeva_activityItemFailure({{cardKey}}, Register, Item, Title, _).
+childResult(Register, ("failure", Register, Item, Title, Message), "failures") :-
+  secdeva_activityItemFailure({{cardKey}}, Register, Item, Title, Message).
 
-resultField(("failure", Item, Title), "item", Item, "shortText") :-
-  secdeva_activityItemFailure({{cardKey}}, _, Item, Title, _).
-
-resultField(("failure", Item, Title), "itemTitle", ItemTitle, "shortText") :-
-  secdeva_activityItemFailure({{cardKey}}, _, Item, Title, _),
+resultFields(("failure", Register, Item, Title, Message),
+  "item", Item, "shortText",
+  "itemTitle", ItemTitle, "shortText",
+  "message", Message, "shortText") :-
+  secdeva_activityItemFailure({{cardKey}}, Register, Item, Title, Message),
   field(Item, "title", ItemTitle).
-
-resultField(("failure", Item, Title), "message", Message, "shortText") :-
-  secdeva_activityItemFailure({{cardKey}}, _, Item, Title, Message).
 
 order(3, "failures", 1, "itemTitle", "ASC").
 
@@ -71,7 +88,7 @@ resultField(("missing", Identifier), "title", Title, "shortText") :-
 
 order(2, "missing", 1, "title", "ASC").
 
-% A button for each planned evidence. A review or a threat model can have more
+% A button for each piece of planned evidence. A review or a threat model can have more
 % than one card, so the button stays after the first card exists.
 
 childResultCollection({{cardKey}}, "create") :- secdeva_activity({{cardKey}}).

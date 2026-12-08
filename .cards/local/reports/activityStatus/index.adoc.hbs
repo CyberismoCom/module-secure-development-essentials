@@ -3,46 +3,25 @@
 ====
 [.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* {{{this.[base/fieldTypes/assessmentExplanation]}}}
 
+{{#each this.ownFailures}}
+* [.badge.danger]*{{../notOkLabel}}* {{{this.message}}}
+{{/each}}
+
 {{#if (eq this.workflowState "Open")}}
-Decide whether this activity is needed in this project.
-
-[.actions]
---
-{{#action}}
-  "buttonLabel": "Mark as needed",
-  "actions": [
-    {{#quoted}}
-    transition({{this.key}}, "Mark in scope").
-    {{/quoted}}
-  ]
-{{/action}}
-
---
-
-If it is not needed, write why: {{#field}}"cardKey": "{{this.key}}", "field": "base/fieldTypes/justification", "display": "inline"{{/field}}
-
-{{#if this.[base/fieldTypes/justification]}}
-[.actions]
---
-{{#action}}
-  "buttonLabel": "Mark as not needed",
-  "actions": [
-    {{#quoted}}
-    transition({{this.key}}, "Mark out of scope").
-    {{/quoted}}
-  ]
-{{/action}}
-
---
+{{#report}}
+  "name": "secdeva/reports/activityScoping",
+  "cardKey": "{{this.key}}"
+{{/report}}
 {{/if}}
-{{else}}
-{{#unless (eq this.workflowState "Out of scope")}}
+
 {{#each this.evidence}}
-* [.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* xref:{{this.key}}.adoc[{{{this.title}}}]{{#if this.[base/fieldTypes/assessmentExplanation]}}: {{{this.[base/fieldTypes/assessmentExplanation]}}}{{/if}}
+* {{#if this.[base/fieldTypes/assessment]}}[.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* {{/if}}xref:{{this.key}}.adoc[{{{this.title}}}]{{#if this.[base/fieldTypes/assessmentExplanation]}}: {{{this.[base/fieldTypes/assessmentExplanation]}}}{{/if}}
 {{#each this.failures}}
 ** xref:{{this.item}}.adoc[{{{this.itemTitle}}}]: {{{this.message}}}
 {{/each}}
 {{/each}}
+
+{{#if (eq this.workflowState "In scope")}}
 {{#each this.missing}}
 * [.badge.neutral]*Missing* {{{this.title}}}
 {{/each}}
@@ -56,20 +35,20 @@ If it is not needed, write why: {{#field}}"cardKey": "{{this.key}}", "field": "b
   "buttonLabel": "{{this.buttonLabel}}",
   "cardKey": "{{this.parent}}"
 {{/createCards}}
+
 {{/each}}
 --
 {{/if}}
+{{/if}}
 
 {{#if this.earlier}}
-.Earlier evidence that does not count
+.Evidence that does not count
 [%collapsible]
 =====
 {{#each this.earlier}}
 * xref:{{this.key}}.adoc[{{{this.title}}}] ({{this.workflowState}})
 {{/each}}
 =====
-{{/if}}
-{{/unless}}
 {{/if}}
 ====
 {{else}}

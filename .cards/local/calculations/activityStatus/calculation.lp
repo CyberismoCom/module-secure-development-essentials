@@ -20,6 +20,7 @@ secdeva_activity(Control) :-
 %
 % secdeva_activityEvidence(Control, Evidence, Assessment, Explanation): Evidence counts
 % for Control, and has the assessment Assessment with the explanation Explanation.
+% Assessment and Explanation are "" when the evidence has no assessment.
 % Evidence counts when it applies and no later review replaces it
 % (secdeva_countedEvidence in secdeva/calculations/evidence).
 %
@@ -40,25 +41,39 @@ secdeva_activityEvidence(Control, Evidence, Assessment, "") :-
   field(Evidence, "base/fieldTypes/assessment", Assessment),
   not field(Evidence, "base/fieldTypes/assessmentExplanation", _).
 
+% Evidence without an assessment, such as a page, has the assessment "".
+
+secdeva_activityEvidence(Control, Evidence, "", "") :-
+  secdeva_activity(Control),
+  secdeva_countedEvidence(Control, Evidence),
+  not field(Evidence, "base/fieldTypes/assessment", _).
+
 secdeva_activityEarlierEvidence(Control, Evidence) :-
   secdeva_activity(Control),
   link(Evidence, Control, "ismsa/linkTypes/evidences"),
   not secdeva_countedEvidence(Control, Evidence).
 
 %
-% Register items that need attention
+% Policy check failures: of the register items, and of the activity itself
 %
 % secdeva_activityItemFailure(Control, Register, Item, Title, Message) means that the
-% register Register is evidence of Control, and that its member Item fails the policy
-% check Title with the message Message.
+% register Register is counted evidence of Control, and that its member Item fails the
+% policy check Title with the message Message.
+%
+% secdeva_activityOwnFailure(Control, Title, Message) means that Control itself fails
+% the policy check Title with the message Message, for example because it has no owner.
 %
 
 secdeva_activityItemFailure(Control, Register, Item, Title, Message) :-
   secdeva_activity(Control),
-  link(Register, Control, "ismsa/linkTypes/evidences"),
+  secdeva_countedEvidence(Control, Register),
   secdeva_register(Register),
   secdeva_registerMember(Item, Register),
   base_policyCheckFailure(Item, _, Title, Message).
+
+secdeva_activityOwnFailure(Control, Title, Message) :-
+  secdeva_activity(Control),
+  base_policyCheckFailure(Control, _, Title, Message).
 
 %
 % Planned evidence that is missing
@@ -96,7 +111,7 @@ secdeva_evidenceTemplate("secdeva_document_security-context", "secdeva/templates
 secdeva_evidenceTemplate("secdeva_review_competence", "secdeva/templates/competenceReview", "Create a competence review", "secdeva_phase_foundation").
 secdeva_evidenceTemplate("secdeva_review_project-structure", "secdeva/templates/projectStructureReview", "Create a project structure review", "secdeva_phase_design").
 secdeva_evidenceTemplate("secdeva_review_software-update-management", "secdeva/templates/softwareUpdateManagement", "Create a review of software update management", "secdeva_phase_operations").
-secdeva_evidenceTemplate("secdeva_review_3rd-party-technologies", "secdeva/templates/reviewOf3rdPartyTechnologies", "Create a review of third-party technologies management", "secdeva_phase_design").
+secdeva_evidenceTemplate("secdeva_review_3rd-party-technologies", "secdeva/templates/reviewOf3rdPartyTechnologies", "Create a review of third-party technologies", "secdeva_phase_design").
 secdeva_evidenceTemplate("secdeva_review_vulnerability-management", "secdeva/templates/vulnerabilityManagement", "Create a review of vulnerability management", "secdeva_phase_operations").
 secdeva_evidenceTemplate("secdeva_document_development-tools", "secdeva/templates/developmentTools", "Create a document about the development tools", "secdeva_phase_design").
 secdeva_evidenceTemplate("secdeva_review_risk-management", "secdeva/templates/riskManagementReview", "Create a review of risk management", "secdeva_phase_design").
@@ -162,25 +177,43 @@ secdeva_assessmentOrder("notApplicable", 6).
 % The phase pages are the way to the activities, so the tree does not show the
 % phase registers under the internal controls register, nor the activities in
 % them. The internal controls register stays: users scope the activities on it.
+% A phase register that contains a subproject stays, so that the tree shows the
+% subproject.
 %
 % The tree also does not show the evidence of the activities: reviews and
-% documents, with their child cards. Dated reviews would otherwise fill the
-% tree. The activity pages and the phase pages link to the evidence, and search
-% finds it. Registers and threat models stay in the tree, because users work in
-% them.
+% documents of the same project, with their child cards. Dated reviews would
+% otherwise fill the tree. The activity pages and the phase pages link to the
+% evidence, and search finds it. These stay in the tree, because users work in
+% them: registers, threat models, and evidence with child cards other than
+% review tasks and checklist items, such as the development tools document.
 %
 % The progress of the phases does not change, because it is calculated from
 % the activities in the phase registers, whether the tree shows them or not.
 %
 
+secdeva_phaseRegisterHasSubproject(PhaseRegister) :-
+  secdeva_closestProject(Subproject, Subproject),
+  ancestor(Subproject, PhaseRegister).
+
 hiddenInTreeView(PhaseRegister) :-
   base_projectCardType(ControlRegister, "secdeva/cardTypes/internalControlRegister"),
   parent(PhaseRegister, ControlRegister),
+  field(PhaseRegister, "base/fieldTypes/identifier", Identifier),
+  secdeva_copyProgressMetric(Identifier, _),
   secdeva_closestProject(PhaseRegister, Project),
-  base_projectCardType(Project, "secdeva/cardTypes/project2").
+  base_projectCardType(Project, "secdeva/cardTypes/project2"),
+  not secdeva_phaseRegisterHasSubproject(PhaseRegister).
+
+secdeva_evidenceHasWork(Evidence) :-
+  parent(Child, Evidence),
+  not base_projectCardType(Child, "base/cardTypes/reviewTask"),
+  not base_projectCardType(Child, "base/cardTypes/checklistItem").
 
 hiddenInTreeView(Evidence) :-
   secdeva_activity(Control),
   link(Evidence, Control, "ismsa/linkTypes/evidences"),
+  secdeva_closestProject(Control, Project),
+  secdeva_closestProject(Evidence, Project),
   not secdeva_register(Evidence),
-  not base_projectCardType(Evidence, "secdeva/cardTypes/threatModel").
+  not base_projectCardType(Evidence, "secdeva/cardTypes/threatModel"),
+  not secdeva_evidenceHasWork(Evidence).

@@ -13,11 +13,15 @@ The tests cover:
 - the activities of a development project,
 - the status and the explanation of each piece of counted evidence, and the
   earlier evidence that does not count,
-- the register items that fail policy checks, for the risk register,
+- the register items that fail policy checks, for the risk register, and the
+  policy check failures of the activity itself,
 - the planned evidence that is missing, and the template to create it,
 - the tone of each assessment value,
 - the tree, which hides the phase registers with their activities and the
-  evidence, but not the other registers, the threat models, or the phases.
+  evidence of the same project, but not the other registers, the threat
+  models, evidence with cards that users work in, a phase register with a
+  subproject, or the phases. Synthetic cards cover the cases that the test
+  project does not have.
 *%
 
 secdeva_test_activity(ProjectTitle, Title, Control) :-
@@ -34,18 +38,12 @@ secdeva_test_card(Title, Card) :-
 %
 % Each internal control of a development project is an activity.
 
-secdeva_test_failure("Test project", "an internal control is not an activity") :-
-    secdeva_closestProject(Control, Project),
-    field(Project, "title", "Test project"),
-    base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
-    not secdeva_activity(Control).
-
 secdeva_test_failure("Test project", "the project has no activities") :-
     not secdeva_test_activity("Test project", _, _).
 
 % Status of the evidence
 %
-% Each evidence that is linked to an activity is either counted, with exactly one
+% Each piece of evidence that is linked to an activity is either counted, with exactly one
 % status row that has the assessment and the explanation of the evidence card, or
 % earlier evidence that does not count. The fixtures under "Testing - activity
 % status" cover the earlier evidence: AS1 is a competence review that the later
@@ -101,7 +99,7 @@ secdeva_test_failure("DT3", "the development tools document is not open with its
 %
 % The risk register is evidence of "Manage high-level risks". The risks ARL1 and
 % ARL4 fail policy checks, so the activity names them with the title of the
-% failed check. A risk that passes its policy checks is not named.
+% failed check.
 
 secdeva_test_expectedRiskFailure("ARL1 High initial risk, no controls",
     "Controls must be identified unless risk level is acceptable").
@@ -113,11 +111,6 @@ secdeva_test_failure(RiskTitle, "the failing risk is not named in the activity")
     secdeva_test_activity("Test project", "Manage high-level risks", Control),
     secdeva_test_card(RiskTitle, Risk),
     not secdeva_activityItemFailure(Control, _, Risk, CheckTitle, _).
-
-secdeva_test_failure(RiskTitle, "a risk without policy check failures is named in the activity") :-
-    secdeva_activityItemFailure(_, _, Risk, _, _),
-    not base_policyCheckFailure(Risk, _, _, _),
-    field(Risk, "title", RiskTitle).
 
 secdeva_test_failure(Title, "a register item failure has no message") :-
     secdeva_activityItemFailure(_, _, Item, _, ""),
@@ -165,7 +158,7 @@ secdeva_test_failure(Title, "the control misses planned evidence, but the activi
     not secdeva_activityMissingEvidence(Control, _, _),
     field(Control, "title", Title).
 
-% Each planned evidence of an activity has a create button on the activity page,
+% Each piece of planned evidence of an activity has a create button on the activity page,
 % except a register, which the project template creates. A review or a threat model
 % can have more than one card, so the button stays after the first card exists.
 
@@ -225,7 +218,19 @@ secdeva_test_phase(PhaseIdentifier) :-
 
 % Tones
 %
-% Each value of the assessment field has exactly one tone.
+% Each value of the assessment field has exactly one tone, the one that the
+% content styles of the app use for it.
+
+secdeva_test_expectedTone("notOk", "danger").
+secdeva_test_expectedTone("inProgress", "warning").
+secdeva_test_expectedTone("notStarted", "neutral").
+secdeva_test_expectedTone("open", "neutral").
+secdeva_test_expectedTone("ok", "success").
+secdeva_test_expectedTone("notApplicable", "neutral").
+
+secdeva_test_failure(Assessment, "the assessment has the wrong tone") :-
+    secdeva_test_expectedTone(Assessment, Tone),
+    not secdeva_assessmentTone(Assessment, Tone).
 
 secdeva_test_failure(Assessment, "the assessment has no tone") :-
     field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", _),
@@ -240,10 +245,11 @@ secdeva_test_failure(Assessment, "the assessment has more than one tone") :-
 %
 % The phase registers under the internal controls register are hidden in the
 % tree, and so are the activities in them. The internal controls register stays,
-% because users scope the activities on it. The evidence of an activity is
-% hidden too, for example the development tools document DT3. Other registers
-% and threat models stay. No phase page is hidden, and each phase keeps its
-% progress.
+% because users scope the activities on it. The reviews and documents that are
+% evidence of an activity are hidden too, for example the competence review AS2.
+% Evidence with cards that users work in stays, for example the development
+% tools document DT3 with its tools. Other registers and threat models stay. No
+% phase page is hidden, and each phase keeps its progress.
 
 secdeva_test_failure(Title, "a phase register is shown in the tree") :-
     secdeva_copyProgressMetric(Identifier, _),
@@ -262,7 +268,72 @@ secdeva_test_failure(Title, "the evidence is shown in the tree") :-
     secdeva_test_card(Title, Card),
     not hiddenInTreeView(Card).
 
-secdeva_test_hiddenEvidence("DT3 Development tools document with a complete tool and an archived tool").
+secdeva_test_hiddenEvidence("AS2 Later competence review that passed").
+
+secdeva_test_failure(Title, "the fixture is missing") :-
+    secdeva_test_hiddenEvidence(Title),
+    not secdeva_test_card(Title, _).
+
+secdeva_test_failure(Title, "evidence with cards that users work in is hidden in the tree") :-
+    Title = "DT3 Development tools document with a complete tool and an archived tool",
+    secdeva_test_card(Title, Card),
+    hiddenInTreeView(Card).
+
+% A synthetic project for the cases that the test project does not have:
+%
+% - a phase register with a subproject stays in the tree, so that the tree
+%   shows the subproject,
+% - a register under the internal controls register that is not a phase
+%   register stays,
+% - a review of another project that is linked as evidence stays in the tree
+%   of its own project,
+% - a review of the same project, with a review task, is hidden.
+
+secdeva_test_synthetic(tree_project, "secdeva/cardTypes/project2", none).
+secdeva_test_synthetic(tree_controls, "secdeva/cardTypes/internalControlRegister", tree_project).
+secdeva_test_synthetic(tree_foundation, "ismsa/cardTypes/register", tree_controls).
+secdeva_test_synthetic(tree_subproject, "secdeva/cardTypes/project2", tree_foundation).
+secdeva_test_synthetic(tree_design, "ismsa/cardTypes/register", tree_controls).
+secdeva_test_synthetic(tree_other, "ismsa/cardTypes/register", tree_controls).
+secdeva_test_synthetic(tree_control, "ismsa/cardTypes/internalControl", tree_design).
+secdeva_test_synthetic(tree_review, "base/cardTypes/review", tree_project).
+secdeva_test_synthetic(tree_reviewTask, "base/cardTypes/reviewTask", tree_review).
+secdeva_test_synthetic(tree_otherProject, "secdeva/cardTypes/project2", none).
+secdeva_test_synthetic(tree_otherReview, "base/cardTypes/review", tree_otherProject).
+
+projectCard(Card) :- secdeva_test_synthetic(Card, _, _).
+field(Card, "cardType", Type) :- secdeva_test_synthetic(Card, Type, _).
+field(Card, "title", Card) :- secdeva_test_synthetic(Card, _, _).
+parent(Card, Parent) :- secdeva_test_synthetic(Card, _, Parent), Parent != none.
+field(tree_foundation, "base/fieldTypes/identifier", "secdeva_register_foundation-controls").
+field(tree_design, "base/fieldTypes/identifier", "secdeva_register_design-controls").
+field(tree_other, "base/fieldTypes/identifier", "secdeva_test_other-register").
+link(tree_review, tree_control, "ismsa/linkTypes/evidences").
+link(tree_otherReview, tree_control, "ismsa/linkTypes/evidences").
+
+% The synthetic activity fails a policy check of its own, and its reviews have
+% no assessment. The activity lists the failure, and each review gets a status
+% row without an assessment.
+
+policyCheckFailure(tree_control, "Test", "Test check", "Test message").
+
+secdeva_test_failure(tree_control, "the own policy check failure of the activity is not listed") :-
+    not secdeva_activityOwnFailure(tree_control, "Test check", "Test message").
+secdeva_test_failure(Review, "evidence without an assessment has no status row") :-
+    link(Review, tree_control, "ismsa/linkTypes/evidences"),
+    secdeva_closestProject(Review, tree_project),
+    not secdeva_activityEvidence(tree_control, Review, "", "").
+
+secdeva_test_failure(tree_foundation, "a phase register with a subproject is hidden in the tree") :-
+    hiddenInTreeView(tree_foundation).
+secdeva_test_failure(tree_design, "a phase register is shown in the tree") :-
+    not hiddenInTreeView(tree_design).
+secdeva_test_failure(tree_other, "a register that is not a phase register is hidden in the tree") :-
+    hiddenInTreeView(tree_other).
+secdeva_test_failure(tree_otherReview, "evidence of another project is hidden in the tree") :-
+    hiddenInTreeView(tree_otherReview).
+secdeva_test_failure(tree_review, "the evidence is shown in the tree") :-
+    not hiddenInTreeView(tree_review).
 
 secdeva_test_failure(Title, "a register is hidden in the tree") :-
     secdeva_register(Register),

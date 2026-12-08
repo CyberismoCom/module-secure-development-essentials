@@ -21,7 +21,7 @@ This project has no activities in this phase yet.{{#if this.extensions}} In the 
 {{#unless this.noControls}}
 {{#unless this.total}}
 
-This phase has no activities at the adoption step of the project. A higher adoption step adds activities to this phase. You can raise the step on the project page.
+This phase has no activities on the adoption step of the project. Higher adoption steps add activities to this phase. You can change the step on the project page.
 
 {{/unless}}
 {{/unless}}
@@ -30,11 +30,12 @@ This phase has no activities at the adoption step of the project. A higher adopt
 
 {{#report}}
   "name": "base/reports/statusSummaryWidget",
-  "title": "{{this.doneCount}} of {{this.total}} {{#if (eq this.total 1)}}activity{{else}}activities{{/if}} done",
+  "title": "{{this.doneCount}} of {{this.total}} {{#if (eq this.total 1)}}activity{{else}}activities{{/if}} done or not needed",
   "segments": [
     { "label": "{{this.label_notOk}}", "count": {{this.count_notOk}}, "colour": "red" },
     { "label": "{{this.label_inProgress}}", "count": {{this.count_inProgress}}, "colour": "yellow" },
-    { "label": "{{this.label_notStarted}}", "count": {{this.notStartedCount}}, "colour": "lightGrey" },
+    { "label": "{{this.label_notStarted}}", "count": {{this.count_notStarted}}, "colour": "lightGrey" },
+    { "label": "{{this.label_open}}", "count": {{this.count_open}}, "colour": "blue" },
     { "label": "{{this.label_ok}}", "count": {{this.count_ok}}, "colour": "green" },
     { "label": "{{this.label_notApplicable}}", "count": {{this.count_notApplicable}}, "colour": "grey" }
   ]
@@ -50,47 +51,24 @@ This phase has no activities at the adoption step of the project. A higher adopt
 {{{this.[base/fieldTypes/assessmentExplanation]}}}
 
 {{#if (eq this.workflowState "Open")}}
-Decide whether this activity is needed in this project.
-
-[.actions]
---
-{{#action}}
-  "buttonLabel": "Mark as needed",
-  "actions": [
-    {{#quoted}}
-    transition({{this.key}}, "Mark in scope").
-    {{/quoted}}
-  ]
-{{/action}}
-
---
-
-If it is not needed, write why: {{#field}}"cardKey": "{{this.key}}", "field": "base/fieldTypes/justification", "display": "inline"{{/field}}
-
-{{#if this.[base/fieldTypes/justification]}}
-[.actions]
---
-{{#action}}
-  "buttonLabel": "Mark as not needed",
-  "actions": [
-    {{#quoted}}
-    transition({{this.key}}, "Mark out of scope").
-    {{/quoted}}
-  ]
-{{/action}}
-
---
-{{/if}}
+{{#report}}
+  "name": "secdeva/reports/activityScoping",
+  "cardKey": "{{this.key}}"
+{{/report}}
 {{/if}}
 
 {{#each this.items}}
+{{#if this.own}}
+* [.badge.{{this.tone}}]*{{this.label}}* {{{this.explanation}}}
+{{else}}
 * [.badge.{{this.tone}}]*{{this.label}}* xref:{{this.card}}.adoc[{{{this.title}}}]{{#if this.explanation}}: {{{this.explanation}}}{{/if}}
+{{/if}}
 {{/each}}
 {{#each this.missing}}
 * [.badge.neutral]*Missing* {{{this.title}}}
 {{/each}}
 
-{{#if this.missing}}
+{{#if this.canCreate}}
 [.actions]
 --
 {{#each this.missing}}
@@ -100,6 +78,7 @@ If it is not needed, write why: {{#field}}"cardKey": "{{this.key}}", "field": "b
   "buttonLabel": "{{this.buttonLabel}}",
   "cardKey": "{{this.parent}}"
 {{/createCards}}
+
 {{/if}}
 {{/each}}
 --

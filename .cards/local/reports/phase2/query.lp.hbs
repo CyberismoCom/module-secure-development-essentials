@@ -6,32 +6,25 @@ result(result).
 % They are the controls of the phase at the adoption step of the project, as on
 % the dashboard (secdeva_projectPhaseStep/3 in secdeva/calculations/projectSteps).
 
-secdeva_phaseControl(Card) :-
-    ancestor(Card, ControlRegister),
-    field(ControlRegister, "base/fieldTypes/identifier", "{{controls}}"),
-    secdeva_closestProject(ControlRegister, Project),
-    secdeva_closestProject({{cardKey}}, Project),
-    secdeva_closestProject(Card, Project),
-    field(Card, "cardType", "ismsa/cardTypes/internalControl").
-
-secdeva_phaseStepControl(Card, TreeRank) :-
+secdeva_phaseStepControl(Project, Card, TreeRank) :-
     secdeva_projectPhaseStep(Project, {{cardKey}}, Card),
     secdeva_projectTreeRank(Project, Card, TreeRank).
 
-% An activity is active until it is OK or not applicable. The page lists the
-% active activities first, and the done ones in a collapsed list.
+% An activity is done when it is OK or not needed, as on the dashboard
+% (secdeva_projectStepDone/2). The page lists the active activities first, and
+% the done ones in a collapsed list.
 
-secdeva_phaseGroup("notOk", "active").
-secdeva_phaseGroup("inProgress", "active").
-secdeva_phaseGroup("notStarted", "active").
-secdeva_phaseGroup("open", "active").
-secdeva_phaseGroup("ok", "done").
-secdeva_phaseGroup("notApplicable", "done").
+secdeva_phaseGroup(Project, Card, "done") :-
+    secdeva_phaseStepControl(Project, Card, _),
+    secdeva_projectStepDone(Project, Card).
+secdeva_phaseGroup(Project, Card, "active") :-
+    secdeva_phaseStepControl(Project, Card, _),
+    not secdeva_projectStepDone(Project, Card).
 
 secdeva_phaseActivity(Card, Assessment, Group, TreeRank) :-
-    secdeva_phaseStepControl(Card, TreeRank),
+    secdeva_phaseStepControl(Project, Card, TreeRank),
     field(Card, "base/fieldTypes/assessment", Assessment),
-    secdeva_phaseGroup(Assessment, Group).
+    secdeva_phaseGroup(Project, Card, Group).
 
 childResultCollection(result, "active").
 childResultCollection(result, "done").
@@ -59,27 +52,33 @@ resultField(result, "doneCount", N, "integer") :-
 resultField(result, @concatenate("count_", Assessment), N, "integer") :-
     field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", _),
     N = #count { Card : secdeva_phaseActivity(Card, Assessment, _, _) }.
-resultField(result, "notStartedCount", N, "integer") :-
-    N = #count { Card : secdeva_phaseActivity(Card, "notStarted", _, _);
-                 Card : secdeva_phaseActivity(Card, "open", _, _) }.
 resultField(result, @concatenate("label_", Assessment), Label, "shortText") :-
     field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", Label).
 
-% What needs attention in an active activity: the evidence that is not OK or not
-% ready, and the register items that fail policy checks. The keys are tuples, so
-% that they do not collide with the keys of the activities.
+% What needs attention in an active activity: its own policy check failures,
+% the evidence that is not OK or not ready, and the register items that fail
+% policy checks. The keys are tuples, so that they do not collide with the keys
+% of the activities or with each other.
 
 childResultCollection(Card, "items") :- secdeva_phaseActivity(Card, _, "active", _).
 
-secdeva_phaseItem(Card, ("evidence", Card, Evidence), 1, Evidence, Assessment, Explanation) :-
+secdeva_phaseItem(Card, ("own", Card, Title, Message), 1, Card, "notOk", Message) :-
+    secdeva_phaseActivity(Card, _, "active", _),
+    secdeva_activityOwnFailure(Card, Title, Message).
+
+secdeva_phaseItem(Card, ("evidence", Card, Evidence), 2, Evidence, Assessment, Explanation) :-
     secdeva_phaseActivity(Card, _, "active", _),
     secdeva_activityEvidence(Card, Evidence, Assessment, Explanation),
-    secdeva_phaseGroup(Assessment, "active"),
+    secdeva_activeAssessment(Assessment),
     not secdeva_activityItemFailure(Card, Evidence, _, _, _).
 
-secdeva_phaseItem(Card, ("item", Card, Item, Title), 2, Item, "notOk", Message) :-
+secdeva_phaseItem(Card, ("item", Card, Item, Title, Message), 3, Item, "notOk", Message) :-
     secdeva_phaseActivity(Card, _, "active", _),
     secdeva_activityItemFailure(Card, _, Item, Title, Message).
+
+secdeva_activeAssessment(Assessment) :-
+    secdeva_assessmentOrder(Assessment, _),
+    not secdeva_projectStepDoneValue(Assessment).
 
 childResult(Card, Key, "items") :-
     secdeva_phaseItem(Card, Key, _, _, _, _).
@@ -91,6 +90,8 @@ resultField(Key, "card", Target, "shortText") :-
 resultField(Key, "title", Title, "shortText") :-
     secdeva_phaseItem(_, Key, _, Target, _, _),
     field(Target, "title", Title).
+resultField(Key, "own", "true", "shortText") :-
+    secdeva_phaseItem(_, Key, 1, _, _, _).
 resultField(Key, "label", Label, "shortText") :-
     secdeva_phaseItem(_, Key, _, _, Assessment, _),
     field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", Label).
@@ -126,6 +127,10 @@ resultFields(("missing", Card, Identifier),
 
 order(3, "missing", 1, "title", "ASC").
 
+resultField(Card, "canCreate", "true", "shortText") :-
+    childResult(Card, ("missing", Card, Identifier), "missing"),
+    secdeva_activityCreate(Card, Identifier, _, _, _).
+
 % A phase without controls offers the extensions of its register that are
 % not added (secdeva_extensionToAdd/3 in secdeva/calculations/extensions).
 
@@ -135,7 +140,7 @@ secdeva_phaseRegister(Project, Register) :-
     field(Register, "base/fieldTypes/identifier", "{{controls}}").
 
 secdeva_phaseHasControls :-
-    secdeva_phaseControl(_).
+    secdeva_projectControlPhase(_, _, {{cardKey}}, _).
 
 resultField(result, "noControls", "true", "shortText") :-
     secdeva_phaseRegister(_, _),
