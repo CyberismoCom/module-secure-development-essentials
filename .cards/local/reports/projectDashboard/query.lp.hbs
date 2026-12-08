@@ -6,21 +6,65 @@ secdeva_dashboardProject(Project) :-
   secdeva_closestProject({{cardKey}}, Project),
   secdeva_project2(Project).
 
-childObject(result, Project, "project") :-
-  secdeva_dashboardProject(Project).
-
 resultField(result, "dashboardView", "true", "shortText") :-
   secdeva_dashboardProject(Project),
   secdeva_projectDashboardView(Project).
 
-resultField(result, "statusNextSteps", Card, "shortText") :-
-  secdeva_dashboardProject(Project),
-  secdeva_closestProject(Card, Project),
-  field(Card, "base/fieldTypes/identifier", "secdeva_status-and-next-steps").
+% Needs attention: the activities of the adoption step that are not OK, open
+% security issues, policy check failures, and the periodic review
 
-resultField(result, "libraryPartToAdd", "true", "shortText") :-
+childResult(result, Control, "attention") :-
   secdeva_dashboardProject(Project),
-  secdeva_projectLibraryPartToAdd(Project, _, _).
+  secdeva_projectStepIndex(Project, _, Control),
+  field(Control, "base/fieldTypes/assessment", "notOk").
+
+order(2, "attention", 1, "dashboardOrder", "ASC").
+
+resultField(result, "attentionCount", N, "integer") :-
+  secdeva_dashboardProject(_),
+  N = #count { Control : childResult(result, Control, "attention") }.
+
+resultField(result, "openIssues", N, "integer") :-
+  secdeva_dashboardProject(Project),
+  N = #count { Issue :
+    field(Issue, "cardType", "secdeva/cardTypes/securityIssue"),
+    secdeva_closestProject(Issue, Project),
+    not field(Issue, "workflowStateCategory", "closed"),
+    not field(Issue, "workflowState", "Fix deferred") }.
+
+resultField(result, "policyFailures", N, "integer") :-
+  secdeva_dashboardProject(Project),
+  N = #count { Card, Title :
+    base_policyCheckFailure(Card, _, Title, _),
+    secdeva_closestProject(Card, Project) }.
+
+secdeva_dashboardReviewRegister(Register) :-
+  secdeva_dashboardProject(Project),
+  secdeva_closestProject(Register, Project),
+  field(Register, "base/fieldTypes/identifier", "secdeva_register_periodic-reviews").
+
+resultField(result, "reviewPeriod", Period, "integer") :-
+  secdeva_dashboardReviewRegister(Register),
+  field(Register, "base/fieldTypes/reviewPeriod", Period).
+
+resultField(result, "daysSinceReview", Days, "integer") :-
+  secdeva_dashboardReviewRegister(Register),
+  Days = #min { D :
+    secdeva_registerMember(Review, Register),
+    not field(Review, "workflowState", "Draft"),
+    field(Review, "base/fieldTypes/lastReviewed", LastReviewed),
+    D = @daysSince(LastReviewed) },
+  Days != #sup.
+
+resultField(result, "reviewDue", "true", "shortText") :-
+  resultField(result, "daysSinceReview", Days, _),
+  resultField(result, "reviewPeriod", Period, _),
+  Days > Period.
+
+resultField(result, "reviewDueIn", Period - Days, "integer") :-
+  resultField(result, "daysSinceReview", Days, _),
+  resultField(result, "reviewPeriod", Period, _),
+  Days <= Period.
 
 % The phases, with the share of their steps that are done
 
@@ -31,10 +75,6 @@ childResult(result, Phase, "phases") :-
 field(Phase, "dashboardValue", Value) :-
   secdeva_dashboardProject(Project),
   secdeva_projectPhaseProgress(Project, Phase, Value).
-
-field(Phase, "dashboardTarget", Target) :-
-  secdeva_dashboardProject(Project),
-  secdeva_projectPhaseTarget(Project, Phase, Target).
 
 order(2, "phases", 1, "rank", "ASC").
 
@@ -48,7 +88,7 @@ childResult(result, Control, "next") :-
   secdeva_dashboardShown(Shown),
   Index <= Shown.
 
-field(Control, "dashboardIndex", Index) :-
+resultField(Control, "dashboardIndex", Index, "integer") :-
   secdeva_dashboardProject(Project),
   secdeva_projectNextStep(Project, Index, Control).
 
@@ -75,17 +115,23 @@ resultField(result, "oneLeft", "true", "shortText") :-
   secdeva_dashboardProject(Project),
   secdeva_projectOpenStepCount(Project, 1).
 
+resultField(result, "noLevel", "true", "shortText") :-
+  secdeva_dashboardProject(Project),
+  not field(Project, "base/fieldTypes/adoptionStep", _).
+
 resultField(result, "anyStep", "true", "shortText") :-
   secdeva_dashboardProject(Project),
   secdeva_projectStepKey(Project, _, _).
 
-% All steps, for the checklist
+% All activities, for the checklist
 
 childResult(result, Control, "allSteps") :-
   secdeva_dashboardProject(Project),
   secdeva_projectStepIndex(Project, _, Control).
 
-field(Control, "dashboardOrder", Index) :-
+% The sort fields are integers, so that 10 comes after 9.
+
+resultField(Control, "dashboardOrder", Index, "integer") :-
   secdeva_dashboardProject(Project),
   secdeva_projectStepIndex(Project, Index, Control).
 

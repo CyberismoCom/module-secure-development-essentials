@@ -21,7 +21,8 @@ secdeva_projectSetUpStep(1, "Give the project the name of the product").
 secdeva_projectSetUpStep(2, "Describe the product").
 secdeva_projectSetUpStep(3, "Set the owner of the project").
 secdeva_projectSetUpStep(4, "Choose the adoption step").
-secdeva_projectSetUpStep(5, "Choose the practices for the kind of work").
+secdeva_projectSetUpStep(5, "Answer the questions about the work").
+secdeva_projectSetUpStep(6, "Add the libraries and finish the set-up").
 
 secdeva_projectSetUpStepDone(Project, 1) :-
   secdeva_project2(Project),
@@ -42,21 +43,16 @@ secdeva_projectSetUpStepDone(Project, 4) :-
   secdeva_project2(Project),
   field(Project, "base/fieldTypes/adoptionStep", _).
 
-% Step 5 is the software question. It is done when the question has an answer
-% and the project has the library that the answer requires. A project made
-% before the split has the library and no answer, so the library counts as
-% the answer.
-
 secdeva_projectSetUpStepDone(Project, 5) :-
-  secdeva_projectSoftwareAnswered(Project),
-  not secdeva_projectLibraryMissing(Project).
+  secdeva_projectQuestionsAnswered(Project).
 
-secdeva_projectSoftwareAnswered(Project) :-
+% The button of step 6 activates the card. The step stays open while a
+% library that the answers need is missing.
+
+secdeva_projectSetUpStepDone(Project, 6) :-
   secdeva_project2(Project),
-  field(Project, "secdeva/fieldTypes/projectWritesSoftware", _).
-
-secdeva_projectSoftwareAnswered(Project) :-
-  secdeva_projectHasLibrary(Project).
+  not secdeva_projectSetUpView(Project),
+  not secdeva_projectLibraryMissing(Project).
 
 secdeva_projectSetUp(Project) :-
   secdeva_project2(Project),
@@ -65,59 +61,112 @@ secdeva_projectSetUp(Project) :-
 %
 % The view of the project card
 %
-% A project shows the set-up until it is set up or the software question has
-% an answer. Then it shows the dashboard, and it does not go back to the
-% set-up: other users work in the project, and their view must not change
-% when someone clears a field (as in ismsa_homeDashboardView/1). Open set-up
-% steps then show as a notice above the dashboard.
+% The card shows the set-up while it is in the state Draft. The button of the
+% last step activates it and sets the field "Guided set-up" to false, and then
+% the card shows the dashboard. A cleared field does not take it back to the
+% set-up: other users work in the project, and their view must not change (as
+% in ismsa_homeDashboardView/1). Open set-up steps then show as a notice above
+% the dashboard. For the same reason, a project that someone reopens (Draft
+% again) keeps the dashboard and its tree.
 %
 
-secdeva_projectDashboardView(Project) :-
-  secdeva_projectSetUp(Project).
+secdeva_projectSetUpView(Project) :-
+  secdeva_project2(Project),
+  field(Project, "workflowState", "Draft"),
+  not field(Project, "secdeva/fieldTypes/guidedSetUp", "false").
 
 secdeva_projectDashboardView(Project) :-
-  secdeva_projectSoftwareAnswered(Project).
+  secdeva_project2(Project),
+  not secdeva_projectSetUpView(Project).
 
 secdeva_projectSetUpNotice(Project) :-
   secdeva_projectDashboardView(Project),
   not secdeva_projectSetUp(Project).
 
 %
-% The secure development library
+% The questions
 %
-% A "yes" to the software question requires the library, as the answers
-% decide the libraries of an ISMS home (ismsa_libraryRequired/2). A project
-% without an answer requires it when it has a part of it: a project made
-% before the split has the library and no answer. The buttons create the parts that
-% are not added (secdeva_extensionToAdd/3 in secdeva/calculations/extensions),
-% so a second click creates nothing.
+% Each question is a yes or no field of the project card. A "yes" requires a
+% library. A module that adds a library to project2 can add its question with
+% these two facts.
 %
-% secdeva_projectLibraryPartToAdd(Project, Template, Register)
+% secdeva_projectQuestion(Ordinal, Field, Text)
+% secdeva_projectQuestionAdds(Field, Library): Library is the name in
+% secdeva_installableExtension/4.
 %
 
-secdeva_projectLibraryPart(Template) :-
-  secdeva_installableExtension(_, "the secure development library", Template, _).
+secdeva_projectQuestion(1, "secdeva/fieldTypes/projectWritesSoftware",
+  "Does the team write or change software for this product?").
+secdeva_projectQuestionAdds("secdeva/fieldTypes/projectWritesSoftware",
+  "the secure development library").
 
-secdeva_projectHasLibrary(Project) :-
+% A project made before the split has the library and no answer, so a part of
+% the library counts as the answer.
+
+secdeva_projectQuestionAnswered(Project, Field) :-
   secdeva_project2(Project),
-  secdeva_projectLibraryPart(Template),
+  secdeva_projectQuestion(_, Field, _),
+  field(Project, Field, _).
+
+secdeva_projectQuestionAnswered(Project, Field) :-
+  secdeva_projectQuestionAdds(Field, Library),
+  secdeva_projectHasLibraryPart(Project, Library).
+
+secdeva_projectQuestionsAnswered(Project) :-
+  secdeva_project2(Project),
+  secdeva_projectQuestionAnswered(Project, Field) : secdeva_projectQuestion(_, Field, _).
+
+%
+% The libraries
+%
+% The answers decide the libraries, as in an ISMS home
+% (ismsa_libraryRequired/2). A project without an answer requires a library
+% when it has a part of it. The buttons create the parts that are not added
+% (secdeva_extensionToAdd/3 in secdeva/calculations/extensions), so a second
+% click creates nothing.
+%
+
+secdeva_projectHasLibraryPart(Project, Library) :-
+  secdeva_project2(Project),
+  secdeva_installableExtension(_, Library, Template, _),
   secdeva_extensionAdded(Project, Template).
 
-secdeva_projectLibraryPartToAdd(Project, Template, Register) :-
+secdeva_projectLibraryRequired(Project, Library) :-
   secdeva_project2(Project),
-  secdeva_projectLibraryPart(Template),
-  secdeva_extensionToAdd(Project, Template, Register).
+  secdeva_projectQuestionAdds(Field, Library),
+  field(Project, Field, "yes").
 
-secdeva_projectLibraryRequired(Project) :-
-  field(Project, "secdeva/fieldTypes/projectWritesSoftware", "yes").
+secdeva_projectLibraryRequired(Project, Library) :-
+  secdeva_projectQuestionAdds(Field, Library),
+  secdeva_projectHasLibraryPart(Project, Library),
+  not field(Project, Field, _).
 
-secdeva_projectLibraryRequired(Project) :-
-  secdeva_projectHasLibrary(Project),
-  not field(Project, "secdeva/fieldTypes/projectWritesSoftware", _).
+% secdeva_projectLibraryPartOpen(Project, Library, Template, Register): a part
+% of a library that the project does not have, whatever the answers.
+
+secdeva_projectLibraryPartOpen(Project, Library, Template, Register) :-
+  secdeva_project2(Project),
+  secdeva_libraryPartToAdd(Project, Library, Template, Register).
+
+secdeva_projectLibraryPartToAdd(Project, Template, Register) :-
+  secdeva_projectLibraryRequired(Project, Library),
+  secdeva_projectLibraryPartOpen(Project, Library, Template, Register).
 
 secdeva_projectLibraryMissing(Project) :-
-  secdeva_projectLibraryRequired(Project),
   secdeva_projectLibraryPartToAdd(Project, _, _).
+
+% secdeva_projectLibraryPartBlocked(Project, Library, Template): a part of a
+% library that no button can add, because the project does not have the
+% register of the part. A required library with such a part is missing too.
+
+secdeva_projectLibraryPartBlocked(Project, Library, Template) :-
+  secdeva_project2(Project),
+  secdeva_installableExtension(_, Library, Template, _),
+  not secdeva_extensionPoint(Project, Template, _).
+
+secdeva_projectLibraryMissing(Project) :-
+  secdeva_projectLibraryRequired(Project, Library),
+  secdeva_projectLibraryPartBlocked(Project, Library, _).
 
 %
 % Control steps
@@ -136,16 +185,18 @@ secdeva_projectFirstStep(3, "secdeva_control_security-context", "Describe the se
 secdeva_projectFirstStep(4, "secdeva_control_threat-models", "Model the threats").
 secdeva_projectFirstStep(5, "secdeva_control_high-level-risks", "Assess the risks").
 secdeva_projectFirstStep(6, "secdeva_control_security-requirements", "Write the security requirements").
-secdeva_projectFirstStep(7, "secdeva_control_scope-secure-development-activities", "Choose the practices for the project").
+secdeva_projectFirstStep(7, "secdeva_control_scope-secure-development-activities", "Choose the activities for the project").
 
 % The phase of a control: the phase that its phase register belongs to
-% (secdeva_copyProgressMetric/2 in secdeva/calculations/progress).
+% (secdeva_copyProgressMetric/2 in secdeva/calculations/progress). A control
+% can be in a group below the register, as on the phase page.
 
 secdeva_projectControlPhase(Project, Control, Phase, RegisterRank) :-
   secdeva_project2(Project),
   base_projectCardType(Control, "ismsa/cardTypes/internalControl"),
   secdeva_closestProject(Control, Project),
-  parent(Control, Register),
+  ancestor(Control, Register),
+  secdeva_closestProject(Register, Project),
   field(Register, "base/fieldTypes/identifier", RegisterIdentifier),
   field(Register, "rank", RegisterRank),
   secdeva_copyProgressMetric(RegisterIdentifier, PhaseIdentifier),
@@ -158,27 +209,43 @@ secdeva_projectStepControl(Project, Control) :-
   secdeva_projectControlPhase(Project, Control, _, _),
   not base_greaterAdoptionStep(Control, Project).
 
+% The tree rank of a card of the project: the ranks from the project down to
+% the card, as in the navigation tree. The separator " - " sorts before every
+% character of a rank, so the text order is the tree order. The cards of a
+% subproject have their own tree rank.
+
+secdeva_projectTreeRank(Project, Card, Rank) :-
+  secdeva_project2(Project),
+  parent(Card, Project),
+  not secdeva_project2(Card),
+  field(Card, "rank", Rank).
+
+secdeva_projectTreeRank(Project, Card, @concatenate(ParentRank, " - ", Rank)) :-
+  secdeva_projectTreeRank(Project, Parent, ParentRank),
+  parent(Card, Parent),
+  not secdeva_project2(Card),
+  field(Card, "rank", Rank).
+
 % The position of a step: (0, Ordinal, Ordinal) for a first step, and (1,
-% Register rank, Control rank) for the others. Both tuples have three
-% elements, because Clingo orders tuples of different lengths by their length
-% first. Tuples of the same length are ordered element by element.
+% Tree rank, Control) for the others. The control makes each position
+% unique. Both tuples have three elements, because Clingo orders tuples of
+% different lengths by their length first. Tuples of the same length are
+% ordered element by element.
 
 secdeva_projectStepKey(Project, Control, (0, Ordinal, Ordinal)) :-
   secdeva_projectStepControl(Project, Control),
   field(Control, "base/fieldTypes/identifier", Identifier),
   secdeva_projectFirstStep(Ordinal, Identifier, _).
 
-secdeva_projectStepKey(Project, Control, (1, RegisterRank, Rank)) :-
+secdeva_projectStepKey(Project, Control, (1, TreeRank, Control)) :-
   secdeva_projectStepControl(Project, Control),
-  secdeva_projectControlPhase(Project, Control, _, RegisterRank),
-  field(Control, "rank", Rank),
+  secdeva_projectTreeRank(Project, Control, TreeRank),
   field(Control, "base/fieldTypes/identifier", Identifier),
   not secdeva_projectFirstStep(_, Identifier, _).
 
-secdeva_projectStepKey(Project, Control, (1, RegisterRank, Rank)) :-
+secdeva_projectStepKey(Project, Control, (1, TreeRank, Control)) :-
   secdeva_projectStepControl(Project, Control),
-  secdeva_projectControlPhase(Project, Control, _, RegisterRank),
-  field(Control, "rank", Rank),
+  secdeva_projectTreeRank(Project, Control, TreeRank),
   not field(Control, "base/fieldTypes/identifier", _).
 
 % The label of a step: the short label of a first step, or the title of the
@@ -232,8 +299,7 @@ secdeva_projectOpenStepCount(Project, N) :-
 %
 % The dashboard shows one progress tile for each phase: the share of the
 % steps of the phase that are done, in per cent. A phase with no steps at
-% the adoption step has no value. A click opens the first open step of the
-% phase, or the phase card when all are done.
+% the adoption step has no value. A click opens the phase card.
 %
 
 secdeva_projectPhase(Project, Phase) :-
@@ -252,20 +318,6 @@ secdeva_projectPhaseProgress(Project, Phase, Value) :-
   Done = #count { C : secdeva_projectPhaseStep(Project, Phase, C), secdeva_projectStepDone(Project, C) },
   Value = 100 * Done / Total.
 
-secdeva_projectPhaseFirstOpenKey(Project, Phase, Key) :-
-  secdeva_projectPhase(Project, Phase),
-  Key = #min { K : secdeva_projectPhaseStep(Project, Phase, C), secdeva_projectStepOpen(Project, C), secdeva_projectStepKey(Project, C, K) },
-  Key != #sup.
-
-secdeva_projectPhaseTarget(Project, Phase, Control) :-
-  secdeva_projectPhaseFirstOpenKey(Project, Phase, Key),
-  secdeva_projectPhaseStep(Project, Phase, Control),
-  secdeva_projectStepKey(Project, Control, Key).
-
-secdeva_projectPhaseTarget(Project, Phase, Phase) :-
-  secdeva_projectPhase(Project, Phase),
-  not secdeva_projectPhaseFirstOpenKey(Project, Phase, _).
-
 %
 % The tree
 %
@@ -276,7 +328,6 @@ secdeva_projectPhaseTarget(Project, Phase, Phase) :-
 %
 
 hiddenInTreeView(Card) :-
-  secdeva_project2(Project),
+  secdeva_projectSetUpView(Project),
   field(Project, "secdeva/fieldTypes/guidedSetUp", "true"),
-  not secdeva_projectDashboardView(Project),
   parent(Card, Project).

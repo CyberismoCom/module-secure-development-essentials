@@ -2,28 +2,56 @@ selectAll.
 
 result(result).
 
-% The extensions of the project, from the rules in
-% secdeva/calculations/extensions.
+% The libraries of the project, from the rules in
+% secdeva/calculations/extensions. A library is a group of templates with the
+% same name in secdeva_installableExtension/4. A library that the project
+% does not have in full gets one button, which adds all its missing parts.
 
 secdeva_extensionsProject(Project) :-
   secdeva_closestProject({{cardKey}}, Project).
 
-childResult(result, (Template, Card), "uninstalledExtensions") :-
+secdeva_peLibrary(Project, Library) :-
   secdeva_extensionsProject(Project),
-  secdeva_extensionToAdd(Project, Template, Card).
+  secdeva_installableExtension(_, Library, Template, _),
+  secdeva_extensionPoint(Project, Template, _).
 
-childResult(result, (Template, Card), "installedExtensions") :-
+% A library that the answers of the set-up require, also when the project has
+% none of its registers.
+
+secdeva_peLibrary(Project, Library) :-
   secdeva_extensionsProject(Project),
-  secdeva_extensionAdded(Project, Template),
-  secdeva_extensionPoint(Project, Template, Card).
+  secdeva_projectLibraryRequired(Project, Library).
 
-resultFields((Template, Card),
-  "template", Template, "shortText",
-  "extensibleCard", Card, "shortText") :-
-  childResult(result, (Template, Card), _).
+secdeva_peOpen(Project, Library) :-
+  secdeva_peLibrary(Project, Library),
+  secdeva_libraryPartToAdd(Project, Library, _, _).
 
-resultFields((Template, Card),
-  "moduleDescription", ModuleDescription, "shortText",
-  "buttonLabel", ButtonLabel, "shortText") :-
-  childResult(result, (Template, Card), _),
-  secdeva_installableExtension(_, ModuleDescription, Template, ButtonLabel).
+secdeva_pePartly(Project, Library) :-
+  secdeva_peOpen(Project, Library),
+  secdeva_installableExtension(_, Library, Template, _),
+  secdeva_extensionAdded(Project, Template).
+
+childResult(result, ("library", Library), "librariesToAdd") :-
+  secdeva_peOpen(_, Library).
+
+% A library with a part whose register is missing. No button can add that
+% part.
+
+secdeva_peBlocked(Project, Library) :-
+  secdeva_peLibrary(Project, Library),
+  secdeva_installableExtension(_, Library, Template, _),
+  not secdeva_extensionPoint(Project, Template, _).
+
+childResult(result, ("library", Library), "librariesBlocked") :-
+  secdeva_peBlocked(_, Library).
+
+childResult(result, ("library", Library), "librariesInProject") :-
+  secdeva_peLibrary(Project, Library),
+  not secdeva_peOpen(Project, Library),
+  not secdeva_peBlocked(Project, Library).
+
+resultField(("library", Library), "name", Library, "shortText") :-
+  childResult(result, ("library", Library), _).
+
+resultField(("library", Library), "partly", "true", "shortText") :-
+  secdeva_pePartly(_, Library).

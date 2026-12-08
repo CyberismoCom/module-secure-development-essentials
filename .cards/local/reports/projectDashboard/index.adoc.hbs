@@ -4,81 +4,90 @@
 {{#report}}
   "name": "base/reports/progressTilesWidget",
   "title": "Progress",
-  "legend": "Practices done or not needed in each phase. Click a tile to open the next one.",
-  "tiles": [{{#each this.phases}}{"label": "{{{jsonEscape this.title}}}", "value": {{#if this.dashboardValue}}{{this.dashboardValue}}{{else}}{{#if (eq this.dashboardValue 0)}}0{{else}}null{{/if}}{{/if}}, "cardKey": "{{this.dashboardTarget}}"}{{#unless @last}}, {{/unless}}{{/each}}]
+  "tiles": [{{#each this.phases}}{"label": "{{{jsonEscape this.title}}}", "value": {{#if this.dashboardValue}}{{this.dashboardValue}}{{else}}{{#if (eq this.dashboardValue 0)}}0{{else}}null{{/if}}{{/if}}, "cardKey": "{{this.key}}"}{{#unless @last}}, {{/unless}}{{/each}}]
 {{/report}}
 
 {{#if this.next}}
 {{#report}}
   "name": "base/reports/stepsWidget",
   "title": "Your next steps",
-  "legend": "{{#if this.oneLeft}}One step is left.{{else}}{{this.remaining}} steps are left.{{/if}} Click a step to open its practice. The section \"All steps\" below lists every step.",
+  "legend": "{{#if this.oneLeft}}One activity is left.{{else}}{{this.remaining}} activities are left.{{/if}}",
   "nextLabel": "next",
   "steps": [{{#each this.next}}{"label": "{{{jsonEscape this.dashboardLabel}}}", "status": "{{this.dashboardStatus}}", "cardKey": "{{this.key}}"}{{#unless @last}}, {{/unless}}{{/each}}]
 {{/report}}
 {{else}}
-All steps of the current adoption step are done. Keep the practices up to date: {{#xref}}"cardKey": "{{this.statusNextSteps}}"{{/xref}} shows what needs attention. When you are ready, raise the adoption step.
+All activities of the current adoption step are done. When you are ready, raise the adoption step.
 {{/if}}
 
-.All steps
+.All activities
 [%collapsible]
 ====
-The practices of the current adoption step, *{{this.project.[base/fieldTypes/adoptionStep].displayValue}}*, in the order to do them. A practice is done when it is OK or not needed.
+Do the activities in this order. An activity is done when it is OK or not needed.
+
+Adoption step: {{#field}}"field": "base/fieldTypes/adoptionStep", "display": "inline", "showLabel": false{{/field}} +
+Raise the step when the activities of the current step are done.
 
 {{#each this.allSteps}}
 * {{#if this.dashboardDone}}[x]{{else}}[ ]{{/if}} {{#xref}}"cardKey": "{{this.key}}"{{/xref}}
 {{/each}}
 ====
 {{else}}
-The project has no practices at its adoption step.
+{{#if this.noLevel}}
+The project has no adoption step, so it has no activities. Set the adoption step: {{#field}}"field": "base/fieldTypes/adoptionStep", "display": "inline", "showLabel": false{{/field}}
+{{else}}
+The project has no activities at its adoption step.
+{{/if}}
 {{/if}}
 
-For the status of every practice, the security issues, the policy checks, and the periodic reviews, see {{#xref}}"cardKey": "{{this.statusNextSteps}}"{{/xref}}.
+*Needs attention*
 
-{{/if}}
-.How this project is organised
+* {{#if this.attentionCount}}*{{#if (eq this.attentionCount 1)}}One activity needs{{else}}{{this.attentionCount}} activities need{{/if}} attention.*{{else}}No activities need attention.{{/if}}
+* {{#if this.openIssues}}*{{#if (eq this.openIssues 1)}}One security issue is{{else}}{{this.openIssues}} security issues are{{/if}} open.*{{else}}No security issues are open.{{/if}}
+* {{#if this.policyFailures}}*{{#if (eq this.policyFailures 1)}}One policy check fails.{{else}}{{this.policyFailures}} policy checks fail.{{/if}}*{{else}}No policy checks fail.{{/if}}
+* {{#if this.reviewDue}}*A periodic review is due.* The last one was {{this.daysSinceReview}} days ago, and the review period is {{this.reviewPeriod}} days.{{else}}{{#if (eq this.reviewDueIn 1)}}The next periodic review is due tomorrow.{{else}}{{#if this.reviewDueIn}}The next periodic review is due in {{this.reviewDueIn}} days.{{else}}{{#if (eq this.reviewDueIn 0)}}The next periodic review is due today.{{else}}No periodic review is done yet.{{/if}}{{/if}}{{/if}}{{/if}}
+
+{{#if this.attention}}
+.Activities that need attention
 [%collapsible]
-====
-The project follows the life cycle of the product. Foundation comes first, and then the development cycle repeats for each release.
+======
+{{#each this.attention}}
+* {{#xref}}"cardKey": "{{this.key}}"{{/xref}}: {{this.[base/fieldTypes/assessmentExplanation]}}
+{{/each}}
+======
 
-[mermaid]
-----
-flowchart LR
-    F[Foundation] --> D[Design]
-    D --> I[Implementation]
-    I --> V[Verification]
-    V --> R[Releases]
-    R --> O[Operations]
-    O --> D
-----
+{{/if}}
+.Security issues
+[%collapsible]
+======
+{{#report}}
+  "name": "secdeva/reports/securityIssuesNeedingAttention"
+{{/report}}
+======
 
-Each phase holds the practices of that stage. A practice (an internal control) tells what to do, and its evidence shows that it is done:
+.Policy checks
+[%collapsible]
+======
+{{#report}}
+  "name": "secdeva/reports/projectPolicyChecks"
+{{/report}}
+======
 
-* *Foundation*: assign the security roles, and make sure that the team has the competence for them.
-* *Design*: describe the security context, model the threats and the risks, and write the security requirements.
-* *Implementation*: manage the security issues, and document the attack surface of what is built. With the secure development library, also find security defects as the code is written.
-* *Verification*: test the security, and check that the requirements are met.
-* *Releases*: pass the release security gate, and document each release. With the secure development library, also protect the integrity of each release.
-* *Operations*: track the vulnerabilities and updates of third-party components, and keep the environments protected.
+.Periodic reviews
+[%collapsible]
+======
+{{#report}}
+  "name": "secdeva/reports/periodicReviews"
+{{/report}}
 
-Every project has the core practices. A library adds the practices for one kind of work. The secure development library adds the practices for teams that write or change software.{{#if this.dashboardView}}{{#if this.libraryPartToAdd}} This project does not have all of it. When the team starts to write or change software, one click on *Add the secure development library* in the app adds what is missing and answers "yes" to the software question, which is the field "Writes software" of this card.
+To do a review, see {{#report}}"name": "secdeva/reports/xref", "identifier": "secdeva_register_periodic-reviews"{{/report}}.
+======
 
-{{#action}}
-  "buttonLabel": "Add the secure development library",
-  "actions": [
-    {{#quoted}}
-    setField({{{cardKey}}}, "secdeva/fieldTypes/projectWritesSoftware", "yes").
-    create(Register, Template) :- secdeva_projectLibraryPartToAdd({{{cardKey}}}, Template, Register).
-    {{/quoted}}
-  ]
-{{/action}}
-
-{{/if}}{{/if}}
-
-The practices are grouped in three adoption steps, so that you can start small:
-
-* *Step 1*: the essential practices. Start here.
-* *Step 2*: strengthened practices, when step 1 is in place.
-* *Step 3*: advanced practices, to meet the standards.
-====
+.Libraries
+[%collapsible]
+======
+{{#report}}
+  "name": "secdeva/reports/projectExtensions"
+{{/report}}
+======
+{{/if}}
 {{/each}}

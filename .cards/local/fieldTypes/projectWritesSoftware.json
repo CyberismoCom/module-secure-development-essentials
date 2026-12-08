@@ -1,6 +1,6 @@
 {
     "name": "secdeva/fieldTypes/projectWritesSoftware",
-    "displayName": "Answer",
+    "displayName": "Writes software",
     "dataType": "enum",
     "enumValues": [
         {
@@ -14,5 +14,5 @@
             "enumDescription": ""
         }
     ],
-    "description": "Does the team write or change software for this product? A yes adds the secure development library."
+    "description": "Does the team write or change software for this product? A yes means that the project needs the secure development library."
 }
