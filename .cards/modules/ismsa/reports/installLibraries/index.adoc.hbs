@@ -12,7 +12,7 @@
 In the app, one click on *Add {{this.title}}* adds {{#if this.partly}}what is missing{{else}}the library{{/if}}, and you stay on this page.{{#each this.also}} The click also adds {{this.title}}, which this library needs.{{/each}}
 +
 {{#each this.parts}}
-** {{this.kindText}} the xref:{{this.targetKey}}.adoc[{{this.targetTitle}}].
+** {{this.kindText}} {{this.targetIntro}} xref:{{this.targetKey}}.adoc[{{this.targetTitle}}].
 {{/each}}
 
 +
@@ -79,7 +79,7 @@ These libraries come from other modules. The questions above do not cover them.
 In the app, one click on *Add {{this.title}}* adds {{#if this.partly}}what is missing{{else}}the library{{/if}}, and you stay on this page.{{#each this.also}} The click also adds {{this.title}}, which this library needs.{{/each}}
 +
 {{#each this.parts}}
-** {{this.kindText}} the xref:{{this.targetKey}}.adoc[{{this.targetTitle}}].
+** {{this.kindText}} {{this.targetIntro}} xref:{{this.targetKey}}.adoc[{{this.targetTitle}}].
 {{/each}}
 
 +

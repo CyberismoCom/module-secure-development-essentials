@@ -103,7 +103,7 @@ ismsa_installableExtension(
     "ismsa_register_supporting-assets",
     "the AI use basics library",
     "ismsa/templates/aiToolRegister",
-    "Add the AI tools register",
+    "Add the AI tools list",
     "ismsa_register_ai-tools"
 ).
 
@@ -150,7 +150,7 @@ ismsa_libraryCoverage("the NIS2 basics library",
     "The extra duties of the national law, for example the sector rules and the details of the registration. Check the national law.").
 
 ismsa_libraryCoverage("the AI use basics library",
-    "The safe use of AI tools: the AI policy, a register of the AI tools with their assessment, a yearly review, AI literacy, and a checklist of the EU AI Act obligations for an organisation that uses AI (Articles 4, 5, 26, and 50). The AI tools are in the Assets list, so the library comes with asset and risk management.",
+    "The safe use of AI tools: the AI policy, the AI tools list with the assessment of each tool, a yearly review, AI literacy, and a checklist of the EU AI Act obligations for an organisation that uses AI (Articles 4, 5, 26, and 50). The AI tools are in the Assets list, so the library comes with asset and risk management.",
     "AI in the products of the organisation, and the obligations of the providers of AI systems. Do them in the security projects. The AI management system of ISO/IEC 42001 is not covered.").
 
 % The compliance register of the old home template has the same identifier as in the new home.

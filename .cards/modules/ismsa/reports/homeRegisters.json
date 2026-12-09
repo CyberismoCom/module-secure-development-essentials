@@ -1,6 +1,6 @@
 {
     "name": "ismsa/reports/homeRegisters",
-    "displayName": "Registers of a governance programme",
+    "displayName": "Lists of a governance programme",
     "description": "Table of the cards directly under a governance programme, with an owner that the user can change in the table",
-    "category": "Shared activities"
+    "category": "Governance programme"
 }

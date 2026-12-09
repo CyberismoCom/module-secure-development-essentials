@@ -108,6 +108,16 @@ resultField(("part", Library, Kind, Target), "targetTitle", Title, "shortText") 
     Target != {{cardKey}},
     field(Target, "title", Title).
 
+% A list is named as "this list: Activities", and not as "the Activities". The words fit also
+% the old titles that existing programmes keep, such as "Control register".
+resultField(("part", Library, Kind, Target), "targetIntro", "this list:", "shortText") :-
+    ismsa_ilLine(Library, Kind, _, Target),
+    field(Target, "cardType", "ismsa/cardTypes/register").
+
+resultField(("part", Library, Kind, Target), "targetIntro", "the", "shortText") :-
+    ismsa_ilLine(Library, Kind, _, Target),
+    not field(Target, "cardType", "ismsa/cardTypes/register").
+
 % The kind of each part. The list shows the controls first, then the registers on the home card,
 % the requirements, and the other parts.
 

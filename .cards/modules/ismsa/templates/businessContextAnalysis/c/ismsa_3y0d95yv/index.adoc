@@ -4,7 +4,7 @@ This document describes the business context for #add scope#.
 == Introduction
 :icons: font
 
-In a competitive commercial environment, it is never possible to have "perfect security". Resources are always limited, and we want to allocate them wisely. Therefore, it makes sense to start the choice of cybersecurity work from the business context. Taking a business view helps in prioritization and in choosing the controls that are proportional to the assets that we are protecting and to the risks that we have identified.
+In a competitive commercial environment, it is never possible to have "perfect security". Resources are always limited, and we want to allocate them wisely. Therefore, it makes sense to start the choice of cybersecurity work from the business context. Taking a business view helps in prioritisation and in choosing the controls that are proportional to the assets that we are protecting and to the risks that we have identified.
 
 It is useful to analyse and document the business context for the following aspects
 

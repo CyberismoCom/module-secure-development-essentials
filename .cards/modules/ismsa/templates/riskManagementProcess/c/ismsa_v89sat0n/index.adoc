@@ -59,7 +59,7 @@ a|
 
 == Process description
 
-Risks and treatment plans are recorded in the Risks list in accordance to following steps.
+Risks and treatment plans are recorded in the Risks list in accordance with the following steps.
 
 === STEP 1: Identify risks
 
