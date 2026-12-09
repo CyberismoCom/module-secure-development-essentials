@@ -12,8 +12,6 @@ The product or solution is released, delivered, and kept in operation without kn
 * An accepted residual risk has an owner and an expiry or review date.
 * For an installed base, the team triages vulnerabilities again against the installed baseline: at delivery, and for the whole support period.
 
-A bullet without a condition applies to every product or solution in scope. When a bullet starts with a condition, for example "Where the intended users ...", the team decides from the intended use and the risk assessment whether the condition holds, and records the decision and its reason in the section "Decisions for this product" of this card.
-
 {{/if}}
 {{#if (eq ../requirement "secure-by-default")}}
 == Outcome
@@ -28,8 +26,6 @@ The product or solution starts in a secure configuration, and the user can retur
 * A reset restores the secure default configuration.
 * For a tailor-made product, the manufacturer and the business user can agree other defaults. The agreement is recorded.
 
-A bullet without a condition applies to every product or solution in scope. When a bullet starts with a condition, for example "Where the intended users ...", the team decides from the intended use and the risk assessment whether the condition holds, and records the decision and its reason in the section "Decisions for this product" of this card.
-
 {{/if}}
 {{#if (eq ../requirement "minimal-default-functionality")}}
 == Outcome
@@ -43,8 +39,6 @@ Only the functions and services that the intended purpose needs are on by defaul
 * Only a deliberate action of the user turns on an optional feature or service.
 * Before the user turns on an optional feature, the product explains its security risks and asks for an acknowledgement.
 * The team reassesses the default-enabled features and services when it adds a feature.
-
-A bullet without a condition applies to every product or solution in scope. When a bullet starts with a condition, for example "Where the intended users ...", the team decides from the intended use and the risk assessment whether the condition holds, and records the decision and its reason in the section "Decisions for this product" of this card.
 
 {{/if}}
 {{#if (eq ../requirement "secure-initial-access")}}
@@ -63,8 +57,6 @@ No installation is in operation with a shared or default credential, and every i
 * The set-up guides the user with clear instructions and does not need expert knowledge.
 * The product starts the onboarding again if critical security settings are removed, reset, or left unconfigured.
 
-A bullet without a condition applies to every product or solution in scope. When a bullet starts with a condition, for example "Where the intended users ...", the team decides from the intended use and the risk assessment whether the condition holds, and records the decision and its reason in the section "Decisions for this product" of this card.
-
 {{/if}}
 {{#if (eq ../requirement "security-updates")}}
 == Outcome
@@ -79,7 +71,9 @@ The product or solution installs security updates automatically by default, tell
 * The team can deliver a critical security update independently of feature updates.
 * For a service that the organisation operates, the organisation installs the updates and tells the customer about security-relevant changes.
 
-A bullet without a condition applies to every product or solution in scope. When a bullet starts with a condition, for example "Where the intended users ...", the team decides from the intended use and the risk assessment whether the condition holds, and records the decision and its reason in the section "Decisions for this product" of this card.
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Can an unattended installation affect safety, availability, or operational continuity, so that updates need staged rollout, maintenance windows, and approval by an authorised operator?
 
 == Guidance
 
@@ -99,8 +93,6 @@ The product or solution installs only authentic and intact updates, and a failed
 * In maintenance and recovery modes, the product runs with the minimum functions and privileges that the update or the recovery needs.
 * The team tests the update path end to end for each release.
 
-A bullet without a condition applies to every product or solution in scope. When a bullet starts with a condition, for example "Where the intended users ...", the team decides from the intended use and the risk assessment whether the condition holds, and records the decision and its reason in the section "Decisions for this product" of this card.
-
 {{/if}}
 {{#if (eq ../requirement "identification-and-authentication")}}
 == Outcome
@@ -119,7 +111,10 @@ Every user, administrator, service, and device has its own identity, and the pro
 * Credentials expire, and the product revokes or rotates them when they are no longer needed or when compromise is suspected.
 * The product reports possible unauthorised access (with the essential "Security event logging").
 
-A bullet without a condition applies to every product or solution in scope. When a bullet starts with a condition, for example "Where the intended users ...", the team decides from the intended use and the risk assessment whether the condition holds, and records the decision and its reason in the section "Decisions for this product" of this card.
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Must the intended users apply multi-factor authentication, so that the product supports it for all interactive users and requires it for privileged and remote access?
+* Does the product use the identity provider of the customer, or local accounts?
 
 {{/if}}
 {{#if (eq ../requirement "access-control")}}
@@ -133,8 +128,6 @@ Each user, service, and device can use only the functions and data that its role
 * Access is denied by default. Explicit allow lists name the API methods, data, and network paths that each role or service needs. Service-to-service access is limited to specific interfaces.
 * Privilege elevation is explicit, time-bound, and logged. Emergency (break-glass) access is separate and monitored.
 * The product can list the accounts and tokens with their privileges, so that unused or broad privileges can be found and removed.
-
-A bullet without a condition applies to every product or solution in scope. When a bullet starts with a condition, for example "Where the intended users ...", the team decides from the intended use and the risk assessment whether the condition holds, and records the decision and its reason in the section "Decisions for this product" of this card.
 
 {{/if}}
 {{#if (eq ../requirement "unique-instance-identity-and-secrets")}}
@@ -150,8 +143,6 @@ Each device, installation, or tenant has its own cryptographic identity and secr
 * Authentication, secure communication, and update verification use secrets of the device or instance, not shared material.
 * Identities and secrets can be revoked and rotated when compromise is suspected, and when a device, user, or service is deactivated.
 
-A bullet without a condition applies to every product or solution in scope. When a bullet starts with a condition, for example "Where the intended users ...", the team decides from the intended use and the risk assessment whether the condition holds, and records the decision and its reason in the section "Decisions for this product" of this card.
-
 {{/if}}
 {{#if (eq ../requirement "confidentiality-of-data")}}
 == Outcome
@@ -165,7 +156,9 @@ Data that the product or solution stores, transmits, or processes is protected a
 * Where encryption is not possible, other technical means protect the data, for example access control or isolation.
 * Logs, error messages, and diagnostic output do not disclose confidential data.
 
-A bullet without a condition applies to every product or solution in scope. When a bullet starts with a condition, for example "Where the intended users ...", the team decides from the intended use and the risk assessment whether the condition holds, and records the decision and its reason in the section "Decisions for this product" of this card.
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Which confidential data cannot be encrypted, and what protects it?
 
 {{/if}}
 {{#if (eq ../requirement "secure-communication")}}
@@ -185,7 +178,12 @@ Communication with the product or solution, and between its parts, is encrypted 
 * Where the intended users have their own cryptography policy, for example organisations under NIS2, the operator can use their own certificates and trust anchors, and can limit the algorithms and protocol versions to those that their policy allows. A consumer product can use certificates that the manufacturer manages and a fixed secure configuration instead.
 * A protocol that cannot be protected, for example a legacy industrial protocol, is confined to a named network segment. The risk assessment records it as an exception.
 
-A bullet without a condition applies to every product or solution in scope. When a bullet starts with a condition, for example "Where the intended users ...", the team decides from the intended use and the risk assessment whether the condition holds, and records the decision and its reason in the section "Decisions for this product" of this card.
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Which endpoints authenticate each other?
+* Do data or commands pass through intermediaries, and are end-to-end controls necessary?
+* How far can algorithms, keys, certificates, and trust anchors be replaced?
+* Do the intended users have their own cryptography policy that the operator must be able to apply?
 
 == Guidance
 
@@ -205,7 +203,9 @@ The product or solution detects or rejects unauthorised or malformed changes to 
 * The configuration baseline is captured, so that later change is detectable.
 * The product reports detected corruption to the user or to monitoring.
 
-A bullet without a condition applies to every product or solution in scope. When a bullet starts with a condition, for example "Where the intended users ...", the team decides from the intended use and the risk assessment whether the condition holds, and records the decision and its reason in the section "Decisions for this product" of this card.
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Which critical data and commands cross a trust boundary?
 
 {{/if}}
 {{#if (eq ../requirement "data-minimisation")}}
@@ -220,7 +220,9 @@ The product or solution processes only data that is adequate, relevant, and limi
 * Data that leaves the premises or the tenant of the customer is listed with its purpose.
 * Telemetry is privacy-preserving, for example pseudonymised, where it is used.
 
-A bullet without a condition applies to every product or solution in scope. When a bullet starts with a condition, for example "Where the intended users ...", the team decides from the intended use and the risk assessment whether the condition holds, and records the decision and its reason in the section "Decisions for this product" of this card.
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Does the product use telemetry?
 
 {{/if}}
 {{#if (eq ../requirement "availability-of-essential-functions")}}
@@ -237,7 +239,9 @@ The essential functions of the product or solution stay available under the stat
 * The behaviour while the product or solution is unavailable is defined, also on loss of power.
 * Targets for recovery time and recovery point are set where the business needs them.
 
-A bullet without a condition applies to every product or solution in scope. When a bullet starts with a condition, for example "Where the intended users ...", the team decides from the intended use and the risk assessment whether the condition holds, and records the decision and its reason in the section "Decisions for this product" of this card.
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Which targets for recovery time and recovery point does the business need?
 
 {{/if}}
 {{#if (eq ../requirement "minimise-negative-impact")}}
@@ -250,8 +254,6 @@ The product or solution does not degrade the availability of services that other
 * The network load that the product generates is bounded and declared, under normal and fault conditions.
 * Retries use back-off, so that a fault does not flood shared networks or services.
 * Outbound connections are limited to what the intended purpose needs.
-
-A bullet without a condition applies to every product or solution in scope. When a bullet starts with a condition, for example "Where the intended users ...", the team decides from the intended use and the risk assessment whether the condition holds, and records the decision and its reason in the section "Decisions for this product" of this card.
 
 {{/if}}
 {{#if (eq ../requirement "limit-attack-surfaces")}}
@@ -268,8 +270,6 @@ The product or solution exposes only the interfaces, ports, protocols, and funct
 * Deprecated APIs, old protocols, and unused resources are removed or updated.
 * An interface without access control can be bound to a dedicated port or segment, and does not listen on other networks by default.
 
-A bullet without a condition applies to every product or solution in scope. When a bullet starts with a condition, for example "Where the intended users ...", the team decides from the intended use and the risk assessment whether the condition holds, and records the decision and its reason in the section "Decisions for this product" of this card.
-
 {{/if}}
 {{#if (eq ../requirement "reduce-the-impact-of-incidents")}}
 == Outcome
@@ -285,7 +285,9 @@ If an attacker defeats one protection, other independent protections limit what 
 * Rate limits, step-up authentication, and staged access increase the effort and time of an attacker.
 * The product supports quick containment: revocation and rotation of credentials and keys, disabling of accounts, blocking of sources, quarantine of components, and rollback.
 
-A bullet without a condition applies to every product or solution in scope. When a bullet starts with a condition, for example "Where the intended users ...", the team decides from the intended use and the risk assessment whether the condition holds, and records the decision and its reason in the section "Decisions for this product" of this card.
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Which assets cannot run malicious code protection, and what compensates for it?
 
 {{/if}}
 {{#if (eq ../requirement "monitoring")}}
@@ -303,8 +305,6 @@ The product or solution records security-relevant events with attribution and re
 * The product can forward the records to an external monitoring system or a central log store.
 * The user can opt out of logging that the user controls (see the note).
 * An asset that cannot log is named, with the detection that compensates for it.
-
-A bullet without a condition applies to every product or solution in scope. When a bullet starts with a condition, for example "Where the intended users ...", the team decides from the intended use and the risk assessment whether the condition holds, and records the decision and its reason in the section "Decisions for this product" of this card.
 
 == Guidance
 
@@ -325,8 +325,6 @@ The user can see whether the product or solution is in its secure baseline, is w
 * Security warnings and error messages say what happened, the impact, and what to do next. They are not vague and do not blame the user.
 * In this essential, the user is the person who administers or operates the product: a consumer, an operator, or a tenant administrator.
 
-A bullet without a condition applies to every product or solution in scope. When a bullet starts with a condition, for example "Where the intended users ...", the team decides from the intended use and the risk assessment whether the condition holds, and records the decision and its reason in the section "Decisions for this product" of this card.
-
 {{/if}}
 {{#if (eq ../requirement "secure-deletion-recovery-and-transfer")}}
 == Outcome
@@ -342,7 +340,10 @@ The user can remove all data and settings securely, recover access safely, and t
 * Deactivation of a device, user, or service revokes its credentials and keys.
 * Guided workflows reduce user errors in recovery and transfer.
 
-A bullet without a condition applies to every product or solution in scope. When a bullet starts with a condition, for example "Where the intended users ...", the team decides from the intended use and the risk assessment whether the condition holds, and records the decision and its reason in the section "Decisions for this product" of this card.
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Can data be transferred to other products or systems?
+* Does ownership transfer apply to the product?
 
 == Guidance
 
@@ -361,7 +362,9 @@ Users know when the security support for their version ends, and are told when i
 * The team publishes the life-cycle state of each version: active, maintenance, end of sale, end of support, or end of life.
 * The end-of-life guidance says which security updates stop, and what the customer must do.
 
-A bullet without a condition applies to every product or solution in scope. When a bullet starts with a condition, for example "Where the intended users ...", the team decides from the intended use and the risk assessment whether the condition holds, and records the decision and its reason in the section "Decisions for this product" of this card.
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Can the product show a notification when its support period has ended? If not, how are the users told?
 
 {{/if}}
 {{#if (eq ../requirement "component-inventory")}}
@@ -376,8 +379,6 @@ The operator can identify the product or solution and get the current list of it
 * The list changes when an update, a patch, or a configuration change adds, removes, or replaces a component.
 * The operator can match the list against the SBOM of the release and against security advisories, so that they can find which installed products a vulnerability affects.
 * In this essential, the operator is the person who administers or operates the product: a consumer, an operator, or a tenant administrator.
-
-A bullet without a condition applies to every product or solution in scope. When a bullet starts with a condition, for example "Where the intended users ...", the team decides from the intended use and the risk assessment whether the condition holds, and records the decision and its reason in the section "Decisions for this product" of this card.
 
 {{/if}}
 {{/each}}
