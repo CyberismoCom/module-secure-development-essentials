@@ -20,6 +20,9 @@ The activity is done when it has all its planned evidence and all its evidence i
 
 {{#each this.evidence}}
 * {{#if this.[base/fieldTypes/assessment]}}[.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* {{/if}}xref:{{this.key}}.adoc[{{{this.title}}}]{{#if this.[base/fieldTypes/assessmentExplanation]}}: {{{this.[base/fieldTypes/assessmentExplanation]}}}{{/if}}
+{{#if this.nextAction}}
+** _Next:_ {{this.nextAction}}
+{{/if}}
 {{#each this.failures}}
 ** xref:{{this.item}}.adoc[{{{this.itemTitle}}}]: {{{this.message}}}
 {{/each}}

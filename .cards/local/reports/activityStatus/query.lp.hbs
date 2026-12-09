@@ -26,6 +26,10 @@ resultField(Evidence, "tone", Tone, "shortText") :-
   secdeva_activityEvidence({{cardKey}}, Evidence, Assessment, _),
   secdeva_assessmentTone(Assessment, Tone).
 
+resultField(Evidence, "nextAction", Text, "shortText") :-
+  secdeva_activityEvidence({{cardKey}}, Evidence, _, _),
+  secdeva_evidenceNextAction(Evidence, Text).
+
 % Evidence that needs attention comes first
 
 resultField(Evidence, "order", Order, "integer") :-

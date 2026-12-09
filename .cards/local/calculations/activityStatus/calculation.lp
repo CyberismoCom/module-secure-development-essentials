@@ -148,6 +148,54 @@ secdeva_activityCreate(Control, EvidenceIdentifier, Template, ButtonLabel, Phase
   field(Phase, "base/fieldTypes/identifier", PhaseIdentifier).
 
 %
+% The next action for evidence
+%
+% secdeva_evidenceNextAction(Evidence, Text) tells the user what to do next with a
+% piece of evidence that is not OK yet. The activity page and the phase pages show it
+% below the explanation of the assessment.
+%
+
+secdeva_evidenceNextAction(Review, "Do the review, and then mark it as passed or failed.") :-
+  base_projectCardType(Review, "base/cardTypes/review"),
+  field(Review, "workflowState", "Draft").
+
+secdeva_evidenceNextAction(Review, "Fix what the review found, and then create a new review.") :-
+  base_projectCardType(Review, "base/cardTypes/review"),
+  field(Review, "workflowState", "Failed").
+
+secdeva_evidenceNextAction(Review, "Open the review and fix its policy check failures.") :-
+  base_projectCardType(Review, "base/cardTypes/review"),
+  field(Review, "workflowState", "Passed"),
+  base_policyCheckFailure(Review, _, _, _).
+
+secdeva_evidenceNextAction(Document, "Write the document, and then approve it.") :-
+  base_projectCardType(Document, "base/cardTypes/controlledDocument"),
+  field(Document, "workflowState", "Draft").
+
+secdeva_evidenceNextAction(Document, "Model the threats, and then approve the threat model.") :-
+  base_projectCardType(Document, "secdeva/cardTypes/threatModel"),
+  field(Document, "workflowState", "Draft").
+
+secdeva_evidenceNextAction(Document, "Open the document and fix its policy check failures.") :-
+  base_projectCardType(Document, "base/cardTypes/controlledDocument"),
+  field(Document, "workflowState", "Approved"),
+  base_policyCheckFailure(Document, _, _, _).
+
+secdeva_evidenceNextAction(Document, "Open the threat model and fix its policy check failures.") :-
+  base_projectCardType(Document, "secdeva/cardTypes/threatModel"),
+  field(Document, "workflowState", "Approved"),
+  base_policyCheckFailure(Document, _, _, _).
+
+secdeva_evidenceNextAction(Register, "Add items to the register.") :-
+  secdeva_register(Register),
+  not secdeva_registerMember(_, Register).
+
+secdeva_evidenceNextAction(Register, "Fix the policy check failures of the items.") :-
+  secdeva_register(Register),
+  secdeva_registerMember(Item, Register),
+  base_policyCheckFailure(Item, _, _, _).
+
+%
 % Tones for the content styles
 %
 % secdeva_assessmentTone(Assessment, Tone) maps an assessment value to the role that

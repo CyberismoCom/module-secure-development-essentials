@@ -130,6 +130,10 @@ resultField(Key, "tone", Tone, "shortText") :-
 resultField(Key, "explanation", Explanation, "shortText") :-
     secdeva_phaseItem(_, Key, _, _, _, Explanation).
 
+resultField(Key, "nextAction", Text, "shortText") :-
+    secdeva_phaseItem(_, Key, 2, Evidence, _, _),
+    secdeva_evidenceNextAction(Evidence, Text).
+
 order(3, "items", 1, "order", "ASC").
 order(3, "items", 2, "title", "ASC").
 

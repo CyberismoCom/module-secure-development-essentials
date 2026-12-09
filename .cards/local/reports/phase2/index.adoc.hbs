@@ -62,6 +62,9 @@ This phase has no activities on the adoption step of the project. Higher adoptio
 * [.badge.{{this.tone}}]*{{this.label}}* {{{this.explanation}}}
 {{else}}
 * [.badge.{{this.tone}}]*{{this.label}}* xref:{{this.card}}.adoc[{{{this.title}}}]{{#if this.explanation}}: {{{this.explanation}}}{{/if}}
+{{#if this.nextAction}}
+** _Next:_ {{this.nextAction}}
+{{/if}}
 {{/if}}
 {{/each}}
 {{#each this.missing}}

@@ -371,4 +371,62 @@ secdeva_test_phasePage(Phase, Title) :-
     field(Project, "title", "Test project"),
     field(Phase, "title", Title).
 
+% The next action for evidence. Evidence that is not OK yet has exactly one next
+% action, when its card type has one. Evidence that is OK has none.
+
+secdeva_test_actionType("base/cardTypes/review").
+secdeva_test_actionType("base/cardTypes/controlledDocument").
+secdeva_test_actionType("secdeva/cardTypes/threatModel").
+
+secdeva_test_hasActionType(Evidence) :-
+    base_projectCardType(Evidence, Type),
+    secdeva_test_actionType(Type).
+secdeva_test_hasActionType(Evidence) :-
+    secdeva_register(Evidence).
+
+secdeva_test_failure(Title, "evidence that is not OK has no next action") :-
+    secdeva_activityEvidence(_, Evidence, Assessment, _),
+    secdeva_test_activeAssessment(Assessment),
+    secdeva_test_hasActionType(Evidence),
+    not secdeva_evidenceNextAction(Evidence, _),
+    field(Evidence, "title", Title).
+
+secdeva_test_activeAssessment(Assessment) :-
+    secdeva_assessmentOrder(Assessment, _),
+    not secdeva_projectStepDoneValue(Assessment).
+
+secdeva_test_failure(Title, "evidence that is OK has a next action") :-
+    secdeva_activityEvidence(_, Evidence, "ok", _),
+    secdeva_evidenceNextAction(Evidence, _),
+    field(Evidence, "title", Title).
+
+secdeva_test_failure(Title, "evidence has more than one next action") :-
+    secdeva_evidenceNextAction(Evidence, Text1),
+    secdeva_evidenceNextAction(Evidence, Text2),
+    Text1 < Text2,
+    field(Evidence, "title", Title).
+
+secdeva_test_failure("AS1", "the failed review does not ask for a new review") :-
+    secdeva_test_card("AS1 Earlier competence review that failed", Review),
+    not secdeva_evidenceNextAction(Review, "Fix what the review found, and then create a new review.").
+
+% Synthetic evidence in each state that has a next action
+
+secdeva_test_synthetic(next_review, "base/cardTypes/review", none).
+secdeva_test_synthetic(next_document, "base/cardTypes/controlledDocument", none).
+secdeva_test_synthetic(next_register, "secdeva/cardTypes/register", none).
+field(next_review, "workflowState", "Draft").
+field(next_document, "workflowState", "Draft").
+
+% A draft review with a policy check failure still has only one next action.
+policyCheckFailure(next_review, "Test", "Test check", "Test message").
+
+secdeva_test_expectedAction(next_review, "Do the review, and then mark it as passed or failed.").
+secdeva_test_expectedAction(next_document, "Write the document, and then approve it.").
+secdeva_test_expectedAction(next_register, "Add items to the register.").
+
+secdeva_test_failure(Card, "the evidence does not have the expected next action") :-
+    secdeva_test_expectedAction(Card, Text),
+    not secdeva_evidenceNextAction(Card, Text).
+
 result((Subject, Reason)) :- secdeva_test_failure(Subject, Reason).
