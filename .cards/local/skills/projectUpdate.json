@@ -2,6 +2,14 @@
     "name": "secdeva/skills/projectUpdate",
     "displayName": "Update a development project",
     "category": "secure development",
-    "description": "Update a secure development project (project2) that was created from an earlier version of the template, so that it matches the current template: the phase registers under their phases, renamed activities, the security issue register settings, the project card with the guided set-up and the dashboard, and the old Getting started and Status & next steps pages. Use when the user asks to update, upgrade, or migrate a project, or when the project card has no dashboard. Lists what each project needs.",
-    "relatedTools": ["get_card", "list_cards", "move_card", "edit_card_metadata", "edit_card_content", "create_card", "remove_card"]
+    "description": "Update a secure development project (project2) that was created from an earlier version of the template, so that it matches the current template: the button that updates the project card, the phase registers, renamed activities, and the security issue register settings, the tidying of the page Earlier project description, and the removal of the old Getting started and Status & next steps pages. Use when the user asks to update, upgrade, or migrate a project, or when the project card has no dashboard. Lists what each project needs.",
+    "relatedTools": [
+        "get_card",
+        "list_cards",
+        "move_card",
+        "edit_card_metadata",
+        "edit_card_content",
+        "create_card",
+        "remove_card"
+    ]
 }

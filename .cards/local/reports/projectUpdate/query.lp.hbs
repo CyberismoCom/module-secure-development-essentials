@@ -13,25 +13,26 @@ resultField(Project, "button", "true", "shortText") :-
   secdeva_puProject(Project),
   secdeva_projectButtonUpdate(Project).
 
-resultField(Project, "registers", N, "integer") :-
-  secdeva_puProject(Project),
-  N = #count { Register : secdeva_phaseRegisterToMove(Project, Register, _) },
-  N > 0.
-
-resultField(Project, "titles", N, "integer") :-
-  secdeva_puProject(Project),
-  N = #count { Card : secdeva_titleToUpdate(Project, Card, _) },
-  N > 0.
-
-resultField(Project, "settings", N, "integer") :-
-  secdeva_puProject(Project),
-  N = #count { Card, Field : secdeva_fieldToSet(Project, Card, Field, _) },
-  N > 0.
-
-resultField(Project, "skill", "true", "shortText") :-
+resultField(Project, "projectCard", "true", "shortText") :-
   secdeva_puProject(Project),
   secdeva_projectCardOutdated(Project).
 
-resultField(Project, "skill", "true", "shortText") :-
+resultField(Project, "registers", "true", "shortText") :-
+  secdeva_puProject(Project),
+  secdeva_phaseRegisterToMove(Project, _, _).
+
+resultField(Project, "titles", "true", "shortText") :-
+  secdeva_puProject(Project),
+  secdeva_titleToUpdate(Project, _, _).
+
+resultField(Project, "settings", "true", "shortText") :-
+  secdeva_puProject(Project),
+  secdeva_fieldToSet(Project, _, _, _).
+
+resultField(Project, "oldPages", "true", "shortText") :-
   secdeva_puProject(Project),
   secdeva_removedTemplateCard(Project, _).
+
+childResult(Project, Page, "earlierDescription") :-
+  secdeva_puProject(Project),
+  secdeva_earlierDescriptionPage(Project, Page).

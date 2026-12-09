@@ -40,3 +40,7 @@ childResult(Project, Register, "oldCardTypes") :-
   secdeva_registerWithOldCardType(Project, Register, _).
 resultField(Register, "currentCardType", CardType, "shortText") :-
   secdeva_registerWithOldCardType(_, Register, CardType).
+
+childResult(Project, Page, "earlierDescription") :-
+  result(Project),
+  secdeva_earlierDescriptionPage(Project, Page).

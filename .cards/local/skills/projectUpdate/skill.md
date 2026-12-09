@@ -34,7 +34,15 @@ Work on one project at a time. Before you change anything, tell the user what yo
 
 {{/if}}
 {{#if this.projectCardOutdated}}
-**The project card.** The card has the content of an earlier template. Update it as described in "Update the project card" below.
+**The project card.** The card has the content of an earlier template. The button updates it, as described in "The button" below.
+
+{{/if}}
+{{#if this.earlierDescription}}
+**The earlier text of the project card.** Help the user to tidy it, as described in "Tidy the earlier project description" below:
+
+{{#each this.earlierDescription}}
+- `{{this.key}}` "{{{this.title}}}"
+{{/each}}
 
 {{/if}}
 {{#if this.removedTemplateCards}}
@@ -56,16 +64,16 @@ Work on one project at a time. Before you change anything, tell the user what yo
 {{/each}}
 ## The button
 
-The phase registers, the titles, and the settings need no decision. The page of the internal controls register (identifier `secdeva_register_internal-controls`) has the button "Update the project", which makes all these changes in one click. If the user prefers, ask them to click it, and then get the skill again to see what is left.
+The phase pages show the block "Update the project" with the button "Update the project". The project card of an earlier template cannot show it, because its content is the earlier text. After the update, the project card shows the block for the changes that are left. One click makes all the changes that need no decision:
 
-## Update the project card
+- It moves the phase registers under their phases and renames them "Activities".
+- It updates the titles that are still the old titles of the template.
+- It sets the empty severities of the security issue register.
+- It creates the page "Earlier project description" under the project card and copies the content of the project card to it. Then it copies the content of the project card of the template to the project card, and sets the field `secdeva/fieldTypes/guidedSetUp` to `false`. The card then shows the dashboard. In the state Draft, it also shows the open steps of the set-up.
 
-In the current template, the project card shows the guided set-up while the card is in the state Draft, and the dashboard after it. The earlier templates had text that the users completed: the scope, the security objectives, the stakeholders, the success metrics, the milestones, the adoption step, and the activation.
+Ask the user to click the button on a phase page, and then get this skill again to see what is left. You cannot click the button.
 
-1. Read the content of the project card with `get_card`.
-2. Find the text that the user wrote. The earlier template marked the text for the user with `#TODO: ...#`. A section that still has only its `#TODO` text, and the fixed instructions of the template (for example "Set the owner of this card to the person who is responsible ...", the adoption step text, the milestone tips, and "Once you have filled in this template ..."), are not the text of the user. The `field` macros of the owner, the adoption step, and the adoption step justification are not text either: the dashboard shows these fields.
-3. If the user wrote text, keep it. The section "The scope of this secure development project" asked for what the product is, who it serves, and its value. The current project card has the field `secdeva/fieldTypes/description` for this, in one or two sentences, so propose to set the field to that text, shortened if needed. For the other text, show it to the user and propose to keep it on a new page "Project description" under the project card: `create_card(template="base/templates/page", parentKey="<project>")`, then set the title with `edit_card_metadata` and the content with `edit_card_content`. Keep the headings of the user. The intended purpose and the scope of the product also fit the security context document of the activity "Document product security context". Mention it, but do not move text there without asking.
-4. Replace the content of the project card with `edit_card_content`. The content must be exactly:
+If the user wants you to make these changes instead, use `move_card` and `edit_card_metadata` for the registers, the titles, and the severities as listed above. For the project card, create the page with `create_card(template="base/templates/page", parentKey="<project>")`, set its title to "Earlier project description", and copy the content of the project card to it with `edit_card_content`. Then set the content of the project card to exactly:
 
 ```
 \{{#report}}
@@ -77,7 +85,18 @@ In the current template, the project card shows the guided set-up while the card
 \{{/report}}
 ```
 
-5. Set the field `secdeva/fieldTypes/guidedSetUp` of the project card with `edit_card_metadata`. The field is a boolean: give the value `true` or `false`, not a string. If the card is not in the state Draft, set it to `false`: the project is in use, and the card shows the dashboard. If the card is in Draft, ask the user. With `true`, the card shows the guided set-up, and the tree shows only the project card until the set-up is done. With `false`, the card shows the dashboard. The project no longer needs this step when the field has a value.
+Set `secdeva/fieldTypes/guidedSetUp` to `false` last. The field is a boolean: give the value `false`, not a string. The project no longer needs this step when the field has a value.
+
+## Tidy the earlier project description
+
+The page "Earlier project description" has the text that was on the project card in the earlier template: the scope, the security objectives, the stakeholders, the success metrics, the milestones, the adoption step, and the activation.
+
+1. Read the page with `get_card`.
+2. Find the text that the user wrote. The earlier template marked the text for the user with `#TODO: ...#`. A section that still has only its `#TODO` text, and the fixed instructions of the template (for example "Set the owner of this card to the person who is responsible ...", the adoption step text, the milestone tips, and "Once you have filled in this template ..."), are not the text of the user.
+3. The `field` macros of the owner, the adoption step, and the adoption step justification showed fields of the project card. The project card shows these fields now. On the page, the adoption step macros show a macro error, and the owner macro shows the owner of the page. Remove these macros.
+4. The section "The scope of this secure development project" asked for what the product is, who it serves, and its value. The project card has the field `secdeva/fieldTypes/description` for this, in one or two sentences. If the user wrote this text, propose to set the field to it, shortened if needed, with `edit_card_metadata`.
+5. The intended purpose and the scope of the product also fit the security context document of the activity "Document product security context". Mention it, but do not move text there without asking.
+6. Show the user the text that is left, and propose to keep it on the page, with only the text of the user. If nothing is left, propose to remove the page with `remove_card`. Make each change only after the user confirms.
 
 ## Remove the old pages
 

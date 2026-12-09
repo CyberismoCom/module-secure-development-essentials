@@ -8,11 +8,12 @@
 %
 % - the changes that need no decision, which the button of
 %   secdeva/reports/projectUpdate does in one click: the phase registers move
-%   under their phases, the default titles that changed, and the empty
-%   settings of the security issue register,
+%   under their phases, the default titles that changed, the empty settings
+%   of the security issue register, and the content of the project card,
+%   whose earlier text the button keeps on a page,
 % - the changes that need a decision of the user, which the skill
-%   secdeva/skills/projectUpdate guides an assistant through: the content of
-%   the project card, and the cards that the template no longer has,
+%   secdeva/skills/projectUpdate guides an assistant through: the page with
+%   the earlier text, and the cards that the template no longer has,
 % - the register card types of the template before v1.6.1, which no action
 %   can change.
 %
@@ -103,6 +104,7 @@ secdeva_fieldToSet(Project, Card, Field, Value) :-
 secdeva_projectButtonUpdate(Project) :- secdeva_phaseRegisterToMove(Project, _, _).
 secdeva_projectButtonUpdate(Project) :- secdeva_titleToUpdate(Project, _, _).
 secdeva_projectButtonUpdate(Project) :- secdeva_fieldToSet(Project, _, _, _).
+secdeva_projectButtonUpdate(Project) :- secdeva_projectCardOutdated(Project).
 
 %
 % The project card
@@ -110,14 +112,29 @@ secdeva_projectButtonUpdate(Project) :- secdeva_fieldToSet(Project, _, _, _).
 % In the current template, the project card shows the guided set-up and then
 % the dashboard, from reports. In the earlier templates, it has text that the
 % users completed. New projects get the field "Guided set-up" from the
-% template, so a project2 without the field has the earlier content. The skill
-% moves the text of the users to a page, puts the reports in place, and sets
-% the field.
+% template, so a project2 without the field has the earlier content.
+%
+% The button keeps that text: it creates a page under the project card,
+% copies the content of the project card to the page, and then copies the
+% content of the project card of the template (secdeva_project2TemplateCard)
+% to the project card, and sets "Guided set-up" to false. The skill helps the
+% user to tidy the page: secdeva_earlierDescriptionPage(Project, Page).
 %
 
 secdeva_projectCardOutdated(Project) :-
   secdeva_project2(Project),
   not field(Project, "secdeva/fieldTypes/guidedSetUp", _).
+
+secdeva_project2TemplateCard(secdeva_hfh3g4u2).
+
+secdeva_earlierDescriptionTitle("Earlier project description").
+
+secdeva_earlierDescriptionPage(Project, Page) :-
+  secdeva_earlierDescriptionTitle(Title),
+  base_projectCardType(Page, "base/cardTypes/page"),
+  field(Page, "title", Title),
+  parent(Page, Project),
+  secdeva_project2(Project).
 
 %
 % The cards that the template no longer has
@@ -172,7 +189,6 @@ secdeva_registerWithOldCardType(Project, Register, CardType) :-
 %
 
 secdeva_projectNeedsUpdate(Project) :- secdeva_projectButtonUpdate(Project).
-secdeva_projectNeedsUpdate(Project) :- secdeva_projectCardOutdated(Project).
 secdeva_projectNeedsUpdate(Project) :- secdeva_removedTemplateCard(Project, _).
 
 enableSkill("secdeva/skills/projectUpdate") :- secdeva_projectNeedsUpdate(_).
