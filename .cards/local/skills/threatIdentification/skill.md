@@ -93,7 +93,7 @@ Record each finding as the right kind of card. The buttons on the element's page
 |---|---|---|---|
 | A **threat**: something that can cause harm by exploiting weaknesses | Risk | `secdeva/templates/productRisk2` in the Risks register | element → risk: `ismsa/linkTypes/presentsRisk`, from each affected element |
 | A **weakness** or vulnerability in the design or in a component | Security issue | `secdeva/templates/securityIssue` in the Security issues register | element → issue: `ismsa/linkTypes/presentsRisk`; issue → risk: `secdeva/linkTypes/increasesRisk` |
-| A **countermeasure** to build or enforce | Security requirement | `secdeva/templates/securityRequirement` in the Security requirements register | requirement → element: `secdeva/linkTypes/appliesTo`; requirement → risk or issue: `ismsa/linkTypes/mitigates` |
+| A **countermeasure** to build or enforce | Security requirement | `ismsa/templates/assessedSecurityRequirement` in the Security requirements register | requirement → element: `secdeva/linkTypes/appliesTo`; requirement → risk or issue: `ismsa/linkTypes/mitigates` |
 | A **product** that implements an element | Product | `secdeva/templates/thirdPartyProduct` or `secdeva/templates/ownProduct` in the solution structure | element → product: `secdeva/linkTypes/implementedBy` |
 | A **design decision**, such as accepting a risk | Decision | `base/templates/decision` in the Decisions register | element → decision: `base/linkTypes/relatesTo` |
 

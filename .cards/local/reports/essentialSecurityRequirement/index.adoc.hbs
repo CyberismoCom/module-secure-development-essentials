@@ -140,7 +140,7 @@ Each device, installation, or tenant has its own cryptographic identity and secr
 * Each device or installation has a unique identity, for example a key pair or a certificate.
 * There are no shared credentials, default keys, or secrets embedded in software, firmware, or source code.
 * Platform controls protect identities and secrets against extraction, tampering, and unauthorised replacement, for example secure storage or hardware-backed protection.
-* Authentication, secure communication, and update verification use secrets of the device or instance, not shared material.
+* Authentication and secure communication use secrets of the device or instance, not shared secrets. Update verification can use a public key of the manufacturer, because a public key is not a secret.
 * Identities and secrets can be revoked and rotated when compromise is suspected, and when a device, user, or service is deactivated.
 
 {{/if}}
@@ -299,7 +299,7 @@ The product or solution records security-relevant events with attribution and re
 
 * The product logs these events: authentication (success, failure, multi-factor events, and the issue, refresh, and revocation of tokens), authorisation (access denied, privilege or role changes, and admin actions), boundary events (external API calls, onboarding or pairing, and updates), security changes (configuration, keys or secrets, and accounts enabled or disabled), and integrity failures.
 * Each record has consistent fields: actor, action, timestamp, request or session ID, and source.
-* The default log level has no personal or secret data.
+* The default log level has no secrets. It has only the personal data that the attribution of the event needs.
 * The product protects the records against modification and restricts access to them.
 * Timestamps come from a reliable time source.
 * The product can forward the records to an external monitoring system or a central log store.
