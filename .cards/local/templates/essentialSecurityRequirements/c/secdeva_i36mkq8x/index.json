@@ -1,0 +1,14 @@
+{
+    "title": "Secure communication by default",
+    "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|l",
+    "lastUpdated": "2026-12-09T14:37:17.623Z",
+    "base/fieldTypes/identifier": "secdeva_security-requirement_secure-communication",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/architectureReview": "open",
+    "ismsa/fieldTypes/testReview": "open",
+    "ismsa/fieldTypes/securityReview": "open",
+    "ismsa/fieldTypes/productOwnerReview": "open"
+}

@@ -1,0 +1,14 @@
+{
+    "title": "Secure initial access and mandatory security onboarding",
+    "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|e",
+    "lastUpdated": "2026-12-09T14:37:09.869Z",
+    "base/fieldTypes/identifier": "secdeva_security-requirement_secure-initial-access",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/architectureReview": "open",
+    "ismsa/fieldTypes/testReview": "open",
+    "ismsa/fieldTypes/securityReview": "open",
+    "ismsa/fieldTypes/productOwnerReview": "open"
+}

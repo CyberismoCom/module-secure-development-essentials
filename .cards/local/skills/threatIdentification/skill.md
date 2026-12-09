@@ -147,12 +147,12 @@ Describe the issue in the content: what it is, how it could be exploited, which 
 ### Security requirement
 
 ```
-create_card(template="secdeva/templates/securityRequirement", parentKey="<security requirement register>")
+create_card(template="ismsa/templates/assessedSecurityRequirement", parentKey="<security requirement register>")
 create_link(sourceKey="<requirement>", destinationKey="<element>", linkType="secdeva/linkTypes/appliesTo")
 create_link(sourceKey="<requirement>", destinationKey="<risk or issue>", linkType="ismsa/linkTypes/mitigates")
 ```
 
-Write the requirement in the content in EARS form, such as "The plant shall allow remote access of vendors to the control zones only through the remote access VPN gateway and the OT DMZ jump host." Add references (such as IEC 62443-3-3 SR 1.13) and the justification. Set `secdeva/fieldTypes/testingToBypassMitigation` to `required` when testing should try to bypass the requirement.
+Write the requirement in the content in EARS form, such as "The plant shall allow remote access of vendors to the control zones only through the remote access VPN gateway and the OT DMZ jump host." Add references (such as IEC 62443-3-3 SR 1.13) and the justification. Say in the content whether testing must try to bypass the requirement.
 
 ### Products in the solution structure
 

@@ -1,0 +1,14 @@
+{
+    "title": "Exploitation mitigation and containment",
+    "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|r",
+    "lastUpdated": "2026-12-09T14:37:01.955Z",
+    "base/fieldTypes/identifier": "secdeva_security-requirement_reduce-the-impact-of-incidents",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/architectureReview": "open",
+    "ismsa/fieldTypes/testReview": "open",
+    "ismsa/fieldTypes/securityReview": "open",
+    "ismsa/fieldTypes/productOwnerReview": "open"
+}

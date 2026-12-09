@@ -1,0 +1,22 @@
+{{#report}}
+  "name": "secdeva/reports/essentialSecurityRequirement",
+  "requirement": "confidentiality-of-data"
+{{/report}}
+
+== Decisions for this product
+
+#TODO: record the decision on each bullet above that starts with a condition: does the condition hold for this product, and why. Add product-specific details of the requirement here, for example the essential functions, the interfaces, or the roles.#
+
+== Verification
+
+#TODO: describe how to verify the requirement for this product, for example with a test, an analysis, or an inspection.#
+
+== Sources
+
+{{#report}}
+  "name": "secdeva/reports/requirementSources"
+{{/report}}
+
+{{#report}}
+  "name": "ismsa/reports/securityRequirementReviews"
+{{/report}}
