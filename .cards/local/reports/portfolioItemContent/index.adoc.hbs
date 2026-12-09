@@ -66,10 +66,12 @@ When the CRA applies, choose the product category. Annex III of the CRA lists th
   "field": "secdeva/fieldTypes/craProductCategory"
 {{/field}}
 
+The manufacturer must decide the support period of the product. The end date can be different for each product instance, so record whether the period is decided, and give the details.
+
 {{#field}}
-  "field": "secdeva/fieldTypes/supportPeriodEnd"
+  "field": "secdeva/fieldTypes/supportPeriodStatus"
 {{/field}}
 
-== Security project
-
-When the product needs development work for the CRA, link the item to its security project with the link type "is developed in".
+{{#field}}
+  "field": "secdeva/fieldTypes/supportPeriodDetails"
+{{/field}}

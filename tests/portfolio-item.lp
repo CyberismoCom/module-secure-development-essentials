@@ -20,6 +20,7 @@ secdeva_pfExpect("secdeva_test_pf_operated", "none", "outOfScope", "-").
 secdeva_pfExpect("secdeva_test_pf_not-digital", "manufacturer", "outOfScope", "Justification not given for a product out of the CRA scope").
 secdeva_pfExpect("secdeva_test_pf_partial", "manufacturer", "toAnalyse", "The CRA scope is not analysed").
 secdeva_pfExpect("secdeva_test_pf_family-no-count", "distributor", "inScope", "Number of products not given").
+secdeva_pfExpect("secdeva_test_pf_no-support-period", "manufacturer", "inScope", "Support period status not given").
 
 % The expected explanations of the scope, where the case decides which one shows
 

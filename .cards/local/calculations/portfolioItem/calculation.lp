@@ -135,6 +135,13 @@ policyCheckFailure(
         not field(Item, "secdeva/fieldTypes/craProductCategory", _).
 
 policyCheckFailure(
+    Item, "Product portfolio", "Support period status not given",
+    "The CRA applies to this product. Record whether its support period is decided. The answer can also be that the work is in progress or not started.",
+    "secdeva/fieldTypes/supportPeriodStatus") :-
+        secdeva_craScope(Item, "inScope", _),
+        not field(Item, "secdeva/fieldTypes/supportPeriodStatus", _).
+
+policyCheckFailure(
     Item, "Product portfolio", "Number of products not given",
     "This item stands for a product family or a group of products. Record how many products it has.",
     "secdeva/fieldTypes/productCount") :-

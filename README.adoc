@@ -52,7 +52,7 @@ The test content is under the page _Test content_ in `cardRoot`. It has two test
 
 * _Test project_, with a deep dataflow model and the solution structure test fixture.
 * _Layered test project_, for the threat modelling features. It has two threat models: _Threat model - Layered test project_ uses the diagram layout _Zones in tree order_, and _Threat model - Grouped test project_ uses the default layout _Follow the dataflows_ with groups.
-* Eight portfolio items with titles that start with _Portfolio test_, for the portfolio item.
+* Nine portfolio items with titles that start with _Portfolio test_, for the portfolio item.
 
 The project has schema version 9, so the tests need Cyberismo 1.6.0 or later.
 
