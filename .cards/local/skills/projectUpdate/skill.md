@@ -1,6 +1,8 @@
-# Update a development project to the current template
+# Update a project2 development project to the current template
 
 A development project (card type `secdeva/cardTypes/project2`) keeps the cards of the template version that it was created from. The content of most cards comes from reports, so it changes when the module is updated. This skill covers the rest. The list below shows what each project needs.
+
+This skill is only for projects of the card type `secdeva/cardTypes/project2`. It is not for a project of the deprecated card type `secdeva/cardTypes/project` (Development project (deprecated)). Converting such a project to project2 is a different task. Do not use these steps for it.
 
 Work on one project at a time. Before you change anything, tell the user what you will change, and ask them to confirm. Do not change text that the user wrote without asking.
 
