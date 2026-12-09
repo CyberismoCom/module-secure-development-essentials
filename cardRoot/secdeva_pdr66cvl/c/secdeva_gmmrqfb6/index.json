@@ -13,5 +13,6 @@
     "secdeva/fieldTypes/deliveryModel": "weDevelopAndDeliver",
     "secdeva/fieldTypes/craProductWithDigitalElements": "no",
     "secdeva/fieldTypes/craExclusion": "yes",
-    "secdeva/fieldTypes/craEuMarket": "yes"
+    "secdeva/fieldTypes/craEuMarket": "yes",
+    "secdeva/fieldTypes/productOrigin": "own"
 }

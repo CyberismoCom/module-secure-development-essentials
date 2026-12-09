@@ -16,5 +16,6 @@
     "secdeva/fieldTypes/craEuMarket": "yes",
     "secdeva/fieldTypes/craProductCategory": "importantClassI",
     "secdeva/fieldTypes/supportPeriodStatus": "defined",
-    "secdeva/fieldTypes/supportPeriodDetails": "Five years from the date when each unit is placed on the market."
+    "secdeva/fieldTypes/supportPeriodDetails": "Five years from the date when each unit is placed on the market.",
+    "secdeva/fieldTypes/productOrigin": "own"
 }

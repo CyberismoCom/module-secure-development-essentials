@@ -24,7 +24,7 @@ This module defines basic workflows, card types, and templates for managing secu
 
 === Product portfolio
 
-The card type _Portfolio item_ (`secdeva/cardTypes/portfolioItem`) stands for one product, a product family, or a group of products in the product portfolio of the organisation. It is a lightweight card, not a security project. Its supply chain role is derived from its delivery model, with the same rules as for a product. It also has the questions about the scope of the EU Cyber Resilience Act (CRA), and the CRA scope is calculated from the answers. A portfolio item fails a policy check until it is analysed. The link type _Developed in_ links a portfolio item to its security project.
+The card type _Portfolio item_ (`secdeva/cardTypes/portfolioItem`) stands for one product, a product family, or a group of products in the product portfolio of the organisation. It is a lightweight card, not a security project. It has the origin and the delivery model of a product, and its supply chain role is derived from them with the same rules as for a product. It also has the questions about the scope of the EU Cyber Resilience Act (CRA), and the CRA scope is calculated from the answers. A portfolio item fails a policy check until it is analysed. The link type _Developed in_ links a portfolio item to its security project. The link type _In portfolio item_ links a product of the solution structure to its portfolio item, and a notification shows when the product and the item have different supply chain roles.
 
 This module does not have a register for portfolio items. Other modules provide it, for example the CRA programme library of the EU CRA module.
 
@@ -52,7 +52,7 @@ The test content is under the page _Test content_ in `cardRoot`. It has two test
 
 * _Test project_, with a deep dataflow model and the solution structure test fixture.
 * _Layered test project_, for the threat modelling features. It has two threat models: _Threat model - Layered test project_ uses the diagram layout _Zones in tree order_, and _Threat model - Grouped test project_ uses the default layout _Follow the dataflows_ with groups.
-* Nine portfolio items with titles that start with _Portfolio test_, for the portfolio item.
+* Twelve portfolio items with titles that start with _Portfolio test_, for the portfolio item. Two products of the solution structure tests link to one of them.
 
 The project has schema version 9, so the tests need Cyberismo 1.6.0 or later.
 

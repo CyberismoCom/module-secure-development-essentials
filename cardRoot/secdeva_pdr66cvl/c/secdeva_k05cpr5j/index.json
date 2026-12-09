@@ -14,5 +14,6 @@
     "secdeva/fieldTypes/craExclusion": "no",
     "secdeva/fieldTypes/craEuMarket": "yes",
     "secdeva/fieldTypes/craProductCategory": "importantClassI",
-    "base/fieldTypes/identifier": "secdeva_test_pf_no-support-period"
+    "base/fieldTypes/identifier": "secdeva_test_pf_no-support-period",
+    "secdeva/fieldTypes/productOrigin": "own"
 }

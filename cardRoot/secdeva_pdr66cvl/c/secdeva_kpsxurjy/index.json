@@ -11,5 +11,6 @@
     "lastUpdated": "2026-11-23T19:16:32.682Z",
     "base/fieldTypes/identifier": "secdeva_test_pf_partial",
     "secdeva/fieldTypes/deliveryModel": "weDevelopAndDeliver",
-    "secdeva/fieldTypes/craProductWithDigitalElements": "yes"
+    "secdeva/fieldTypes/craProductWithDigitalElements": "yes",
+    "secdeva/fieldTypes/productOrigin": "own"
 }

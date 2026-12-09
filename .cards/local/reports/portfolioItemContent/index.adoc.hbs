@@ -14,7 +14,11 @@
 
 == Supply chain role
 
-What do we do with the product? The supply chain role follows from the answer.
+Is the product our own, or does it come from a third party? What do we do with it? The supply chain role follows from the answers, with the same rules as for a product in the solution structure.
+
+{{#field}}
+  "field": "secdeva/fieldTypes/productOrigin"
+{{/field}}
 
 {{#field}}
   "field": "secdeva/fieldTypes/deliveryModel"
@@ -75,3 +79,7 @@ The manufacturer must decide the support period of the product. The end date can
 {{#field}}
   "field": "secdeva/fieldTypes/supportPeriodDetails"
 {{/field}}
+
+== Products
+
+When a security project defines its solution structure, its products link to this item with the link type "is in portfolio item". A notification shows when a product and this item have different supply chain roles.

@@ -14,5 +14,6 @@
     "secdeva/fieldTypes/craProductWithDigitalElements": "yes",
     "secdeva/fieldTypes/craExclusion": "no",
     "secdeva/fieldTypes/craEuMarket": "yes",
-    "secdeva/fieldTypes/supportPeriodStatus": "beingDefined"
+    "secdeva/fieldTypes/supportPeriodStatus": "beingDefined",
+    "secdeva/fieldTypes/productOrigin": "own"
 }

@@ -14,5 +14,6 @@
     "secdeva/fieldTypes/craProductWithDigitalElements": "yes",
     "secdeva/fieldTypes/craExclusion": "no",
     "secdeva/fieldTypes/craEuMarket": "yes",
-    "secdeva/fieldTypes/craScopeJustification": "We run the product only to provide our own service."
+    "secdeva/fieldTypes/craScopeJustification": "We run the product only to provide our own service.",
+    "secdeva/fieldTypes/productOrigin": "own"
 }

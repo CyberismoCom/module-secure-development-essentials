@@ -7,10 +7,14 @@
         {
             "linkType": "secdeva/linkTypes/externalComponentOf",
             "cardKey": "secdeva_7lzviey5"
+        },
+        {
+            "linkType": "secdeva/linkTypes/inPortfolioItem",
+            "cardKey": "secdeva_7ffvegzy"
         }
     ],
     "secdeva/fieldTypes/productOrigin": "thirdParty",
-    "lastUpdated": "2026-08-28T20:47:14.643Z",
+    "lastUpdated": "2026-12-09T20:48:12.111Z",
     "templateCardKey": "secdeva_thirdpar01",
     "createdAt": "2026-08-26T11:19:17.715Z",
     "base/fieldTypes/identifier": "secdeva_test_ss_active_complete_third",

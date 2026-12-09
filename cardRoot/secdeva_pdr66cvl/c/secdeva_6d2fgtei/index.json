@@ -1,0 +1,20 @@
+{
+    "rank": "0|p",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-09T20:46:44.843Z",
+    "links": [],
+    "cardType": "secdeva/cardTypes/portfolioItem",
+    "title": "Portfolio test: own product delivered as it is",
+    "templateCardKey": "secdeva_crnodec8",
+    "secdeva/fieldTypes/portfolioGranularity": "product",
+    "secdeva/fieldTypes/productCount": 1,
+    "lastUpdated": "2026-12-09T20:46:44.844Z",
+    "base/fieldTypes/identifier": "secdeva_test_pf_own-delivered",
+    "secdeva/fieldTypes/productOrigin": "own",
+    "secdeva/fieldTypes/deliveryModel": "weDeliver",
+    "secdeva/fieldTypes/craProductCategory": "default",
+    "secdeva/fieldTypes/supportPeriodStatus": "defined",
+    "secdeva/fieldTypes/craProductWithDigitalElements": "yes",
+    "secdeva/fieldTypes/craExclusion": "no",
+    "secdeva/fieldTypes/craEuMarket": "yes"
+}

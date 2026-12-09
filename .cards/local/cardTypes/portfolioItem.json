@@ -19,6 +19,11 @@
             "isCalculated": false
         },
         {
+            "name": "secdeva/fieldTypes/productOrigin",
+            "displayName": "",
+            "isCalculated": false
+        },
+        {
             "name": "secdeva/fieldTypes/deliveryModel",
             "displayName": "",
             "isCalculated": false
@@ -101,6 +106,7 @@
         "base/fieldTypes/owner",
         "secdeva/fieldTypes/portfolioGranularity",
         "secdeva/fieldTypes/productCount",
+        "secdeva/fieldTypes/productOrigin",
         "secdeva/fieldTypes/deliveryModel",
         "secdeva/fieldTypes/craProductWithDigitalElements",
         "secdeva/fieldTypes/craEuMarket",

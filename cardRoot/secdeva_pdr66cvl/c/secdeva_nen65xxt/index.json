@@ -14,5 +14,6 @@
     "secdeva/fieldTypes/craExclusion": "no",
     "secdeva/fieldTypes/craEuMarket": "yes",
     "secdeva/fieldTypes/craProductCategory": "default",
-    "secdeva/fieldTypes/supportPeriodStatus": "notDefined"
+    "secdeva/fieldTypes/supportPeriodStatus": "notDefined",
+    "secdeva/fieldTypes/productOrigin": "thirdParty"
 }

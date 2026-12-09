@@ -7,20 +7,34 @@
 % The test items are under "Test content", with titles that start with "Portfolio test". They
 % are matched by identifier, never by card key.
 %
-% secdeva_pfExpect(Identifier, Role, Scope, Failure): Role is the supply chain role, or "-" when
-% no role is derived. Scope is the calculated CRA scope. Failure is the title of the only
-% policy check failure that the item has, or "-" when it has none.
+% secdeva_pfExpect(Identifier, Role, Scope): Role is the supply chain role, or "-" when no role
+% is derived. Scope is the calculated CRA scope.
+% secdeva_pfExpectFailure(Identifier, Title): a policy check failure that the item has. An item
+% has exactly the failures listed for it.
 %
 
-secdeva_pfExpect("secdeva_test_pf_new", "-", "toAnalyse", "Delivery model is a required field").
-secdeva_pfExpect("secdeva_test_pf_own-in-scope", "manufacturer", "inScope", "-").
-secdeva_pfExpect("secdeva_test_pf_own-no-category", "manufacturer", "inScope", "CRA product category not given").
-secdeva_pfExpect("secdeva_test_pf_imported", "importer", "inScope", "-").
-secdeva_pfExpect("secdeva_test_pf_operated", "none", "outOfScope", "-").
-secdeva_pfExpect("secdeva_test_pf_not-digital", "manufacturer", "outOfScope", "Justification not given for a product out of the CRA scope").
-secdeva_pfExpect("secdeva_test_pf_partial", "manufacturer", "toAnalyse", "The CRA scope is not analysed").
-secdeva_pfExpect("secdeva_test_pf_family-no-count", "distributor", "inScope", "Number of products not given").
-secdeva_pfExpect("secdeva_test_pf_no-support-period", "manufacturer", "inScope", "Support period status not given").
+secdeva_pfExpect("secdeva_test_pf_new", "-", "toAnalyse").
+secdeva_pfExpect("secdeva_test_pf_own-in-scope", "manufacturer", "inScope").
+secdeva_pfExpect("secdeva_test_pf_own-no-category", "manufacturer", "inScope").
+secdeva_pfExpect("secdeva_test_pf_imported", "importer", "inScope").
+secdeva_pfExpect("secdeva_test_pf_operated", "none", "outOfScope").
+secdeva_pfExpect("secdeva_test_pf_not-digital", "manufacturer", "outOfScope").
+secdeva_pfExpect("secdeva_test_pf_partial", "manufacturer", "toAnalyse").
+secdeva_pfExpect("secdeva_test_pf_family-no-count", "distributor", "inScope").
+secdeva_pfExpect("secdeva_test_pf_no-support-period", "manufacturer", "inScope").
+secdeva_pfExpect("secdeva_test_pf_own-delivered", "manufacturer", "inScope").
+secdeva_pfExpect("secdeva_test_pf_no-origin", "-", "toAnalyse").
+secdeva_pfExpect("secdeva_test_pf_third-party-developed", "-", "toAnalyse").
+
+secdeva_pfExpectFailure("secdeva_test_pf_new", "Origin is a required field").
+secdeva_pfExpectFailure("secdeva_test_pf_new", "Delivery model is a required field").
+secdeva_pfExpectFailure("secdeva_test_pf_own-no-category", "CRA product category not given").
+secdeva_pfExpectFailure("secdeva_test_pf_not-digital", "Justification not given for a product out of the CRA scope").
+secdeva_pfExpectFailure("secdeva_test_pf_partial", "The CRA scope is not analysed").
+secdeva_pfExpectFailure("secdeva_test_pf_family-no-count", "Number of products not given").
+secdeva_pfExpectFailure("secdeva_test_pf_no-support-period", "Support period status not given").
+secdeva_pfExpectFailure("secdeva_test_pf_no-origin", "Origin is a required field").
+secdeva_pfExpectFailure("secdeva_test_pf_third-party-developed", "Only an own product can be developed by us").
 
 % The expected explanations of the scope, where the case decides which one shows
 
@@ -29,11 +43,11 @@ secdeva_pfExpectExplanation("secdeva_test_pf_not-digital", "The product is not a
 secdeva_pfExpectExplanation("secdeva_test_pf_imported", "The CRA applies, and we are the importer of the product.").
 
 secdeva_pfCard(Id, Card) :-
-    secdeva_pfExpect(Id, _, _, _),
+    secdeva_pfExpect(Id, _, _),
     field(Card, "base/fieldTypes/identifier", Id).
 
 result(("FAIL test item not found", Id)) :-
-    secdeva_pfExpect(Id, _, _, _),
+    secdeva_pfExpect(Id, _, _),
     not secdeva_pfCard(Id, _).
 
 result(("FAIL test item is not a portfolio item", Id)) :-
@@ -44,13 +58,13 @@ result(("FAIL test item is not a portfolio item", Id)) :-
 
 result(("FAIL wrong supply chain role", Id, Role)) :-
     secdeva_pfCard(Id, Card),
-    secdeva_pfExpect(Id, Expected, _, _),
+    secdeva_pfExpect(Id, Expected, _),
     fieldCalculated(Card, "secdeva/fieldTypes/supplyChainRole", Role),
     Role != Expected.
 
 result(("FAIL supply chain role missing", Id, Expected)) :-
     secdeva_pfCard(Id, Card),
-    secdeva_pfExpect(Id, Expected, _, _),
+    secdeva_pfExpect(Id, Expected, _),
     Expected != "-",
     not fieldCalculated(Card, "secdeva/fieldTypes/supplyChainRole", Expected).
 
@@ -58,13 +72,13 @@ result(("FAIL supply chain role missing", Id, Expected)) :-
 
 result(("FAIL wrong CRA scope", Id, Scope)) :-
     secdeva_pfCard(Id, Card),
-    secdeva_pfExpect(Id, _, Expected, _),
+    secdeva_pfExpect(Id, _, Expected),
     fieldCalculated(Card, "secdeva/fieldTypes/craScope", Scope),
     Scope != Expected.
 
 result(("FAIL CRA scope missing", Id)) :-
     secdeva_pfCard(Id, Card),
-    secdeva_pfExpect(Id, _, Expected, _),
+    secdeva_pfExpect(Id, _, Expected),
     not fieldCalculated(Card, "secdeva/fieldTypes/craScope", Expected).
 
 result(("FAIL not exactly one CRA scope explanation", Id, N)) :-
@@ -77,22 +91,49 @@ result(("FAIL wrong CRA scope explanation", Id)) :-
     secdeva_pfExpectExplanation(Id, Expected),
     not fieldCalculated(Card, "secdeva/fieldTypes/craScopeExplanation", Expected).
 
-% The policy checks: the expected failure and no other
+% The policy checks: the expected failures and no other
 
 result(("FAIL expected policy check failure missing", Id, Title)) :-
     secdeva_pfCard(Id, Card),
-    secdeva_pfExpect(Id, _, _, Title),
-    Title != "-",
+    secdeva_pfExpectFailure(Id, Title),
     not policyCheckFailure(Card, "Product portfolio", Title, _, _).
 
 result(("FAIL unexpected policy check failure", Id, Title)) :-
     secdeva_pfCard(Id, Card),
-    secdeva_pfExpect(Id, _, _, Expected),
     policyCheckFailure(Card, _, Title, _, _),
-    Title != Expected.
+    not secdeva_pfExpectFailure(Id, Title).
 
 result(("FAIL unexpected policy check failure", Id, Title)) :-
     secdeva_pfCard(Id, Card),
-    secdeva_pfExpect(Id, _, _, Expected),
     policyCheckFailure(Card, _, Title, _),
-    Title != Expected.
+    not secdeva_pfExpectFailure(Id, Title).
+
+% Products linked to a portfolio item (secdeva/linkTypes/inPortfolioItem)
+%
+% Two products of the solution structure tests link to "Portfolio test: own product in scope"
+% (manufacturer). The own product has the same role, and the third-party product is a
+% distributor, so only that product and the item get the notification.
+
+secdeva_pfExpectRoleNotification("secdeva_test_ss_active_complete_third", "yes").
+secdeva_pfExpectRoleNotification("secdeva_test_ss_umbrella", "no").
+secdeva_pfExpectRoleNotification("secdeva_test_pf_own-in-scope", "yes").
+secdeva_pfExpectRoleNotification("secdeva_test_pf_imported", "no").
+
+secdeva_pfRoleNotificationCard(Card) :-
+    notification(Card, "Product portfolio", "Supply chain role different from the portfolio item", _).
+secdeva_pfRoleNotificationCard(Card) :-
+    notification(Card, "Product portfolio", "Supply chain role different from a product", _).
+
+result(("FAIL role notification missing", Id)) :-
+    secdeva_pfExpectRoleNotification(Id, "yes"),
+    field(Card, "base/fieldTypes/identifier", Id),
+    not secdeva_pfRoleNotificationCard(Card).
+
+result(("FAIL unexpected role notification", Id)) :-
+    secdeva_pfExpectRoleNotification(Id, "no"),
+    field(Card, "base/fieldTypes/identifier", Id),
+    secdeva_pfRoleNotificationCard(Card).
+
+result(("FAIL test card not found", Id)) :-
+    secdeva_pfExpectRoleNotification(Id, _),
+    not field(_, "base/fieldTypes/identifier", Id).
