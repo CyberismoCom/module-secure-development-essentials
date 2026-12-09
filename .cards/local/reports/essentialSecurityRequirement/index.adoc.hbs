@@ -2,7 +2,7 @@
 {{#if (eq ../requirement "no-known-exploitable-vulnerabilities")}}
 == Outcome
 
-The product or solution is released, delivered, and kept in operation without known exploitable vulnerabilities.
+The product or solution is released and delivered without known exploitable vulnerabilities. During the support period, the team handles new vulnerabilities.
 
 == Description
 
@@ -10,7 +10,11 @@ The product or solution is released, delivered, and kept in operation without kn
 * A known vulnerability that is not exploitable in the product has a recorded analysis, for example a VEX statement.
 * An internet-exposed component has no critical or high vulnerability without a patch or a mitigation at release.
 * An accepted residual risk has an owner and an expiry or review date.
-* For an installed base, the team triages vulnerabilities again against the installed baseline: at delivery, and for the whole support period.
+* During the support period, the team triages new vulnerabilities against each supported version. Where the team delivers to sites, it also triages them against the installed baseline of each site, at delivery and later.
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Does the team deliver to sites, so that it also triages vulnerabilities against the installed baseline of each site?
 
 {{/if}}
 {{#if (eq ../requirement "secure-by-default")}}
@@ -21,58 +25,68 @@ The product or solution starts in a secure configuration, and the user can retur
 == Description
 
 * The safest practical settings are on by default, for example least exposure, secure communication, and logging.
-* Critical protections are not optional. An insecure mode is explicit, needs a deliberate action, and shows as a degraded state (see the essential "Visible security status and clear security messages").
+* Critical protections are on by default. The user can turn one off only through an explicit insecure mode, which needs a deliberate action and shows as a degraded state (see the essential "Visible security status and clear security messages").
 * The team reviews the defaults for each release and when it adds a feature or an interface.
-* A reset restores the secure default configuration.
+* A reset restores the original secure configuration. For a tailor-made product, this is the agreed configuration.
 * For a tailor-made product, the manufacturer and the business user can agree other defaults. The agreement is recorded.
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Is the product tailor-made for a business user, with defaults that the manufacturer and the business user agreed?
 
 {{/if}}
 {{#if (eq ../requirement "minimal-default-functionality")}}
 == Outcome
 
-Only the functions and services that the intended purpose needs are on by default. The user turns on any other function on purpose, and knows its security effect.
+Only the functions and services that the intended purpose needs are on by default. The user turns on any other function on purpose, and is told its security effect.
 
 == Description
 
 * The team defines the core functionality: the minimum set of features and services that the product needs to operate.
 * Optional features and services are off by default.
 * Only a deliberate action of the user turns on an optional feature or service.
-* Before the user turns on an optional feature, the product explains its security risks and asks for an acknowledgement.
+* Where an optional feature or service changes the security of the product, the user is told its security risks before they turn it on, in the product or in its documentation. Where the product has an interactive interface, it asks for an acknowledgement.
 * The team reassesses the default-enabled features and services when it adds a feature.
 
 {{/if}}
 {{#if (eq ../requirement "secure-initial-access")}}
 == Outcome
 
-No installation is in operation with a shared or default credential, and every installation completes its mandatory security set-up before normal use.
+The product or solution is delivered without shared default credentials, and each installation completes its mandatory security set-up before normal use.
 
 == Description
 
 * No build has a universal username or password, for example "admin/admin".
-* Each device or instance gets unique initial credentials at manufacture, provisioning, or first start.
+* Where a device or instance has initial credentials, they are unique to it and are set at manufacture, provisioning, or first start. Otherwise, the user creates the first credentials during the set-up.
 * The team defines the mandatory security steps, for example a credential change, key provisioning, the creation of an administrator account, and multi-factor authentication.
-* The product blocks normal operation, privileged actions, and external connectivity until these steps are complete. The user cannot skip or defer them.
+* Until these steps are complete, the product blocks or limits normal operation, privileged actions, and external connectivity, apart from what the set-up needs. The user cannot skip or defer the steps. Where the team sets up the product at the site, the team completes them before handover.
 * The initial permissions are the minimum for initial operation. Full administrative access is not the default.
 * The first-start, onboarding, and recovery interfaces are authenticated and not exposed more than necessary.
-* The set-up guides the user with clear instructions and does not need expert knowledge.
-* The product starts the onboarding again if critical security settings are removed, reset, or left unconfigured.
+* The set-up guides the intended user with clear instructions, and does not need security knowledge beyond what the intended user has.
+* The product starts the onboarding again if critical security settings are removed, reset, or left unconfigured. Where blocking operation can affect safety or availability, the product keeps operating, shows a degraded state (see the essential "Visible security status and clear security messages"), and blocks only privileged actions until the set-up is complete.
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Does the team set up the product at the site, or does the user?
+* Can blocking operation during the onboarding affect safety or availability?
 
 {{/if}}
 {{#if (eq ../requirement "security-updates")}}
 == Outcome
 
-The product or solution installs security updates automatically by default, tells the user about them, and lets the user postpone them for a limited time.
+Vulnerabilities in the product or solution can be fixed through security updates. Where applicable, the updates are installed automatically by default, the user is told about them, and the user can postpone them for a limited time.
 
 == Description
 
-* The product checks for updates and installs them automatically by default. It has a clear and easy opt-out, and the user can postpone an update for a limited time.
-* The product tells the user about available and installed updates. It escalates when the user defers updates many times.
+* Where the user installs the updates and an unattended installation is safe, the product checks for security updates and installs them automatically by default within an appropriate time. It has a clear and easy opt-out, and the user can postpone an update for a limited time.
+* The product tells the user about available and installed security updates. Where the user can defer updates, the product escalates when the user defers them many times.
 * Where an unattended installation can affect safety, availability, or operational continuity, the update supports staged rollout, maintenance windows, and approval by an authorised operator. A plan states who installs the updates and how fast.
 * The team can deliver a critical security update independently of feature updates.
 * For a service that the organisation operates, the organisation installs the updates and tells the customer about security-relevant changes.
 
 Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
 
+* Who installs the security updates: the user, an operator, or the organisation that runs the service?
 * Can an unattended installation affect safety, availability, or operational continuity, so that updates need staged rollout, maintenance windows, and approval by an authorised operator?
 
 == Guidance
@@ -87,34 +101,40 @@ The product or solution installs only authentic and intact updates, and a failed
 
 == Description
 
-* The product verifies the authenticity and integrity of each update cryptographically before it installs it.
-* The update is transactional. If it fails, the previous version stays or a rollback restores it. A device does not become unusable.
-* An update keeps the configuration and the data.
+* Before an update is installed, its authenticity and integrity are verified cryptographically: by the product, or for a cloud service by the deployment pipeline. Where a component cannot verify updates, the team verifies the update before it installs it.
+* A failed update does not leave the product insecure or unusable. Where practical, the update is transactional: the previous version stays, or a rollback restores it.
+* An update keeps the configuration and the data, unless a security fix needs to change them. The release notes then say what changed.
 * In maintenance and recovery modes, the product runs with the minimum functions and privileges that the update or the recovery needs.
 * The team tests the update path end to end for each release.
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Which components cannot verify updates themselves?
+* Can the product keep the previous version or roll back after a failed update?
 
 {{/if}}
 {{#if (eq ../requirement "identification-and-authentication")}}
 == Outcome
 
-Every user, administrator, service, and device has its own identity, and the product or solution authenticates it on every access path before it gives access.
+Every user, administrator, service, and device has its own identity, and the product or solution authenticates it on every access path before it gives access, except on paths that the risk assessment defines as public.
 
 == Description
 
 * The team names the authoritative identity source for users, devices, services, and administrators. The product can use the identity provider of the customer instead of local accounts, where the customer needs it.
-* There are no shared accounts or credentials, especially for administrative and service access.
-* Authentication is required on all access paths: user interfaces, APIs, device-to-cloud communication, management interfaces, and local, remote, and application-level access.
+* There are no shared accounts or credentials for administrative and service access. Where the risk assessment accepts a shared operator account, for example on a control-room panel, the team records the reason and the compensating controls.
+* Authentication is required on all access paths: user interfaces, APIs, device-to-cloud communication, management interfaces, and remote access. Where the risk assessment accepts physical presence or network isolation instead, for example for a reset button or a legacy industrial protocol, the team records the reason and the compensating controls.
 * Privileged actions and sensitive operations need stronger authentication, for example multi-factor authentication, device binding, or cryptographic credentials.
-* Where the intended users must apply multi-factor authentication, for example organisations under NIS2, the product supports it for all interactive users, natively or through the identity provider of the customer. Privileged access and remote access then require it by default. For a consumer product, multi-factor authentication for all users can be an option that the user turns on.
-* A policy sets the strength of authenticators, the lockout after failed attempts, and the session lock.
-* Sessions are time-limited, bound to an identity, and invalidated on log-out or credential change.
-* Credentials expire, and the product revokes or rotates them when they are no longer needed or when compromise is suspected.
+* Where the intended users must apply multi-factor authentication, for example organisations under NIS2, the product supports it for all interactive users, natively or through the identity provider of the customer. Remote access and privileged access then require it by default. For privileged local access, the risk assessment can accept another control where multi-factor authentication would prevent safe operation. For a consumer product, multi-factor authentication for all users can be an option that the user turns on.
+* The team sets the required strength of authenticators. The product limits repeated failed authentication attempts, for example with delays or a lockout. Where a lockout could block an essential function, the product uses delays and alerts instead.
+* Where the product has sessions, they are time-limited, bound to an identity, and invalidated on log-out or credential change. Where the product has interactive sessions, it locks idle sessions.
+* The product revokes, rotates, or expires credentials when they are no longer needed or when compromise is suspected. Tokens and service credentials have a limited lifetime.
 * The product reports possible unauthorised access (with the essential "Security event logging").
 
 Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
 
 * Must the intended users apply multi-factor authentication, so that the product supports it for all interactive users and requires it for privileged and remote access?
 * Does the product use the identity provider of the customer, or local accounts?
+* Which access paths does the risk assessment accept without authentication or with a shared operator account, and what compensates for it?
 
 {{/if}}
 {{#if (eq ../requirement "access-control")}}
@@ -125,23 +145,31 @@ Each user, service, and device can use only the functions and data that its role
 == Description
 
 * The team defines the roles and their permissions, for example viewer, operator, administrator, support, and each service. The roles match the real workflows of the users.
-* Access is denied by default. Explicit allow lists name the API methods, data, and network paths that each role or service needs. Service-to-service access is limited to specific interfaces.
-* Privilege elevation is explicit, time-bound, and logged. Emergency (break-glass) access is separate and monitored.
+* Access is denied by default. Explicit allow lists name the API methods, data, and network paths that each role or service needs. Service-to-service access is limited to specific interfaces. Where a protocol cannot carry an identity, for example a legacy industrial protocol, network segmentation limits who can reach it.
+* Where the product separates privileged roles from normal use, privilege elevation is explicit and logged, and time-bound where the risk assessment requires it. Where the product has emergency (break-glass) access, that access is separate and monitored.
 * The product can list the accounts and tokens with their privileges, so that unused or broad privileges can be found and removed.
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Which protocols cannot carry an identity, and what limits who can reach them?
 
 {{/if}}
 {{#if (eq ../requirement "unique-instance-identity-and-secrets")}}
 == Outcome
 
-Each device, installation, or tenant has its own cryptographic identity and secrets, which an attacker cannot extract and use against another one, and which can be revoked and replaced.
+Where a device, installation, or tenant uses secrets, it has its own identity and secrets. Controls that suit the platform protect them, so that a secret taken from one cannot be used against another. They can be revoked and replaced.
 
 == Description
 
-* Each device or installation has a unique identity, for example a key pair or a certificate.
-* There are no shared credentials, default keys, or secrets embedded in software, firmware, or source code.
+* Where the product uses secrets or connects to other systems, each device or installation has a unique identity, for example a key pair or a certificate.
+* There are no shared credentials or default keys, and no secret is the same in every copy of the software or firmware. Source code and repositories contain no secrets.
 * Platform controls protect identities and secrets against extraction, tampering, and unauthorised replacement, for example secure storage or hardware-backed protection.
 * Authentication and secure communication use secrets of the device or instance, not shared secrets. Update verification can use a public key of the manufacturer, because a public key is not a secret.
-* Identities and secrets can be revoked and rotated when compromise is suspected, and when a device, user, or service is deactivated.
+* Identities and secrets can be revoked when compromise is suspected, and when a device, user, or service is deactivated. They can be rotated or replaced. Where the hardware fixes an identity, revocation and replacement of the device is enough.
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Can the identities and secrets be rotated, or does the hardware fix them?
 
 {{/if}}
 {{#if (eq ../requirement "confidentiality-of-data")}}
@@ -152,23 +180,23 @@ Data that the product or solution stores, transmits, or processes is protected a
 == Description
 
 * The team identifies the confidential data, for example credentials, keys, personal data, process data, and design information.
-* The product encrypts relevant data at rest and in transit with state-of-the-art mechanisms.
-* Where encryption is not possible, other technical means protect the data, for example access control or isolation.
-* Logs, error messages, and diagnostic output do not disclose confidential data.
+* Based on the risk assessment, the product encrypts relevant data at rest and in transit with state-of-the-art mechanisms.
+* Where encryption is not possible, or the risk assessment shows that it adds no protection, other technical means protect the data, for example access control or isolation.
+* Logs, error messages, and diagnostic output contain no secrets, for example passwords or keys. They contain other confidential data only where it is necessary, and only authorised users can read them.
 
 Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
 
-* Which confidential data cannot be encrypted, and what protects it?
+* Which confidential data is not encrypted, and what protects it?
 
 {{/if}}
 {{#if (eq ../requirement "secure-communication")}}
 == Outcome
 
-Communication with the product or solution, and between its parts, is encrypted and authenticated from the first connection, and fails closed.
+External communication with the product or solution is protected from the first connection and fails closed. The risk assessment decides how communication between its parts is protected.
 
 == Description
 
-* All external interfaces use encrypted communication from first use.
+* All external interfaces use encrypted communication from first use. The exceptions are standard network services that cannot be protected, for example DHCP or local discovery, and legacy protocols that cannot be protected. The risk assessment records them.
 * Plain-text and weak protocols, for example HTTP or Telnet, are not available by default or as a fallback.
 * Endpoints authenticate each other where appropriate, for example device-to-cloud, service-to-service, and administrative access.
 * The product uses modern protocol versions and configurations. Weak ciphers, legacy versions, and insecure negotiation modes are disabled.
@@ -176,7 +204,7 @@ Communication with the product or solution, and between its parts, is encrypted 
 * Where data or commands pass through intermediaries, the team assesses whether end-to-end authenticity, integrity, and freshness controls are necessary.
 * Algorithms, keys, certificates, and trust anchors can be replaced without a large redesign, where feasible. The team assesses the need to prepare for post-quantum cryptography from the support lifetime and the confidentiality needs.
 * Where the intended users have their own cryptography policy, for example organisations under NIS2, the operator can use their own certificates and trust anchors, and can limit the algorithms and protocol versions to those that their policy allows. A consumer product can use certificates that the manufacturer manages and a fixed secure configuration instead.
-* A protocol that cannot be protected, for example a legacy industrial protocol, is confined to a named network segment. The risk assessment records it as an exception.
+* A protocol that cannot be protected, for example a legacy industrial protocol, is an exception that the risk assessment records with the reason. Where the team delivers the solution, it confines the protocol to a named network segment. Otherwise, the user instructions tell the operator how to confine it.
 
 Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
 
@@ -184,6 +212,7 @@ Some bullets above depend on the product. Decide these questions from the intend
 * Do data or commands pass through intermediaries, and are end-to-end controls necessary?
 * How far can algorithms, keys, certificates, and trust anchors be replaced?
 * Do the intended users have their own cryptography policy that the operator must be able to apply?
+* Which protocols cannot be protected, and how are they confined?
 
 == Guidance
 
@@ -197,15 +226,17 @@ The product or solution detects or rejects unauthorised or malformed changes to 
 
 == Description
 
-* The product protects the integrity of stored and transmitted data and commands. Where critical data or commands cross a trust boundary, integrity and freshness controls stay effective if another layer, such as transport security, is bypassed.
-* The product verifies its software and firmware before they run.
-* The product validates all input. It enforces range, rate, and interlock limits on commands from other systems, and goes to a defined, documented state when input is invalid or a link is lost.
-* The configuration baseline is captured, so that later change is detectable.
+* The product protects the integrity of stored and transmitted data and commands. Where critical data or commands cross a trust boundary and the risk assessment requires it, integrity and freshness controls stay effective if another layer, such as transport security, is bypassed.
+* The product verifies the integrity of its software and firmware before they run, where the hardware or platform supports it. Otherwise, it verifies them when they are installed or updated.
+* The product validates input at its interfaces. Where it accepts commands that act on physical processes, it enforces range, rate, and interlock limits. Where invalid input or a lost link can affect an essential function, the product goes to a defined and documented state.
+* The secure configuration baseline is captured, at least for critical settings, so that later change is detectable.
 * The product reports detected corruption to the user or to monitoring.
 
 Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
 
 * Which critical data and commands cross a trust boundary?
+* Does the hardware or platform support verification of the software before it runs?
+* Does the product accept commands that act on physical processes?
 
 {{/if}}
 {{#if (eq ../requirement "data-minimisation")}}
@@ -216,12 +247,13 @@ The product or solution processes only data that is adequate, relevant, and limi
 == Description
 
 * The product collects, retains, and stores only the personal or sensitive data that its intended purpose needs.
-* The product deletes the data securely when it is no longer needed.
+* The product deletes data securely when its retention period ends. Where the customer owns the data, the customer sets the retention period.
 * Data that leaves the premises or the tenant of the customer is listed with its purpose.
 * Telemetry is privacy-preserving, for example pseudonymised, where it is used.
 
 Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
 
+* Who owns the data, and who sets the retention period?
 * Does the product use telemetry?
 
 {{/if}}
@@ -234,26 +266,32 @@ The essential functions of the product or solution stay available under the stat
 
 * The team names the essential functions in the security context.
 * The product resists denial of service, for example with rate limits, resource quotas, and graceful degradation.
-* Security functions cannot delay, block, or alter a safety function. When a security function fails, the safety function can still act.
-* The product supports backup and restore of configuration, logic, and data to a known good state. Backups are protected against alteration and, where they hold credentials or design information, against disclosure. A restore is verified for each release.
-* The behaviour while the product or solution is unavailable is defined, also on loss of power.
+* Where the product or solution has a safety function, security functions cannot delay, block, or alter it. When a security function fails, the safety function can still act.
+* Where the product holds configuration, logic, or data that the user cannot easily re-create, it supports backup and restore to a known good state. Backups are protected against alteration and, where they hold credentials or design information, against disclosure. The restore is tested when the backup format or the restore function changes.
+* The behaviour while the product or solution is unavailable is defined. For a device, this includes the behaviour on loss of power and when power returns.
 * Targets for recovery time and recovery point are set where the business needs them.
 
 Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
 
+* Does the product or solution have a safety function?
+* Does it hold configuration, logic, or data that the user cannot easily re-create?
 * Which targets for recovery time and recovery point does the business need?
 
 {{/if}}
 {{#if (eq ../requirement "minimise-negative-impact")}}
 == Outcome
 
-The product or solution does not degrade the availability of services that other devices or networks provide.
+The product or solution minimises its negative impact on the availability of services that other devices or networks provide.
 
 == Description
 
-* The network load that the product generates is bounded and declared, under normal and fault conditions.
+* The network load that the product generates is bounded under normal and fault conditions. Where the product is used on shared or constrained networks, for example OT networks, the load is declared to the user.
 * Retries use back-off, so that a fault does not flood shared networks or services.
 * Outbound connections are limited to what the intended purpose needs.
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Is the product used on shared or constrained networks?
 
 {{/if}}
 {{#if (eq ../requirement "limit-attack-surfaces")}}
@@ -265,46 +303,57 @@ The product or solution exposes only the interfaces, ports, protocols, and funct
 
 * The team keeps an inventory of the external APIs, ports, local interfaces (HMI, USB, and debug), protocols, administrative endpoints, and update channels. Each has a current justification.
 * All other interfaces are closed by default.
-* Production builds have no debuggers, test endpoints, debug modes, or development features.
-* Unused libraries, SDKs, and optional components are removed. The operating system, runtime, or firmware configuration is the smallest that supports the intended function.
-* Deprecated APIs, old protocols, and unused resources are removed or updated.
-* An interface without access control can be bound to a dedicated port or segment, and does not listen on other networks by default.
+* Production builds have no debuggers, test endpoints, debug modes, or development features, or these are disabled so that they cannot affect security. Hardware debug ports are disabled or protected.
+* Unused libraries, SDKs, and optional components are removed. Where the team controls the operating system, runtime, or firmware, its configuration is the smallest that supports the intended function.
+* Deprecated APIs, old protocols, and unused resources are removed or updated. Where an old protocol is needed for compatibility, the risk assessment records it as an exception.
+* Where the product has an interface without access control, for example a legacy industrial protocol, the interface does not listen on other networks by default. Where the product has more than one network interface, the interface can be bound to a dedicated port or segment.
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Which old protocols are needed for compatibility?
 
 {{/if}}
 {{#if (eq ../requirement "reduce-the-impact-of-incidents")}}
 == Outcome
 
-If an attacker defeats one protection, other independent protections limit what the attacker can reach, and the compromise can be contained quickly.
+Based on the risk assessment, if an attacker defeats one protection of a critical asset, other independent protections limit what the attacker can reach, and the compromise can be contained.
 
 == Description
 
-* More than one independent control protects each critical asset. No single identity source or enforcement point is a single point of failure.
+* Based on the risk assessment, more than one independent control protects each critical asset. The layered controls do not all rely on the same identity source or enforcement point.
 * The exploit mitigations of the platform are on.
-* Components and zones are isolated from each other.
+* Based on the risk assessment, components and zones with different trust levels are isolated from each other, so that the compromise of one does not give unrestricted access to the others.
 * Malicious code protection is in place, or a compensating control where an asset cannot run it.
-* Rate limits, step-up authentication, and staged access increase the effort and time of an attacker.
-* The product supports quick containment: revocation and rotation of credentials and keys, disabling of accounts, blocking of sources, quarantine of components, and rollback.
+* Based on the risk assessment, controls such as rate limits, step-up authentication, and staged access increase the effort and time of an attacker.
+* The product supports the containment actions that apply to it, for example revocation and rotation of credentials and keys, disabling of accounts, blocking of sources, quarantine of components, and rollback to a known good version that is not vulnerable.
 
 Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
 
+* Which critical assets need more than one independent control, and which components or zones are isolated?
 * Which assets cannot run malicious code protection, and what compensates for it?
 
 {{/if}}
 {{#if (eq ../requirement "monitoring")}}
 == Outcome
 
-The product or solution records security-relevant events with attribution and reliable time, protects the records, and makes them available to monitoring.
+The product or solution records security-relevant events with attribution and time, protects the records, and makes them available to monitoring.
 
 == Description
 
-* The product logs these events: authentication (success, failure, multi-factor events, and the issue, refresh, and revocation of tokens), authorisation (access denied, privilege or role changes, and admin actions), boundary events (external API calls, onboarding or pairing, and updates), security changes (configuration, keys or secrets, and accounts enabled or disabled), and integrity failures.
-* Each record has consistent fields: actor, action, timestamp, request or session ID, and source.
+* Based on the risk assessment, the product logs the events that apply to it in these categories: authentication (success, failure, multi-factor events, and the issue, refresh, and revocation of tokens), authorisation (access denied, privilege or role changes, and admin actions), boundary events (external API calls, onboarding or pairing, and updates), security changes (configuration, keys or secrets, and accounts enabled or disabled), and integrity failures.
+* Each record has consistent fields: actor, action, and timestamp. Where they exist, it also has the request or session ID and the source.
 * The default log level has no secrets. It has only the personal data that the attribution of the event needs.
-* The product protects the records against modification and restricts access to them.
-* Timestamps come from a reliable time source.
-* The product can forward the records to an external monitoring system or a central log store.
+* The product protects the records against unauthorised modification and deletion, and restricts access to them.
+* Where the product has a reliable time source, the timestamps come from it. Otherwise, the records show the order of the events.
+* Where the users operate an external monitoring system or a central log store, the product can forward the records to it.
 * The user can opt out of logging that the user controls (see the note).
-* An asset that cannot log is named, with the detection that compensates for it.
+* An asset that cannot log is named, with the detection that compensates for it or the risk that is accepted.
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Which event categories apply to the product?
+* Does the product have a reliable time source?
+* Do the users operate an external monitoring system or a central log store?
 
 == Guidance
 
@@ -319,9 +368,9 @@ The user can see whether the product or solution is in its secure baseline, is w
 == Description
 
 * The team defines the secure baseline and the degraded or unsupported security states, and the configurations that cause a change of state.
-* The product shows the current security state.
-* The product warns the user when they disable a security feature or apply a configuration that increases risk. It explains the impact in non-technical language.
-* One simple action returns the product to the secure baseline.
+* The product shows the current security state, or reports it through its management interface or tool.
+* When the user disables a security feature or applies a configuration that increases risk, the product or its management tool warns them and explains the impact in non-technical language.
+* A simple, documented path returns the product to the secure baseline.
 * Security warnings and error messages say what happened, the impact, and what to do next. They are not vague and do not blame the user.
 * In this essential, the user is the person who administers or operates the product: a consumer, an operator, or a tenant administrator.
 
@@ -329,14 +378,14 @@ The user can see whether the product or solution is in its secure baseline, is w
 {{#if (eq ../requirement "secure-deletion-recovery-and-transfer")}}
 == Outcome
 
-The user can remove all data and settings securely, recover access safely, and transfer ownership without leaving access for the previous owner.
+The user can remove all data and settings securely and recover access safely. Where ownership transfer applies, the previous owner keeps no access.
 
 == Description
 
-* A secure reset or data erasure removes all data, settings, credentials, and secrets permanently, and restores the secure default configuration.
+* A secure reset or data erasure permanently removes all user data, settings, credentials, and secrets, and restores the secure default configuration. It keeps the identity that the manufacturer provisioned.
 * Where data can be transferred to other products or systems, the transfer is secure.
 * The team defines the supported recovery actions, for example credential reset, account recovery, secure factory reset, and, where applicable, ownership transfer. It defines who can start each action, and when.
-* Recovery, reset, and transfer need strong identity verification. They cannot bypass the normal authentication and authorisation. The product monitors and rate-limits them.
+* Recovery, reset, and transfer need identity verification that fits the risk, for example physical access for a local factory reset. They cannot bypass the normal authentication and authorisation. Where they can be started remotely, the product monitors and rate-limits them.
 * Deactivation of a device, user, or service revokes its credentials and keys.
 * Guided workflows reduce user errors in recovery and transfer.
 
@@ -353,13 +402,13 @@ Ownership transfer applies where applicable. It seldom applies to a cloud servic
 {{#if (eq ../requirement "notification-about-end-of-support")}}
 == Outcome
 
-Users know when the security support for their version ends, and are told when it has ended.
+Users know when the security support for their product or version ends. Where technically feasible, they are told when it has ended.
 
 == Description
 
-* The end date of the support period, with at least the month and the year, is clear at the time of purchase or in the contract.
+* The end date of the support period, with at least the month and the year, is clear at the time of purchase, for example on the product page or in the contract.
 * Where technically feasible, the product shows a notification when its support period has ended.
-* The team publishes the life-cycle state of each version: active, maintenance, end of sale, end of support, or end of life.
+* The team defines the life-cycle state of each supported version or offering, for example active, maintenance, end of sale, end of support, or end of life, and makes it available to customers.
 * The end-of-life guidance says which security updates stop, and what the customer must do.
 
 Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
@@ -370,15 +419,20 @@ Some bullets above depend on the product. Decide these questions from the intend
 {{#if (eq ../requirement "component-inventory")}}
 == Outcome
 
-The operator can identify the product or solution and get the current list of its installed components, with their versions.
+The operator can identify the product or solution. Where the customer needs it, the operator can get the current list of its installed components, with their versions.
 
 == Description
 
-* The product shows its type, version, and serial number or instance identifier, so that the operator can identify it in their asset inventory.
-* The product or solution reports the current list of its installed hardware, software, and firmware components, with the version of each. The list is available to the operator, also through an interface that an inventory tool can read.
-* The list changes when an update, a patch, or a configuration change adds, removes, or replaces a component.
-* The operator can match the list against the SBOM of the release and against security advisories, so that they can find which installed products a vulnerability affects.
+* The product bears or reports its type, version, and serial number or instance identifier, so that the operator can identify it in their asset inventory. Where that is not possible, the packaging or an accompanying document gives this information.
+* Where the customer needs it, for example an industrial customer that applies IEC 62443-3-3, the product or solution reports the current list of its installed software and firmware components, and of its hardware components where it can detect them, with the version of each. The operator can read the list, also through an interface that an inventory tool can use.
+* Where the product reports the list, the list changes when an update, a patch, or a configuration change adds, removes, or replaces a component.
+* Where the team gives the SBOM to the operator, the operator can match the list against it and against security advisories, so that they can find which installed products a vulnerability affects.
 * In this essential, the operator is the person who administers or operates the product: a consumer, an operator, or a tenant administrator.
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Does the customer need the list of installed components?
+* Does the team give the SBOM to the operator?
 
 {{/if}}
 {{/each}}
