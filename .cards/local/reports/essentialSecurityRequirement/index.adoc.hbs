@@ -10,11 +10,7 @@ The product or solution is released and delivered without known exploitable vuln
 * A known vulnerability that is not exploitable in the product has a recorded analysis, for example a VEX statement.
 * An internet-exposed component has no critical or high vulnerability without a patch or a mitigation at release.
 * An accepted residual risk has an owner and an expiry or review date.
-* During the support period, the team triages new vulnerabilities against each supported version. Where the team delivers to sites, it also triages them against the installed baseline of each site, at delivery and later.
-
-Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
-
-* Does the team deliver to sites, so that it also triages vulnerabilities against the installed baseline of each site?
+* During the support period, the team triages new vulnerabilities against each supported version.
 
 == Basis
 
@@ -265,7 +261,7 @@ External communication with the product or solution is protected from the first 
 * Where data or commands pass through intermediaries, the team assesses whether end-to-end authenticity, integrity, and freshness controls are necessary.
 * Algorithms, keys, certificates, and trust anchors can be replaced without a large redesign, where feasible. The team assesses the need to prepare for post-quantum cryptography from the support lifetime and the confidentiality needs.
 * Where the intended users have their own cryptography policy, for example organisations under NIS2, the operator can use their own certificates and trust anchors, and can limit the algorithms and protocol versions to those that their policy allows. A consumer product can use certificates that the manufacturer manages and a fixed secure configuration instead.
-* A protocol that cannot be protected, for example a legacy industrial protocol, is an exception that the risk assessment records with the reason. Where the team delivers the solution, it confines the protocol to a named network segment. Otherwise, the user instructions tell the operator how to confine it.
+* A protocol that cannot be protected, for example a legacy industrial protocol, is an exception that the risk assessment records with the reason. The user instructions tell the operator how to confine it.
 
 Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
 
@@ -283,7 +279,7 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 == Guidance
 
-ENISA playbook 17 is strict: plain-text and weak protocols must not be available by default, and not even as a fallback. Follow it wherever possible. A legacy protocol that cannot be protected is an exception. The risk assessment records it with the network segment and the reason.
+ENISA playbook 17 is strict: plain-text and weak protocols must not be available by default, and not even as a fallback. Follow it wherever possible. A legacy protocol that cannot be protected is an exception. The risk assessment records it with the reason and how it is confined.
 
 {{/if}}
 {{#if (eq ../requirement "integrity-of-data")}}
@@ -295,7 +291,7 @@ The product or solution detects or rejects unauthorised or malformed changes to 
 
 * The product protects the integrity of stored and transmitted data and commands. Where critical data or commands cross a trust boundary and the risk assessment requires it, integrity and freshness controls stay effective if another layer, such as transport security, is bypassed.
 * The product verifies the integrity of its software and firmware before they run, where the hardware or platform supports it. Otherwise, it verifies them when they are installed or updated.
-* The product validates input at its interfaces. Where it accepts commands that act on physical processes, it enforces range, rate, and interlock limits. Where invalid input or a lost link can affect an essential function, the product goes to a defined and documented state.
+* The product validates input at its interfaces. Where invalid input or a lost link can affect an essential function, the product goes to a defined and documented state.
 * The secure configuration baseline is captured, at least for critical settings, so that later change is detectable.
 * The product reports detected corruption to the user or to monitoring.
 
@@ -303,15 +299,12 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * Which critical data and commands cross a trust boundary?
 * Does the hardware or platform support verification of the software before it runs?
-* Does the product accept commands that act on physical processes?
 
 == Basis
 
 * CRA Annex I Part I (2)(f): on the basis of the cybersecurity risk assessment, and where applicable.
 * ENISA Secure by Design and Default Playbooks (guidance): 04 "Attack surface minimisation", 05 "Defence in depth", 09 "Secure coding and verification practices", 11 "Configuration and change management", 17 "Secure communication by default".
 * NIS2, for customers that it covers: the basic hygiene practice 11.5 "Malware protection".
-* IEC 62443-3-3 and IEC 62443-4-2, for the bullet about commands that act on physical processes: SR and CR 3.5 "Input validation" and SR and CR 3.6 "Deterministic output".
-* The IEC 62443 references are not checked against the standards yet.
 
 {{/if}}
 {{#if (eq ../requirement "data-minimisation")}}
@@ -365,8 +358,7 @@ Some bullets above depend on the product. Decide these questions from the intend
 * CRA Annex I Part I (2)(h): on the basis of the cybersecurity risk assessment, and where applicable.
 * ENISA Secure by Design and Default Playbooks (guidance): 12 "Incident response and recovery".
 * NIS2, for customers that it covers: the basic hygiene practices 11.11 "Backups" and 11.12 "Incident management and business continuity".
-* IEC 62443-3-3 and IEC 62443-4-2, for products that control physical processes: the constraint "Support of essential functions" (CCSC 1 in IEC 62443-4-2), SR and CR 7.1 "Denial of service protection", SR and CR 7.3 "Control system backup", and SR and CR 7.4 "Control system recovery and reconstitution".
-* The IEC 62443 references are not checked against the standards yet.
+* The bullet about safety functions comes from safety practice. No source above names it.
 
 {{/if}}
 {{#if (eq ../requirement "minimise-negative-impact")}}
@@ -376,19 +368,14 @@ The product or solution minimises its negative impact on the availability of ser
 
 == Description
 
-* The network load that the product generates is bounded under normal and fault conditions. Where the product is used on shared or constrained networks, for example OT networks, the load is declared to the user.
+* The network load that the product generates is bounded under normal and fault conditions.
 * Retries use back-off, so that a fault does not flood shared networks or services.
 * Outbound connections are limited to what the intended purpose needs.
-
-Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
-
-* Is the product used on shared or constrained networks?
 
 == Basis
 
 * CRA Annex I Part I (2)(i): on the basis of the cybersecurity risk assessment, and where applicable.
 * NIS2, for customers that it covers: the basic hygiene practice 11.4 "Network segregation".
-* The declaration of the network load comes from OT delivery practice. No source above asks for it.
 
 {{/if}}
 {{#if (eq ../requirement "limit-attack-surfaces")}}
@@ -403,7 +390,7 @@ The product or solution exposes only the interfaces, ports, protocols, and funct
 * Production builds have no debuggers, test endpoints, debug modes, or development features, or these are disabled so that they cannot affect security. Hardware debug ports are disabled or protected.
 * Unused libraries, SDKs, and optional components are removed. Where the team controls the operating system, runtime, or firmware, its configuration is the smallest that supports the intended function.
 * Deprecated APIs, old protocols, and unused resources are removed or updated. Where an old protocol is needed for compatibility, the risk assessment records it as an exception.
-* Where the product has an interface without access control, for example a legacy industrial protocol, the interface does not listen on other networks by default. Where the product has more than one network interface, the interface can be bound to a dedicated port or segment.
+* Where the product has an interface without access control, for example a legacy industrial protocol, the interface does not listen on other networks by default.
 
 Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
 
