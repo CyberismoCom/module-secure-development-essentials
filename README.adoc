@@ -47,7 +47,7 @@ The test content is under the page _Test content_ in `cardRoot`. It has two test
 * _Test project_, with a deep dataflow model and the solution structure test fixture.
 * _Layered test project_, for the threat modelling features. It has two threat models: _Threat model - Layered test project_ uses the diagram layout _Zones in tree order_, and _Threat model - Grouped test project_ uses the default layout _Follow the dataflows_ with groups.
 
-The project has schema version 8, so the tests need Cyberismo 1.5.0 or later.
+The project has schema version 9, so the tests need Cyberismo 1.6.0 or later.
 
 To run the tests:
 

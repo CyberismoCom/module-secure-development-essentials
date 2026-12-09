@@ -40,7 +40,8 @@ The activity is done when it has all its planned evidence and all its evidence i
 {{#createCards}}
   "template": "{{this.template}}",
   "buttonLabel": "{{this.buttonLabel}}",
-  "cardKey": "{{this.parent}}"
+  "cardKey": "{{this.parent}}",
+  "variant": "outlined"
 {{/createCards}}
 
 {{/each}}
@@ -59,7 +60,8 @@ The activity already has this evidence. Create a new card only when the existing
 {{#createCards}}
   "template": "{{this.template}}",
   "buttonLabel": "{{this.buttonLabel}}",
-  "cardKey": "{{this.parent}}"
+  "cardKey": "{{this.parent}}",
+  "variant": "outlined"
 {{/createCards}}
 
 {{/each}}
