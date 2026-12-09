@@ -3,8 +3,8 @@
 %
 % A portfolio item (secdeva/cardTypes/portfolioItem) stands for one product, a product family,
 % or a group of products in the product portfolio of the organisation. It is a lightweight
-% card, not a development project. When the product needs development work, the item links
-% to its development project with secdeva/linkTypes/developedIn.
+% card, not a security project. When the product needs development work, the item links
+% to its security project with secdeva/linkTypes/developedIn.
 %
 % The item has the CRA scoping questions directly (E9-D9, 2026-11-23). The register that holds
 % the items, and the control that uses them, come from other modules, for example eucra.

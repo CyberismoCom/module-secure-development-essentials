@@ -24,7 +24,7 @@ This module defines basic workflows, card types, and templates for managing secu
 
 === Product portfolio
 
-The card type _Portfolio item_ (`secdeva/cardTypes/portfolioItem`) stands for one product, a product family, or a group of products in the product portfolio of the organisation. It is a lightweight card, not a development project. Its supply chain role is derived from its delivery model, with the same rules as for a product. It also has the questions about the scope of the EU Cyber Resilience Act (CRA), and the CRA scope is calculated from the answers. A portfolio item fails a policy check until it is analysed. The link type _Developed in_ links a portfolio item to its development project.
+The card type _Portfolio item_ (`secdeva/cardTypes/portfolioItem`) stands for one product, a product family, or a group of products in the product portfolio of the organisation. It is a lightweight card, not a security project. Its supply chain role is derived from its delivery model, with the same rules as for a product. It also has the questions about the scope of the EU Cyber Resilience Act (CRA), and the CRA scope is calculated from the answers. A portfolio item fails a policy check until it is analysed. The link type _Developed in_ links a portfolio item to its security project.
 
 This module does not have a register for portfolio items. Other modules provide it, for example the CRA programme library of the EU CRA module.
 
