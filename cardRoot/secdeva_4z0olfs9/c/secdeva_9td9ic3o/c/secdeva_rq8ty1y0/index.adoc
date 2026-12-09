@@ -13,6 +13,7 @@ The tests pass when the "results" array is empty. Each result is one failed asse
 +
 * `tests/checklists.lp`: the checklists of the reviews.
 * `tests/project-first-use.lp`: the first use of a project: the set-up steps, the tree, the next steps, the activities of a phase page and their order, and the parts of the secure development library.
+* `tests/module-documentation.lp`: the owner and the classification of the documentation cards.
 * `tests/activity-status.lp`, `tests/development-tools.lp`, `tests/planned-evidence.lp`, `tests/project-update.lp`, `tests/requirement-mapping.lp`, `tests/requirement-review-setting.lp`, and `tests/threat-models.lp`. Each file says where its fixtures are.
 . Run the tests of the graph models:
 +

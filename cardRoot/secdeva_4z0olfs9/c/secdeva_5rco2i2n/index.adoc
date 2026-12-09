@@ -6,6 +6,7 @@ Documentation:
 
 * The documentation of the module is in the card root. The README has only the copyright, the licence, how to contribute, and how to install.
 * The page "Test content" has the label `test-content`, so exported sites and documents leave it out.
+* The new calculation `secdeva/calculations/moduleDocumentation` gives each card of the documentation tree the owner and the classification of its parent, so that the cards do not fail the policy checks for these fields.
 
 No migration is needed.
 
