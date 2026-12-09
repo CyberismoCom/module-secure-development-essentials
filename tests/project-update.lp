@@ -130,9 +130,11 @@ secdeva_test_failure(secdeva_hfh3g4u2, "the project2 template needs an update") 
 % of its security issue register, so the button shows for them alone.
 % upd_pages has only the old page "Getting started", which enables the skill.
 % upd_card has only the project card of an earlier template, which the
-% button updates. upd_new has the page "Earlier project description" that the
-% button creates, and a page with the same title deeper in the project, which
-% is not that page, and another page.
+% button updates. upd_after was updated by the button and still has the page
+% "Earlier project description", which enables the skill until the user
+% removes the page or gives it another title. upd_new has a page with another
+% title, and a page with the same title deeper in the project, which do not
+% enable it.
 
 secdeva_test_synthetic(upd_old, "secdeva/cardTypes/project2", none).
 secdeva_test_synthetic(upd_controls, "secdeva/cardTypes/internalControlRegister", upd_old).
@@ -160,7 +162,8 @@ secdeva_test_synthetic(upd_settingsIssues, "secdeva/cardTypes/securityIssueRegis
 secdeva_test_synthetic(upd_pages, "secdeva/cardTypes/project2", none).
 secdeva_test_synthetic(upd_gettingStarted, "secdeva/cardTypes/page", upd_pages).
 secdeva_test_synthetic(upd_card, "secdeva/cardTypes/project2", none).
-secdeva_test_synthetic(upd_earlier, "base/cardTypes/page", upd_new).
+secdeva_test_synthetic(upd_after, "secdeva/cardTypes/project2", none).
+secdeva_test_synthetic(upd_earlier, "base/cardTypes/page", upd_after).
 secdeva_test_synthetic(upd_earlierElsewhere, "base/cardTypes/page", upd_newAssets).
 secdeva_test_synthetic(upd_otherPage, "base/cardTypes/page", upd_new).
 
@@ -194,6 +197,7 @@ field(upd_settings, "secdeva/fieldTypes/guidedSetUp", "false").
 field(upd_pages, "secdeva/fieldTypes/guidedSetUp", "false").
 field(upd_gettingStarted, "base/fieldTypes/identifier", "secdeva_getting-started").
 secdeva_test_title(upd_earlier, "Earlier project description").
+field(upd_after, "secdeva/fieldTypes/guidedSetUp", "false").
 secdeva_test_title(upd_earlierElsewhere, "Earlier project description").
 
 % Template cards: a phase register under the internal controls register, with
@@ -259,7 +263,11 @@ secdeva_test_failure(upd_pages, "the button shows for the old page alone") :-
 secdeva_test_failure(upd_card, "the button does not show for the project card alone") :-
     not secdeva_projectButtonUpdate(upd_card).
 secdeva_test_failure(upd_earlier, "the page with the earlier text of the project card is not found") :-
-    not secdeva_earlierDescriptionPage(upd_new, upd_earlier).
+    not secdeva_earlierDescriptionPage(upd_after, upd_earlier).
+secdeva_test_failure(upd_after, "the page with the earlier text does not enable the skill") :-
+    not enableSkill("secdeva/skills/projectUpdate", upd_after).
+secdeva_test_failure(upd_after, "the button shows for the page with the earlier text alone") :-
+    secdeva_projectButtonUpdate(upd_after).
 secdeva_test_failure(upd_earlierElsewhere, "a page that is not under the project card is the page with the earlier text") :-
     secdeva_earlierDescriptionPage(_, upd_earlierElsewhere).
 secdeva_test_failure(secdeva_hfh3g4u2, "the template card of the project card is not the project card of the project2 template") :-

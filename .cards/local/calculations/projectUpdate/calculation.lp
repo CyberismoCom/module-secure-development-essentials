@@ -118,7 +118,9 @@ secdeva_projectButtonUpdate(Project) :- secdeva_projectCardOutdated(Project).
 % copies the content of the project card to the page, and then copies the
 % content of the project card of the template (secdeva_project2TemplateCard)
 % to the project card, and sets "Guided set-up" to false. The skill helps the
-% user to tidy the page: secdeva_earlierDescriptionPage(Project, Page).
+% user to tidy the page: secdeva_earlierDescriptionPage(Project, Page). The
+% project needs an update while it has the page with this title under the
+% project card. A user who keeps the page gives it another title.
 %
 
 secdeva_projectCardOutdated(Project) :-
@@ -165,6 +167,7 @@ secdeva_removedTemplateCard(Project, Card) :-
 
 secdeva_projectNeedsUpdate(Project) :- secdeva_projectButtonUpdate(Project).
 secdeva_projectNeedsUpdate(Project) :- secdeva_removedTemplateCard(Project, _).
+secdeva_projectNeedsUpdate(Project) :- secdeva_earlierDescriptionPage(Project, _).
 
 enableSkill("secdeva/skills/projectUpdate") :- secdeva_projectNeedsUpdate(_).
 enableSkill("secdeva/skills/projectUpdate", Project) :- secdeva_projectNeedsUpdate(Project).

@@ -98,7 +98,9 @@ The page "Earlier project description" has the text that was on the project card
 3. The `field` macros of the owner, the adoption step, and the adoption step justification showed fields of the project card. The project card shows these fields now. On the page, the adoption step macros show a macro error, and the owner macro shows the owner of the page. Remove these macros.
 4. The section "The scope of this secure development project" asked for what the product is, who it serves, and its value. The project card has the field `secdeva/fieldTypes/description` for this, in one or two sentences. If the user wrote this text, propose to set the field to it, shortened if needed, with `edit_card_metadata`.
 5. The intended purpose and the scope of the product also fit the security context document of the activity "Document product security context". Mention it, but do not move text there without asking.
-6. Show the user the text that is left, and propose to keep it on the page, with only the text of the user. If nothing is left, propose to remove the page with `remove_card`. Make each change only after the user confirms.
+6. Show the user the text that is left, and propose to keep it on the page, with only the text of the user, and a new title, for example "Project description", with `edit_card_metadata`. If nothing is left, propose to remove the page with `remove_card`. Make each change only after the user confirms.
+
+The project needs an update while it has a page with the title "Earlier project description" under the project card. The notice on the phase pages and the project card shows until the user removes the page or gives it another title.
 
 ## Remove the old pages
 
