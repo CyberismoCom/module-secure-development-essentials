@@ -82,8 +82,10 @@ resultField(result, @concatenate("label_", Assessment), Label, "shortText") :-
     field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", Label).
 
 % What needs attention in an active activity: its own policy check failures,
-% the evidence that is not OK or not ready, and the register items that fail
-% policy checks, each with the number of its failed checks. A link to the
+% the evidence that is not ready or not OK, and the evidence and register items
+% that fail policy checks, each with the number of its failed checks. Evidence
+% without an assessment, such as a page, is not ready (ismsa/calculations/
+% internalControl). A link to the
 % register gives the number of the items that the list leaves out
 % (secdeva_activityListedFailedItem in secdeva/calculations/activityStatus).
 % The keys are tuples, so that they do not collide with the keys of the
@@ -98,9 +100,18 @@ secdeva_phaseItem(Card, ("own", Card, Title, Message), 1, Card, "notOk", Message
 secdeva_phaseItem(Card, ("evidence", Card, Evidence), 2, Evidence, Assessment, Explanation) :-
     secdeva_phaseActivity(Card, _, "active", _),
     secdeva_activityEvidence(Card, Evidence, Assessment, Explanation),
-    secdeva_assessmentOrder(Assessment, _),
     not secdeva_projectStepDoneValue(Assessment),
     not secdeva_activityItemFailure(Card, Evidence, _, _, _).
+
+secdeva_phaseItem(Card, ("evidence", Card, Evidence), 2, Evidence, "notOk", "") :-
+    secdeva_phaseActivity(Card, _, "active", _),
+    secdeva_activityEvidence(Card, Evidence, Assessment, _),
+    secdeva_projectStepDoneValue(Assessment),
+    base_policyCheckFailure(Evidence, _, _, _).
+
+resultField(("evidence", Card, Evidence), "failures", Failures, "integer") :-
+    secdeva_phaseItem(Card, ("evidence", Card, Evidence), _, _, "notOk", ""),
+    Failures = #count { Title, Message : base_policyCheckFailure(Evidence, _, Title, Message) }.
 
 secdeva_phaseItem(Card, ("item", Card, Item), 3, Item, "notOk", "") :-
     secdeva_phaseActivity(Card, _, "active", _),
