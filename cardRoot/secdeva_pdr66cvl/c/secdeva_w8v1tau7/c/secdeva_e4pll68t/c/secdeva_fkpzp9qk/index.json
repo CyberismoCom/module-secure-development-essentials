@@ -4,7 +4,7 @@
     "createdAt": "2026-11-08T17:59:44.563Z",
     "links": [],
     "cardType": "secdeva/cardTypes/internalControlRegister",
-    "title": "Internal controls",
+    "title": "Activities",
     "templateCardKey": "secdeva_mg2ld1fl",
     "base/fieldTypes/informationClassification": "internal",
     "ismsa/fieldTypes/progress": "secdeva_internal-control-progress",

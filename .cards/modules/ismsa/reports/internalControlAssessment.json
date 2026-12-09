@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/reports/internalControlAssessment",
+    "displayName": "Activity assessment",
+    "description": "The automated and manual checks of an activity, with the assessment of its evidence",
+    "category": "Shared activities"
+}

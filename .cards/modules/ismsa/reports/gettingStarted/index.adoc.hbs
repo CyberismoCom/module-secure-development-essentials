@@ -1,0 +1,28 @@
+{{#each results}}
+{{#if this.inHome}}
+These are the steps to set up the governance programme. After the first steps, each step is done with an activity, and its box is ticked when the activity is OK or not needed. The list has the steps of the libraries that have been added to the programme.
+
+*Set up the governance programme*
+
+{{#each this.home}}
+* {{this.checkbox}} {{this.step}}
+{{/each}}
+
+{{#if this.anyStep}}
+
+{{#each this.groups}}
+*{{this.heading}}*
+
+{{#each this.steps}}
+* {{this.checkbox}} {{this.step}}: xref:{{this.controlKey}}.adoc[{{this.controlTitle}}] ({{this.status}})
+{{/each}}
+
+{{/each}}
+Then check the Compliance requirements list, and add the requirements that apply to the organisation and are not there yet.
+{{else}}
+The steps of the libraries are shown here after you add them.
+{{/if}}
+{{else}}
+This checklist is shown only in a governance programme made from the template "Governance programme".
+{{/if}}
+{{/each}}

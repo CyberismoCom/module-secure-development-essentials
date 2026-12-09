@@ -1,0 +1,37 @@
+{{#each results}}
+=== Automated checks
+
+{{#if (eq this.workflowState "Open")}}
+
+* [ ] Need: The workflow state of this activity is *Open*. It is not decided yet whether this activity is needed.
+* [ ] Assessment: This is checked after you decide whether the activity is needed.
+
+Decide whether the activity is needed. Then select *Mark as needed* or *Mark as not needed*.
+
+{{else}}
+
+{{#if (eq this.workflowState "Not needed")}}
+
+* [x] Need: This activity is not needed.
+* [x] Assessment: There is no need to check evidence.
+
+{{else}}
+
+* [x] Need: This activity is needed.
+{{#if (eq this.[base/fieldTypes/assessment].value "ok")}}
+* [x] Assessment: *{{this.[base/fieldTypes/assessment].displayValue}}*: {{this.[base/fieldTypes/assessmentExplanation]}}
+{{else}}
+* [ ] Assessment: *{{this.[base/fieldTypes/assessment].displayValue}}*: {{this.[base/fieldTypes/assessmentExplanation]}}
+{{/if}}
+
+{{#report}}
+  "name": "ismsa/reports/evidenceAssessments"
+{{/report}}
+
+=== Manual checks
+
+* Check if recent changes in the organisation, its products, or the regulation make it necessary to update the evidence.
+
+{{/if}}
+{{/if}}
+{{/each}}

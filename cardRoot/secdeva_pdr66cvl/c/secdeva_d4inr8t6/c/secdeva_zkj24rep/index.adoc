@@ -1,0 +1,1 @@
+This activity is not in a security project. Expected: it implements "Mapping test: compliance requirement G, implemented by a shared activity" in the project of this governance programme.

@@ -1,0 +1,1 @@
+Fixtures for `tests/planned-evidence.lp`. The test plans a review and a document as the evidence of each control here. Evidence that does not apply, such as an archived document, does not fill the plan.

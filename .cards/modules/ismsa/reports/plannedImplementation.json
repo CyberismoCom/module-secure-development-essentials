@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/reports/plannedImplementation",
+    "displayName": "Planned implementation",
+    "description": "The activities that are planned to implement a compliance requirement, and whether they are in the governance programme",
+    "category": "Governance programme libraries"
+}

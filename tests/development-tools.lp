@@ -289,7 +289,7 @@ secdeva_test_project(Title, Project) :-
     secdeva_test_card(Title, Project),
     base_projectCardType(Project, "secdeva/cardTypes/project2").
 
-secdeva_test_failure("Test project", "the control is not found") :-
+secdeva_test_failure("Test project", "the activity is not found") :-
     secdeva_test_project("Test project", Project),
     not secdeva_developmentToolsControl(Project, _).
 
@@ -297,21 +297,21 @@ secdeva_test_failure("Test project", "the development tools are not managed") :-
     secdeva_test_project("Test project", Project),
     not secdeva_developmentToolsManaged(Project).
 
-secdeva_test_failure("Layered test project", "the control is not found") :-
+secdeva_test_failure("Layered test project", "the activity is not found") :-
     secdeva_test_project("Layered test project", Project),
     not secdeva_developmentToolsControl(Project, _).
 
-secdeva_test_failure("Layered test project", "the control is not out of scope") :-
+secdeva_test_failure("Layered test project", "the activity is not marked as not needed") :-
     secdeva_test_project("Layered test project", Project),
     secdeva_developmentToolsControl(Project, Control),
-    not field(Control, "workflowState", "Out of scope").
+    not field(Control, "workflowState", "Not needed").
 
-secdeva_test_failure("Layered test project", "the assessment of the control is not overridden") :-
+secdeva_test_failure("Layered test project", "the assessment of the activity is not overridden") :-
     secdeva_test_project("Layered test project", Project),
     secdeva_developmentToolsControl(Project, Control),
     not field(Control, "base/fieldTypes/assessment", "ok").
 
-secdeva_test_failure("Layered test project", "the development tools are managed with a control that is out of scope") :-
+secdeva_test_failure("Layered test project", "the development tools are managed with an activity that is not needed") :-
     secdeva_test_project("Layered test project", Project),
     secdeva_developmentToolsManaged(Project).
 
@@ -321,33 +321,33 @@ secdeva_test_failure("Projects", "a test project is missing") :-
 
 % The document is evidence of the control of its own project only.
 
-secdeva_test_failure("DT3", "the document is not evidence of the control") :-
+secdeva_test_failure("DT3", "the document is not evidence of the activity") :-
     secdeva_test_card("DT3 Development tools document with a complete tool and an archived tool", Document),
     secdeva_test_project("Test project", Project),
     secdeva_developmentToolsControl(Project, Control),
     not link(Document, Control, "ismsa/linkTypes/evidences").
 
-secdeva_test_failure("DT3", "the document is evidence of the control of another project") :-
+secdeva_test_failure("DT3", "the document is evidence of the activity of another project") :-
     secdeva_test_card("DT3 Development tools document with a complete tool and an archived tool", Document),
     secdeva_test_project("Layered test project", Project),
     secdeva_developmentToolsControl(Project, Control),
     link(Document, Control, "ismsa/linkTypes/evidences").
 
-secdeva_test_failure("DT2", "a document outside a project is evidence of a control") :-
+secdeva_test_failure("DT2", "a document outside a project is evidence of an activity") :-
     secdeva_test_card("DT2 Development tools document with a tool without details", Document),
     link(Document, _, "ismsa/linkTypes/evidences").
 
 % The control is in a template of its own, and the template is a part of the
 % secure development library for the register of the design controls.
 
-secdeva_test_failure("Library", "the library part of the control is missing") :-
+secdeva_test_failure("Library", "the library part of the activity is missing") :-
     not secdeva_installableExtension(
         "secdeva_register_design-controls",
         "the secure development library",
         "secdeva/templates/secureDevelopmentTools",
         _).
 
-secdeva_test_failure("Library", "the template does not have the control") :-
+secdeva_test_failure("Library", "the template does not have the activity") :-
     not secdeva_test_templateControl.
 
 secdeva_test_templateControl :-
@@ -357,7 +357,7 @@ secdeva_test_templateControl :-
 
 % Like the other controls of the module, the control has a review month, in
 % the template and in the projects.
-secdeva_test_failure("Library", "a control Manage development tools has no review month") :-
+secdeva_test_failure("Library", "an activity Manage development tools has no review month") :-
     field(Control, "base/fieldTypes/identifier", "secdeva_control_manage-development-tools"),
     field(Control, "cardType", "ismsa/cardTypes/internalControl"),
     not field(Control, "base/fieldTypes/reviewMonth", _).

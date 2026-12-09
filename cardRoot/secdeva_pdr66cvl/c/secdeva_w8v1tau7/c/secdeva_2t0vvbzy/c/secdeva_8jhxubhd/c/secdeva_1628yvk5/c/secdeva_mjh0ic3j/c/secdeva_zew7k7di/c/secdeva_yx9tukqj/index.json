@@ -17,11 +17,15 @@
             "linkType": "secdeva/linkTypes/dataflow",
             "cardKey": "secdeva_azv5afmg",
             "linkDescription": "Read status [Modbus TCP]"
+        },
+        {
+            "linkType": "ismsa/linkTypes/presentsRisk",
+            "cardKey": "secdeva_296c0iye"
         }
     ],
     "cardType": "secdeva/cardTypes/process",
     "title": "Historian",
     "templateCardKey": "secdeva_yye0ku8v",
-    "lastUpdated": "2026-11-08T18:01:47.878Z",
+    "lastUpdated": "2026-12-08T10:59:34.263Z",
     "secdeva/fieldTypes/description": "Collects process data"
 }

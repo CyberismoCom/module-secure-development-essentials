@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/templates/riskRegisterReview",
+    "displayName": "Review of the Risks list",
+    "description": "A periodic review of the Risks list of the governance programme",
+    "category": "Governance programme evidence"
+}

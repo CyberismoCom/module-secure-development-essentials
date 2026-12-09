@@ -1,0 +1,3 @@
+The cards under this governance programme are fixtures of `tests/requirement-mapping.lp`. The programme contains one security project and one shared activity.
+
+The test file maps the activity to the compliance requirement of the project. The project has no card with the identifier of the activity, so the rules must link the activity of this programme to the compliance requirement.

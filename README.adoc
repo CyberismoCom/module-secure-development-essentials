@@ -33,6 +33,19 @@ This module does not have a register for portfolio items. Other modules provide 
 
 See https://docs.cyberismo.com/cards/docs_krxdf4ke.html[Cyberismo documentation].
 
+=== Exporting a project
+
+The tree of a security project does not show the evidence of its activities, such as reviews and controlled documents. It also does not show risks, assets, and some other register items. The phase pages and the activity pages link to these cards.
+
+An export leaves out the cards that the tree does not show, so these links become plain text. To keep the cards in a site or a PDF, export with the option `--include-hidden`:
+
+[source,sh]
+----
+cyberismo export site <output folder> --include-hidden
+----
+
+The site then has the pages of these cards, and its navigation still does not show them. A PDF has them too, but not in its table of contents.
+
 == Testing
 
 The test content is under the page _Test content_ in `cardRoot`. It has two test projects, the page _Checklist tests_, and the portfolio test items:
@@ -41,11 +54,15 @@ The test content is under the page _Test content_ in `cardRoot`. It has two test
 * _Layered test project_, for the threat modelling features. It has two threat models: _Threat model - Layered test project_ uses the diagram layout _Zones in tree order_, and _Threat model - Grouped test project_ uses the default layout _Follow the dataflows_ with groups.
 * Eight portfolio items with titles that start with _Portfolio test_, for the portfolio item.
 
+The project has schema version 9, so the tests need Cyberismo 1.6.0 or later.
+
 To run the tests:
 
 . `cyberismo validate`
-. Render the assertion reports and check that they report no failed test cases. Their pages are _Testing - solution structure_ and _Testing - threat modelling_; for example, with the CLI, `cyberismo report <parameters file>`, where the parameters file is `{"name": "secdeva/reports/testingThreatModelling", "parameters": {"name": "secdeva/reports/testingThreatModelling", "cardKey": "secdeva_b4xs25d7"}}`, where the card key is the page that shows the report.
+. Render the assertion reports and check that they report no failed test cases. Their pages are _Testing - solution structure_, _Testing - threat modelling_, _Testing - acceptable risk level_, and _Testing - project split_; for example, with the CLI, `cyberismo report <parameters file>`, where the parameters file is `{"name": "secdeva/reports/testingThreatModelling", "parameters": {"name": "secdeva/reports/testingThreatModelling", "cardKey": "secdeva_b4xs25d7"}}`, where the card key is the page that shows the report.
 . Run the assertion tests of the checklists: `cyberismo calc run tests/checklists.lp`. The tests pass when the "results" array is empty. The fixtures are on the page _Checklist tests_.
+. Run the assertion tests of the first use of a project: `cyberismo calc run tests/project-first-use.lp`. The tests pass when the "results" array is empty. The fixtures are facts in the file. The tests cover the set-up steps, the tree, the next steps, the activities of a phase page and their order, and the parts of the secure development library that the action buttons add.
+. Run the assertion tests of the other calculations in the same way: `tests/activity-status.lp`, `tests/development-tools.lp`, `tests/planned-evidence.lp`, `tests/project-update.lp`, `tests/requirement-mapping.lp`, `tests/requirement-review-setting.lp`, and `tests/threat-models.lp`. Each file says where its fixtures are.
 . Run the assertion tests of the graph models: `node tests/run-graph-tests.mjs`. The graph models are not part of the project's calculations, so assertion reports cannot test them; see `tests/run-graph-tests.mjs` for how the test cases in `tests/graphModels` are written.
 . Check the rendered diagrams on the page _Testing - dataflow diagrams_ against the checklists on the page.
 . Run the assertion tests of the portfolio item: `cyberismo calc run tests/portfolio-item.lp`. The test passes when `results` is empty.

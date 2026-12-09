@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/reports/gettingStarted",
+    "displayName": "Getting started",
+    "description": "A checklist of the steps to set up a governance programme, in the order of the set-up tasks of the old home template. Each step ticks itself when its activity is assessed as OK or not needed",
+    "category": "Governance programme"
+}

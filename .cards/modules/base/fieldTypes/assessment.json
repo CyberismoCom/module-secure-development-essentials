@@ -6,12 +6,12 @@
         {
             "enumValue": "open",
             "enumDisplayValue": "Open",
-            "enumDescription": "Not started, and not scoped yet"
+            "enumDescription": "Not started. It is not decided yet whether the work is needed"
         },
         {
             "enumValue": "notStarted",
             "enumDisplayValue": "Not started",
-            "enumDescription": "In scope, but no work has been done yet"
+            "enumDescription": "Needed, but no work has been done yet"
         },
         {
             "enumValue": "inProgress",
@@ -25,13 +25,13 @@
         },
         {
             "enumValue": "notOk",
-            "enumDisplayValue": "Not OK",
+            "enumDisplayValue": "Needs attention",
             "enumDescription": "Something has failed and needs attention"
         },
         {
             "enumValue": "notApplicable",
-            "enumDisplayValue": "Not applicable",
-            "enumDescription": "Out of scope, or not required"
+            "enumDisplayValue": "Not needed",
+            "enumDescription": "The work is not needed"
         }
     ],
     "description": "An automatic assessment of the card"

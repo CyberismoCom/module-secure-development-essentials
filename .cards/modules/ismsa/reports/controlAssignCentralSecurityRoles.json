@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/reports/controlAssignCentralSecurityRoles",
+    "displayName": "Activity - Assign the security roles",
+    "description": "The content of the activity 'Assign the security roles'",
+    "category": "Shared activities"
+}
