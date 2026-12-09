@@ -10,7 +10,7 @@ The fixtures are the activities of "Test content" > "Test project" and
 the activity.
 
 The tests cover:
-- the activities of a development project,
+- the activities of a security project,
 - the status and the explanation of each piece of counted evidence, and the
   earlier evidence that does not count,
 - the register items that fail policy checks, for the risk register, and the
@@ -36,7 +36,7 @@ secdeva_test_card(Title, Card) :-
 
 % Activities
 %
-% Each internal control of a development project is an activity.
+% Each internal control card of a security project is an activity.
 
 secdeva_test_failure("Test project", "the project has no activities") :-
     not secdeva_test_activity("Test project", _, _).
@@ -245,9 +245,9 @@ secdeva_test_failure(Assessment, "the assessment has more than one tone") :-
 %
 % The phase registers are hidden in the tree, and so are the activities in
 % them. "Test project" has the earlier layout, with the phase registers under
-% the internal controls register. "Layered test project" has the layout of the
-% template, with each phase register under its phase. The internal controls register stays,
-% because users scope the activities on it. The reviews and documents that are
+% the Activities register. "Layered test project" has the layout of the
+% template, with each phase register under its phase. The Activities register stays,
+% because users decide on it which activities are needed. The reviews and documents that are
 % evidence of an activity are hidden too, for example the competence review AS2.
 % Evidence with cards that users work in stays, for example the development
 % tools document DT3 with its tools. Other registers and threat models stay. No
@@ -272,7 +272,7 @@ secdeva_test_layout("Layered test project").
 
 % The fixtures have the two layouts.
 
-secdeva_test_failure(Title, "the phase registers are not under the internal controls register") :-
+secdeva_test_failure(Title, "the phase registers are not under the Activities register") :-
     Title = "Test project",
     field(Project, "title", Title),
     secdeva_copyProgressMetric(Identifier, _),
@@ -296,7 +296,7 @@ secdeva_test_failure(Title, "a phase register under its phase is not titled Acti
     ancestor(Register, Project),
     not field(Register, "title", "Activities").
 
-% The new layout: the layered test project, and the development project of the
+% The new layout: the layered test project, and the security project of the
 % project2 template.
 
 secdeva_test_newLayout(Title, Project) :-
@@ -333,7 +333,7 @@ secdeva_test_failure(Title, "evidence with cards that users work in is hidden in
 %
 % - a phase register with a subproject stays in the tree, so that the tree
 %   shows the subproject,
-% - a register under the internal controls register that is not a phase
+% - a register under the Activities register that is not a phase
 %   register stays,
 % - a review of another project that is linked as evidence stays in the tree
 %   of its own project,
@@ -487,7 +487,7 @@ policyCheckFailure(next_review, "Test", "Test check", "Test message").
 
 secdeva_test_expectedAction(next_review, "Do the review, and then mark it as passed or failed.").
 secdeva_test_expectedAction(next_document, "Write the document, and then approve it.").
-secdeva_test_expectedAction(next_register, "Add items to the register.").
+secdeva_test_expectedAction(next_register, "Add items to the list.").
 
 secdeva_test_failure(Card, "the evidence does not have the expected next action") :-
     secdeva_test_expectedAction(Card, Text),

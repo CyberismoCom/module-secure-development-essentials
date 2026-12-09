@@ -1,4 +1,4 @@
-%* Assertion tests for the first use of a development project
+%* Assertion tests for the first use of a security project
 (secdeva/calculations/projectSteps)
 
 Run from the project root:
@@ -7,8 +7,8 @@ Run from the project root:
 
 The tests pass when "results" is empty. Each result is one failed assertion.
 
-The fixtures are facts in this file: ten development projects, each with
-two phases, the phase registers, and a few internal controls with a given
+The fixtures are facts in this file: ten security projects, each with
+two phases, the phase registers, and a few activities with a given
 assessment.
 
 * secdeva_test_new: a new project with the field "Guided set-up", in the
@@ -68,7 +68,7 @@ assessment.
 
 % The projects
 
-secdeva_test_project(secdeva_test_new, "Untitled development project").
+secdeva_test_project(secdeva_test_new, "Untitled security project").
 secdeva_test_project(secdeva_test_old, "Untitled development project").
 secdeva_test_project(secdeva_test_ready, "Acme gateway").
 secdeva_test_project(secdeva_test_noLevel, "Acme sensor").

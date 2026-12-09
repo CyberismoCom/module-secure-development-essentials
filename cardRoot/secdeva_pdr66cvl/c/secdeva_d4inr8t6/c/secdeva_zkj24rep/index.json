@@ -4,7 +4,7 @@
     "createdAt": "2026-12-07T11:45:17.101Z",
     "links": [],
     "cardType": "ismsa/cardTypes/internalControl",
-    "title": "Mapping test: central control",
+    "title": "Mapping test: shared activity",
     "templateCardKey": "ismsa_eqroywxj",
     "base/fieldTypes/informationClassification": "internal",
     "ismsa/fieldTypes/internalControlReviewPeriod": "12months",

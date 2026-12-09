@@ -9,8 +9,8 @@ The tests pass when "results" is empty. Each result is one failed assertion.
 The fixtures are "Test content" > "Test project", which has the earlier layout
 of the phase registers, and "Layered test project", which has the layout of
 the template. Both have the earlier project card, the pages "Getting started"
-and "Status & next steps", and the earlier title of the activity "Scope the
-security activities". Synthetic cards cover the other cases.
+and "Status & next steps", and the earliest title of the activity "Scope
+secure development activities". Synthetic cards cover the other cases.
 
 The tests cover:
 - the phase registers that the button moves, and the phase of each,
@@ -87,7 +87,7 @@ secdeva_test_failure(Title, "the fixture does not have the two removed pages") :
 secdeva_test_failure(Title, "the earlier title of the fixture is not updated") :-
     secdeva_test_fixture(Title),
     secdeva_test_project(Title, Project),
-    not secdeva_titleToUpdate(Project, _, "Scope the security activities").
+    not secdeva_titleToUpdate(Project, _, "Decide which activities are needed").
 
 secdeva_test_fixture("Test project").
 secdeva_test_fixture("Layered test project").
@@ -151,6 +151,7 @@ secdeva_test_synthetic(upd_other, "ismsa/cardTypes/register", upd_controls).
 secdeva_test_synthetic(upd_operationsPhase, "secdeva/cardTypes/phase", upd_old).
 secdeva_test_synthetic(upd_renamed, "ismsa/cardTypes/internalControl", upd_design).
 secdeva_test_synthetic(upd_userTitle, "ismsa/cardTypes/internalControl", upd_design).
+secdeva_test_synthetic(upd_scopeRenamed, "ismsa/cardTypes/internalControl", upd_design).
 secdeva_test_synthetic(upd_issues, "secdeva/cardTypes/securityIssueRegister", upd_old).
 secdeva_test_synthetic(upd_userIssues, "secdeva/cardTypes/securityIssueRegister", upd_old).
 secdeva_test_synthetic(upd_new, "secdeva/cardTypes/project2", none).
@@ -186,6 +187,8 @@ field(upd_renamed, "base/fieldTypes/identifier", "secdeva_control_3rd-party-tech
 secdeva_test_title(upd_renamed, "Manage 3rd party technologies").
 field(upd_userTitle, "base/fieldTypes/identifier", "secdeva_control_vulnerability-management").
 secdeva_test_title(upd_userTitle, "Our vulnerability process").
+field(upd_scopeRenamed, "base/fieldTypes/identifier", "secdeva_control_scope-secure-development-activities").
+secdeva_test_title(upd_scopeRenamed, "Scope the security activities").
 field(upd_issues, "secdeva/fieldTypes/acceptableSeverity", "").
 field(upd_userIssues, "secdeva/fieldTypes/acceptableSeverity", "medium").
 field(upd_userIssues, "secdeva/fieldTypes/deferrableSeverity", "high").
@@ -227,6 +230,8 @@ secdeva_test_failure(upd_templateRegister, "a card that is not a project card mo
 
 secdeva_test_failure(upd_renamed, "a title of the earlier template does not change") :-
     not secdeva_titleToUpdate(upd_old, upd_renamed, "Manage third-party technologies").
+secdeva_test_failure(upd_scopeRenamed, "the title of the template before E16 does not change") :-
+    not secdeva_titleToUpdate(upd_old, upd_scopeRenamed, "Decide which activities are needed").
 secdeva_test_failure(upd_userTitle, "a title that the user changed changes") :-
     secdeva_titleToUpdate(_, upd_userTitle, _).
 secdeva_test_failure(upd_templateControl, "the title of a card that is not a project card changes") :-

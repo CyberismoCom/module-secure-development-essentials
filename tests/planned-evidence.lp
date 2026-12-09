@@ -49,7 +49,7 @@ secdeva_test_failure(Title, "planned evidence is missing") :-
 secdeva_test_failure(Title, "explanation does not say that planned evidence is missing") :-
     Title = ("PE1 Planned document is archived"; "PE4 Planned threat model is archived and fails a policy check"),
     field(Control, "title", Title),
-    not field(Control, "base/fieldTypes/assessmentExplanation", "The control is in scope, but some of its planned evidence is missing").
+    not field(Control, "base/fieldTypes/assessmentExplanation", "The activity is needed, but some of its planned evidence is missing").
 
 % Each archived document must exist and be linked as evidence of its control. Without
 % this check, a deleted archived document would still leave planned evidence missing,
@@ -70,7 +70,7 @@ secdeva_test_failure(Title, "missing") :-
     secdeva_test_archivedEvidence(Title, _),
     not field(_, "title", Title).
 
-secdeva_test_failure(Title, "the archived document is not evidence of its control") :-
+secdeva_test_failure(Title, "the archived document is not evidence of its activity") :-
     secdeva_test_archivedEvidence(Title, ControlTitle),
     field(Document, "title", Title),
     field(Control, "title", ControlTitle),

@@ -95,7 +95,7 @@ secdeva_implements("secdeva_security-requirement_data-minimisation", "secdeva_te
 secdeva_test_failure("secdeva_test_ess_compliance", "the missing essential is not named") :-
     field(Card, "base/fieldTypes/identifier", "secdeva_test_ess_compliance"),
     secdeva_closestProject(Card, _),
-    not field(Card, "base/fieldTypes/assessmentExplanation", "The requirement is in scope, but the planned implementation \"Data minimisation\" is missing").
+    not field(Card, "base/fieldTypes/assessmentExplanation", "The requirement is needed, but the planned implementation \"Data minimisation\" is missing").
 
 secdeva_test_failure("secdeva_test_ess_compliance", "assessment is not notStarted") :-
     field(Card, "base/fieldTypes/identifier", "secdeva_test_ess_compliance"),

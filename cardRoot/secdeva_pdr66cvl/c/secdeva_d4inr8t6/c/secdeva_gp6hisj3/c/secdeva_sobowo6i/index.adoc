@@ -1,1 +1,1 @@
-Expected: the central control of the ISMS home implements this requirement, and no implementation is reported as missing.
+Expected: the shared activity of the governance programme implements this requirement, and no implementation is reported as missing.

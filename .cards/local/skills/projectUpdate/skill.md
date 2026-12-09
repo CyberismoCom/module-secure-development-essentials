@@ -1,6 +1,6 @@
-# Update a project2 development project to the current template
+# Update a security project to the current template
 
-A development project (card type `secdeva/cardTypes/project2`) keeps the cards of the template version that it was created from. The content of most cards comes from reports, so it changes when the module is updated. This skill covers the rest. The list below shows what each project needs.
+A security project (card type `secdeva/cardTypes/project2`) keeps the cards of the template version that it was created from. The content of most cards comes from reports, so it changes when the module is updated. This skill covers the rest. The list below shows what each project needs.
 
 This skill is only for projects of the card type `secdeva/cardTypes/project2`. It is not for a project of the deprecated card type `secdeva/cardTypes/project` (Development project (deprecated)). Converting such a project to project2 is a different task. Do not use these steps for it.
 
@@ -56,7 +56,7 @@ Work on one project at a time. Before you change anything, tell the user what yo
 
 {{/if}}
 {{#if this.oldCardTypes}}
-**Registers with an old card type.** These registers have the card type `secdeva/cardTypes/register` of the template before v1.6.1. No tool can change the card type of a card. Tell the user that the rules of the module do not find these registers by their card type, so, for example, the phase registers stay under the internal controls register. Do not try to fix this.
+**Registers with an old card type.** These registers have the card type `secdeva/cardTypes/register` of the template before v1.6.1. No tool can change the card type of a card. Tell the user that the rules of the module do not find these registers by their card type, so, for example, the phase registers stay under the activity register. Do not try to fix this.
 
 {{#each this.oldCardTypes}}
 - `{{this.key}}` "{{{this.title}}}" has the card type `{{this.cardType}}`. The current template uses `{{this.templateCardType}}`.
@@ -70,7 +70,7 @@ The phase pages show the block "Update the project" with the button "Update the 
 
 - It moves the phase registers under their phases and renames them "Activities".
 - It updates the titles that are still the old titles of the template.
-- It sets the empty severities of the security issue register.
+- It sets the empty severities of the Security issues list.
 - It creates the page "Earlier project description" under the project card and copies the content of the project card to it. Then it copies the content of the project card of the template to the project card, and sets the field `secdeva/fieldTypes/guidedSetUp` to `false`. The card then shows the dashboard. In the state Draft, it also shows the open steps of the set-up.
 
 Ask the user to click the button on a phase page, and then get this skill again to see what is left. You cannot click the button.

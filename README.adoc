@@ -29,7 +29,7 @@ See https://docs.cyberismo.com/cards/docs_krxdf4ke.html[Cyberismo documentation]
 
 === Exporting a project
 
-The tree of a development project does not show the evidence of its activities, such as reviews and controlled documents. It also does not show risks, assets, and some other register items. The phase pages and the activity pages link to these cards.
+The tree of a security project does not show the evidence of its activities, such as reviews and controlled documents. It also does not show risks, assets, and some other register items. The phase pages and the activity pages link to these cards.
 
 An export leaves out the cards that the tree does not show, so these links become plain text. To keep the cards in a site or a PDF, export with the option `--include-hidden`:
 
