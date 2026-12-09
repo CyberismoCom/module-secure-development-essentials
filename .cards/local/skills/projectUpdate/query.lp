@@ -60,7 +60,9 @@ secdevaSkill_oldCardType(Project, Register, CardType) :-
 
 childResult(Project, Register, "oldCardTypes") :-
   secdevaSkill_oldCardType(Project, Register, _).
-resultField(Register, "currentCardType", CardType, "shortText") :-
+% selectAll gives each register its stored card type in the field cardType.
+% templateCardType is the card type that the current template uses.
+resultField(Register, "templateCardType", CardType, "shortText") :-
   secdevaSkill_oldCardType(_, Register, CardType).
 
 childResult(Project, Page, "earlierDescription") :-

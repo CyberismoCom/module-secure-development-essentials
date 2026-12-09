@@ -59,7 +59,7 @@ Work on one project at a time. Before you change anything, tell the user what yo
 **Registers with an old card type.** These registers have the card type `secdeva/cardTypes/register` of the template before v1.6.1. No tool can change the card type of a card. Tell the user that the rules of the module do not find these registers by their card type, so, for example, the phase registers stay under the internal controls register. Do not try to fix this.
 
 {{#each this.oldCardTypes}}
-- `{{this.key}}` "{{{this.title}}}", which now has the card type `{{this.currentCardType}}`
+- `{{this.key}}` "{{{this.title}}}" has the card type `{{this.cardType}}`. The current template uses `{{this.templateCardType}}`.
 {{/each}}
 
 {{/if}}
