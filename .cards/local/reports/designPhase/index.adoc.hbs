@@ -1,39 +1,17 @@
 The Design phase builds security into the product architecture. Its controls run throughout active development. Revisit them whenever the design evolves or new components are introduced.
 
+.*Why it matters*
+[%collapsible]
+====
+Fixing security weaknesses in design is far less costly than fixing them in production. Threat modeling and security requirements give the team a shared understanding of what needs protection and how. This reduces surprises later in verification and operations.
+====
+
 == Activities
 
 {{#report}}
   "name": "secdeva/reports/phase2",
   "controls": "secdeva_register_design-controls"
 {{/report}}
-
-.*What this phase covers*
-[%collapsible]
-====
-[mermaid]
-----
-flowchart TB
-    S[Scoping] --> C[Security context]
-    C --> T[Threats and risks]
-    T --> R[Security requirements]
-    C --> D[Design reviews]
-    T --> D
-    C --> E[External technologies and suppliers]
-----
-
-* *Scoping*: decide which secure development activities apply to this project, based on its intended use and risk profile.
-* *Security context*: capture the intended use, misuse scenarios, essential functions and environmental assumptions, so that later work has a shared basis.
-* *Threats and risks*: model the architecture, identify design weaknesses, and track the cybersecurity risks that follow from them.
-* *Security requirements*: turn context, threats and risks into requirements that implementation and verification can be held to.
-* *Design reviews*: check the design against secure design practice and against privacy obligations.
-* *External technologies and suppliers*: assess third-party technologies, justify cryptographic choices, and ensure that suppliers and subprojects develop securely.
-
-The section Activities lists the activities of this phase on the adoption step of the project. Installed extension modules can add more activities.
-====
-
-== Why it matters
-
-Fixing security weaknesses in design is far less costly than fixing them in production. Threat modeling and security requirements give the team a shared understanding of what needs protection and how. This reduces surprises later in verification and operations.
 
 == Design documentation in the registers
 
