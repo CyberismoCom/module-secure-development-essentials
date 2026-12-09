@@ -36,26 +36,26 @@ secdeva_legacyEvidence("secdeva_control_interface-specifications", "secdeva_docu
 secdeva_legacyEvidence("secdeva_control_interface-specifications", "secdeva_review_interfaces", "Review of interfaces").
 secdeva_evidence("secdeva_control_subprojects", "secdeva_review_project-structure", "Project structure review").
 secdeva_evidence("secdeva_control_static-code-analysis", "secdeva_review_static-code-analysis", "Review of \nstatic code analysis").
-secdeva_evidence("secdeva_control_manual-code-review", "secdeva_review_manual-code-review", "Review of \nmanual code review").
+secdeva_evidence("secdeva_control_manual-code-review", "secdeva_review_manual-code-review", "Review of \nmanual code review practices").
 secdeva_evidence("secdeva_control_threat-mitigation-testing", "secdeva_test_threat-mitigation", "Review of \nthreat mitigation testing").
 secdeva_evidence("secdeva_control_risk-mitigation-testing", "secdeva_review_risk-mitigation-testing", "Review of \nrisk mitigation testing").
 secdeva_legacyEvidence("secdeva_control_security-requirements", "secdeva_document_security-requirement-specification", "Security requirements specification").
-secdeva_evidence("secdeva_control_security-requirements", "secdeva_review_requirement-management", "Review of \nsecurity requirements management").
+secdeva_evidence("secdeva_control_security-requirements", "secdeva_review_requirement-management", "Review of \nsecurity requirement management").
 secdeva_evidence("secdeva_control_security-requirements", "secdeva_register_security-requirements", "Security requirements").
 secdeva_legacyEvidence("secdeva_control_security-requirement-testing", "secdeva_test_security-requirements", "Review of \nsecurity requirement testing").
 secdeva_evidence("secdeva_control_security-requirement-testing", "secdeva_review_security-requirement-testing", "Review of \nsecurity requirement testing").
 secdeva_evidence("secdeva_control_3rd-party-technologies", "secdeva_register_technology-assessments", "Technology assessments").
 secdeva_evidence("secdeva_control_3rd-party-technologies", "secdeva_review_3rd-party-technologies", "Review of third-party technologies").
-secdeva_evidence("secdeva_control_vulnerability-management", "secdeva_review_vulnerability-management", "Review of third-party \nvulnerability management").
-secdeva_evidence("secdeva_control_software-update-management", "secdeva_review_software-update-management", "Review of third-party \nsoftware update management").
-secdeva_legacyEvidence("secdeva_control_use-of-cryptography", "secdeva_review_use-of-cryptography", "Review of \nthe use of cryptograpy").
-secdeva_evidence("secdeva_control_use-of-cryptography", "secdeva_document_use-of-cryptography", "Use of cryptograpy document").
+secdeva_evidence("secdeva_control_vulnerability-management", "secdeva_review_vulnerability-management", "Review of \nvulnerability management").
+secdeva_evidence("secdeva_control_software-update-management", "secdeva_review_software-update-management", "Review of \nsoftware update management").
+secdeva_legacyEvidence("secdeva_control_use-of-cryptography", "secdeva_review_use-of-cryptography", "Review of \nthe use of cryptography").
+secdeva_evidence("secdeva_control_use-of-cryptography", "secdeva_document_use-of-cryptography", "Use of cryptography document").
 secdeva_evidence("secdeva_control_manage-development-tools", "secdeva_document_development-tools", "Development tools").
 secdeva_evidence("secdeva_control_protect-environments", "secdeva_review_protect-environments", "Review of\nprotecting environments").
 secdeva_evidence("secdeva_control_known-vulnerability-scanning", "secdeva_test_known-vulnerability", "Review of \nknown vulnerability scanning").
-secdeva_evidence("secdeva_control_basic-input-validation-testing", "secdeva_test_basic-input-validation", "Review of \ninput validation testing").
+secdeva_evidence("secdeva_control_basic-input-validation-testing", "secdeva_test_basic-input-validation", "Review of \nbasic input validation testing").
 secdeva_evidence("secdeva_control_error-handling-testing", "secdeva_test_error-handling", "Review of \nerror handling testing").
-secdeva_evidence("secdeva_control_manage-defects", "secdeva_review_manage-defects", "Review of defect management").
+secdeva_evidence("secdeva_control_manage-defects", "secdeva_review_manage-defects", "Review of \nsecurity issue management").
 secdeva_legacyEvidence("secdeva_control_configuration-management-plan", "secdeva_document_configuration-management-plan", "Configuration management plan").
 
 secdeva_evidence("secdeva_control_scope-secure-development-activities", "secdeva_review_process-scoping", "Review of the choice of activities").

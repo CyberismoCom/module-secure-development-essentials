@@ -1,4 +1,4 @@
-%* Assertion tests for the first use of a development project
+%* Assertion tests for the first use of a security project
 (secdeva/calculations/projectSteps)
 
 Run from the project root:
@@ -7,8 +7,8 @@ Run from the project root:
 
 The tests pass when "results" is empty. Each result is one failed assertion.
 
-The fixtures are facts in this file: ten development projects, each with
-two phases, the phase registers, and a few internal controls with a given
+The fixtures are facts in this file: ten security projects, each with
+two phases, the phase registers, and a few activities with a given
 assessment.
 
 * secdeva_test_new: a new project with the field "Guided set-up", in the
@@ -216,6 +216,7 @@ secdeva_test_control(secdeva_test_ready, ready_other, foundation, "0|b", "secdev
 secdeva_test_control(secdeva_test_ready, ready_threats, design, "0|a", "secdeva_control_threat-models", "notStarted").
 secdeva_test_control(secdeva_test_ready, ready_design, design, "0|b", "secdeva_test_control_design", "inProgress").
 secdeva_test_control(secdeva_test_ready, ready_notNeeded, design, "0|c", "secdeva_test_control_not-needed", "notApplicable").
+secdeva_test_control(secdeva_test_ready, ready_later, design, "0|0", "secdeva_test_control_later", "notStarted").
 secdeva_test_control(secdeva_test_new, new_roles, foundation, "0|a", "secdeva_control_assign-people-to-project-roles", "notStarted").
 secdeva_test_control(secdeva_test_new, new_risks, design, "0|a", "secdeva_control_high-level-risks", "notStarted").
 secdeva_test_control(secdeva_test_old, old_roles, foundation, "0|a", "secdeva_control_assign-people-to-project-roles", "inProgress").
@@ -226,6 +227,11 @@ field(C, "rank", R) :- secdeva_test_control(_, C, _, R, _, _).
 field(C, "title", I) :- secdeva_test_control(_, C, _, _, I, _).
 field(C, "base/fieldTypes/identifier", I) :- secdeva_test_control(_, C, _, _, I, _).
 field(C, "base/fieldTypes/assessment", A) :- secdeva_test_control(_, C, _, _, _, A).
+
+% ready_later is on adoption step 2, and the project is on step 1. It is first
+% in the tree of its register.
+
+field(ready_later, "base/fieldTypes/adoptionStep", "step2").
 
 projectCard(Card) :- secdeva_test_card(Card, _).
 field(Card, "cardType", Type) :- secdeva_test_card(Card, Type).
@@ -377,6 +383,28 @@ secdeva_test_failure_(secdeva_test_ready, "the step indexes should be unique") :
 
 secdeva_test_failure_(ready_threats, "the label of a first step should be its short label") :-
   not secdeva_projectStepLabel(secdeva_test_ready, ready_threats, "Model the threats").
+
+% The steps of a phase, which the phase page lists: the controls of the phase
+% at the adoption step of the project, in the order of the navigation tree.
+
+secdeva_test_expectPhaseStep(design, 1, ready_threats).
+secdeva_test_expectPhaseStep(design, 2, ready_design).
+secdeva_test_expectPhaseStep(design, 3, ready_notNeeded).
+secdeva_test_expectPhaseStep(design, 4, ready_grouped).
+
+secdeva_test_failure_(C, "should be a step of its phase") :-
+  secdeva_test_expectPhaseStep(Name, _, C),
+  secdeva_test_phaseCard(secdeva_test_ready, Name, Phase),
+  not secdeva_projectPhaseStep(secdeva_test_ready, Phase, C).
+secdeva_test_failure_(C, "is a step of the design phase, but should not be") :-
+  secdeva_test_phaseCard(secdeva_test_ready, design, Phase),
+  secdeva_projectPhaseStep(secdeva_test_ready, Phase, C),
+  not secdeva_test_expectPhaseStep(design, _, C).
+secdeva_test_failure_((C1, C2), "the tree rank should put the first card before the second") :-
+  secdeva_test_expectPhaseStep(Name, I1, C1), secdeva_test_expectPhaseStep(Name, I2, C2), I1 < I2,
+  secdeva_projectTreeRank(secdeva_test_ready, C1, R1),
+  secdeva_projectTreeRank(secdeva_test_ready, C2, R2),
+  R1 >= R2.
 
 % Phase progress
 
