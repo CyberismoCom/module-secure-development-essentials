@@ -14,8 +14,8 @@
 % - the changes that need a decision of the user, which the skill
 %   secdeva/skills/projectUpdate guides an assistant through: the page with
 %   the earlier text, and the cards that the template no longer has,
-% - the register card types of the template before v1.6.1, which no action
-%   can change.
+% The register card types of the template before v1.6.1, which no action
+% can change, are found only by the query of the skill.
 %
 
 %
@@ -155,36 +155,11 @@ secdeva_removedTemplateCard(Project, Card) :-
   secdeva_project2(Project).
 
 %
-% The register card types
-%
-% Before v1.6.1, these registers had the card type secdeva/cardTypes/register.
-% No action and no tool changes the card type of a card, so the rules that
-% use the current card types do not see these registers. For example, the
-% phase registers do not move, because the internal controls register is not
-% found.
-%
-
-secdeva_templateRegisterType("secdeva_register_internal-controls", "secdeva/cardTypes/internalControlRegister").
-secdeva_templateRegisterType("secdeva_register_assets", "secdeva/cardTypes/assetRegister").
-secdeva_templateRegisterType("secdeva_register_security-requirements", "secdeva/cardTypes/securityRequirementRegister").
-secdeva_templateRegisterType("secdeva_register_compliance-controls", "secdeva/cardTypes/complianceControlRegister").
-secdeva_templateRegisterType("secdeva_register_technology-assessments", "secdeva/cardTypes/technologyAssessmentRegister").
-secdeva_templateRegisterType("secdeva_register_solution-structure", "secdeva/cardTypes/solutionStructureRegister").
-
-secdeva_registerWithOldCardType(Project, Register, CardType) :-
-  secdeva_templateRegisterType(Identifier, CardType),
-  field(Register, "base/fieldTypes/identifier", Identifier),
-  projectCard(Register),
-  not base_projectCardType(Register, CardType),
-  secdeva_closestProject(Register, Project),
-  secdeva_project2(Project).
-
-%
 % The skill
 %
 % The skill is enabled for each project that needs an update, and for the
 % whole project while one of them does, so that an assistant finds it. The
-% register card types alone do not enable it, because the skill cannot change
+% register card types do not enable it, because the skill cannot change
 % them. The skill names them when it is enabled for other reasons.
 %
 

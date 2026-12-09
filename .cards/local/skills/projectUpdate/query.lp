@@ -35,11 +35,33 @@ childResult(Project, Card, "removedTemplateCards") :-
   result(Project),
   secdeva_removedTemplateCard(Project, Card).
 
-childResult(Project, Register, "oldCardTypes") :-
+% The register card types
+%
+% Before v1.6.1, these registers of the template had the card type
+% secdeva/cardTypes/register. No action and no tool changes the card type of a
+% card, so the rules that use the current card types do not see these
+% registers. For example, the phase registers do not move, because the
+% internal controls register is not found. The skill names them.
+
+secdevaSkill_templateRegisterType("secdeva_register_internal-controls", "secdeva/cardTypes/internalControlRegister").
+secdevaSkill_templateRegisterType("secdeva_register_assets", "secdeva/cardTypes/assetRegister").
+secdevaSkill_templateRegisterType("secdeva_register_security-requirements", "secdeva/cardTypes/securityRequirementRegister").
+secdevaSkill_templateRegisterType("secdeva_register_compliance-controls", "secdeva/cardTypes/complianceControlRegister").
+secdevaSkill_templateRegisterType("secdeva_register_technology-assessments", "secdeva/cardTypes/technologyAssessmentRegister").
+secdevaSkill_templateRegisterType("secdeva_register_solution-structure", "secdeva/cardTypes/solutionStructureRegister").
+
+secdevaSkill_oldCardType(Project, Register, CardType) :-
   result(Project),
-  secdeva_registerWithOldCardType(Project, Register, _).
+  secdevaSkill_templateRegisterType(Identifier, CardType),
+  field(Register, "base/fieldTypes/identifier", Identifier),
+  projectCard(Register),
+  not base_projectCardType(Register, CardType),
+  secdeva_closestProject(Register, Project).
+
+childResult(Project, Register, "oldCardTypes") :-
+  secdevaSkill_oldCardType(Project, Register, _).
 resultField(Register, "currentCardType", CardType, "shortText") :-
-  secdeva_registerWithOldCardType(_, Register, CardType).
+  secdevaSkill_oldCardType(_, Register, CardType).
 
 childResult(Project, Page, "earlierDescription") :-
   result(Project),

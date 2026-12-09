@@ -17,9 +17,12 @@ The tests cover:
 - the titles that the button changes, and the titles that users changed,
 - the settings that the button sets, and the values that users set,
 - the project card of an earlier template, the page that keeps its text,
-  the removed pages, and the register card types of the template before
-  v1.6.1,
+  and the removed pages,
 - when the button shows, and when the skill is enabled.
+
+The query of the skill (secdeva/skills/projectUpdate) finds the register card
+types of the template before v1.6.1. These tests check only that such a
+register does not enable the skill.
 
 The action of the button (secdeva/reports/projectUpdate) emits
 move(Register, Phase) and setField(Register, "title", "Activities") for each
@@ -119,8 +122,7 @@ secdeva_test_failure(secdeva_hfh3g4u2, "the project2 template needs an update") 
 % - a title of the earlier template changes, a title that the user changed
 %   stays, and a card in a template does not change,
 % - an empty severity and a missing severity of the security issue register
-%   are set, and a severity that the user set stays,
-% - a register of the template before v1.6.1 has an old card type.
+%   are set, and a severity that the user set stays.
 %
 % upd_new is a project of the current template, with the field "Guided
 % set-up", which needs no update. upd_types has only an old register card
@@ -149,7 +151,6 @@ secdeva_test_synthetic(upd_renamed, "ismsa/cardTypes/internalControl", upd_desig
 secdeva_test_synthetic(upd_userTitle, "ismsa/cardTypes/internalControl", upd_design).
 secdeva_test_synthetic(upd_issues, "secdeva/cardTypes/securityIssueRegister", upd_old).
 secdeva_test_synthetic(upd_userIssues, "secdeva/cardTypes/securityIssueRegister", upd_old).
-secdeva_test_synthetic(upd_assets, "secdeva/cardTypes/register", upd_old).
 secdeva_test_synthetic(upd_new, "secdeva/cardTypes/project2", none).
 secdeva_test_synthetic(upd_types, "secdeva/cardTypes/project2", none).
 secdeva_test_synthetic(upd_typesAssets, "secdeva/cardTypes/register", upd_types).
@@ -185,7 +186,6 @@ secdeva_test_title(upd_userTitle, "Our vulnerability process").
 field(upd_issues, "secdeva/fieldTypes/acceptableSeverity", "").
 field(upd_userIssues, "secdeva/fieldTypes/acceptableSeverity", "medium").
 field(upd_userIssues, "secdeva/fieldTypes/deferrableSeverity", "high").
-field(upd_assets, "base/fieldTypes/identifier", "secdeva_register_assets").
 field(upd_new, "secdeva/fieldTypes/guidedSetUp", "false").
 field(upd_types, "secdeva/fieldTypes/guidedSetUp", "false").
 field(upd_typesAssets, "base/fieldTypes/identifier", "secdeva_register_assets").
@@ -239,11 +239,6 @@ secdeva_test_failure(Card, "a field is set to two values") :-
     secdeva_fieldToSet(_, Card, Field, OtherValue),
     Value != OtherValue.
 
-secdeva_test_failure(upd_assets, "a register with an old card type is not found") :-
-    not secdeva_registerWithOldCardType(upd_old, upd_assets, "secdeva/cardTypes/assetRegister").
-secdeva_test_failure(upd_issues, "a register with the current card type has an old card type") :-
-    secdeva_registerWithOldCardType(_, upd_issues, _).
-
 secdeva_test_failure(upd_old, "the project card of an earlier template is not found") :-
     not secdeva_projectCardOutdated(upd_old).
 secdeva_test_failure(upd_new, "a project of the current template needs an update") :-
@@ -252,11 +247,7 @@ secdeva_test_failure(upd_new, "the skill is enabled for a project of the current
     enableSkill("secdeva/skills/projectUpdate", upd_new).
 secdeva_test_failure(upd_types, "an old register card type alone enables the skill") :-
     enableSkill("secdeva/skills/projectUpdate", upd_types).
-secdeva_test_failure(upd_typesAssets, "a register with an old card type is not found") :-
-    not secdeva_registerWithOldCardType(upd_types, upd_typesAssets, _).
 
-secdeva_test_failure(upd_newAssets, "a register with the current card type has an old card type") :-
-    secdeva_registerWithOldCardType(_, upd_newAssets, _).
 secdeva_test_failure(upd_settings, "the button does not show for the settings alone") :-
     not secdeva_projectButtonUpdate(upd_settings).
 
