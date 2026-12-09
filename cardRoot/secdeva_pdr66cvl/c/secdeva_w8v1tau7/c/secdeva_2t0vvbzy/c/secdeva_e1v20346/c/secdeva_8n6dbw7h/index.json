@@ -4,7 +4,7 @@
     "createdAt": "2026-11-08T17:59:44.563Z",
     "links": [],
     "cardType": "ismsa/cardTypes/internalControl",
-    "title": "Decide which activities are needed",
+    "title": "Scope secure development activities",
     "templateCardKey": "secdeva_8mbuiznr",
     "base/fieldTypes/informationClassification": "internal",
     "base/fieldTypes/adoptionStep": "step1",

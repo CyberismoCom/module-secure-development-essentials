@@ -487,7 +487,7 @@ policyCheckFailure(next_review, "Test", "Test check", "Test message").
 
 secdeva_test_expectedAction(next_review, "Do the review, and then mark it as passed or failed.").
 secdeva_test_expectedAction(next_document, "Write the document, and then approve it.").
-secdeva_test_expectedAction(next_register, "Add items to the register.").
+secdeva_test_expectedAction(next_register, "Add items to the list.").
 
 secdeva_test_failure(Card, "the evidence does not have the expected next action") :-
     secdeva_test_expectedAction(Card, Text),

@@ -207,7 +207,7 @@ secdeva_evidenceNextAction(Document, "Open the threat model and fix its policy c
   field(Document, "workflowState", "Approved"),
   base_policyCheckFailure(Document, _, _, _).
 
-secdeva_evidenceNextAction(Register, "Add items to the register.") :-
+secdeva_evidenceNextAction(Register, "Add items to the list.") :-
   secdeva_register(Register),
   not secdeva_registerMember(_, Register).
 

@@ -3,21 +3,21 @@
 
 {{#if (eq this.workflowState "Open")}}
 
-* [ ] Need: The workflow state of this task is *Open* (not decided yet).
-* [ ] Assessment: To be checked, once you decide that the task is needed.
+* [ ] Need: The workflow state of this activity is *Open* (not decided yet).
+* [ ] Assessment: To be checked, once you decide that the activity is needed.
 
-Decide whether the task is needed and select an appropriate workflow transition.
+Decide whether the activity is needed and select an appropriate workflow transition.
 
 {{else}}
 
 {{#if (eq this.workflowState "Not needed")}}
 
-* [x] The need is decided. This task is not needed.
+* [x] The need is decided. This activity is not needed.
 * [x] Assessment: There is no need to check evidence.
 
 {{else}}
 
-* [x] The need is decided. This task is needed.
+* [x] The need is decided. This activity is needed.
 {{#if (eq this.[base/fieldTypes/assessment].value "ok")}}
 * [x] Assessment: *{{this.[base/fieldTypes/assessment].displayValue}}*: {{this.[base/fieldTypes/assessmentExplanation]}}
 {{else}}

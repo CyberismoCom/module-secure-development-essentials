@@ -81,7 +81,8 @@ secdeva_phaseRegisterToMove(Project, Register, Phase) :-
 % wrote stay.
 %
 
-secdeva_templateTitleChange("secdeva_control_scope-secure-development-activities", "Scope secure development activities", "Scope the security activities").
+secdeva_templateTitleChange("secdeva_control_scope-secure-development-activities", "Scope secure development activities", "Decide which activities are needed").
+secdeva_templateTitleChange("secdeva_control_scope-secure-development-activities", "Scope the security activities", "Decide which activities are needed").
 secdeva_templateTitleChange("secdeva_control_3rd-party-technologies", "Manage 3rd party technologies", "Manage third-party technologies").
 secdeva_templateTitleChange("secdeva_control_software-update-management", "Manage 3rd party software updates", "Manage third-party software updates").
 secdeva_templateTitleChange("secdeva_control_vulnerability-management", "Manage 3rd party vulnerabilities", "Manage third-party vulnerabilities").
