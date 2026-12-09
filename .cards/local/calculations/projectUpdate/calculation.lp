@@ -33,11 +33,27 @@
 % same project. The tree still shows the subproject, now under the phase.
 %
 
+% A project inside a project of the other card type
+%
+% secdeva_closestProject has one set of rules for secdeva/cardTypes/project
+% and one for secdeva/cardTypes/project2, and each set ignores the other card
+% type. A card in a project of one type inside a project of the other type
+% therefore has two closest projects. The inner one is the real one. The rules
+% of the update do not count the card in the outer project. This predicate has
+% atoms only in such mixed projects.
+
+secdeva_outerProject(Card, Outer) :-
+  secdeva_closestProject(Card, Inner),
+  secdeva_closestProject(Card, Outer),
+  Inner != Outer,
+  ancestor(Inner, Outer).
+
 secdeva_phaseOfProject(Project, PhaseIdentifier, Phase) :-
   secdeva_copyProgressMetric(_, PhaseIdentifier),
   field(Phase, "base/fieldTypes/identifier", PhaseIdentifier),
   projectCard(Phase),
-  secdeva_closestProject(Phase, Project).
+  secdeva_closestProject(Phase, Project),
+  not secdeva_outerProject(Phase, Project).
 
 secdeva_phaseOfProjectNotUnique(Project, PhaseIdentifier) :-
   secdeva_phaseOfProject(Project, PhaseIdentifier, Phase),
@@ -51,6 +67,7 @@ secdeva_phaseRegisterToMove(Project, Register, Phase) :-
   field(Register, "base/fieldTypes/identifier", Identifier),
   secdeva_copyProgressMetric(Identifier, PhaseIdentifier),
   secdeva_closestProject(Register, Project),
+  not secdeva_outerProject(Register, Project),
   secdeva_project2(Project),
   secdeva_phaseOfProject(Project, PhaseIdentifier, Phase),
   not secdeva_phaseOfProjectNotUnique(Project, PhaseIdentifier).
@@ -75,6 +92,7 @@ secdeva_titleToUpdate(Project, Card, NewTitle) :-
   field(Card, "title", OldTitle),
   projectCard(Card),
   secdeva_closestProject(Card, Project),
+  not secdeva_outerProject(Card, Project),
   secdeva_project2(Project).
 
 %
@@ -99,6 +117,7 @@ secdeva_fieldToSet(Project, Card, Field, Value) :-
   base_projectCardType(Card, CardType),
   not secdeva_fieldHasValue(Card, Field),
   secdeva_closestProject(Card, Project),
+  not secdeva_outerProject(Card, Project),
   secdeva_project2(Project).
 
 secdeva_projectButtonUpdate(Project) :- secdeva_phaseRegisterToMove(Project, _, _).
@@ -154,6 +173,7 @@ secdeva_removedTemplateCard(Project, Card) :-
   field(Card, "base/fieldTypes/identifier", Identifier),
   projectCard(Card),
   secdeva_closestProject(Card, Project),
+  not secdeva_outerProject(Card, Project),
   secdeva_project2(Project).
 
 %

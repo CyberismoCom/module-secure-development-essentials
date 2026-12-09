@@ -279,4 +279,53 @@ secdeva_test_failure(secdeva_hfh3g4u2, "the template card of the project card is
 secdeva_test_failure(upd_otherPage, "another page under the project card is the page with the earlier text") :-
     secdeva_earlierDescriptionPage(_, upd_otherPage).
 
+% Mixed projects. upd_mixed is a project2 with an old project
+% (secdeva/cardTypes/project) inside it. The old project has a phase with the
+% same identifier as a phase of upd_mixed, a control with an earlier title,
+% the old page "Getting started", a security issue register, and a phase
+% register. upd_mixed
+% must not count them. upd_mixedOld is an old project with a project2 inside
+% it, upd_mixedInner, which counts its own cards.
+secdeva_test_synthetic(upd_mixed, "secdeva/cardTypes/project2", none).
+field(upd_mixed, "secdeva/fieldTypes/guidedSetUp", "false").
+secdeva_test_synthetic(upd_mixedPhase, "secdeva/cardTypes/phase", upd_mixed).
+field(upd_mixedPhase, "base/fieldTypes/identifier", "secdeva_phase_design").
+secdeva_test_synthetic(upd_mixedControls, "secdeva/cardTypes/internalControlRegister", upd_mixed).
+secdeva_test_synthetic(upd_mixedDesign, "ismsa/cardTypes/register", upd_mixedControls).
+field(upd_mixedDesign, "base/fieldTypes/identifier", "secdeva_register_design-controls").
+secdeva_test_synthetic(upd_mixedOldInside, "secdeva/cardTypes/project", upd_mixed).
+secdeva_test_synthetic(upd_mixedOldPhase, "secdeva/cardTypes/phase", upd_mixedOldInside).
+field(upd_mixedOldPhase, "base/fieldTypes/identifier", "secdeva_phase_design").
+secdeva_test_synthetic(upd_mixedOldControl, "base/cardTypes/page", upd_mixedOldPhase).
+field(upd_mixedOldControl, "base/fieldTypes/identifier", "secdeva_control_3rd-party-technologies").
+secdeva_test_title(upd_mixedOldControl, "Manage 3rd party technologies").
+secdeva_test_synthetic(upd_mixedOldStart, "base/cardTypes/page", upd_mixedOldInside).
+field(upd_mixedOldStart, "base/fieldTypes/identifier", "secdeva_getting-started").
+secdeva_test_synthetic(upd_mixedOldIssues, "secdeva/cardTypes/securityIssueRegister", upd_mixedOldInside).
+secdeva_test_synthetic(upd_mixedOldControls, "secdeva/cardTypes/internalControlRegister", upd_mixedOldInside).
+secdeva_test_synthetic(upd_mixedOldDesign, "ismsa/cardTypes/register", upd_mixedOldControls).
+field(upd_mixedOldDesign, "base/fieldTypes/identifier", "secdeva_register_design-controls").
+secdeva_test_synthetic(upd_mixedOld, "secdeva/cardTypes/project", none).
+secdeva_test_synthetic(upd_mixedInner, "secdeva/cardTypes/project2", upd_mixedOld).
+field(upd_mixedInner, "secdeva/fieldTypes/guidedSetUp", "false").
+secdeva_test_synthetic(upd_mixedInnerControl, "base/cardTypes/page", upd_mixedInner).
+field(upd_mixedInnerControl, "base/fieldTypes/identifier", "secdeva_control_3rd-party-technologies").
+secdeva_test_title(upd_mixedInnerControl, "Manage 3rd party technologies").
+
+secdeva_test_failure(upd_mixedDesign, "a phase of an old project inside the project stops the move") :-
+    not secdeva_phaseRegisterToMove(upd_mixed, upd_mixedDesign, upd_mixedPhase).
+secdeva_test_failure(Card, "a card of an old project inside the project is updated") :-
+    secdeva_titleToUpdate(upd_mixed, Card, _).
+secdeva_test_failure(Register, "a register of an old project inside the project is moved") :-
+    secdeva_phaseRegisterToMove(upd_mixed, Register, _),
+    Register != upd_mixedDesign.
+secdeva_test_failure(Card, "a card of an old project inside the project is updated") :-
+    secdeva_fieldToSet(upd_mixed, Card, _, _).
+secdeva_test_failure(Card, "a page of an old project inside the project is listed as an old page") :-
+    secdeva_removedTemplateCard(upd_mixed, Card).
+secdeva_test_failure(upd_mixedInnerControl, "a title in a project2 inside an old project is not updated") :-
+    not secdeva_titleToUpdate(upd_mixedInner, upd_mixedInnerControl, _).
+secdeva_test_failure(upd_mixedInnerControl, "a card of a project2 is counted in the old project around it") :-
+    secdeva_titleToUpdate(upd_mixedOld, upd_mixedInnerControl, _).
+
 result((Subject, Reason)) :- secdeva_test_failure(Subject, Reason).

@@ -56,7 +56,8 @@ secdevaSkill_oldCardType(Project, Register, CardType) :-
   field(Register, "base/fieldTypes/identifier", Identifier),
   projectCard(Register),
   not base_projectCardType(Register, CardType),
-  secdeva_closestProject(Register, Project).
+  secdeva_closestProject(Register, Project),
+  not secdeva_outerProject(Register, Project).
 
 childResult(Project, Register, "oldCardTypes") :-
   secdevaSkill_oldCardType(Project, Register, _).

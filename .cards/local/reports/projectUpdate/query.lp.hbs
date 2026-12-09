@@ -5,6 +5,7 @@ selectAll.
 
 secdeva_puProject(Project) :-
   secdeva_closestProject({{cardKey}}, Project),
+  not secdeva_outerProject({{cardKey}}, Project),
   secdeva_projectNeedsUpdate(Project).
 
 result(Project) :- secdeva_puProject(Project).
