@@ -46,10 +46,13 @@ This phase has no activities on the adoption step of the project. Higher adoptio
 {{#each this.active}}
 [.{{this.tone}}]
 ====
-[discrete]
-=== {{#xref}} "cardKey": "{{this.key}}" {{/xref}}
+[discrete#activity_{{this.key}}]
+=== {{#xref}} "cardKey": "{{this.key}}" {{/xref}} - [.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}*
 
-[.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}*{{#if this.nextStep}} _(the next step of the project)_{{/if}}
+{{#if this.nextStep}}
+_The next step of the project._
+
+{{/if}}
 
 {{{this.[base/fieldTypes/assessmentExplanation]}}}
 
