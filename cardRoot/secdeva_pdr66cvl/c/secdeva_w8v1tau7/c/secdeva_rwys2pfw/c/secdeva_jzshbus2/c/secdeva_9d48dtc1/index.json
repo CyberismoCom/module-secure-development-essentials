@@ -1,6 +1,6 @@
 {
     "rank": "0|d",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "createdAt": "2026-11-08T17:59:44.563Z",
     "links": [],
     "cardType": "ismsa/cardTypes/internalControl",
@@ -10,6 +10,6 @@
     "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
     "base/fieldTypes/adoptionStep": "step2",
     "base/fieldTypes/identifier": "secdeva_control_error-handling-testing",
-    "lastUpdated": "2026-11-08T17:59:45.657Z",
+    "lastUpdated": "2026-12-08T21:06:50.386Z",
     "lastTransitioned": "2026-11-08T17:59:45.657Z"
 }

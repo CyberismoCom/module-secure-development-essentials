@@ -1,6 +1,6 @@
 {
     "name": "secdeva/cardTypes/project2",
-    "displayName": "Development project",
+    "displayName": "Security project",
     "workflow": "ismsa/workflows/asset",
     "customFields": [
         {
@@ -57,5 +57,5 @@
         "secdeva/fieldTypes/guidedSetUp",
         "secdeva/fieldTypes/projectWritesSoftware"
     ],
-    "description": "A software or hardware development project"
+    "description": "The security work of a software or hardware development project"
 }

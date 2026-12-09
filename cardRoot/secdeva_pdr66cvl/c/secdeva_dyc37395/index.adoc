@@ -1,7 +1,7 @@
 The child cards of this page are test fixtures for the document about the development tools and its tool cards (`secdeva/calculations/developmentTools`). The assertions are in `tests/development-tools.lp`. They find the fixtures by title, so the fixtures can be made again without changes to the tests.
 
-The fixture "DT3" is not on this page. It is in the Design phase of "Test project", because the tests need a document in a project that has the control "Manage development tools". "Test project" has the control. "Layered test project" has the control too. There it is marked out of scope, and its assessment is overridden to "OK".
+The fixture "DT3" is not on this page. It is in the Design phase of "Test project", because the tests need a document in a project that has the activity "Manage development tools". "Test project" has the activity. "Layered test project" has the activity too. There it is marked as not needed, and its assessment is overridden to "OK".
 
-The fixtures were made from the templates of the module. The fields of the tools, the workflow states of "DT4" and "DT5", the workflow state of the archived tool of "DT3", and the overridden assessment of the control in "Layered test project" were set in the files, not in the app.
+The fixtures were made from the templates of the module. The fields of the tools, the workflow states of "DT4" and "DT5", the workflow state of the archived tool of "DT3", and the overridden assessment of the activity in "Layered test project" were set in the files, not in the app.
 
 The fixtures "DT6", "DT7", and "DT8" test the notification about tools that changed after the last review. Their review tasks are closed, and the timestamps of the review tasks and of the tools were set in the files.

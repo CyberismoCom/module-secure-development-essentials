@@ -1,6 +1,6 @@
 {
     "rank": "0|b",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "createdAt": "2026-12-03T14:45:48.028Z",
     "links": [],
     "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
@@ -11,7 +11,7 @@
     "ismsa/fieldTypes/securityReview": "open",
     "ismsa/fieldTypes/productOwnerReview": "open",
     "base/fieldTypes/informationClassification": "internal",
-    "lastUpdated": "2026-12-03T14:45:48.029Z",
+    "lastUpdated": "2026-12-08T21:06:50.420Z",
     "base/fieldTypes/identifier": "secdeva_test_map_register-review",
     "base/fieldTypes/owner": "owner@example.com"
 }

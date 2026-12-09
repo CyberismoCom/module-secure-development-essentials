@@ -24,11 +24,17 @@ secdeva_projectSetUpStep(4, "Choose the adoption step").
 secdeva_projectSetUpStep(5, "Answer the questions about the work").
 secdeva_projectSetUpStep(6, "Add the libraries and finish the set-up").
 
+% The default titles of a new project. A project made from an older version of
+% the template has the old default title. Both count as "not named".
+
+secdeva_projectDefaultTitle("Untitled security project").
+secdeva_projectDefaultTitle("Untitled development project").
+secdeva_projectDefaultTitle("").
+
 secdeva_projectSetUpStepDone(Project, 1) :-
   secdeva_project2(Project),
   field(Project, "title", Title),
-  Title != "Untitled development project",
-  Title != "".
+  not secdeva_projectDefaultTitle(Title).
 
 secdeva_projectSetUpStepDone(Project, 2) :-
   secdeva_project2(Project),

@@ -1,12 +1,12 @@
 {
     "rank": "0|b",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "createdAt": "2026-12-07T11:45:15.803Z",
     "links": [],
     "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
-    "title": "Mapping test: compliance requirement G, implemented by a central control",
+    "title": "Mapping test: compliance requirement G, implemented by a shared activity",
     "templateCardKey": "ismsa_q7ilpcij",
     "base/fieldTypes/informationClassification": "internal",
-    "lastUpdated": "2026-12-07T11:45:15.805Z",
+    "lastUpdated": "2026-12-08T21:06:50.406Z",
     "base/fieldTypes/identifier": "secdeva_test_map_compliance-g"
 }

@@ -7,7 +7,7 @@
 
 === Related assets
 
-This risk is related to the development project or its results.
+This risk is related to the security project or its results.
 
 #TODO: If necessary, link the more detailed assets in the threat model or the asset register that this risk affects.#
 

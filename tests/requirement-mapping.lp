@@ -9,8 +9,8 @@ The tests pass when "results" is empty. Each result is one failed assertion.
 The fixtures are under "Test content" > "Test project" > "Testing - requirement
 mapping", and one card under "Layered test project" has the same identifier as
 a refinement in the test project. One fixture is in the security requirement
-register of the test project. The fixtures of the central control are under
-"Test content" > "Testing - requirement mapping in an ISMS home". Their
+register of the test project. The fixtures of the shared activity are under
+"Test content" > "Testing - requirement mapping in a governance programme". Their
 identifiers start with secdeva_test_map_.
 *%
 
@@ -54,19 +54,19 @@ secdeva_test_expectLink("secdeva_test_map_essential-b", "secdeva_test_map_compli
 secdeva_test_expectAssessment("secdeva_test_map_refinement-a1", "ok", "ok", "The requirement has been reviewed and verified").
 secdeva_test_expectAssessment("secdeva_test_map_essential-a", "verificationInProgress", "inProgress", "The requirement has been reviewed, but a verification is not ready yet").
 secdeva_test_expectAssessment("secdeva_test_map_essential-b", "ok", "ok", "The requirement has been reviewed and verified").
-secdeva_test_expectAssessment("secdeva_test_map_refinement-b1", "notApplicable", "notApplicable", "The requirement has been marked out of scope").
-secdeva_test_expectAssessment("secdeva_test_map_compliance-c", "", "inProgress", "The requirement is in scope, but the linked implementation is not ready yet").
+secdeva_test_expectAssessment("secdeva_test_map_refinement-b1", "notApplicable", "notApplicable", "The requirement has been marked as not needed").
+secdeva_test_expectAssessment("secdeva_test_map_compliance-c", "", "inProgress", "The requirement is needed, but the linked implementation is not ready yet").
 
 % An old requirement in "Closed as rejected" is closed as not applicable. It
 % does not verify the essential that it refines, and it does not implement the
 % compliance requirement.
 secdeva_test_expectAssessment("secdeva_test_map_essential-d", "contentReady", "inProgress", "The requirement has been reviewed, but everything that verifies it is not applicable").
-secdeva_test_expectAssessment("secdeva_test_map_compliance-e", "", "notStarted", "The requirement is in scope, but everything that was linked to it is out of scope").
+secdeva_test_expectAssessment("secdeva_test_map_compliance-e", "", "notStarted", "The requirement is needed, but everything that was linked to it is not needed").
 
 % Essential B is OK, and it implements compliance requirement F. A second
 % essential that implements F is not in the project. F must not be OK on
 % essential B alone.
-secdeva_test_expectAssessment("secdeva_test_map_compliance-f", "", "notStarted", "The requirement is in scope, but the planned implementation \"secdeva_test_map_essential-missing\" is missing").
+secdeva_test_expectAssessment("secdeva_test_map_compliance-f", "", "notStarted", "The requirement is needed, but the planned implementation \"secdeva_test_map_essential-missing\" is missing").
 
 % The other compliance requirements have every mapped card, so nothing is missing
 secdeva_test_failure(Id, "a mapped implementation is reported missing") :-
@@ -79,7 +79,7 @@ secdeva_test_failure(Id, "a mapped implementation is reported missing") :-
 % field "Requirement review" overridden with "Four roles". This fixture is in
 % the security requirement register of the test project, which has the value
 % "Four roles", and the fixture has no override.
-secdeva_test_expectAssessment("secdeva_test_map_register-review", "notStarted", "notStarted", "The requirement is in scope, but no review role has answered yet").
+secdeva_test_expectAssessment("secdeva_test_map_register-review", "notStarted", "notStarted", "The requirement is needed, but no review role has answered yet").
 
 secdeva_test_failure("secdeva_test_map_register-review", "the requirement review does not come from the register") :-
     secdeva_test_mapCard("secdeva_test_map_register-review", Card),
