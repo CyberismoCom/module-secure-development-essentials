@@ -14,7 +14,7 @@ The tests cover:
 - the status and the explanation of each piece of counted evidence, and the
   earlier evidence that does not count,
 - the register items that fail policy checks, for the risk register, and the
-  policy check failures of the activity itself,
+  limit of five failed items for each register in the lists of the reports,
 - the planned evidence that is missing, and the template to create it,
 - the tone of each assessment value,
 - the tree, which hides the phase registers with their activities, in both
@@ -371,14 +371,9 @@ field(tree_phaseOther, "base/fieldTypes/identifier", "secdeva_test_other-registe
 link(tree_review, tree_control, "ismsa/linkTypes/evidences").
 link(tree_otherReview, tree_control, "ismsa/linkTypes/evidences").
 
-% The synthetic activity fails a policy check of its own, and its reviews have
-% no assessment. The activity lists the failure, and each review gets a status
-% row without an assessment.
+% The reviews of the synthetic activity have no assessment. Each review gets a
+% status row without an assessment.
 
-policyCheckFailure(tree_control, "Test", "Test check", "Test message").
-
-secdeva_test_failure(tree_control, "the own policy check failure of the activity is not listed") :-
-    not secdeva_activityOwnFailure(tree_control, "Test check", "Test message").
 secdeva_test_failure(Review, "evidence without an assessment has no status row") :-
     link(Review, tree_control, "ismsa/linkTypes/evidences"),
     secdeva_closestProject(Review, tree_project),
@@ -456,6 +451,7 @@ secdeva_test_failure(Title, "evidence that is not OK has no next action") :-
     secdeva_activityEvidence(_, Evidence, Assessment, _),
     secdeva_test_activeAssessment(Assessment),
     secdeva_test_hasActionType(Evidence),
+    not secdeva_activityItemFailure(_, Evidence, _, _, _),
     not secdeva_evidenceNextAction(Evidence, _),
     field(Evidence, "title", Title).
 
@@ -498,3 +494,26 @@ secdeva_test_failure(Card, "the evidence does not have the expected next action"
     not secdeva_evidenceNextAction(Card, Text).
 
 result((Subject, Reason)) :- secdeva_test_failure(Subject, Reason).
+
+% The lists of failed register items. A synthetic register has seven failed
+% items. Item f fails two checks. The reports list the first five items in the
+% order of their titles, and a link gives the number of the other two.
+
+secdeva_test_limitItem(a; b; c; d; e; f; g).
+secdeva_activityItemFailure(limit_control, limit_register, Item, "Check", "Message") :-
+    secdeva_test_limitItem(Item).
+secdeva_activityItemFailure(limit_control, limit_register, f, "Other check", "Message").
+field(Item, "title", Item) :- secdeva_test_limitItem(Item).
+
+secdeva_test_listedLimitItem(a; b; c; d; e).
+
+secdeva_test_failure(Item, "a failed item in the first five is not listed") :-
+    secdeva_test_listedLimitItem(Item),
+    not secdeva_activityListedFailedItem(limit_control, limit_register, Item).
+secdeva_test_failure(Item, "a failed item after the first five is listed") :-
+    secdeva_activityListedFailedItem(limit_control, limit_register, Item),
+    not secdeva_test_listedLimitItem(Item).
+secdeva_test_failure(limit_register, "the link does not give the number of the other two items") :-
+    not secdeva_activityMoreFailedItems(limit_control, limit_register, 2).
+secdeva_test_failure(f, "the number of failed checks of an item is not two") :-
+    not secdeva_activityFailedItem(limit_control, limit_register, f, 2).

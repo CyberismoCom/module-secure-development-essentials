@@ -47,10 +47,11 @@ order(2, "evidence", 2, "title", "ASC").
 childResultCollection({{cardKey}}, "ownFailures") :- secdeva_activity({{cardKey}}).
 
 childResult({{cardKey}}, ("ownFailure", Title, Message), "ownFailures") :-
-  secdeva_activityOwnFailure({{cardKey}}, Title, Message).
+  secdeva_activity({{cardKey}}),
+  base_policyCheckFailure({{cardKey}}, _, Title, Message).
 
 resultField(("ownFailure", Title, Message), "message", Message, "shortText") :-
-  secdeva_activityOwnFailure({{cardKey}}, Title, Message).
+  childResult({{cardKey}}, ("ownFailure", Title, Message), "ownFailures").
 
 order(2, "ownFailures", 1, "message", "ASC").
 
@@ -58,63 +59,41 @@ resultField({{cardKey}}, "notOkLabel", Label, "shortText") :-
   secdeva_activity({{cardKey}}),
   field(("base/fieldTypes/assessment", "notOk"), "enumDisplayValue", Label).
 
-% The register items that fail policy checks. An item is listed once, with the
-% number of its failed checks. Each register lists at most five items in the
-% order of their titles, and a link to the register gives the number of the
-% others, as on the phase pages (secdeva/reports/phase2). The keys of the
-% failures have their own tag, so that they do not collide with other result
-% keys.
+% The register items that fail policy checks, each with the number of its failed
+% checks, and a link to the register for the items that the list leaves out
+% (secdeva_activityListedFailedItem in secdeva/calculations/activityStatus). The
+% keys have their own tags, so that they do not collide with other result keys.
 
 childResultCollection(Register, "failures") :-
   secdeva_activityEvidence({{cardKey}}, Register, _, _),
   secdeva_register(Register).
 
-secdeva_activityFailedItem(Register, Item, ItemTitle) :-
-  secdeva_activityItemFailure({{cardKey}}, Register, Item, _, _),
-  field(Item, "title", ItemTitle).
+childResult(Register, ("failure", Item), "failures") :-
+  secdeva_activityListedFailedItem({{cardKey}}, Register, Item).
 
-secdeva_activityFailedItemRank(Register, Item, Rank) :-
-  secdeva_activityFailedItem(Register, Item, ItemTitle),
-  Before = #count { OtherTitle, Other :
-    secdeva_activityFailedItem(Register, Other, OtherTitle),
-    (OtherTitle, Other) < (ItemTitle, Item) },
-  Rank = Before + 1.
-
-secdeva_activityListedItems(5).
-
-childResult(Register, ("failure", Register, Item), "failures") :-
-  secdeva_activityFailedItemRank(Register, Item, Rank),
-  secdeva_activityListedItems(Limit),
-  Rank <= Limit.
-
-resultFields(("failure", Register, Item),
-  "order", 1, "integer",
+resultFields(("failure", Item),
   "item", Item, "shortText",
-  "itemTitle", ItemTitle, "shortText") :-
-  childResult(Register, ("failure", Register, Item), "failures"),
-  secdeva_activityFailedItem(Register, Item, ItemTitle).
-
-resultField(("failure", Register, Item), "failures", N, "integer") :-
-  childResult(Register, ("failure", Register, Item), "failures"),
-  N = #count { Title, Message : secdeva_activityItemFailure({{cardKey}}, Register, Item, Title, Message) }.
-
-% The link to the register with the items that the list leaves out
-
-secdeva_activityMoreItems(Register, N) :-
-  secdeva_activityFailedItem(Register, _, _),
-  secdeva_activityListedItems(Limit),
-  Count = #count { Item : secdeva_activityFailedItem(Register, Item, _) },
-  N = Count - Limit,
-  N > 0.
+  "itemTitle", Title, "shortText",
+  "failures", Failures, "integer") :-
+  secdeva_activityListedFailedItem({{cardKey}}, Register, Item),
+  secdeva_activityFailedItem({{cardKey}}, Register, Item, Failures),
+  field(Item, "title", Title).
 
 childResult(Register, ("more", Register), "failures") :-
-  secdeva_activityMoreItems(Register, _).
+  secdeva_activityMoreFailedItems({{cardKey}}, Register, _).
 
 resultFields(("more", Register),
-  "order", 2, "integer",
   "item", Register, "shortText",
-  "more", N, "integer") :-
-  secdeva_activityMoreItems(Register, N).
+  "itemTitle", "", "shortText",
+  "more", Count, "integer") :-
+  secdeva_activityMoreFailedItems({{cardKey}}, Register, Count).
+
+% The link to the register comes last
+
+resultField(("failure", Item), "order", 1, "integer") :-
+  childResult(_, ("failure", Item), "failures").
+resultField(("more", Register), "order", 2, "integer") :-
+  childResult(Register, ("more", Register), "failures").
 
 order(3, "failures", 1, "order", "ASC").
 order(3, "failures", 2, "itemTitle", "ASC").

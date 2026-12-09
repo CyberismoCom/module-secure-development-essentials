@@ -54,14 +54,19 @@ secdeva_activityEarlierEvidence(Control, Evidence) :-
   not secdeva_countedEvidence(Control, Evidence).
 
 %
-% Policy check failures: of the register items, and of the activity itself
+% Register items that fail policy checks
 %
 % secdeva_activityItemFailure(Control, Register, Item, Title, Message) means that the
 % register Register is counted evidence of Control, and that its member Item fails the
 % policy check Title with the message Message.
 %
-% secdeva_activityOwnFailure(Control, Title, Message) means that Control itself fails
-% the policy check Title with the message Message, for example because it has no owner.
+% secdeva_activityFailedItem(Control, Register, Item, Failures) means that Item fails
+% Failures policy checks.
+%
+% The reports list at most five failed items of each register, in the order of their
+% titles: secdeva_activityListedFailedItem(Control, Register, Item). A link to the
+% register gives the number of the others: secdeva_activityMoreFailedItems(Control,
+% Register, Count).
 %
 
 secdeva_activityItemFailure(Control, Register, Item, Title, Message) :-
@@ -71,9 +76,24 @@ secdeva_activityItemFailure(Control, Register, Item, Title, Message) :-
   secdeva_registerMember(Item, Register),
   base_policyCheckFailure(Item, _, Title, Message).
 
-secdeva_activityOwnFailure(Control, Title, Message) :-
-  secdeva_activity(Control),
-  base_policyCheckFailure(Control, _, Title, Message).
+secdeva_activityFailedItem(Control, Register, Item, Failures) :-
+  secdeva_activityItemFailure(Control, Register, Item, _, _),
+  Failures = #count { Title, Message : secdeva_activityItemFailure(Control, Register, Item, Title, Message) }.
+
+secdeva_activityListedFailedItem(Control, Register, Item) :-
+  secdeva_activityFailedItem(Control, Register, Item, _),
+  field(Item, "title", Title),
+  #count { Other :
+    secdeva_activityFailedItem(Control, Register, Other, _),
+    field(Other, "title", OtherTitle),
+    (OtherTitle, Other) < (Title, Item) } < 5.
+
+secdeva_activityMoreFailedItems(Control, Register, Count) :-
+  secdeva_activityFailedItem(Control, Register, _, _),
+  Count = #count { Item :
+    secdeva_activityFailedItem(Control, Register, Item, _),
+    not secdeva_activityListedFailedItem(Control, Register, Item) },
+  Count > 0.
 
 %
 % Planned evidence that is missing
@@ -152,7 +172,8 @@ secdeva_activityCreate(Control, EvidenceIdentifier, Template, ButtonLabel, Phase
 %
 % secdeva_evidenceNextAction(Evidence, Text) tells the user what to do next with a
 % piece of evidence that is not OK yet. The activity page and the phase pages show it
-% below the explanation of the assessment.
+% below the explanation of the assessment. A register with failed items has no next
+% action: its explanation says what to do, and the reports list the items.
 %
 
 secdeva_evidenceNextAction(Review, "Do the review, and then mark it as passed or failed.") :-
@@ -189,11 +210,6 @@ secdeva_evidenceNextAction(Document, "Open the threat model and fix its policy c
 secdeva_evidenceNextAction(Register, "Add items to the register.") :-
   secdeva_register(Register),
   not secdeva_registerMember(_, Register).
-
-secdeva_evidenceNextAction(Register, "Fix the policy check failures of the items.") :-
-  secdeva_register(Register),
-  secdeva_registerMember(Item, Register),
-  base_policyCheckFailure(Item, _, _, _).
 
 %
 % Tones for the content styles
