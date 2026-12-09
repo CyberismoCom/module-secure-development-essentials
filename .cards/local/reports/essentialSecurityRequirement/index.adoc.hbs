@@ -116,6 +116,7 @@ Some bullets above depend on the product. Decide these questions from the intend
 == Basis
 
 * CRA Annex I Part I (2)(c): on the basis of the cybersecurity risk assessment, and where applicable.
+* CRA Annex I Part II (2): security updates separately from functionality updates, where technically feasible.
 * ENISA Secure by Design and Default Playbooks (guidance): 07 "Life-cycle management", 13 "Vulnerability and patch management", 20 "Automated maintenance and updates".
 * NIS2, for customers that it covers: the basic hygiene practice 11.9 "Vulnerability and patch management".
 
@@ -309,6 +310,8 @@ Some bullets above depend on the product. Decide these questions from the intend
 * CRA Annex I Part I (2)(f): on the basis of the cybersecurity risk assessment, and where applicable.
 * ENISA Secure by Design and Default Playbooks (guidance): 04 "Attack surface minimisation", 05 "Defence in depth", 09 "Secure coding and verification practices", 11 "Configuration and change management", 17 "Secure communication by default".
 * NIS2, for customers that it covers: the basic hygiene practice 11.5 "Malware protection".
+* IEC 62443-3-3 and IEC 62443-4-2, for the bullet about commands that act on physical processes: SR and CR 3.5 "Input validation" and SR and CR 3.6 "Deterministic output".
+* The IEC 62443 references are not checked against the standards yet.
 
 {{/if}}
 {{#if (eq ../requirement "data-minimisation")}}
@@ -362,6 +365,8 @@ Some bullets above depend on the product. Decide these questions from the intend
 * CRA Annex I Part I (2)(h): on the basis of the cybersecurity risk assessment, and where applicable.
 * ENISA Secure by Design and Default Playbooks (guidance): 12 "Incident response and recovery".
 * NIS2, for customers that it covers: the basic hygiene practices 11.11 "Backups" and 11.12 "Incident management and business continuity".
+* IEC 62443-3-3 and IEC 62443-4-2, for products that control physical processes: the constraint "Support of essential functions" (CCSC 1 in IEC 62443-4-2), SR and CR 7.1 "Denial of service protection", SR and CR 7.3 "Control system backup", and SR and CR 7.4 "Control system recovery and reconstitution".
+* The IEC 62443 references are not checked against the standards yet.
 
 {{/if}}
 {{#if (eq ../requirement "minimise-negative-impact")}}
@@ -383,6 +388,7 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * CRA Annex I Part I (2)(i): on the basis of the cybersecurity risk assessment, and where applicable.
 * NIS2, for customers that it covers: the basic hygiene practice 11.4 "Network segregation".
+* The declaration of the network load comes from OT delivery practice. No source above asks for it.
 
 {{/if}}
 {{#if (eq ../requirement "limit-attack-surfaces")}}
@@ -449,7 +455,7 @@ The product or solution records security-relevant events with attribution and ti
 * The product protects the records against unauthorised modification and deletion, and restricts access to them.
 * Where the product has a reliable time source, the timestamps come from it. Otherwise, the records show the order of the events.
 * Where the users operate an external monitoring system or a central log store, the product can forward the records to it.
-* The user can opt out of logging that the user controls (see the note).
+* The user can opt out of logging that records their own use and that the security of the product does not need, for example diagnostics or telemetry. The opt-out does not cover the security event logs of this essential.
 * An asset that cannot log is named, with the detection that compensates for it or the risk that is accepted.
 
 Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
@@ -457,17 +463,18 @@ Some bullets above depend on the product. Decide these questions from the intend
 * Which event categories apply to the product?
 * Does the product have a reliable time source?
 * Do the users operate an external monitoring system or a central log store?
+* Which logging records the use of the user without being needed for security, so that the user can opt out of it?
 
 == Basis
 
 * CRA Annex I Part I (2)(l) and (2)(d) (report on possible unauthorised access): on the basis of the cybersecurity risk assessment, and where applicable.
 * ENISA Secure by Design and Default Playbooks (guidance): 02 "Least privilege", 05 "Defence in depth", 07 "Life-cycle management", 10 "Logging, monitoring and alerting", 22 "Secure recovery and ownership life cycle".
 * NIS2, for customers that it covers: the basic hygiene practices 11.12 "Incident management and business continuity" and 11.13 "Logging and monitoring".
-* The guidance about the opt-out of the CRA is an interpretation of the CRA and the GDPR. A lawyer has not checked it yet.
+* The opt-out bullet and its guidance are an interpretation of the CRA and the GDPR. A lawyer has not checked them yet.
 
 == Guidance
 
-The opt-out of the CRA protects the user whose activity the logs record. Logs that identify a person are personal data. Logging that the security of the system needs has its own legal basis, usually legitimate interest (GDPR Article 6(1)(f), and Recital 49 names network and information security) or a legal obligation (Article 6(1)(c)). It is not consent. In OT systems and other workplaces, the users are employees, and consent is not a suitable basis there. So the opt-out applies only to logging that the user controls, for example diagnostics or telemetry about their own use. It does not apply to the security event logs of this essential. This is an interpretation, not legal advice.
+The opt-out of the CRA protects the user whose activity the logs record. Logs that identify a person are personal data. Logging that the security of the system needs has its own legal basis, usually legitimate interest (GDPR Article 6(1)(f), and Recital 49 names network and information security) or a legal obligation (Article 6(1)(c)). It is not consent. In OT systems and other workplaces, the users are employees, and consent is not a suitable basis there. So the opt-out applies only to logging that records the use of the user and that security does not need, for example diagnostics or telemetry. It does not apply to the security event logs of this essential. This is an interpretation, not legal advice.
 
 {{/if}}
 {{#if (eq ../requirement "visible-security-status")}}
@@ -515,6 +522,7 @@ Some bullets above depend on the product. Decide these questions from the intend
 * CRA Annex I Part I (2)(m) and (2)(b) (reset to the original state): on the basis of the cybersecurity risk assessment, and where applicable.
 * ENISA Secure by Design and Default Playbooks (guidance): 04 "Attack surface minimisation", 07 "Life-cycle management", 08 "User-centric design", 21 "Transparent security posture", 22 "Secure recovery and ownership life cycle".
 * NIS2, for customers that it covers: the basic hygiene practices 11.8 "Protection of information", 11.11 "Backups", and 11.12 "Incident management and business continuity".
+* The reset keeps the identity that the manufacturer provisioned, so that the device can still authenticate after the reset. No source above asks for this.
 
 == Guidance
 
