@@ -4,7 +4,7 @@
 [.badge.{{this.tone}}]*{{this.[base/fieldTypes/assessment].displayValue}}* {{{this.[base/fieldTypes/assessmentExplanation]}}}
 
 {{#if this.notDone}}
-The activity is done when it has all its planned evidence and all its evidence is OK.
+The activity is done when it has all its planned evidence, all the evidence that counts is OK, and neither the activity nor that evidence fails a policy check.
 
 {{/if}}
 {{#each this.ownFailures}}
