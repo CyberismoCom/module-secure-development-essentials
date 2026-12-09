@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/reports/projectUpdate",
+    "displayName": "Project update",
+    "category": "Secure development",
+    "description": "Shows a button that updates a development project that was created from an earlier version of the template: it moves the phase registers under their phases, updates the default titles, and sets the empty settings. Names the skill secdeva/skills/projectUpdate for the changes that need a decision. Shown only in projects that need an update."
+}

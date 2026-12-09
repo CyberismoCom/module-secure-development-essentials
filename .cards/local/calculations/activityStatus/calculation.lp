@@ -280,44 +280,6 @@ hiddenInTreeView(PhaseRegister) :-
   base_projectCardType(Project, "secdeva/cardTypes/project2"),
   not secdeva_phaseRegisterHasSubproject(PhaseRegister).
 
-%
-% Moving the phase registers under their phases
-%
-% A button on the internal controls register moves a project to the layout of
-% the template (secdeva/reports/movePhaseRegisters). The button moves each
-% phase register of the earlier layout under its phase and renames it
-% "Activities". secdeva_phaseRegisterToMove(Project, Register, Phase) pairs a
-% phase register under the internal controls register with the phase of the
-% same project. A phase register with no phase, or with two phases of the same
-% identifier, does not move.
-%
-% A phase register that contains a subproject moves too. The subproject moves
-% with it, and its parent project stays the same, because the phase is in the
-% same project. The tree still shows the subproject, now under the phase.
-%
-
-secdeva_phaseOfProject(Project, PhaseIdentifier, Phase) :-
-  secdeva_copyProgressMetric(_, PhaseIdentifier),
-  field(Phase, "base/fieldTypes/identifier", PhaseIdentifier),
-  projectCard(Phase),
-  secdeva_closestProject(Phase, Project).
-
-secdeva_phaseOfProjectNotUnique(Project, PhaseIdentifier) :-
-  secdeva_phaseOfProject(Project, PhaseIdentifier, Phase),
-  secdeva_phaseOfProject(Project, PhaseIdentifier, OtherPhase),
-  Phase != OtherPhase.
-
-secdeva_phaseRegisterToMove(Project, Register, Phase) :-
-  base_projectCardType(ControlRegister, "secdeva/cardTypes/internalControlRegister"),
-  parent(Register, ControlRegister),
-  projectCard(Register),
-  field(Register, "base/fieldTypes/identifier", Identifier),
-  secdeva_copyProgressMetric(Identifier, PhaseIdentifier),
-  secdeva_closestProject(Register, Project),
-  secdeva_project2(Project),
-  secdeva_phaseOfProject(Project, PhaseIdentifier, Phase),
-  not secdeva_phaseOfProjectNotUnique(Project, PhaseIdentifier).
-
 secdeva_evidenceHasWork(Evidence) :-
   parent(Child, Evidence),
   not base_projectCardType(Child, "base/cardTypes/reviewTask"),
