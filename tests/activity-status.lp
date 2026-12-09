@@ -17,8 +17,8 @@ The tests cover:
   policy check failures of the activity itself,
 - the planned evidence that is missing, and the template to create it,
 - the tone of each assessment value,
-- the tree, which hides the phase registers with their activities and the
-  evidence of the same project, but not the other registers, the threat
+- the tree, which hides the phase registers with their activities, in both
+  layouts of a project, and the evidence of the same project, but not the other registers, the threat
   models, evidence with cards that users work in, a phase register with a
   subproject, or the phases. Synthetic cards cover the cases that the test
   project does not have.
@@ -243,8 +243,10 @@ secdeva_test_failure(Assessment, "the assessment has more than one tone") :-
 
 % The tree
 %
-% The phase registers under the internal controls register are hidden in the
-% tree, and so are the activities in them. The internal controls register stays,
+% The phase registers are hidden in the tree, and so are the activities in
+% them. "Test project" has the earlier layout, with the phase registers under
+% the internal controls register. "Layered test project" has the layout of the
+% template, with each phase register under its phase. The internal controls register stays,
 % because users scope the activities on it. The reviews and documents that are
 % evidence of an activity are hidden too, for example the competence review AS2.
 % Evidence with cards that users work in stays, for example the development
@@ -255,13 +257,61 @@ secdeva_test_failure(Title, "a phase register is shown in the tree") :-
     secdeva_copyProgressMetric(Identifier, _),
     field(Register, "base/fieldTypes/identifier", Identifier),
     secdeva_closestProject(Register, Project),
-    field(Project, "title", "Test project"),
+    secdeva_test_layout(ProjectTitle),
+    field(Project, "title", ProjectTitle),
     not hiddenInTreeView(Register),
     field(Register, "title", Title).
 
 secdeva_test_failure(Title, "an activity is shown in the tree") :-
-    secdeva_test_activity("Test project", Title, Control),
+    secdeva_test_layout(ProjectTitle),
+    secdeva_test_activity(ProjectTitle, Title, Control),
     not hiddenInTreeView(Control).
+
+secdeva_test_layout("Test project").
+secdeva_test_layout("Layered test project").
+
+% The fixtures have the two layouts.
+
+secdeva_test_failure(Title, "the phase registers are not under the internal controls register") :-
+    Title = "Test project",
+    field(Project, "title", Title),
+    secdeva_copyProgressMetric(Identifier, _),
+    field(Register, "base/fieldTypes/identifier", Identifier),
+    secdeva_closestProject(Register, Project),
+    parent(Register, Parent),
+    not base_projectCardType(Parent, "secdeva/cardTypes/internalControlRegister").
+
+secdeva_test_failure(Title, "a phase register is not under its phase") :-
+    secdeva_test_newLayout(Title, Project),
+    secdeva_copyProgressMetric(Identifier, PhaseIdentifier),
+    field(Register, "base/fieldTypes/identifier", Identifier),
+    ancestor(Register, Project),
+    parent(Register, Parent),
+    not field(Parent, "base/fieldTypes/identifier", PhaseIdentifier).
+
+secdeva_test_failure(Title, "a phase register under its phase is not titled Activities") :-
+    secdeva_test_newLayout(Title, Project),
+    secdeva_copyProgressMetric(Identifier, _),
+    field(Register, "base/fieldTypes/identifier", Identifier),
+    ancestor(Register, Project),
+    not field(Register, "title", "Activities").
+
+% The new layout: the layered test project, and the development project of the
+% project2 template.
+
+secdeva_test_newLayout(Title, Project) :-
+    Title = "Layered test project",
+    field(Project, "title", Title),
+    secdeva_project2(Project).
+secdeva_test_newLayout("project2 template", secdeva_hfh3g4u2).
+
+secdeva_test_failure(Title, "the activities of a phase are missing") :-
+    secdeva_test_newLayout(Title, Project),
+    Title != "project2 template",
+    secdeva_copyProgressMetric(_, PhaseIdentifier),
+    field(Phase, "base/fieldTypes/identifier", PhaseIdentifier),
+    secdeva_closestProject(Phase, Project),
+    not secdeva_projectControlPhase(Project, _, Phase, _).
 
 secdeva_test_failure(Title, "the evidence is shown in the tree") :-
     secdeva_test_hiddenEvidence(Title),
@@ -287,7 +337,9 @@ secdeva_test_failure(Title, "evidence with cards that users work in is hidden in
 %   register stays,
 % - a review of another project that is linked as evidence stays in the tree
 %   of its own project,
-% - a review of the same project, with a review task, is hidden.
+% - a review of the same project, with a review task, is hidden,
+% - a phase register under its phase is hidden, but a phase register under
+%   another phase, another register under a phase, and the phase stay.
 
 secdeva_test_synthetic(tree_project, "secdeva/cardTypes/project2", none).
 secdeva_test_synthetic(tree_controls, "secdeva/cardTypes/internalControlRegister", tree_project).
@@ -300,6 +352,10 @@ secdeva_test_synthetic(tree_review, "base/cardTypes/review", tree_project).
 secdeva_test_synthetic(tree_reviewTask, "base/cardTypes/reviewTask", tree_review).
 secdeva_test_synthetic(tree_otherProject, "secdeva/cardTypes/project2", none).
 secdeva_test_synthetic(tree_otherReview, "base/cardTypes/review", tree_otherProject).
+secdeva_test_synthetic(tree_phase, "secdeva/cardTypes/phase", tree_project).
+secdeva_test_synthetic(tree_activities, "ismsa/cardTypes/register", tree_phase).
+secdeva_test_synthetic(tree_wrongActivities, "ismsa/cardTypes/register", tree_phase).
+secdeva_test_synthetic(tree_phaseOther, "ismsa/cardTypes/register", tree_phase).
 
 projectCard(Card) :- secdeva_test_synthetic(Card, _, _).
 field(Card, "cardType", Type) :- secdeva_test_synthetic(Card, Type, _).
@@ -308,6 +364,10 @@ parent(Card, Parent) :- secdeva_test_synthetic(Card, _, Parent), Parent != none.
 field(tree_foundation, "base/fieldTypes/identifier", "secdeva_register_foundation-controls").
 field(tree_design, "base/fieldTypes/identifier", "secdeva_register_design-controls").
 field(tree_other, "base/fieldTypes/identifier", "secdeva_test_other-register").
+field(tree_phase, "base/fieldTypes/identifier", "secdeva_phase_verification").
+field(tree_activities, "base/fieldTypes/identifier", "secdeva_register_verification-controls").
+field(tree_wrongActivities, "base/fieldTypes/identifier", "secdeva_register_releases-controls").
+field(tree_phaseOther, "base/fieldTypes/identifier", "secdeva_test_other-register").
 link(tree_review, tree_control, "ismsa/linkTypes/evidences").
 link(tree_otherReview, tree_control, "ismsa/linkTypes/evidences").
 
@@ -330,6 +390,14 @@ secdeva_test_failure(tree_design, "a phase register is shown in the tree") :-
     not hiddenInTreeView(tree_design).
 secdeva_test_failure(tree_other, "a register that is not a phase register is hidden in the tree") :-
     hiddenInTreeView(tree_other).
+secdeva_test_failure(tree_activities, "a phase register under its phase is shown in the tree") :-
+    not hiddenInTreeView(tree_activities).
+secdeva_test_failure(tree_wrongActivities, "a phase register under another phase is hidden in the tree") :-
+    hiddenInTreeView(tree_wrongActivities).
+secdeva_test_failure(tree_phaseOther, "a register under a phase that is not a phase register is hidden in the tree") :-
+    hiddenInTreeView(tree_phaseOther).
+secdeva_test_failure(tree_phase, "a phase is hidden in the tree") :-
+    hiddenInTreeView(tree_phase).
 secdeva_test_failure(tree_otherReview, "evidence of another project is hidden in the tree") :-
     hiddenInTreeView(tree_otherReview).
 secdeva_test_failure(tree_review, "the evidence is shown in the tree") :-

@@ -1,10 +1,10 @@
 {
-    "rank": "0|c",
+    "rank": "0|f",
     "workflowState": "Draft",
     "createdAt": "2026-11-08T17:59:44.563Z",
     "links": [],
     "cardType": "ismsa/cardTypes/register",
-    "title": "Design",
+    "title": "Activities",
     "templateCardKey": "secdeva_uyuvsxoo",
     "base/fieldTypes/informationClassification": "internal",
     "ismsa/fieldTypes/progress": "secdeva_internal-control-progress",

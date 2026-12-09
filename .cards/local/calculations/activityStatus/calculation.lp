@@ -223,10 +223,13 @@ secdeva_assessmentOrder("notApplicable", 6).
 % The tree
 %
 % The phase pages are the way to the activities, so the tree does not show the
-% phase registers under the internal controls register, nor the activities in
-% them. The internal controls register stays: users scope the activities on it.
-% A phase register that contains a subproject stays, so that the tree shows the
-% subproject.
+% phase registers, nor the activities in them. In a new project, each phase
+% register is under its phase, with the title "Activities". When a user opens
+% an activity, the tree then keeps its phase selected. In a project that was
+% created from an earlier version of the template, the phase registers are
+% under the internal controls register. The internal controls register stays:
+% users scope the activities on it. A phase register that contains a
+% subproject stays, so that the tree shows the subproject.
 %
 % The tree also does not show the evidence of the activities: reviews and
 % documents of the same project, with their child cards. Dated reviews would
@@ -248,6 +251,15 @@ hiddenInTreeView(PhaseRegister) :-
   parent(PhaseRegister, ControlRegister),
   field(PhaseRegister, "base/fieldTypes/identifier", Identifier),
   secdeva_copyProgressMetric(Identifier, _),
+  secdeva_closestProject(PhaseRegister, Project),
+  base_projectCardType(Project, "secdeva/cardTypes/project2"),
+  not secdeva_phaseRegisterHasSubproject(PhaseRegister).
+
+hiddenInTreeView(PhaseRegister) :-
+  parent(PhaseRegister, Phase),
+  field(PhaseRegister, "base/fieldTypes/identifier", Identifier),
+  field(Phase, "base/fieldTypes/identifier", PhaseIdentifier),
+  secdeva_copyProgressMetric(Identifier, PhaseIdentifier),
   secdeva_closestProject(PhaseRegister, Project),
   base_projectCardType(Project, "secdeva/cardTypes/project2"),
   not secdeva_phaseRegisterHasSubproject(PhaseRegister).
