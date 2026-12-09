@@ -1,6 +1,6 @@
 {
     "name": "secdeva/reports/essentialSecurityRequirement",
     "displayName": "Text of the essential security requirements",
-    "description": "The outcome, the description, and the guidance of an essential security requirement. The parameter \"requirement\" selects the essential. The text updates when secdeva updates",
+    "description": "The outcome, the description, the basis, and the guidance of an essential security requirement. The parameter \"requirement\" selects the essential. The text updates when secdeva updates",
     "category": "Secure development specifications"
 }

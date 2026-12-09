@@ -16,6 +16,12 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * Does the team deliver to sites, so that it also triages vulnerabilities against the installed baseline of each site?
 
+== Basis
+
+* CRA Annex I Part I (2)(a): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 07 "Life-cycle management", 09 "Secure coding and verification practices", 13 "Vulnerability and patch management", 14 "Supply-chain controls".
+* NIS2, for customers that it covers: the basic hygiene practice 11.9 "Vulnerability and patch management".
+
 {{/if}}
 {{#if (eq ../requirement "secure-by-default")}}
 == Outcome
@@ -34,6 +40,12 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * Is the product tailor-made for a business user, with defaults that the manufacturer and the business user agreed?
 
+== Basis
+
+* CRA Annex I Part I (2)(b): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 01 "Trust boundaries and threat modelling", 08 "User-centric design", 11 "Configuration and change management", 15 "Minimisation of default services", 21 "Transparent security posture".
+* NIS2, for customers that it covers: the basic hygiene practices 11.3 "Security of networks and information systems" and 11.10 "Secure configuration".
+
 {{/if}}
 {{#if (eq ../requirement "minimal-default-functionality")}}
 == Outcome
@@ -47,6 +59,12 @@ Only the functions and services that the intended purpose needs are on by defaul
 * Only a deliberate action of the user turns on an optional feature or service.
 * Where an optional feature or service changes the security of the product, the user is told its security risks before they turn it on, in the product or in its documentation. Where the product has an interactive interface, it asks for an acknowledgement.
 * The team reassesses the default-enabled features and services when it adds a feature.
+
+== Basis
+
+* CRA Annex I Part I (2)(b) and (2)(j): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 04 "Attack surface minimisation", 08 "User-centric design", 15 "Minimisation of default services".
+* NIS2, for customers that it covers: the basic hygiene practices 11.3 "Security of networks and information systems" and 11.10 "Secure configuration".
 
 {{/if}}
 {{#if (eq ../requirement "secure-initial-access")}}
@@ -70,6 +88,12 @@ Some bullets above depend on the product. Decide these questions from the intend
 * Does the team set up the product at the site, or does the user?
 * Can blocking operation during the onboarding affect safety or availability?
 
+== Basis
+
+* CRA Annex I Part I (2)(b) and (2)(d): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 08 "User-centric design", 16 "Restrictive initial access", 19 "Mandatory security onboarding".
+* NIS2, for customers that it covers: the basic hygiene practices 11.6 "Identity and access management" and 11.10 "Secure configuration".
+
 {{/if}}
 {{#if (eq ../requirement "security-updates")}}
 == Outcome
@@ -88,6 +112,12 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * Who installs the security updates: the user, an operator, or the organisation that runs the service?
 * Can an unattended installation affect safety, availability, or operational continuity, so that updates need staged rollout, maintenance windows, and approval by an authorised operator?
+
+== Basis
+
+* CRA Annex I Part I (2)(c): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 07 "Life-cycle management", 13 "Vulnerability and patch management", 20 "Automated maintenance and updates".
+* NIS2, for customers that it covers: the basic hygiene practice 11.9 "Vulnerability and patch management".
 
 == Guidance
 
@@ -111,6 +141,12 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * Which components cannot verify updates themselves?
 * Can the product keep the previous version or roll back after a failed update?
+
+== Basis
+
+* CRA Annex I Part I (2)(c) and (2)(f): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 07 "Life-cycle management", 11 "Configuration and change management", 12 "Incident response and recovery", 13 "Vulnerability and patch management", 14 "Supply-chain controls", 20 "Automated maintenance and updates".
+* NIS2, for customers that it covers: the basic hygiene practices 11.5 "Malware protection" and 11.9 "Vulnerability and patch management".
 
 {{/if}}
 {{#if (eq ../requirement "identification-and-authentication")}}
@@ -136,6 +172,12 @@ Some bullets above depend on the product. Decide these questions from the intend
 * Does the product use the identity provider of the customer, or local accounts?
 * Which access paths does the risk assessment accept without authentication or with a shared operator account, and what compensates for it?
 
+== Basis
+
+* CRA Annex I Part I (2)(d): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 02 "Least privilege", 03 "Strong identity and authentication architecture", 05 "Defence in depth", 08 "User-centric design", 10 "Logging, monitoring and alerting", 17 "Secure communication by default", 22 "Secure recovery and ownership life cycle".
+* NIS2, for customers that it covers: the basic hygiene practices 11.6 "Identity and access management" and 11.7 "Privileged access management"; Article 21(2)(j), multi-factor authentication, for the bullet about the intended users who must apply it.
+
 {{/if}}
 {{#if (eq ../requirement "access-control")}}
 == Outcome
@@ -152,6 +194,12 @@ Each user, service, and device can use only the functions and data that its role
 Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
 
 * Which protocols cannot carry an identity, and what limits who can reach them?
+
+== Basis
+
+* CRA Annex I Part I (2)(d): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 02 "Least privilege", 03 "Strong identity and authentication architecture", 04 "Attack surface minimisation", 08 "User-centric design", 16 "Restrictive initial access".
+* NIS2, for customers that it covers: the basic hygiene practice 11.7 "Privileged access management".
 
 {{/if}}
 {{#if (eq ../requirement "unique-instance-identity-and-secrets")}}
@@ -171,6 +219,12 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * Can the identities and secrets be rotated, or does the hardware fix them?
 
+== Basis
+
+* CRA Annex I Part I (2)(d) and (2)(e): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 03 "Strong identity and authentication architecture", 07 "Life-cycle management", 09 "Secure coding and verification practices", 12 "Incident response and recovery", 16 "Restrictive initial access", 18 "Unique device identity and secrets by default", 22 "Secure recovery and ownership life cycle".
+* NIS2, for customers that it covers: the basic hygiene practice 11.6 "Identity and access management".
+
 {{/if}}
 {{#if (eq ../requirement "confidentiality-of-data")}}
 == Outcome
@@ -187,6 +241,12 @@ Data that the product or solution stores, transmits, or processes is protected a
 Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
 
 * Which confidential data is not encrypted, and what protects it?
+
+== Basis
+
+* CRA Annex I Part I (2)(e): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 17 "Secure communication by default".
+* NIS2, for customers that it covers: the basic hygiene practice 11.8 "Protection of information".
 
 {{/if}}
 {{#if (eq ../requirement "secure-communication")}}
@@ -214,6 +274,12 @@ Some bullets above depend on the product. Decide these questions from the intend
 * Do the intended users have their own cryptography policy that the operator must be able to apply?
 * Which protocols cannot be protected, and how are they confined?
 
+== Basis
+
+* CRA Annex I Part I (2)(e) and (2)(f): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 06 "Open design", 17 "Secure communication by default".
+* NIS2, for customers that it covers: the basic hygiene practices 11.3 "Security of networks and information systems" and 11.8 "Protection of information"; Article 21(2)(h), policies on cryptography, for the bullet about the cryptography policy of the intended users.
+
 == Guidance
 
 ENISA playbook 17 is strict: plain-text and weak protocols must not be available by default, and not even as a fallback. Follow it wherever possible. A legacy protocol that cannot be protected is an exception. The risk assessment records it with the network segment and the reason.
@@ -238,6 +304,12 @@ Some bullets above depend on the product. Decide these questions from the intend
 * Does the hardware or platform support verification of the software before it runs?
 * Does the product accept commands that act on physical processes?
 
+== Basis
+
+* CRA Annex I Part I (2)(f): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 04 "Attack surface minimisation", 05 "Defence in depth", 09 "Secure coding and verification practices", 11 "Configuration and change management", 17 "Secure communication by default".
+* NIS2, for customers that it covers: the basic hygiene practice 11.5 "Malware protection".
+
 {{/if}}
 {{#if (eq ../requirement "data-minimisation")}}
 == Outcome
@@ -255,6 +327,12 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * Who owns the data, and who sets the retention period?
 * Does the product use telemetry?
+
+== Basis
+
+* CRA Annex I Part I (2)(g): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 04 "Attack surface minimisation".
+* NIS2, for customers that it covers: the basic hygiene practice 11.8 "Protection of information".
 
 {{/if}}
 {{#if (eq ../requirement "availability-of-essential-functions")}}
@@ -277,6 +355,12 @@ Some bullets above depend on the product. Decide these questions from the intend
 * Does it hold configuration, logic, or data that the user cannot easily re-create?
 * Which targets for recovery time and recovery point does the business need?
 
+== Basis
+
+* CRA Annex I Part I (2)(h): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 12 "Incident response and recovery".
+* NIS2, for customers that it covers: the basic hygiene practices 11.11 "Backups" and 11.12 "Incident management and business continuity".
+
 {{/if}}
 {{#if (eq ../requirement "minimise-negative-impact")}}
 == Outcome
@@ -292,6 +376,11 @@ The product or solution minimises its negative impact on the availability of ser
 Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
 
 * Is the product used on shared or constrained networks?
+
+== Basis
+
+* CRA Annex I Part I (2)(i): on the basis of the cybersecurity risk assessment, and where applicable.
+* NIS2, for customers that it covers: the basic hygiene practice 11.4 "Network segregation".
 
 {{/if}}
 {{#if (eq ../requirement "limit-attack-surfaces")}}
@@ -312,6 +401,12 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * Which old protocols are needed for compatibility?
 
+== Basis
+
+* CRA Annex I Part I (2)(j): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 02 "Least privilege", 04 "Attack surface minimisation", 15 "Minimisation of default services", 16 "Restrictive initial access".
+* NIS2, for customers that it covers: the basic hygiene practices 11.2 "Asset management", 11.3 "Security of networks and information systems", and 11.4 "Network segregation".
+
 {{/if}}
 {{#if (eq ../requirement "reduce-the-impact-of-incidents")}}
 == Outcome
@@ -331,6 +426,12 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * Which critical assets need more than one independent control, and which components or zones are isolated?
 * Which assets cannot run malicious code protection, and what compensates for it?
+
+== Basis
+
+* CRA Annex I Part I (2)(k): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 05 "Defence in depth", 12 "Incident response and recovery".
+* NIS2, for customers that it covers: the basic hygiene practices 11.3 "Security of networks and information systems", 11.4 "Network segregation", 11.5 "Malware protection", and 11.12 "Incident management and business continuity".
 
 {{/if}}
 {{#if (eq ../requirement "monitoring")}}
@@ -355,6 +456,13 @@ Some bullets above depend on the product. Decide these questions from the intend
 * Does the product have a reliable time source?
 * Do the users operate an external monitoring system or a central log store?
 
+== Basis
+
+* CRA Annex I Part I (2)(l) and (2)(d) (report on possible unauthorised access): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 02 "Least privilege", 05 "Defence in depth", 07 "Life-cycle management", 10 "Logging, monitoring and alerting", 22 "Secure recovery and ownership life cycle".
+* NIS2, for customers that it covers: the basic hygiene practices 11.12 "Incident management and business continuity" and 11.13 "Logging and monitoring".
+* The guidance about the opt-out of the CRA is an interpretation of the CRA and the GDPR. A lawyer has not checked it yet.
+
 == Guidance
 
 The opt-out of the CRA protects the user whose activity the logs record. Logs that identify a person are personal data. Logging that the security of the system needs has its own legal basis, usually legitimate interest (GDPR Article 6(1)(f), and Recital 49 names network and information security) or a legal obligation (Article 6(1)(c)). It is not consent. In OT systems and other workplaces, the users are employees, and consent is not a suitable basis there. So the opt-out applies only to logging that the user controls, for example diagnostics or telemetry about their own use. It does not apply to the security event logs of this essential. This is an interpretation, not legal advice.
@@ -373,6 +481,12 @@ The user can see whether the product or solution is in its secure baseline, is w
 * A simple, documented path returns the product to the secure baseline.
 * Security warnings and error messages say what happened, the impact, and what to do next. They are not vague and do not blame the user.
 * In this essential, the user is the person who administers or operates the product: a consumer, an operator, or a tenant administrator.
+
+== Basis
+
+* CRA: no direct requirement.
+* ENISA Secure by Design and Default Playbooks (guidance): 08 "User-centric design", 15 "Minimisation of default services", 19 "Mandatory security onboarding", 20 "Automated maintenance and updates", 21 "Transparent security posture", 22 "Secure recovery and ownership life cycle".
+* NIS2, for customers that it covers: the basic hygiene practices 11.10 "Secure configuration" and 11.13 "Logging and monitoring".
 
 {{/if}}
 {{#if (eq ../requirement "secure-deletion-recovery-and-transfer")}}
@@ -393,6 +507,12 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * Can data be transferred to other products or systems?
 * Does ownership transfer apply to the product?
+
+== Basis
+
+* CRA Annex I Part I (2)(m) and (2)(b) (reset to the original state): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 04 "Attack surface minimisation", 07 "Life-cycle management", 08 "User-centric design", 21 "Transparent security posture", 22 "Secure recovery and ownership life cycle".
+* NIS2, for customers that it covers: the basic hygiene practices 11.8 "Protection of information", 11.11 "Backups", and 11.12 "Incident management and business continuity".
 
 == Guidance
 
@@ -415,6 +535,12 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * Can the product show a notification when its support period has ended? If not, how are the users told?
 
+== Basis
+
+* CRA Article 13(19): the end date of the support period at the time of purchase, and the notification at the end of support where technically feasible.
+* ENISA Secure by Design and Default Playbooks (guidance): 07 "Life-cycle management".
+* NIS2, for customers that it covers: the basic hygiene practice 11.9 "Vulnerability and patch management".
+
 {{/if}}
 {{#if (eq ../requirement "component-inventory")}}
 == Outcome
@@ -433,6 +559,13 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * Does the customer need the list of installed components?
 * Does the team give the SBOM to the operator?
+
+== Basis
+
+* CRA Article 13(15): an element that identifies the product, or where that is not possible, the information on the packaging or in an accompanying document.
+* ENISA Secure by Design and Default Playbooks (guidance): 06 "Open design", 14 "Supply-chain controls".
+* NIS2, for customers that it covers: the basic hygiene practices 11.2 "Asset management" and 11.9 "Vulnerability and patch management".
+* IEC 62443-3-3 SR 7.8 and IEC 62443-4-2 CR 7.8, control system component inventory. The reference is not yet checked against the text of the standards.
 
 {{/if}}
 {{/each}}
