@@ -1,6 +1,15 @@
 graph(toplevelGraph).
 attr(graph, toplevelGraph, rankdir, "LR").
 
+% The ismsa views risk and asset make a requirement of the deprecated type
+% visible when it mitigates a visible risk. An assessed security requirement
+% is visible in the same case.
+visible(Requirement) :-
+    field(Requirement, "cardType", "ismsa/cardTypes/assessedSecurityRequirement"),
+    field(Risk, "cardType", "ismsa/cardTypes/risk"),
+    visible(Risk),
+    link(Requirement, Risk, "ismsa/linkTypes/mitigates").
+
 node(X, toplevelGraph) :- ismsa_asset(X, _), visible(X).
 node(X, toplevelGraph) :- field(X, "cardType", "ismsa/cardTypes/risk"), visible(X).
 node(X, toplevelGraph) :- field(X, "cardType", "ismsa/cardTypes/control"), visible(X).

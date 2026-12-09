@@ -33,6 +33,14 @@ const moduleRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const resources = join(moduleRoot, '.cards', 'local');
 const casesFolder = join(moduleRoot, 'tests', 'graphModels');
 
+// the folder of a resource: secdeva resources are in .cards/local, and the
+// resources of other modules, for example ismsa views, in .cards/modules
+function resourceFolder(name) {
+  const [prefix, type, resource] = name.split('/');
+  const root = prefix === 'secdeva' ? resources : join(moduleRoot, '.cards', 'modules', prefix);
+  return join(root, type, resource);
+}
+
 // card titles to keys, from the test content
 function cardTitles() {
   const titles = new Map();
@@ -104,9 +112,9 @@ for (const file of cases) {
       params[name] = key;
     }
   }
-  const model = readFileSync(join(resources, 'graphModels', header(source, 'model').split('/').pop(), 'model.lp'), 'utf8');
+  const model = readFileSync(join(resourceFolder(header(source, 'model')), 'model.lp'), 'utf8');
   const view = render(
-    readFileSync(join(resources, 'graphViews', header(source, 'view').split('/').pop(), 'view.lp.hbs'), 'utf8'),
+    readFileSync(join(resourceFolder(header(source, 'view')), 'view.lp.hbs'), 'utf8'),
     params,
   );
   const testModel = params.cardKey ?? params.root;
