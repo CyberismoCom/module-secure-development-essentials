@@ -86,8 +86,11 @@ resultField(result, @concatenate("label_", Assessment), Label, "shortText") :-
 
 % What needs attention in an active activity: its own policy check failures,
 % the evidence that is not OK or not ready, and the register items that fail
-% policy checks. The keys are tuples, so that they do not collide with the keys
-% of the activities or with each other.
+% policy checks. A register item is listed once, with the number of its failed
+% checks. Each register lists at most five items in the order of their titles,
+% and a link to the register gives the number of the others. The keys are
+% tuples, so that they do not collide with the keys of the activities or with
+% each other.
 
 childResultCollection(Card, "items") :- secdeva_phaseActivity(Card, _, "active", _).
 
@@ -101,9 +104,46 @@ secdeva_phaseItem(Card, ("evidence", Card, Evidence), 2, Evidence, Assessment, E
     secdeva_activeAssessment(Assessment),
     not secdeva_activityItemFailure(Card, Evidence, _, _, _).
 
-secdeva_phaseItem(Card, ("item", Card, Item, Title, Message), 3, Item, "notOk", Message) :-
+secdeva_phaseFailedItem(Card, Register, Item, ItemTitle) :-
     secdeva_phaseActivity(Card, _, "active", _),
-    secdeva_activityItemFailure(Card, _, Item, Title, Message).
+    secdeva_activityItemFailure(Card, Register, Item, _, _),
+    field(Item, "title", ItemTitle).
+
+secdeva_phaseFailedItemRank(Card, Register, Item, Rank) :-
+    secdeva_phaseFailedItem(Card, Register, Item, ItemTitle),
+    Before = #count { OtherTitle, Other :
+        secdeva_phaseFailedItem(Card, Register, Other, OtherTitle),
+        (OtherTitle, Other) < (ItemTitle, Item) },
+    Rank = Before + 1.
+
+secdeva_phaseListedItems(5).
+
+secdeva_phaseItem(Card, ("item", Card, Register, Item), 3, Item, "notOk", "") :-
+    secdeva_phaseFailedItemRank(Card, Register, Item, Rank),
+    secdeva_phaseListedItems(Limit),
+    Rank <= Limit.
+
+resultField(("item", Card, Register, Item), "failures", N, "integer") :-
+    secdeva_phaseItem(Card, ("item", Card, Register, Item), _, _, _, _),
+    N = #count { Title, Message : secdeva_activityItemFailure(Card, Register, Item, Title, Message) }.
+
+% The link to the register with the items that the list leaves out
+
+secdeva_phaseMoreItems(Card, Register, N) :-
+    secdeva_phaseFailedItem(Card, Register, _, _),
+    secdeva_phaseListedItems(Limit),
+    Count = #count { Item : secdeva_phaseFailedItem(Card, Register, Item, _) },
+    N = Count - Limit,
+    N > 0.
+
+childResult(Card, ("more", Card, Register), "items") :-
+    secdeva_phaseMoreItems(Card, Register, _).
+
+resultFields(("more", Card, Register),
+    "order", 4, "integer",
+    "card", Register, "shortText",
+    "more", N, "integer") :-
+    secdeva_phaseMoreItems(Card, Register, N).
 
 secdeva_activeAssessment(Assessment) :-
     secdeva_assessmentOrder(Assessment, _),

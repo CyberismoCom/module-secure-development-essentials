@@ -66,8 +66,10 @@ _The next step of the project._
 {{#each this.items}}
 {{#if this.own}}
 * [.badge.{{this.tone}}]*{{this.label}}* {{{this.explanation}}}
+{{else if this.more}}
+* xref:{{this.card}}.adoc[and {{this.more}} more]
 {{else}}
-* [.badge.{{this.tone}}]*{{this.label}}* xref:{{this.card}}.adoc[{{{this.title}}}]{{#if this.explanation}}: {{{this.explanation}}}{{/if}}
+* [.badge.{{this.tone}}]*{{this.label}}* xref:{{this.card}}.adoc[{{{this.title}}}]{{#if this.explanation}}: {{{this.explanation}}}{{/if}}{{#if this.failures}}: {{this.failures}} failed {{#if (eq this.failures 1)}}check{{else}}checks{{/if}}{{/if}}
 {{#if this.nextAction}}
 ** _Next:_ {{this.nextAction}}
 {{/if}}
