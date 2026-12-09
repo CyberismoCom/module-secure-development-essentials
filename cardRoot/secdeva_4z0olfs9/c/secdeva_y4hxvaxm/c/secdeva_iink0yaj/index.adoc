@@ -1,0 +1,20 @@
+== What it is for
+
+A security project that was made from an earlier version of the template "Security project" does not change when you update the module. This page tells how to bring it up to date.
+
+== How it works
+
+The content of most cards of a project comes from reports, so it changes with the module. The rules of the module find the rest.
+
+The phase pages and the project card of an older project have a button that makes the changes that need no decision:
+
+* It moves the phase registers under their phases.
+* It changes the default titles that changed.
+* It fills the empty settings of the security issue register.
+* It updates the content of the project card, and keeps the earlier text on a page.
+
+The dynamic skill "Update a security project to the current template" (`secdeva/skills/projectUpdate`) guides an AI assistant through the changes that need a decision of the user: the page with the earlier text, and the cards that the template no longer has. The skill also finds the register card types of templates before version 1.6.1, which the button cannot change. The skill lists what each project needs.
+
+== What it does not cover
+
+The update is for projects of the card type "Security project" (`secdeva/cardTypes/project2`). A project of the deprecated card type `secdeva/cardTypes/project` needs a conversion, which is a different task.

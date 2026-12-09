@@ -1,0 +1,120 @@
+The changes in each version, newest first.
+
+== Unreleased
+
+Documentation:
+
+* The documentation of the module is in the card root. The README has only the copyright, the licence, how to contribute, and how to install.
+* The page "Test content" has the label `test-content`, so exported sites and documents leave it out.
+
+No migration is needed.
+
+== 1.16.0
+
+* The module uses friendlier names for its card types, templates, and fields.
+* A security project that was made from an earlier template gets a button that updates it, and the dynamic skill `secdeva/skills/projectUpdate`. See xref:secdeva_iink0yaj.adoc[Update an older project].
+
+== 1.15.0
+
+This version needs base 1.15.0 or later.
+
+* The project card guides the set-up of a new project, and then shows a dashboard with the phases and the next steps.
+* The template "Security project" (`secdeva/templates/project2`) has the core activities. The activities for teams that write software are in the secure development library, which a question of the set-up adds. See xref:secdeva_vm6gwm1l.adoc[The secure development library].
+* The phase pages are the main navigation of a project. Each phase has a register "Activities".
+* Three reports that the module no longer uses stay as deprecated reports.
+
+== 1.14.1
+
+* Planned evidence that does not apply does not count in the assessment of an activity.
+* A project can have more than one threat model. See xref:secdeva_9qoxew3m.adoc[Threat models].
+
+== 1.14.0
+
+* Internal controls can mitigate risks. They show in the risk graphs, and the button "Link existing mitigations" offers them.
+* The link type "refines" and the requirement mapping facts `secdeva_refines` and `secdeva_implements`.
+
+== 1.13.0
+
+* The new activity "Manage development tools".
+* A locked cryptography document also locks its cryptography use cases. The document shows the changes after its review.
+* The cryptography use cases of an archived document are not checked. They are archived and restored with the document.
+
+== 1.12.0
+
+This version needs base 1.13.0 or later.
+
+== 1.11.0
+
+This version needs Cyberismo 1.5.0 or later, because the module is now at schema version 8.
+
+* The reviews use checklists, and the settings use field macros.
+
+== 1.10.0
+
+* An activity that is not started or is in progress shows apart from an activity that fails.
+* Buttons on the threat model elements and the products create links.
+* The acceptable risk level of the risk register of a project applies to its risks.
+
+== 1.9.1
+
+* The threat modelling skills use the corrected description of `remove_link`.
+
+== 1.9.0
+
+* More threat modelling features, and the dynamic skills for threat modelling.
+
+== 1.8.0
+
+* The risk register shows an overview of the risks.
+* A product that stands on its own gets a supply chain role.
+
+== 1.7.0
+
+* Improvements to compliance requirements.
+* Other modules can extend the templates more easily.
+
+== 1.6.1
+
+* The deferrable severity and the acceptable severity also apply to projects made from `secdeva/templates/project2`.
+* Each register has a card type of its own.
+
+== 1.6.0
+
+* A new model for releases.
+* Fields for the criticality of assets, and better policy checks about it.
+* Products are own products or third-party products.
+
+== 1.5.0
+
+* A model for the product structure.
+* The field "Data categories" for assets.
+
+== 1.4.0 to 1.4.3
+
+* The new activity "Test risk mitigations" and its review template.
+* Better introduction texts and language corrections.
+
+== 1.3.0 to 1.3.2
+
+* The content of the project template comes from reports, so it changes with the module.
+* Faster threat model templates and reports.
+* The module needs specific versions of base and ismsa or later.
+
+== 1.2.0 to 1.2.2
+
+* Better technology assessments.
+* Faster rules, and a better threat model control.
+* The tree shows the risks that are not closed.
+* The module addresses use the format https.
+
+== 1.1.0
+
+* A better project structure.
+
+== 1.0.1
+
+* Fixes to the label views.
+
+== 1.0.0
+
+The first version.

@@ -1,0 +1,8 @@
+== Parameters
+
+* `RefinementIdentifier`: the identifier of the detailed security requirement
+* `RequirementIdentifier`: the identifier of the more general requirement
+
+== Description
+
+The rules link the two cards of one project with the link type "refines" (`ismsa/linkTypes/refines`). For example, a capability of an own component refines an essential security requirement.

@@ -1,0 +1,13 @@
+{
+    "rank": "0|m",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-09T15:45:03.838Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "secdeva_implements(ImplementationIdentifier, RequirementIdentifier, Description)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-09T15:46:03.890Z",
+    "base/fieldTypes/category": "Requirement mapping",
+    "base/fieldTypes/briefDescription": "A card implements a compliance requirement",
+    "lastTransitioned": "2026-12-09T15:46:03.890Z"
+}

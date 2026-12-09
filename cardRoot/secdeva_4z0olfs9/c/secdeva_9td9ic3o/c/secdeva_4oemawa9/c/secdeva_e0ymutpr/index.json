@@ -1,0 +1,13 @@
+{
+    "rank": "0|g",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-09T15:44:48.431Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "secdeva_implementationTask(First, Second)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-09T15:46:13.297Z",
+    "base/fieldTypes/category": "Activities and evidence",
+    "base/fieldTypes/briefDescription": "A card implements another card",
+    "lastTransitioned": "2026-12-09T15:46:13.296Z"
+}

@@ -1,0 +1,9 @@
+== Parameters
+
+* `ImplementationIdentifier`: the identifier of the control or security requirement
+* `RequirementIdentifier`: the identifier of the compliance requirement
+* `Description`: which part of the requirement it implements, or ""
+
+== Description
+
+The rules link the two cards of one project with the link type "implements" (`ismsa/linkTypes/implements`).

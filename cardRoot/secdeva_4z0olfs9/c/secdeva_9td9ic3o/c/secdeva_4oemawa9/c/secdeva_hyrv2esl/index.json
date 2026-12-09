@@ -1,0 +1,13 @@
+{
+    "rank": "0|n",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-09T15:45:06.510Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "secdeva_closestProject(Card, Project)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-09T15:46:01.265Z",
+    "base/fieldTypes/category": "Project scope",
+    "base/fieldTypes/briefDescription": "The nearest project of a card",
+    "lastTransitioned": "2026-12-09T15:46:01.265Z"
+}

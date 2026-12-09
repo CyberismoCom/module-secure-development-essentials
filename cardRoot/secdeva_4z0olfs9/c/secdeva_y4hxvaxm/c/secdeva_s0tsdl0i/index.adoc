@@ -1,0 +1,34 @@
+== What it is for
+
+A security project holds the security work for one product. It shows what the team must do, what is done, and what is next.
+
+== How the cards work together
+
+The project card has the card type "Security project" (`secdeva/cardTypes/project2`). Under it are these pages:
+
+* The phases Foundation, Design, Implementation, Verification, Releases, and Operations. Each phase has a register "Activities". See xref:secdeva_7x49pqqq.adoc[Phases and activities].
+* The page "Meetings".
+* The page "Registers", with the registers of the project: assets, security requirements, security issues, risks, compliance requirements, periodic reviews, activities, technology assessments, solution structure, and decisions.
+
+The fields of the project card hold the description of the product, the owner, the adoption step, the answers to the questions of the set-up, and the field "Guided set-up".
+
+=== Adoption steps
+
+The adoption step of the project decides which activities the project has. Step 1 has the essential activities. Step 2 adds more activities. An activity without an adoption step is in every project. The tree hides the activities that have a higher step than the project.
+
+=== Questions and libraries
+
+The set-up asks questions about the work. A "yes" adds a library to the project. The question "Does the team write or change software for this product?" adds the secure development library. See xref:secdeva_vm6gwm1l.adoc[The secure development library].
+
+== What the rules check
+
+* A project that is not in the state Draft must have an adoption step. Without one, the policy check "Adoption step is a required field" fails.
+* Each set-up step is done when the project card has what the step asks for. For example, step 1 is done when the title is not the default title "Untitled security project".
+
+== What you see
+
+* While the project card is in the state Draft, it shows the guided set-up. The button of the last step adds the libraries, moves the card out of Draft, and sets the field "Guided set-up" to false. The card then shows the dashboard.
+* The dashboard shows the progress of each phase and the next steps.
+* The project card stays on the dashboard when someone clears the field "Guided set-up" or moves the card back to Draft. Other users work in the project, and their view must not change. Set-up steps that are still open show as a notice above the dashboard.
+
+The card type "Development project (deprecated)" (`secdeva/cardTypes/project`) is the old project. To bring a security project that was made from an older template up to date, see xref:secdeva_iink0yaj.adoc[Update an older project].

@@ -1,0 +1,11 @@
+== Parameters
+
+* `ExtensionPoint`: the identifier of the card that the extension extends
+* `ModuleDescription`: the name of the module that adds the extension
+* `Template`: the template of the extension
+* `ButtonLabel`: the label of the button
+* `ExampleIdentifier`: the identifier of a card of the extension, which shows that the extension is installed
+
+== Description
+
+The legacy format, for the deprecated project (`secdeva/cardTypes/project`). Use the format with four arguments for a security project.

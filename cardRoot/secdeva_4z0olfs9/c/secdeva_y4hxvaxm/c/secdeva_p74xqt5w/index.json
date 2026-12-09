@@ -1,0 +1,12 @@
+{
+    "rank": "0|h",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-09T15:40:39.131Z",
+    "links": [],
+    "cardType": "base/cardTypes/page",
+    "title": "Security requirements",
+    "templateCardKey": "base_2",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-09T15:45:35.407Z",
+    "lastTransitioned": "2026-12-09T15:45:35.407Z"
+}

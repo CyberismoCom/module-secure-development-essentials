@@ -1,0 +1,8 @@
+The predicates that other modules can use in their calculations and reports. Each predicate has its own card under this page. A module that adds activities, planned evidence, or requirement mappings to a security project declares facts of these predicates. See also the page "Extension points".
+
+The other predicates of the calculations are internal. They can change in a minor version.
+
+{{#report}}
+  "name": "base/reports/predicates",
+  "descendants": true
+{{/report}}

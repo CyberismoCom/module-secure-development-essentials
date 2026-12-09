@@ -1,0 +1,58 @@
+== Install
+
+Go to the folder of your project and run:
+
+----
+cyberismo module install https://github.com/CyberismoCom/module-secure-development-essentials.git
+----
+
+The base module and the ISMS essentials module come with it. When you install the EU CRA module, the secure development essentials module comes with it.
+
+== Create a security project
+
+Create a card from the template "Security project" (`secdeva/templates/project2`). In the app, the template is in the category "Start". On the command line, run:
+
+----
+cyberismo create card secdeva/templates/project2
+----
+
+Make one security project for each product.
+
+== Set up the project
+
+The project card shows the set-up as a checklist. Do these steps on the project card:
+
+. Give the project the name of the product.
+. Describe the product.
+. Set the owner of the project.
+. Choose the adoption step. Step 1 has the essential activities. See xref:secdeva_s0tsdl0i.adoc[Security projects].
+. Answer the questions about the work.
+. Click the button that adds the libraries and finishes the set-up.
+
+The buttons work in the app. An exported site or document does not show them.
+
+== Next steps
+
+When the set-up is finished, the project card shows a dashboard with the progress of each phase and the next steps. The first steps come in this order:
+
+. Assign security roles.
+. Check the competence of the team.
+. Describe the security context.
+. Model the threats. See xref:secdeva_9qoxew3m.adoc[Threat models].
+. Assess the risks. See xref:secdeva_zlraxrp9.adoc[Risks].
+. Write the security requirements. See xref:secdeva_p74xqt5w.adoc[Security requirements].
+. Choose the activities for the project.
+
+After these, the dashboard shows the other activities of the project at its adoption step. Open an activity, and create its planned evidence with the buttons in the activity. See xref:secdeva_7x49pqqq.adoc[Phases and activities].
+
+== Export a project
+
+The tree of a security project does not show the evidence of its activities, such as reviews and controlled documents. It also does not show risks, assets, and some other register items. The phase pages and the activity pages link to these cards.
+
+An export leaves out the cards that the tree does not show, so these links become plain text. To keep the cards in a site or a PDF, export with the option `--include-hidden`:
+
+----
+cyberismo export site <output folder> --include-hidden
+----
+
+The site then has the pages of these cards, and its navigation still does not show them. A PDF has them too, but not in its table of contents.

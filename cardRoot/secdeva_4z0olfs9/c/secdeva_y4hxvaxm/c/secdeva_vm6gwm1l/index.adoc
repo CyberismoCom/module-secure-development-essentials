@@ -1,0 +1,23 @@
+== What it is for
+
+The secure development library has the activities for a team that writes or changes software. A project for a product that the team buys or integrates, and does not change, does not need it.
+
+== How the cards work together
+
+The set-up of a security project asks "Does the team write or change software for this product?". A "yes" adds the library. The library has five parts. Each part goes to the "Activities" register of a phase:
+
+* Design: "Ensure secure development in subprojects", "Review security design", and "Use cryptography properly and effectively" (`secdeva/templates/secureDevelopmentDesign`).
+* Design: "Manage development tools" (`secdeva/templates/secureDevelopmentTools`).
+* Implementation: "Use static code analysis", "Review code changes manually", and "Review product documentation" (`secdeva/templates/secureDevelopmentImplementation`).
+* Verification: "Test error handling" and "Test input validation" (`secdeva/templates/secureDevelopmentVerification`).
+* Releases: "Protect the integrity of releases" (`secdeva/templates/secureDevelopmentReleases`).
+
+One button adds all the parts that the project does not have. A second click creates nothing.
+
+== What the rules check
+
+A project that was made before the library was a separate part has the library and no answer to the question. A part of the library in the project then counts as the answer.
+
+== What you see
+
+The activities of the library show on the phase pages like the other activities. The control "Manage development tools" is in a part of its own. A project that was made before the control existed gets a button that adds it.

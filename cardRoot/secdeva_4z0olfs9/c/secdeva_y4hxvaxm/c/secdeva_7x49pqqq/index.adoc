@@ -1,0 +1,27 @@
+== What it is for
+
+The phases put the activities of a security project in the order of the development lifecycle. A phase page shows the activities of the phase and what needs attention.
+
+== How the cards work together
+
+An activity is an internal control of the ISMS essentials module (`ismsa/cardTypes/internalControl`). Each phase has a register "Activities", and the activities of the phase are under it.
+
+Each activity has planned evidence: the documents and reviews that show that the team did the activity. The buttons in an activity create its planned evidence. The evidence links to the activity, and the ISMS essentials module calculates the assessment of the activity from its evidence. Evidence that does not apply does not count, for example an archived document or threat model. When a newer review replaces an older one, only the newer review counts.
+
+The rules of the module also link activities to each other:
+
+* "precedes": an activity comes before another one.
+* "requires": an activity needs another activity first. For example, "Ensure competence" requires "Assign people to security-related project roles".
+
+These links connect only the activities of the same project.
+
+== What the rules check
+
+The rules of the ISMS essentials module check the activities and their evidence. A phase page explains the assessment of each activity, so that you do not have to open each piece of evidence.
+
+== What you see
+
+* A phase page shows its activities, their assessment, and the reasons for the assessment.
+* An activity that is not started or is in progress shows apart from an activity that fails.
+* The phase has a progress in the tree.
+* The tree does not show the evidence of the activities. The phase pages and the activity pages link to it.
