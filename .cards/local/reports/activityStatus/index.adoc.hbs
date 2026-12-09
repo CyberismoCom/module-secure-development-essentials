@@ -24,7 +24,11 @@ The activity is done when it has all its planned evidence and all its evidence i
 ** _Next:_ {{this.nextAction}}
 {{/if}}
 {{#each this.failures}}
-** xref:{{this.item}}.adoc[{{{this.itemTitle}}}]: {{{this.message}}}
+{{#if this.more}}
+** xref:{{this.item}}.adoc[and {{this.more}} more]
+{{else}}
+** xref:{{this.item}}.adoc[{{{this.itemTitle}}}]: {{this.failures}} failed {{#if (eq this.failures 1)}}check{{else}}checks{{/if}}
+{{/if}}
 {{/each}}
 {{/each}}
 
