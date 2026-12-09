@@ -346,6 +346,7 @@ The essential functions of the product or solution stay available under the stat
 * The product resists denial of service, for example with rate limits, resource quotas, and graceful degradation.
 * Where the product or solution has a safety function, security functions cannot delay, block, or alter it. When a security function fails, the safety function can still act.
 * Where the product holds configuration, logic, or data that the user cannot easily re-create, it supports backup and restore to a known good state. Backups are protected against alteration and, where they hold credentials or design information, against disclosure. The restore is tested when the backup format or the restore function changes.
+* For a service that the organisation operates, the organisation backs up the data of the customers, protects the backups, and tests the restore. Where feasible, the backups are kept apart from the systems that they protect.
 * The behaviour while the product or solution is unavailable is defined. For a device, this includes the behaviour on loss of power and when power returns.
 * Targets for recovery time and recovery point are set where the business needs them.
 
@@ -353,6 +354,7 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * Does the product or solution have a safety function?
 * Does it hold configuration, logic, or data that the user cannot easily re-create?
+* Does the organisation operate it as a service, so that the organisation makes the backups?
 * Which targets for recovery time and recovery point does the business need?
 
 == Basis
