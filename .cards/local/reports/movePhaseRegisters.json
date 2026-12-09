@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/reports/movePhaseRegisters",
+    "displayName": "Move the phase registers",
+    "category": "Secure development",
+    "description": "Shows a button that moves the phase registers of a development project from under the internal controls register to under their phases, and renames them Activities. Shown only in projects that were created from an earlier version of the template."
+}

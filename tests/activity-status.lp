@@ -21,7 +21,9 @@ The tests cover:
   layouts of a project, and the evidence of the same project, but not the other registers, the threat
   models, evidence with cards that users work in, a phase register with a
   subproject, or the phases. Synthetic cards cover the cases that the test
-  project does not have.
+  project does not have,
+- the button that moves the phase registers of the earlier layout under their
+  phases: when it shows, and the phase that each register moves under.
 *%
 
 secdeva_test_activity(ProjectTitle, Title, Control) :-
@@ -473,6 +475,99 @@ secdeva_test_failure(Title, "evidence has more than one next action") :-
 secdeva_test_failure("AS1", "the failed review does not ask for a new review") :-
     secdeva_test_card("AS1 Earlier competence review that failed", Review),
     not secdeva_evidenceNextAction(Review, "Fix what the review found, and then create a new review.").
+
+% The button that moves the phase registers under their phases
+%
+% "Test project" has the earlier layout, so the button shows, and it moves
+% each of the six phase registers under the phase of the same project.
+% "Layered test project" has the layout of the template, so the button does
+% not show. The action of the button (secdeva/reports/movePhaseRegisters)
+% emits move(Register, Phase) and setField(Register, "title", "Activities")
+% for each secdeva_phaseRegisterToMove(Project, Register, Phase) of its
+% project.
+
+secdeva_test_moveCount(ProjectTitle, N) :-
+    secdeva_test_layout(ProjectTitle),
+    field(Project, "title", ProjectTitle),
+    secdeva_project2(Project),
+    N = #count { Register : secdeva_phaseRegisterToMove(Project, Register, _) }.
+
+secdeva_test_failure("Test project", "the button does not move all six phase registers") :-
+    not secdeva_test_moveCount("Test project", 6).
+
+secdeva_test_failure("Layered test project", "the button shows in a project with the layout of the template") :-
+    not secdeva_test_moveCount("Layered test project", 0).
+
+secdeva_test_failure(Title, "a phase register moves to a card that is not its phase") :-
+    secdeva_phaseRegisterToMove(Project, Register, Phase),
+    field(Register, "base/fieldTypes/identifier", Identifier),
+    secdeva_copyProgressMetric(Identifier, PhaseIdentifier),
+    not field(Phase, "base/fieldTypes/identifier", PhaseIdentifier),
+    field(Register, "title", Title).
+
+secdeva_test_failure(Title, "a phase register moves to a phase of another project") :-
+    secdeva_phaseRegisterToMove(Project, Register, Phase),
+    not secdeva_closestProject(Phase, Project),
+    field(Register, "title", Title).
+
+secdeva_test_failure(Title, "a phase register moves under two phases") :-
+    secdeva_phaseRegisterToMove(_, Register, Phase),
+    secdeva_phaseRegisterToMove(_, Register, OtherPhase),
+    Phase != OtherPhase,
+    field(Register, "title", Title).
+
+% A synthetic project for the cases that the test projects do not have:
+%
+% - a phase register with a subproject moves, and the subproject moves with
+%   it,
+% - a phase register with two phases of the same identifier does not move,
+% - a phase register whose phase is in another project does not move,
+% - a register that is not a phase register does not move,
+% - a phase register that is not a project card, such as a card in a
+%   template, does not move.
+
+secdeva_test_synthetic(move_project, "secdeva/cardTypes/project2", none).
+secdeva_test_synthetic(move_controls, "secdeva/cardTypes/internalControlRegister", move_project).
+secdeva_test_synthetic(move_foundation, "ismsa/cardTypes/register", move_controls).
+secdeva_test_synthetic(move_subproject, "secdeva/cardTypes/project2", move_foundation).
+secdeva_test_synthetic(move_foundationPhase, "secdeva/cardTypes/phase", move_project).
+secdeva_test_synthetic(move_design, "ismsa/cardTypes/register", move_controls).
+secdeva_test_synthetic(move_designPhase, "secdeva/cardTypes/phase", move_project).
+secdeva_test_synthetic(move_designPhase2, "secdeva/cardTypes/phase", move_project).
+secdeva_test_synthetic(move_releases, "ismsa/cardTypes/register", move_controls).
+secdeva_test_synthetic(move_otherProject, "secdeva/cardTypes/project2", none).
+secdeva_test_synthetic(move_otherReleasesPhase, "secdeva/cardTypes/phase", move_otherProject).
+secdeva_test_synthetic(move_other, "ismsa/cardTypes/register", move_controls).
+secdeva_test_synthetic(move_otherPhase, "secdeva/cardTypes/phase", move_project).
+field(move_foundation, "base/fieldTypes/identifier", "secdeva_register_foundation-controls").
+field(move_foundationPhase, "base/fieldTypes/identifier", "secdeva_phase_foundation").
+field(move_design, "base/fieldTypes/identifier", "secdeva_register_design-controls").
+field(move_designPhase, "base/fieldTypes/identifier", "secdeva_phase_design").
+field(move_designPhase2, "base/fieldTypes/identifier", "secdeva_phase_design").
+field(move_releases, "base/fieldTypes/identifier", "secdeva_register_releases-controls").
+field(move_otherReleasesPhase, "base/fieldTypes/identifier", "secdeva_phase_releases").
+field(move_other, "base/fieldTypes/identifier", "secdeva_test_other-register").
+field(move_otherPhase, "base/fieldTypes/identifier", "secdeva_phase_operations").
+
+% A template card: a phase register under the internal controls register,
+% with a phase, but not a project card.
+
+field(move_templateRegister, "cardType", "ismsa/cardTypes/register").
+field(move_templateRegister, "base/fieldTypes/identifier", "secdeva_register_operations-controls").
+parent(move_templateRegister, move_controls).
+
+secdeva_test_failure(move_foundation, "a phase register with a subproject does not move under its phase") :-
+    not secdeva_phaseRegisterToMove(move_project, move_foundation, move_foundationPhase).
+secdeva_test_failure(move_subproject, "the parent project of the subproject changes") :-
+    not secdeva_closestProject(move_foundationPhase, move_project).
+secdeva_test_failure(move_design, "a phase register with two phases moves") :-
+    secdeva_phaseRegisterToMove(_, move_design, _).
+secdeva_test_failure(move_releases, "a phase register moves to a phase of another project") :-
+    secdeva_phaseRegisterToMove(_, move_releases, _).
+secdeva_test_failure(move_other, "a register that is not a phase register moves") :-
+    secdeva_phaseRegisterToMove(_, move_other, _).
+secdeva_test_failure(move_templateRegister, "a card that is not a project card moves") :-
+    secdeva_phaseRegisterToMove(_, move_templateRegister, _).
 
 % Synthetic evidence in each state that has a next action
 

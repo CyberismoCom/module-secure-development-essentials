@@ -1,0 +1,21 @@
+{{#each results}}
+== Update the layout of the project
+
+This project was created from an earlier version of the template. Its phase registers are under the internal controls register. In the template, the phase register of each phase is under the phase, with the title "Activities". The tree then keeps the phase selected when you open an activity.
+
+One click on the button moves each phase register under its phase and renames it "Activities". The activities, the evidence, the progress, and the status of the phases do not change.
+
+[.actions]
+--
+{{#action}}
+  "buttonLabel": "Move the activities under the phases",
+  "actions": [
+    {{#quoted}}
+    move(Register, Phase) :- secdeva_closestProject({{{cardKey}}}, Project), secdeva_phaseRegisterToMove(Project, Register, Phase).
+    setField(Register, "title", "Activities") :- secdeva_closestProject({{{cardKey}}}, Project), secdeva_phaseRegisterToMove(Project, Register, _).
+    {{/quoted}}
+  ]
+{{/action}}
+
+--
+{{/each}}
