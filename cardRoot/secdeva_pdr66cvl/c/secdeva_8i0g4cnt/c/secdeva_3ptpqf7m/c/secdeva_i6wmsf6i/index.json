@@ -1,0 +1,12 @@
+{
+    "rank": "0|b",
+    "workflowState": "Needed",
+    "createdAt": "2026-12-09T14:40:38.885Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
+    "title": "Essentials test: compliance requirement with an essential that is not installed",
+    "templateCardKey": "ismsa_q7ilpcij",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-09T14:40:38.887Z",
+    "base/fieldTypes/identifier": "secdeva_test_ess_compliance"
+}

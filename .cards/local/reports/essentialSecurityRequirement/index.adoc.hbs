@@ -1,0 +1,568 @@
+{{#each results}}
+{{#if (eq ../requirement "no-known-exploitable-vulnerabilities")}}
+== Outcome
+
+The product or solution is released and delivered without known exploitable vulnerabilities. During the support period, the team handles new vulnerabilities.
+
+== Description
+
+* Before each release, the team checks its own code and all third-party components against the known vulnerabilities. It fixes or mitigates each vulnerability that is exploitable in the product.
+* A known vulnerability that is not exploitable in the product has a recorded analysis, for example a VEX statement.
+* An internet-exposed component has no critical or high vulnerability without a patch or a mitigation at release.
+* An accepted residual risk has an owner and an expiry or review date.
+* During the support period, the team triages new vulnerabilities against each supported version.
+
+== Basis
+
+* CRA Annex I Part I (2)(a): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 07 "Life-cycle management", 09 "Secure coding and verification practices", 13 "Vulnerability and patch management", 14 "Supply-chain controls".
+* NIS2, for customers that it covers: the basic hygiene practice 11.9 "Vulnerability and patch management".
+
+{{/if}}
+{{#if (eq ../requirement "secure-by-default")}}
+== Outcome
+
+The product or solution starts in a secure configuration, and the user can return it to that configuration.
+
+== Description
+
+* The safest practical settings are on by default, for example least exposure, secure communication, and logging.
+* Critical protections are on by default. The user can turn one off only through an explicit insecure mode, which needs a deliberate action and shows as a degraded state (see the essential "Visible security status and clear security messages").
+* The team reviews the defaults for each release and when it adds a feature or an interface.
+* A reset restores the original secure configuration. For a tailor-made product, this is the agreed configuration.
+* For a tailor-made product, the manufacturer and the business user can agree other defaults. The agreement is recorded.
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Is the product tailor-made for a business user, with defaults that the manufacturer and the business user agreed?
+
+== Basis
+
+* CRA Annex I Part I (2)(b): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 01 "Trust boundaries and threat modelling", 08 "User-centric design", 11 "Configuration and change management", 15 "Minimisation of default services", 21 "Transparent security posture".
+* NIS2, for customers that it covers: the basic hygiene practices 11.3 "Security of networks and information systems" and 11.10 "Secure configuration".
+
+{{/if}}
+{{#if (eq ../requirement "minimal-default-functionality")}}
+== Outcome
+
+Only the functions and services that the intended purpose needs are on by default. The user turns on any other function on purpose, and is told its security effect.
+
+== Description
+
+* The team defines the core functionality: the minimum set of features and services that the product needs to operate.
+* Optional features and services are off by default.
+* Only a deliberate action of the user turns on an optional feature or service.
+* Where an optional feature or service changes the security of the product, the user is told its security risks before they turn it on, in the product or in its documentation. Where the product has an interactive interface, it asks for an acknowledgement.
+* The team reassesses the default-enabled features and services when it adds a feature.
+
+== Basis
+
+* CRA Annex I Part I (2)(b) and (2)(j): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 04 "Attack surface minimisation", 08 "User-centric design", 15 "Minimisation of default services".
+* NIS2, for customers that it covers: the basic hygiene practices 11.3 "Security of networks and information systems" and 11.10 "Secure configuration".
+
+{{/if}}
+{{#if (eq ../requirement "secure-initial-access")}}
+== Outcome
+
+The product or solution is delivered without shared default credentials, and each installation completes its mandatory security set-up before normal use.
+
+== Description
+
+* No build has a universal username or password, for example "admin/admin".
+* Where a device or instance has initial credentials, they are unique to it and are set at manufacture, provisioning, or first start. Otherwise, the user creates the first credentials during the set-up.
+* The team defines the mandatory security steps, for example a credential change, key provisioning, the creation of an administrator account, and multi-factor authentication.
+* Until these steps are complete, the product blocks or limits normal operation, privileged actions, and external connectivity, apart from what the set-up needs. The user cannot skip or defer the steps. Where the team sets up the product at the site, the team completes them before handover.
+* The initial permissions are the minimum for initial operation. Full administrative access is not the default.
+* The first-start, onboarding, and recovery interfaces are authenticated and not exposed more than necessary.
+* The set-up guides the intended user with clear instructions, and does not need security knowledge beyond what the intended user has.
+* The product starts the onboarding again if critical security settings are removed, reset, or left unconfigured. Where blocking operation can affect safety or availability, the product keeps operating, shows a degraded state (see the essential "Visible security status and clear security messages"), and blocks only privileged actions until the set-up is complete.
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Does the team set up the product at the site, or does the user?
+* Can blocking operation during the onboarding affect safety or availability?
+
+== Basis
+
+* CRA Annex I Part I (2)(b) and (2)(d): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 08 "User-centric design", 16 "Restrictive initial access", 19 "Mandatory security onboarding".
+* NIS2, for customers that it covers: the basic hygiene practices 11.6 "Identity and access management" and 11.10 "Secure configuration".
+
+{{/if}}
+{{#if (eq ../requirement "security-updates")}}
+== Outcome
+
+Vulnerabilities in the product or solution can be fixed through security updates. Where applicable, the updates are installed automatically by default, the user is told about them, and the user can postpone them for a limited time.
+
+== Description
+
+* Where the user installs the updates and an unattended installation is safe, the product checks for security updates and installs them automatically by default within an appropriate time. It has a clear and easy opt-out, and the user can postpone an update for a limited time.
+* The product tells the user about available and installed security updates. Where the user can defer updates, the product escalates when the user defers them many times.
+* Where an unattended installation can affect safety, availability, or operational continuity, the update supports staged rollout, maintenance windows, and approval by an authorised operator. A plan states who installs the updates and how fast.
+* The team can deliver a critical security update independently of feature updates.
+* For a service that the organisation operates, the organisation installs the updates and tells the customer about security-relevant changes.
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Who installs the security updates: the user, an operator, or the organisation that runs the service?
+* Can an unattended installation affect safety, availability, or operational continuity, so that updates need staged rollout, maintenance windows, and approval by an authorised operator?
+
+== Basis
+
+* CRA Annex I Part I (2)(c): on the basis of the cybersecurity risk assessment, and where applicable.
+* CRA Annex I Part II (2): security updates separately from functionality updates, where technically feasible.
+* ENISA Secure by Design and Default Playbooks (guidance): 07 "Life-cycle management", 13 "Vulnerability and patch management", 20 "Automated maintenance and updates".
+* NIS2, for customers that it covers: the basic hygiene practice 11.9 "Vulnerability and patch management".
+
+== Guidance
+
+In an OT solution, unattended installation can affect safety, availability, or continuity. There the update is managed: staged rollout, maintenance windows, and approval by an authorised operator. The update plan says who installs the updates and how fast. In a cloud service, the organisation installs the updates itself. The customer has no installation choice, so the opt-out and the postpone do not apply. The customer gets information about security-relevant changes.
+
+{{/if}}
+{{#if (eq ../requirement "authentic-and-safe-updates")}}
+== Outcome
+
+The product or solution installs only authentic and intact updates, and a failed update leaves it secure and usable.
+
+== Description
+
+* Before an update is installed, its authenticity and integrity are verified cryptographically: by the product, or for a cloud service by the deployment pipeline. Where a component cannot verify updates, the team verifies the update before it installs it.
+* A failed update does not leave the product insecure or unusable. Where practical, the update is transactional: the previous version stays, or a rollback restores it.
+* An update keeps the configuration and the data, unless a security fix needs to change them. The release notes then say what changed.
+* In maintenance and recovery modes, the product runs with the minimum functions and privileges that the update or the recovery needs.
+* The team tests the update path end to end for each release.
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Which components cannot verify updates themselves?
+* Can the product keep the previous version or roll back after a failed update?
+
+== Basis
+
+* CRA Annex I Part I (2)(c) and (2)(f): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 07 "Life-cycle management", 11 "Configuration and change management", 12 "Incident response and recovery", 13 "Vulnerability and patch management", 14 "Supply-chain controls", 20 "Automated maintenance and updates".
+* NIS2, for customers that it covers: the basic hygiene practices 11.5 "Malware protection" and 11.9 "Vulnerability and patch management".
+
+{{/if}}
+{{#if (eq ../requirement "identification-and-authentication")}}
+== Outcome
+
+Every user, administrator, service, and device has its own identity, and the product or solution authenticates it on every access path before it gives access, except on paths that the risk assessment defines as public.
+
+== Description
+
+* The team names the authoritative identity source for users, devices, services, and administrators. The product can use the identity provider of the customer instead of local accounts, where the customer needs it.
+* There are no shared accounts or credentials for administrative and service access. Where the risk assessment accepts a shared operator account, for example on a control-room panel, the team records the reason and the compensating controls.
+* Authentication is required on all access paths: user interfaces, APIs, device-to-cloud communication, management interfaces, and remote access. Where the risk assessment accepts physical presence or network isolation instead, for example for a reset button or a legacy industrial protocol, the team records the reason and the compensating controls.
+* Privileged actions and sensitive operations need stronger authentication, for example multi-factor authentication, device binding, or cryptographic credentials.
+* Where the intended users must apply multi-factor authentication, for example organisations under NIS2, the product supports it for all interactive users, natively or through the identity provider of the customer. Remote access and privileged access then require it by default. For privileged local access, the risk assessment can accept another control where multi-factor authentication would prevent safe operation. For a consumer product, multi-factor authentication for all users can be an option that the user turns on.
+* The team sets the required strength of authenticators. The product limits repeated failed authentication attempts, for example with delays or a lockout. Where a lockout could block an essential function, the product uses delays and alerts instead.
+* Where the product has sessions, they are time-limited, bound to an identity, and invalidated on log-out or credential change. Where the product has interactive sessions, it locks idle sessions.
+* The product revokes, rotates, or expires credentials when they are no longer needed or when compromise is suspected. Tokens and service credentials have a limited lifetime.
+* The product reports possible unauthorised access (with the essential "Security event logging").
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Must the intended users apply multi-factor authentication, so that the product supports it for all interactive users and requires it for privileged and remote access?
+* Does the product use the identity provider of the customer, or local accounts?
+* Which access paths does the risk assessment accept without authentication or with a shared operator account, and what compensates for it?
+
+== Basis
+
+* CRA Annex I Part I (2)(d): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 02 "Least privilege", 03 "Strong identity and authentication architecture", 05 "Defence in depth", 08 "User-centric design", 10 "Logging, monitoring and alerting", 17 "Secure communication by default", 22 "Secure recovery and ownership life cycle".
+* NIS2, for customers that it covers: the basic hygiene practices 11.6 "Identity and access management" and 11.7 "Privileged access management"; Article 21(2)(j), multi-factor authentication, for the bullet about the intended users who must apply it.
+
+{{/if}}
+{{#if (eq ../requirement "access-control")}}
+== Outcome
+
+Each user, service, and device can use only the functions and data that its role needs.
+
+== Description
+
+* The team defines the roles and their permissions, for example viewer, operator, administrator, support, and each service. The roles match the real workflows of the users.
+* Access is denied by default. Explicit allow lists name the API methods, data, and network paths that each role or service needs. Service-to-service access is limited to specific interfaces. Where a protocol cannot carry an identity, for example a legacy industrial protocol, network segmentation limits who can reach it.
+* Where the product separates privileged roles from normal use, privilege elevation is explicit and logged, and time-bound where the risk assessment requires it. Where the product has emergency (break-glass) access, that access is separate and monitored.
+* The product can list the accounts and tokens with their privileges, so that unused or broad privileges can be found and removed.
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Which protocols cannot carry an identity, and what limits who can reach them?
+
+== Basis
+
+* CRA Annex I Part I (2)(d): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 02 "Least privilege", 03 "Strong identity and authentication architecture", 04 "Attack surface minimisation", 08 "User-centric design", 16 "Restrictive initial access".
+* NIS2, for customers that it covers: the basic hygiene practice 11.7 "Privileged access management".
+
+{{/if}}
+{{#if (eq ../requirement "unique-instance-identity-and-secrets")}}
+== Outcome
+
+Where a device, installation, or tenant uses secrets, it has its own identity and secrets. Controls that suit the platform protect them, so that a secret taken from one cannot be used against another. They can be revoked and replaced.
+
+== Description
+
+* Where the product uses secrets or connects to other systems, each device or installation has a unique identity, for example a key pair or a certificate.
+* There are no shared credentials or default keys, and no secret is the same in every copy of the software or firmware. Source code and repositories contain no secrets.
+* Platform controls protect identities and secrets against extraction, tampering, and unauthorised replacement, for example secure storage or hardware-backed protection.
+* Authentication and secure communication use secrets of the device or instance, not shared secrets. Update verification can use a public key of the manufacturer, because a public key is not a secret.
+* Identities and secrets can be revoked when compromise is suspected, and when a device, user, or service is deactivated. They can be rotated or replaced. Where the hardware fixes an identity, revocation and replacement of the device is enough.
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Can the identities and secrets be rotated, or does the hardware fix them?
+
+== Basis
+
+* CRA Annex I Part I (2)(d) and (2)(e): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 03 "Strong identity and authentication architecture", 07 "Life-cycle management", 09 "Secure coding and verification practices", 12 "Incident response and recovery", 16 "Restrictive initial access", 18 "Unique device identity and secrets by default", 22 "Secure recovery and ownership life cycle".
+* NIS2, for customers that it covers: the basic hygiene practice 11.6 "Identity and access management".
+
+{{/if}}
+{{#if (eq ../requirement "confidentiality-of-data")}}
+== Outcome
+
+Data that the product or solution stores, transmits, or processes is protected against unauthorised disclosure.
+
+== Description
+
+* The team identifies the confidential data, for example credentials, keys, personal data, process data, and design information.
+* Based on the risk assessment, the product encrypts relevant data at rest and in transit with state-of-the-art mechanisms.
+* Where encryption is not possible, or the risk assessment shows that it adds no protection, other technical means protect the data, for example access control or isolation.
+* Logs, error messages, and diagnostic output contain no secrets, for example passwords or keys. They contain other confidential data only where it is necessary, and only authorised users can read them.
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Which confidential data is not encrypted, and what protects it?
+
+== Basis
+
+* CRA Annex I Part I (2)(e): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 17 "Secure communication by default".
+* NIS2, for customers that it covers: the basic hygiene practice 11.8 "Protection of information".
+
+{{/if}}
+{{#if (eq ../requirement "secure-communication")}}
+== Outcome
+
+External communication with the product or solution is protected from the first connection and fails closed. The risk assessment decides how communication between its parts is protected.
+
+== Description
+
+* All external interfaces use encrypted communication from first use. The exceptions are standard network services that cannot be protected, for example DHCP or local discovery, and legacy protocols that cannot be protected. The risk assessment records them.
+* Plain-text and weak protocols, for example HTTP or Telnet, are not available by default or as a fallback.
+* Endpoints authenticate each other where appropriate, for example device-to-cloud, service-to-service, and administrative access.
+* The product uses modern protocol versions and configurations. Weak ciphers, legacy versions, and insecure negotiation modes are disabled.
+* A communication failure denies the connection. It does not fall back to an insecure protocol or configuration.
+* Where data or commands pass through intermediaries, the team assesses whether end-to-end authenticity, integrity, and freshness controls are necessary.
+* Algorithms, keys, certificates, and trust anchors can be replaced without a large redesign, where feasible. The team assesses the need to prepare for post-quantum cryptography from the support lifetime and the confidentiality needs.
+* Where the intended users have their own cryptography policy, for example organisations under NIS2, the operator can use their own certificates and trust anchors, and can limit the algorithms and protocol versions to those that their policy allows. A consumer product can use certificates that the manufacturer manages and a fixed secure configuration instead.
+* A protocol that cannot be protected, for example a legacy industrial protocol, is an exception that the risk assessment records with the reason. The user instructions tell the operator how to confine it.
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Which endpoints authenticate each other?
+* Do data or commands pass through intermediaries, and are end-to-end controls necessary?
+* How far can algorithms, keys, certificates, and trust anchors be replaced?
+* Do the intended users have their own cryptography policy that the operator must be able to apply?
+* Which protocols cannot be protected, and how are they confined?
+
+== Basis
+
+* CRA Annex I Part I (2)(e) and (2)(f): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 06 "Open design", 17 "Secure communication by default".
+* NIS2, for customers that it covers: the basic hygiene practices 11.3 "Security of networks and information systems" and 11.8 "Protection of information"; Article 21(2)(h), policies on cryptography, for the bullet about the cryptography policy of the intended users.
+
+== Guidance
+
+ENISA playbook 17 is strict: plain-text and weak protocols must not be available by default, and not even as a fallback. Follow it wherever possible. A legacy protocol that cannot be protected is an exception. The risk assessment records it with the reason and how it is confined.
+
+{{/if}}
+{{#if (eq ../requirement "integrity-of-data")}}
+== Outcome
+
+The product or solution detects or rejects unauthorised or malformed changes to its data, commands, software, and configuration, and reports corruption.
+
+== Description
+
+* The product protects the integrity of stored and transmitted data and commands. Where critical data or commands cross a trust boundary and the risk assessment requires it, integrity and freshness controls stay effective if another layer, such as transport security, is bypassed.
+* The product verifies the integrity of its software and firmware before they run, where the hardware or platform supports it. Otherwise, it verifies them when they are installed or updated.
+* The product validates input at its interfaces. Where invalid input or a lost link can affect an essential function, the product goes to a defined and documented state.
+* The secure configuration baseline is captured, at least for critical settings, so that later change is detectable.
+* The product reports detected corruption to the user or to monitoring.
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Which critical data and commands cross a trust boundary?
+* Does the hardware or platform support verification of the software before it runs?
+
+== Basis
+
+* CRA Annex I Part I (2)(f): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 04 "Attack surface minimisation", 05 "Defence in depth", 09 "Secure coding and verification practices", 11 "Configuration and change management", 17 "Secure communication by default".
+* NIS2, for customers that it covers: the basic hygiene practice 11.5 "Malware protection".
+
+{{/if}}
+{{#if (eq ../requirement "data-minimisation")}}
+== Outcome
+
+The product or solution processes only data that is adequate, relevant, and limited to its intended purpose.
+
+== Description
+
+* The product collects, retains, and stores only the personal or sensitive data that its intended purpose needs.
+* The product deletes data securely when its retention period ends. Where the customer owns the data, the customer sets the retention period.
+* Data that leaves the premises or the tenant of the customer is listed with its purpose.
+* Telemetry is privacy-preserving, for example pseudonymised, where it is used.
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Who owns the data, and who sets the retention period?
+* Does the product use telemetry?
+
+== Basis
+
+* CRA Annex I Part I (2)(g): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 04 "Attack surface minimisation".
+* NIS2, for customers that it covers: the basic hygiene practice 11.8 "Protection of information".
+
+{{/if}}
+{{#if (eq ../requirement "availability-of-essential-functions")}}
+== Outcome
+
+The essential functions of the product or solution stay available under the stated load and fault conditions, and can be restored after an incident.
+
+== Description
+
+* The team names the essential functions in the security context.
+* The product resists denial of service, for example with rate limits, resource quotas, and graceful degradation.
+* Where the product or solution has a safety function, security functions cannot delay, block, or alter it. When a security function fails, the safety function can still act.
+* Where the product holds configuration, logic, or data that the user cannot easily re-create, it supports backup and restore to a known good state. Backups are protected against alteration and, where they hold credentials or design information, against disclosure. The restore is tested when the backup format or the restore function changes.
+* For a service that the organisation operates, the organisation backs up the data of the customers, protects the backups, and tests the restore. Where feasible, the backups are kept apart from the systems that they protect.
+* The behaviour while the product or solution is unavailable is defined. For a device, this includes the behaviour on loss of power and when power returns.
+* Targets for recovery time and recovery point are set where the business needs them.
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Does the product or solution have a safety function?
+* Does it hold configuration, logic, or data that the user cannot easily re-create?
+* Does the organisation operate it as a service, so that the organisation makes the backups?
+* Which targets for recovery time and recovery point does the business need?
+
+== Basis
+
+* CRA Annex I Part I (2)(h): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 12 "Incident response and recovery".
+* NIS2, for customers that it covers: the basic hygiene practices 11.11 "Backups" and 11.12 "Incident management and business continuity".
+* The bullet about safety functions comes from safety practice. No source above names it.
+
+{{/if}}
+{{#if (eq ../requirement "minimise-negative-impact")}}
+== Outcome
+
+The product or solution minimises its negative impact on the availability of services that other devices or networks provide.
+
+== Description
+
+* The network load that the product generates is bounded under normal and fault conditions.
+* Retries use back-off, so that a fault does not flood shared networks or services.
+* Outbound connections are limited to what the intended purpose needs.
+
+== Basis
+
+* CRA Annex I Part I (2)(i): on the basis of the cybersecurity risk assessment, and where applicable.
+* NIS2, for customers that it covers: the basic hygiene practice 11.4 "Network segregation".
+
+{{/if}}
+{{#if (eq ../requirement "limit-attack-surfaces")}}
+== Outcome
+
+The product or solution exposes only the interfaces, ports, protocols, and functions that its intended use needs.
+
+== Description
+
+* The team keeps an inventory of the external APIs, ports, local interfaces (HMI, USB, and debug), protocols, administrative endpoints, and update channels. Each has a current justification.
+* All other interfaces are closed by default.
+* Production builds have no debuggers, test endpoints, debug modes, or development features, or these are disabled so that they cannot affect security. Hardware debug ports are disabled or protected.
+* Unused libraries, SDKs, and optional components are removed. Where the team controls the operating system, runtime, or firmware, its configuration is the smallest that supports the intended function.
+* Deprecated APIs, old protocols, and unused resources are removed or updated. Where an old protocol is needed for compatibility, the risk assessment records it as an exception.
+* Where the product has an interface without access control, for example a legacy industrial protocol, the interface does not listen on other networks by default.
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Which old protocols are needed for compatibility?
+
+== Basis
+
+* CRA Annex I Part I (2)(j): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 02 "Least privilege", 04 "Attack surface minimisation", 15 "Minimisation of default services", 16 "Restrictive initial access".
+* NIS2, for customers that it covers: the basic hygiene practices 11.2 "Asset management", 11.3 "Security of networks and information systems", and 11.4 "Network segregation".
+
+{{/if}}
+{{#if (eq ../requirement "reduce-the-impact-of-incidents")}}
+== Outcome
+
+Based on the risk assessment, if an attacker defeats one protection of a critical asset, other independent protections limit what the attacker can reach, and the compromise can be contained.
+
+== Description
+
+* Based on the risk assessment, more than one independent control protects each critical asset. The layered controls do not all rely on the same identity source or enforcement point.
+* The exploit mitigations of the platform are on.
+* Based on the risk assessment, components and zones with different trust levels are isolated from each other, so that the compromise of one does not give unrestricted access to the others.
+* Malicious code protection is in place, or a compensating control where an asset cannot run it.
+* Based on the risk assessment, controls such as rate limits, step-up authentication, and staged access increase the effort and time of an attacker.
+* The product supports the containment actions that apply to it, for example revocation and rotation of credentials and keys, disabling of accounts, blocking of sources, quarantine of components, and rollback to a known good version that is not vulnerable.
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Which critical assets need more than one independent control, and which components or zones are isolated?
+* Which assets cannot run malicious code protection, and what compensates for it?
+
+== Basis
+
+* CRA Annex I Part I (2)(k): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 05 "Defence in depth", 12 "Incident response and recovery".
+* NIS2, for customers that it covers: the basic hygiene practices 11.3 "Security of networks and information systems", 11.4 "Network segregation", 11.5 "Malware protection", and 11.12 "Incident management and business continuity".
+
+{{/if}}
+{{#if (eq ../requirement "monitoring")}}
+== Outcome
+
+The product or solution records security-relevant events with attribution and time, protects the records, and makes them available to monitoring.
+
+== Description
+
+* Based on the risk assessment, the product logs the events that apply to it in these categories: authentication (success, failure, multi-factor events, and the issue, refresh, and revocation of tokens), authorisation (access denied, privilege or role changes, and admin actions), boundary events (external API calls, onboarding or pairing, and updates), security changes (configuration, keys or secrets, and accounts enabled or disabled), and integrity failures.
+* Each record has consistent fields: actor, action, and timestamp. Where they exist, it also has the request or session ID and the source.
+* The default log level has no secrets. It has only the personal data that the attribution of the event needs.
+* The product protects the records against unauthorised modification and deletion, and restricts access to them.
+* Where the product has a reliable time source, the timestamps come from it. Otherwise, the records show the order of the events.
+* Where the users operate an external monitoring system or a central log store, the product can forward the records to it.
+* The user can opt out of logging that records their own use and that the security of the product does not need, for example diagnostics or telemetry. The opt-out does not cover the security event logs of this essential.
+* An asset that cannot log is named, with the detection that compensates for it or the risk that is accepted.
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Which event categories apply to the product?
+* Does the product have a reliable time source?
+* Do the users operate an external monitoring system or a central log store?
+* Which logging records the use of the user without being needed for security, so that the user can opt out of it?
+
+== Basis
+
+* CRA Annex I Part I (2)(l) and (2)(d) (report on possible unauthorised access): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 02 "Least privilege", 05 "Defence in depth", 07 "Life-cycle management", 10 "Logging, monitoring and alerting", 22 "Secure recovery and ownership life cycle".
+* NIS2, for customers that it covers: the basic hygiene practices 11.12 "Incident management and business continuity" and 11.13 "Logging and monitoring".
+* The opt-out bullet and its guidance are an interpretation of the CRA and the GDPR. A lawyer has not checked them yet.
+
+== Guidance
+
+The opt-out of the CRA protects the user whose activity the logs record. Logs that identify a person are personal data. Logging that the security of the system needs has its own legal basis, usually legitimate interest (GDPR Article 6(1)(f), and Recital 49 names network and information security) or a legal obligation (Article 6(1)(c)). It is not consent. In OT systems and other workplaces, the users are employees, and consent is not a suitable basis there. So the opt-out applies only to logging that records the use of the user and that security does not need, for example diagnostics or telemetry. It does not apply to the security event logs of this essential. This is an interpretation, not legal advice.
+
+{{/if}}
+{{#if (eq ../requirement "visible-security-status")}}
+== Outcome
+
+The user can see whether the product or solution is in its secure baseline, is warned before they reduce security, and gets security messages that say what to do.
+
+== Description
+
+* The team defines the secure baseline and the degraded or unsupported security states, and the configurations that cause a change of state.
+* The product shows the current security state, or reports it through its management interface or tool.
+* When the user disables a security feature or applies a configuration that increases risk, the product or its management tool warns them and explains the impact in non-technical language.
+* A simple, documented path returns the product to the secure baseline.
+* Security warnings and error messages say what happened, the impact, and what to do next. They are not vague and do not blame the user.
+* In this essential, the user is the person who administers or operates the product: a consumer, an operator, or a tenant administrator.
+
+== Basis
+
+* CRA: no direct requirement.
+* ENISA Secure by Design and Default Playbooks (guidance): 08 "User-centric design", 15 "Minimisation of default services", 19 "Mandatory security onboarding", 20 "Automated maintenance and updates", 21 "Transparent security posture", 22 "Secure recovery and ownership life cycle".
+* NIS2, for customers that it covers: the basic hygiene practices 11.10 "Secure configuration" and 11.13 "Logging and monitoring".
+
+{{/if}}
+{{#if (eq ../requirement "secure-deletion-recovery-and-transfer")}}
+== Outcome
+
+The user can remove all data and settings securely and recover access safely. Where ownership transfer applies, the previous owner keeps no access.
+
+== Description
+
+* A secure reset or data erasure permanently removes all user data, settings, credentials, and secrets, and restores the secure default configuration. It keeps the identity that the manufacturer provisioned.
+* Where data can be transferred to other products or systems, the transfer is secure.
+* The team defines the supported recovery actions, for example credential reset, account recovery, secure factory reset, and, where applicable, ownership transfer. It defines who can start each action, and when.
+* Recovery, reset, and transfer need identity verification that fits the risk, for example physical access for a local factory reset. They cannot bypass the normal authentication and authorisation. Where they can be started remotely, the product monitors and rate-limits them.
+* Deactivation of a device, user, or service revokes its credentials and keys.
+* Guided workflows reduce user errors in recovery and transfer.
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Can data be transferred to other products or systems?
+* Does ownership transfer apply to the product?
+
+== Basis
+
+* CRA Annex I Part I (2)(m) and (2)(b) (reset to the original state): on the basis of the cybersecurity risk assessment, and where applicable.
+* ENISA Secure by Design and Default Playbooks (guidance): 04 "Attack surface minimisation", 07 "Life-cycle management", 08 "User-centric design", 21 "Transparent security posture", 22 "Secure recovery and ownership life cycle".
+* NIS2, for customers that it covers: the basic hygiene practices 11.8 "Protection of information", 11.11 "Backups", and 11.12 "Incident management and business continuity".
+* The reset keeps the identity that the manufacturer provisioned, so that the device can still authenticate after the reset. No source above asks for this.
+
+== Guidance
+
+Ownership transfer applies where applicable. It seldom applies to a cloud service or an OT installation, but data removal, recovery, and deprovisioning do.
+
+{{/if}}
+{{#if (eq ../requirement "notification-about-end-of-support")}}
+== Outcome
+
+Users know when the security support for their product or version ends. Where technically feasible, they are told when it has ended.
+
+== Description
+
+* The end date of the support period, with at least the month and the year, is clear at the time of purchase, for example on the product page or in the contract.
+* Where technically feasible, the product shows a notification when its support period has ended.
+* The team defines the life-cycle state of each supported version or offering, for example active, maintenance, end of sale, end of support, or end of life, and makes it available to customers.
+* The end-of-life guidance says which security updates stop, and what the customer must do.
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Can the product show a notification when its support period has ended? If not, how are the users told?
+
+== Basis
+
+* CRA Article 13(19): the end date of the support period at the time of purchase, and the notification at the end of support where technically feasible.
+* ENISA Secure by Design and Default Playbooks (guidance): 07 "Life-cycle management".
+* NIS2, for customers that it covers: the basic hygiene practice 11.9 "Vulnerability and patch management".
+
+{{/if}}
+{{#if (eq ../requirement "component-inventory")}}
+== Outcome
+
+The operator can identify the product or solution. Where the customer needs it, the operator can get the current list of its installed components, with their versions.
+
+== Description
+
+* The product bears or reports its type, version, and serial number or instance identifier, so that the operator can identify it in their asset inventory. Where that is not possible, the packaging or an accompanying document gives this information.
+* Where the customer needs it, for example an industrial customer that applies IEC 62443-3-3, the product or solution reports the current list of its installed software and firmware components, and of its hardware components where it can detect them, with the version of each. The operator can read the list, also through an interface that an inventory tool can use.
+* Where the product reports the list, the list changes when an update, a patch, or a configuration change adds, removes, or replaces a component.
+* Where the team gives the SBOM to the operator, the operator can match the list against it and against security advisories, so that they can find which installed products a vulnerability affects.
+* In this essential, the operator is the person who administers or operates the product: a consumer, an operator, or a tenant administrator.
+
+Some bullets above depend on the product. Decide these questions from the intended use and the risk assessment, and record each answer and its reason in the section "Decisions for this product":
+
+* Does the customer need the list of installed components?
+* Does the team give the SBOM to the operator?
+
+== Basis
+
+* CRA Article 13(15): an element that identifies the product, or where that is not possible, the information on the packaging or in an accompanying document.
+* ENISA Secure by Design and Default Playbooks (guidance): 06 "Open design", 14 "Supply-chain controls".
+* NIS2, for customers that it covers: the basic hygiene practices 11.2 "Asset management" and 11.9 "Vulnerability and patch management".
+* IEC 62443-3-3 SR 7.8 and IEC 62443-4-2 CR 7.8 "Control system component inventory".
+
+{{/if}}
+{{/each}}

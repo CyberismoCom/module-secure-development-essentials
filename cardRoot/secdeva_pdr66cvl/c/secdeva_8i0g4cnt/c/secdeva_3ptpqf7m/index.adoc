@@ -1,0 +1,1 @@
+Fixtures of `tests/essential-security-requirements.lp`. The test project does not have the essential security requirements, so a mapping to an essential names it as missing.

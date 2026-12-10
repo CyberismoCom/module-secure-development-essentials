@@ -1,0 +1,14 @@
+{
+    "title": "Identification and authentication",
+    "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|h",
+    "lastUpdated": "2026-12-09T14:37:08.748Z",
+    "base/fieldTypes/identifier": "secdeva_security-requirement_identification-and-authentication",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/architectureReview": "open",
+    "ismsa/fieldTypes/testReview": "open",
+    "ismsa/fieldTypes/securityReview": "open",
+    "ismsa/fieldTypes/productOwnerReview": "open"
+}
