@@ -1,0 +1,12 @@
+{
+    "rank": "0|k",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-09T15:40:42.862Z",
+    "links": [],
+    "cardType": "base/cardTypes/page",
+    "title": "Update an older project",
+    "templateCardKey": "base_2",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-09T15:45:30.063Z",
+    "lastTransitioned": "2026-12-09T15:45:30.063Z"
+}

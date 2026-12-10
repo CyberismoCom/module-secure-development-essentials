@@ -1,0 +1,22 @@
+== What it is for
+
+The risk register of a security project holds the product security risks of the project.
+
+== How the cards work together
+
+Create risks from the template "Product security risk" (`secdeva/templates/productRisk2`) in the register "Risks". A risk has an initial and a residual likelihood and impact, as in the ISMS essentials module. A risk can affect the elements of a threat model and other assets. Activities and other controls can mitigate a risk.
+
+The field "Acceptable risk level" of the risk register applies to all risks of the project.
+
+== What the rules check
+
+The ISMS essentials module reads the acceptable risk level only from its own risk register. So the secure development essentials module applies the same checks to the risk register of a security project:
+
+* "Controls must be identified unless risk level is acceptable"
+* "Risks can only be accepted if the risk level is acceptable"
+
+== What you see
+
+* The risk register shows an overview of the risks.
+* The tree shows the risks that are not closed.
+* The risk graphs show the activities that mitigate a risk.

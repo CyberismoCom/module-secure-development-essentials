@@ -1,11 +1,15 @@
 {
-    "title": "Test content",
-    "cardType": "base/cardTypes/page",
-    "workflowState": "Draft",
-    "base/fieldTypes/informationClassification": "internal",
-    "rank": "0|e",
-    "lastUpdated": "2026-08-16T20:28:21.136Z",
-    "links": [],
-    "templateCardKey": "base_2",
-    "createdAt": "2026-07-29T13:50:41.359Z"
+  "title": "Test content",
+  "cardType": "base/cardTypes/page",
+  "workflowState": "Draft",
+  "base/fieldTypes/informationClassification": "public",
+  "rank": "0|g",
+  "lastUpdated": "2026-12-09T15:40:10.959Z",
+  "links": [],
+  "templateCardKey": "base_2",
+  "createdAt": "2026-07-29T13:50:41.359Z",
+  "labels": [
+    "test-content"
+  ],
+  "base/fieldTypes/owner": "info@cyberismo.com"
 }

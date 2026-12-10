@@ -1,0 +1,12 @@
+{
+    "rank": "0|e",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-09T15:40:34.980Z",
+    "links": [],
+    "cardType": "base/cardTypes/page",
+    "title": "Threat models",
+    "templateCardKey": "base_2",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-09T15:45:58.497Z",
+    "lastTransitioned": "2026-12-09T15:45:58.497Z"
+}

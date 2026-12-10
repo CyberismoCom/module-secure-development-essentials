@@ -1,0 +1,13 @@
+{
+    "rank": "0|h",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-09T15:44:50.966Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "secdeva_precedingTask(First, Second)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-09T15:46:06.551Z",
+    "base/fieldTypes/category": "Activities and evidence",
+    "base/fieldTypes/briefDescription": "An activity comes before another one",
+    "lastTransitioned": "2026-12-09T15:46:06.551Z"
+}

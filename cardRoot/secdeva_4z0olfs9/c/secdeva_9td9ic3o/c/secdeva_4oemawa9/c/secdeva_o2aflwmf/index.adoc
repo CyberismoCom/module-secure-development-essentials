@@ -1,0 +1,9 @@
+== Parameters
+
+* `TaskIdentifier`: the identifier of the activity
+* `EvidenceIdentifier`: the identifier of the evidence
+* `EvidenceTitle`: the title of the evidence
+
+== Description
+
+The evidence is planned evidence of the activity. The activity gets a button that creates the evidence, and the evidence counts in the assessment of the activity. Only the cards of one project are linked.

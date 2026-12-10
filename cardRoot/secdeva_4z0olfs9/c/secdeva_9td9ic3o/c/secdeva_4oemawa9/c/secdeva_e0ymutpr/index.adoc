@@ -1,0 +1,8 @@
+== Parameters
+
+* `First`: the identifier of the card that implements
+* `Second`: the identifier of the card that is implemented
+
+== Description
+
+The rules link the two cards of one project with the link type "implements" (`ismsa/linkTypes/implements`).

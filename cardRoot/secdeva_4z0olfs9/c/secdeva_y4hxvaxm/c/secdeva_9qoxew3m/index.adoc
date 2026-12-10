@@ -1,0 +1,32 @@
+== What it is for
+
+A threat model describes how the product handles data, where the trust boundaries are, and which threats apply. The activity "Manage threat models" creates the threat models of a project.
+
+== How the cards work together
+
+The threat model card (`secdeva/cardTypes/threatModel`) is a controlled document. It has an owner, an approver, an approval date, and a review period. It has a dataflow model with these elements:
+
+* Trust boundaries
+* Processes
+* Data stores
+* External entities
+* Persons
+* Groups
+* Interfaces and physical connections
+
+Dataflows are links of the link type "dataflow" between the elements. The threat model draws diagrams of the model: a context view, a detailed view, a view of zones and conduits, and views by label. The field "Diagram layout" chooses how the diagram is drawn. "Follow the dataflows" is the default. "Zones in tree order" is for layered architectures, such as the Purdue model.
+
+The elements of a threat model are assets, so risks and security issues can affect them. A risk of the project affects all threat models of the project.
+
+The dynamic skills of the module help an AI assistant with threat modelling. Start with "Threat modelling" (`secdeva/skills/threatModelling`). See xref:secdeva_y308q94b.adoc[Dynamic skills].
+
+== What the rules check
+
+* A project can have more than one threat model. Each threat model must name its scope in the title, so that users can tell the threat models apart. Two threat models of a project with the same title get the notification "Another threat model has the same title". An archived threat model does not count.
+* The rules of the controlled document apply to the threat model: approval, review, and the review period.
+
+== What you see
+
+* Each element card shows a diagram of the element and its dataflows.
+* The threat model page shows the assets and the risks of that threat model, and not the whole asset register.
+* Buttons on the element cards create the links to other elements.

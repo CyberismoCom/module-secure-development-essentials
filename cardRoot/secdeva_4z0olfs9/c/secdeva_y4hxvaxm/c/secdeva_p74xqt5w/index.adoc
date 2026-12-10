@@ -1,0 +1,18 @@
+== What it is for
+
+The security requirements say what the product must do to be secure. The activity "Write security requirements" creates them.
+
+== How the cards work together
+
+The register "Security requirements" holds the requirements of the project. A security requirement is an assessed security requirement of the ISMS essentials module. The field "Requirement review" of the register sets whether the requirements need reviews.
+
+A detailed requirement can refine a more general one with the link type "refines". For example, a capability of an own component refines an essential security requirement. Extension modules, such as the EU CRA module, give mapping facts by identifier. The rules then link the requirements, compliance requirements, and activities of one project to each other. See xref:secdeva_9td9ic3o.adoc[For module authors].
+
+== What the rules check
+
+* A rejected requirement is closed, but it is not done. The rules of the ISMS essentials module do not count it as done work or as a complete verification.
+* The "Requirement review" setting of the register reaches only the requirements under the register. A requirement elsewhere in the project that has another setting fails a policy check, unless the requirement or a card above it overrides the setting.
+
+== What you see
+
+The register lists every security requirement of the project, with its stage.

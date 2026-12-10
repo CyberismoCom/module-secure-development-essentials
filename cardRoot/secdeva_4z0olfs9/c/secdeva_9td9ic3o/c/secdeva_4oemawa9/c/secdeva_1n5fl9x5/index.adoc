@@ -1,0 +1,8 @@
+== Parameters
+
+* `First`: the identifier of the activity that is needed first
+* `Second`: the identifier of the activity that needs it
+
+== Description
+
+The rules link the second activity to the first one with the link type "requires" (`secdeva/linkTypes/requires`), in one project. Cards that the tree hides are not linked.

@@ -1,0 +1,71 @@
+== Libraries of a security project
+
+A module adds a library to a security project with `secdeva_installableExtension` facts with four arguments. Each fact names a template and the extension point under which the button of the project creates it. The extension point is the identifier of a card in the project, usually the register "Activities" of a phase:
+
+[cols="2,4"]
+|===
+| Identifier | Use it for
+
+| `secdeva_register_foundation-controls`
+| The activities of the phase Foundation.
+
+| `secdeva_register_design-controls`
+| The activities of the phase Design.
+
+| `secdeva_register_implementation-controls`
+| The activities of the phase Implementation.
+
+| `secdeva_register_verification-controls`
+| The activities of the phase Verification.
+
+| `secdeva_register_releases-controls`
+| The activities of the phase Releases.
+
+| `secdeva_register_operations-controls`
+| The activities of the phase Operations.
+|===
+
+A library can have a template for each extension point. Give each fact of the library the same module description, so that the facts form one library with one button. For example:
+
+----
+secdeva_installableExtension(
+    "secdeva_register_design-controls",
+    "the secure development library",
+    "secdeva/templates/secureDevelopmentDesign",
+    "Add the secure development design activities"
+).
+----
+
+A library is added when a card under the extension point was created from the template. The check uses the field "templateCardKey", so it needs Cyberismo 1.5.0 or later.
+
+To ask a question in the set-up of the project, add a yes or no field to the project card, and give these facts:
+
+* `secdeva_projectQuestion(Ordinal, Field, Text)`: the question and its place in the list.
+* `secdeva_projectQuestionAdds(Field, Library)`: a "yes" needs the library. `Library` is the module description in the `secdeva_installableExtension` facts.
+
+The deprecated project (`secdeva/cardTypes/project`) uses `secdeva_installableExtension` facts with five arguments. The fifth argument is the identifier of a card of the extension, which shows that the extension is installed.
+
+== Activities with planned evidence
+
+A module adds planned evidence to its activities with `secdeva_evidence` facts. Each fact names the identifier of the activity, the identifier of the evidence, and the title of the evidence. The activity then has a button that creates the evidence, and the evidence counts in the assessment of the activity.
+
+These facts link activities and other cards of one project to each other:
+
+* `secdeva_precedingTask`: an activity comes before another one (link type "precedes").
+* `secdeva_prerequisiteTask`: an activity needs another activity first (link type "requires").
+* `secdeva_implementationTask`: a card implements another card (link type "implements").
+
+The default title of a new card comes from `secdeva_defaultTitle` or `secdeva_defaultTitleWithDate`, with the name of the project at the end.
+
+== Requirement mapping
+
+A module that maps requirements gives these facts by identifier:
+
+* `secdeva_refines`: a detailed security requirement refines a more general one (link type "refines").
+* `secdeva_implements`: a control or a security requirement implements a compliance requirement (link type "implements").
+
+The rules link only the cards of one project, and not the cards of another project.
+
+== Extensions that this module registers
+
+The secure development essentials module registers no libraries in other modules. It gives facts to the ISMS essentials module, for example `ismsa_asset` for the elements of a threat model and for the products.

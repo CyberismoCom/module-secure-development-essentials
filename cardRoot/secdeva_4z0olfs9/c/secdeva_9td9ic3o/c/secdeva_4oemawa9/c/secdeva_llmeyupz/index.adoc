@@ -1,0 +1,8 @@
+== Parameters
+
+* `Identifier`: the identifier of the card
+* `Prefix`: the beginning of the title
+
+== Description
+
+When a card with the identifier is created in a project, its title is the prefix, the date of today, and the name of the project.

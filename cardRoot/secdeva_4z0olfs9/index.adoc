@@ -1,0 +1,26 @@
+The secure development essentials module supports the security work of a team that develops a product. It gives the team a secure development lifecycle in a Cyberismo project: the activities to do, the evidence that each activity needs, and the status of the work.
+
+The centre of the module is the security project. You make one project for each product. A new project guides you through its set-up, and then shows a dashboard with the progress of each phase and the next steps. The project has six phases: Foundation, Design, Implementation, Verification, Releases, and Operations. Each phase page lists its activities. An activity is an assessed internal control of the ISMS essentials module. It knows its planned evidence, and the module calculates the assessment of the activity from that evidence.
+
+The project also has threat models with dataflow diagrams, a solution structure of products and their components, releases, and registers for assets, risks, security requirements, security issues, compliance requirements, technology assessments, periodic reviews, and decisions. The EU CRA module builds on this module.
+
+== Status
+
+The secure development essentials module is open content. You can use it under the Creative Commons Attribution-ShareAlike 4.0 International Public License. The source is in the repository https://github.com/CyberismoCom/module-secure-development-essentials[module-secure-development-essentials] on GitHub.
+
+The module needs Cyberismo 1.6.0 or later.
+
+== Dependencies
+
+{{#report}}
+  "name": "base/reports/moduleDependencies"
+{{/report}}
+
+== Start here
+
+* xref:secdeva_gm9dgm0j.adoc[Getting started]: install the module and set up your first security project.
+* xref:secdeva_s0tsdl0i.adoc[Security projects]: the project card, the guided set-up, and the adoption steps.
+* xref:secdeva_7x49pqqq.adoc[Phases and activities]: how an activity gets its assessment from its evidence.
+* xref:secdeva_9qoxew3m.adoc[Threat models]: dataflow diagrams and the elements of a threat model.
+* xref:secdeva_kzq2d6ye.adoc[Reference]: all card types, templates, reports, and workflows of the module.
+* xref:secdeva_9td9ic3o.adoc[For module authors]: the shared predicates and the extension points.

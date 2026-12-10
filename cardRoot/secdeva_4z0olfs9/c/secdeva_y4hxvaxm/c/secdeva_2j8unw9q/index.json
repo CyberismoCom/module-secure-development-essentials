@@ -1,0 +1,12 @@
+{
+    "rank": "0|i",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-09T15:40:40.408Z",
+    "links": [],
+    "cardType": "base/cardTypes/page",
+    "title": "Security issues",
+    "templateCardKey": "base_2",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-09T15:45:26.045Z",
+    "lastTransitioned": "2026-12-09T15:45:26.045Z"
+}

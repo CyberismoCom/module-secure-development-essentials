@@ -1,0 +1,13 @@
+{
+    "rank": "0|f",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-09T15:44:45.779Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "secdeva_evidence(TaskIdentifier, EvidenceIdentifier, EvidenceTitle)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-09T15:46:07.863Z",
+    "base/fieldTypes/category": "Activities and evidence",
+    "base/fieldTypes/briefDescription": "Planned evidence of an activity",
+    "lastTransitioned": "2026-12-09T15:46:07.863Z"
+}
