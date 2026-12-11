@@ -1,0 +1,1 @@
+A second governance programme, so that the workspace has several and no project is linked to one automatically. See tests/requirement-mapping.lp.

@@ -1,0 +1,23 @@
+{
+    "name": "secdeva/fieldTypes/governanceProgramme",
+    "displayName": "Governance programme",
+    "dataType": "enum",
+    "enumValues": [
+        {
+            "enumValue": "here",
+            "enumDisplayValue": "In this workspace",
+            "enumDescription": "The governance programme is in this workspace. The project is inside it, or linked to it with 'governed by'."
+        },
+        {
+            "enumValue": "elsewhere",
+            "enumDisplayValue": "In another workspace",
+            "enumDescription": "The governance programme is in another workspace. It assesses the shared activities, and the compliance scores of the project leave them out."
+        },
+        {
+            "enumValue": "notChosen",
+            "enumDisplayValue": "Not chosen yet",
+            "enumDescription": "Nobody has chosen yet. The shared activities that the project needs count as missing."
+        }
+    ],
+    "description": "Where is the governance programme that does the central work for this project? The answer decides how the compliance scores count the requirements that the shared activities of the programme implement."
+}
