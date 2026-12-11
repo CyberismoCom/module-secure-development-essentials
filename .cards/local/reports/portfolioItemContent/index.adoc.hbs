@@ -1,0 +1,85 @@
+== Product
+
+{{#field}}
+  "field": "secdeva/fieldTypes/portfolioGranularity"
+{{/field}}
+
+{{#field}}
+  "field": "secdeva/fieldTypes/productCount"
+{{/field}}
+
+{{#field}}
+  "field": "base/fieldTypes/owner"
+{{/field}}
+
+== Supply chain role
+
+Is the product our own, or does it come from a third party? What do we do with it? The supply chain role follows from the answers, with the same rules as for a product in the solution structure.
+
+{{#field}}
+  "field": "secdeva/fieldTypes/productOrigin"
+{{/field}}
+
+{{#field}}
+  "field": "secdeva/fieldTypes/deliveryModel"
+{{/field}}
+
+{{#field}}
+  "field": "secdeva/fieldTypes/supplyChainRole"
+{{/field}}
+
+{{#field}}
+  "field": "secdeva/fieldTypes/supplyChainRoleJustification"
+{{/field}}
+
+== CRA scope
+
+Answer the three questions. The CRA scope is calculated from the answers and the supply chain role.
+
+{{#field}}
+  "field": "secdeva/fieldTypes/craProductWithDigitalElements"
+{{/field}}
+
+{{#field}}
+  "field": "secdeva/fieldTypes/craExclusion"
+{{/field}}
+
+{{#field}}
+  "field": "secdeva/fieldTypes/craEuMarket"
+{{/field}}
+
+{{#field}}
+  "field": "secdeva/fieldTypes/craScope"
+{{/field}}
+
+{{#field}}
+  "field": "secdeva/fieldTypes/craScopeExplanation"
+{{/field}}
+
+When the product is out of scope, write the reasons for the answers.
+
+{{#field}}
+  "field": "secdeva/fieldTypes/craScopeJustification"
+{{/field}}
+
+== Product category and support period
+
+When the CRA applies, choose the product category. Annex III of the CRA lists the important products, and Annex IV lists the critical products. The category decides the conformity assessment.
+
+{{#field}}
+  "field": "secdeva/fieldTypes/craProductCategory"
+{{/field}}
+
+The manufacturer must decide the support period of the product. The end date can be different for each product instance, so record whether the period is decided, and give the details.
+
+{{#field}}
+  "field": "secdeva/fieldTypes/supportPeriodStatus"
+{{/field}}
+
+{{#field}}
+  "field": "secdeva/fieldTypes/supportPeriodDetails"
+{{/field}}
+
+== Products
+
+When a security project defines its solution structure, its products link to this item with the link type "is in portfolio item". A notification shows when a product and this item have different supply chain roles.

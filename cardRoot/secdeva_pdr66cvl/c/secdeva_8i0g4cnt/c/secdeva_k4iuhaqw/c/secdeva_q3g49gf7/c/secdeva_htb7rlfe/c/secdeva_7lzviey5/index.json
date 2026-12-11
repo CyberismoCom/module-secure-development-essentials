@@ -3,9 +3,14 @@
     "cardType": "secdeva/cardTypes/product",
     "workflowState": "Draft",
     "rank": "0|a",
-    "links": [],
+    "links": [
+        {
+            "linkType": "secdeva/linkTypes/inPortfolioItem",
+            "cardKey": "secdeva_7ffvegzy"
+        }
+    ],
     "secdeva/fieldTypes/productOrigin": "own",
-    "lastUpdated": "2026-08-26T11:25:57.792Z",
+    "lastUpdated": "2026-12-09T20:48:11.012Z",
     "templateCardKey": "secdeva_thirdpar01",
     "createdAt": "2026-08-26T11:04:00.093Z",
     "base/fieldTypes/identifier": "secdeva_test_ss_umbrella",

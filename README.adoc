@@ -22,6 +22,12 @@ See separate file CONTRIBUTING.
 
 This module defines basic workflows, card types, and templates for managing secure development in a software project.
 
+=== Product portfolio
+
+The card type _Portfolio item_ (`secdeva/cardTypes/portfolioItem`) stands for one product, a product family, or a group of products in the product portfolio of the organisation. It is a lightweight card, not a security project. It has the origin and the delivery model of a product, and its supply chain role is derived from them with the same rules as for a product. It also has the questions about the scope of the EU Cyber Resilience Act (CRA), and the CRA scope is calculated from the answers. A portfolio item fails a policy check until it is analysed. The link type _Developed in_ links a portfolio item to its security project. The link type _In portfolio item_ links a product of the solution structure to its portfolio item, and a notification shows when the product and the item have different supply chain roles.
+
+This module does not have a register for portfolio items. Other modules provide it, for example the CRA programme library of the EU CRA module.
+
 == Using the Cyberismo secure development essentials module
 
 
@@ -42,10 +48,11 @@ The site then has the pages of these cards, and its navigation still does not sh
 
 == Testing
 
-The test content is under the page _Test content_ in `cardRoot`. It has two test projects and the page _Checklist tests_:
+The test content is under the page _Test content_ in `cardRoot`. It has two test projects, the page _Checklist tests_, and the portfolio test items:
 
 * _Test project_, with a deep dataflow model and the solution structure test fixture.
 * _Layered test project_, for the threat modelling features. It has two threat models: _Threat model - Layered test project_ uses the diagram layout _Zones in tree order_, and _Threat model - Grouped test project_ uses the default layout _Follow the dataflows_ with groups.
+* Twelve portfolio items with titles that start with _Portfolio test_, for the portfolio item. Two products of the solution structure tests link to one of them.
 
 The project has schema version 9, so the tests need Cyberismo 1.6.0 or later.
 
@@ -58,3 +65,4 @@ To run the tests:
 . Run the assertion tests of the other calculations in the same way: `tests/activity-status.lp`, `tests/development-tools.lp`, `tests/planned-evidence.lp`, `tests/project-update.lp`, `tests/requirement-mapping.lp`, `tests/requirement-review-setting.lp`, and `tests/threat-models.lp`. Each file says where its fixtures are.
 . Run the assertion tests of the graph models: `node tests/run-graph-tests.mjs`. The graph models are not part of the project's calculations, so assertion reports cannot test them; see `tests/run-graph-tests.mjs` for how the test cases in `tests/graphModels` are written.
 . Check the rendered diagrams on the page _Testing - dataflow diagrams_ against the checklists on the page.
+. Run the assertion tests of the portfolio item: `cyberismo calc run tests/portfolio-item.lp`. The test passes when `results` is empty.

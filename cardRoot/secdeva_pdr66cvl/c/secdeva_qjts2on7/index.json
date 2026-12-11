@@ -1,0 +1,18 @@
+{
+    "rank": "0|r",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-09T20:46:47.245Z",
+    "links": [],
+    "cardType": "secdeva/cardTypes/portfolioItem",
+    "title": "Portfolio test: third-party product that we develop",
+    "templateCardKey": "secdeva_crnodec8",
+    "secdeva/fieldTypes/portfolioGranularity": "product",
+    "secdeva/fieldTypes/productCount": 1,
+    "lastUpdated": "2026-12-09T20:46:47.246Z",
+    "base/fieldTypes/identifier": "secdeva_test_pf_third-party-developed",
+    "secdeva/fieldTypes/productOrigin": "thirdParty",
+    "secdeva/fieldTypes/deliveryModel": "weDevelopAndDeliver",
+    "secdeva/fieldTypes/craProductWithDigitalElements": "yes",
+    "secdeva/fieldTypes/craExclusion": "no",
+    "secdeva/fieldTypes/craEuMarket": "yes"
+}

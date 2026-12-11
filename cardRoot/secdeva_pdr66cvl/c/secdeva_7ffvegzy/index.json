@@ -1,0 +1,21 @@
+{
+    "rank": "0|j",
+    "workflowState": "Draft",
+    "createdAt": "2026-11-23T19:16:33.960Z",
+    "links": [],
+    "cardType": "secdeva/cardTypes/portfolioItem",
+    "title": "Portfolio test: own product in scope",
+    "templateCardKey": "secdeva_crnodec8",
+    "secdeva/fieldTypes/portfolioGranularity": "product",
+    "secdeva/fieldTypes/productCount": 1,
+    "lastUpdated": "2026-11-23T19:16:33.961Z",
+    "base/fieldTypes/identifier": "secdeva_test_pf_own-in-scope",
+    "secdeva/fieldTypes/deliveryModel": "weDevelopAndDeliver",
+    "secdeva/fieldTypes/craProductWithDigitalElements": "yes",
+    "secdeva/fieldTypes/craExclusion": "no",
+    "secdeva/fieldTypes/craEuMarket": "yes",
+    "secdeva/fieldTypes/craProductCategory": "importantClassI",
+    "secdeva/fieldTypes/supportPeriodStatus": "defined",
+    "secdeva/fieldTypes/supportPeriodDetails": "Five years from the date when each unit is placed on the market.",
+    "secdeva/fieldTypes/productOrigin": "own"
+}
