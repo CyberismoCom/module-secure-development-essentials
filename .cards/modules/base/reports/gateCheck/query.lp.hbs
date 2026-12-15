@@ -6,7 +6,7 @@
 % when it is overridden without an explanation, 11 when there is no gate, and
 % 12 when there are several gates.
 
-base_gateCheckFound(Gate) :- base_gate(Gate, "{{gate}}", "{{instance}}").
+base_gateCheckFound(Gate) :- base_gateInstance(Gate, "{{gate}}", "{{instance}}").
 base_gateCheckCount(Count) :- Count = #count { Gate : base_gateCheckFound(Gate) }.
 base_gateCheckGate(Gate) :- base_gateCheckFound(Gate), base_gateCheckCount(1).
 
@@ -44,22 +44,22 @@ exitCode(10) :- base_gateCheckGate(Gate), not base_gateCheckPassed(Gate).
 base_gateCheckCard(Gate, 0) :- base_gateCheckGate(Gate).
 base_gateCheckCard(Card, 2) :-
     base_gateCheckGate(Gate),
-    base_gateScope(Gate, Card),
+    base_gateRequiredScope(Gate, Card),
     Card != Gate.
 
-% The cards in the target of the gate that are not in order. They are not
+% The cards in the advisory scope of the gate that are not in order. They are not
 % test cases: the report lists them apart.
-base_gateCheckTargetDone(Card) :- field(Card, "base/fieldTypes/assessment", "ok").
-base_gateCheckTargetDone(Card) :- field(Card, "base/fieldTypes/assessment", "notApplicable").
-base_gateCheckTarget(Card) :-
+base_gateCheckAdvisoryDone(Card) :- field(Card, "base/fieldTypes/assessment", "ok").
+base_gateCheckAdvisoryDone(Card) :- field(Card, "base/fieldTypes/assessment", "notApplicable").
+base_gateCheckAdvisory(Card) :-
     base_gateCheckGate(Gate),
-    base_gateTarget(Gate, Card),
+    base_gateAdvisoryScope(Gate, Card),
     Card != Gate,
-    not base_gateScope(Gate, Card),
-    not base_gateCheckTargetDone(Card).
+    not base_gateRequiredScope(Gate, Card),
+    not base_gateCheckAdvisoryDone(Card).
 
 base_gateCheckShown(Card) :- base_gateCheckCard(Card, _).
-base_gateCheckShown(Card) :- base_gateCheckTarget(Card).
+base_gateCheckShown(Card) :- base_gateCheckAdvisory(Card).
 
 base_gateCheckTitle(Card, Title) :-
     base_gateCheckShown(Card),
@@ -217,27 +217,27 @@ order(2, "cases", 4, "name", "ASC").
 order(2, "cases", 5, "status", "ASC").
 order(3, "messages", 1, "text", "ASC").
 
-childResultCollection(check, "targets").
-childResult(check, ("target", Card), "targets") :- base_gateCheckTarget(Card).
-resultField(("target", Card), "card", Card, "shortText") :- base_gateCheckTarget(Card).
-resultField(("target", Card), "title", Title, "shortText") :-
-    base_gateCheckTarget(Card),
+childResultCollection(check, "advisory").
+childResult(check, ("advisory", Card), "advisory") :- base_gateCheckAdvisory(Card).
+resultField(("advisory", Card), "card", Card, "shortText") :- base_gateCheckAdvisory(Card).
+resultField(("advisory", Card), "title", Title, "shortText") :-
+    base_gateCheckAdvisory(Card),
     base_gateCheckTitle(Card, Title).
-resultField(("target", Card), "message", @concatenate("Assessment: ", Display, ". ", Explanation), "longText") :-
-    base_gateCheckTarget(Card),
+resultField(("advisory", Card), "message", @concatenate("Assessment: ", Display, ". ", Explanation), "longText") :-
+    base_gateCheckAdvisory(Card),
     field(Card, "base/fieldTypes/assessment", Assessment),
     base_gateCheckDisplay(Assessment, Display),
     field(Card, "base/fieldTypes/assessmentExplanation", Explanation).
-resultField(("target", Card), "message", @concatenate("Assessment: ", Display, "."), "longText") :-
-    base_gateCheckTarget(Card),
+resultField(("advisory", Card), "message", @concatenate("Assessment: ", Display, "."), "longText") :-
+    base_gateCheckAdvisory(Card),
     field(Card, "base/fieldTypes/assessment", Assessment),
     base_gateCheckDisplay(Assessment, Display),
     not field(Card, "base/fieldTypes/assessmentExplanation", _).
-resultField(("target", Card), "message", "No assessment.", "longText") :-
-    base_gateCheckTarget(Card),
+resultField(("advisory", Card), "message", "No assessment.", "longText") :-
+    base_gateCheckAdvisory(Card),
     not field(Card, "base/fieldTypes/assessment", _).
-order(2, "targets", 1, "card", "ASC").
-resultField(check, "systemOut", "true", "boolean") :- base_gateCheckTarget(_).
+order(2, "advisory", 1, "card", "ASC").
+resultField(check, "systemOut", "true", "boolean") :- base_gateCheckAdvisory(_).
 resultField(check, "systemOut", "true", "boolean") :- base_gateCheckNote(_, _, _, _, _).
 
 % The notifications are the items to track to closure.

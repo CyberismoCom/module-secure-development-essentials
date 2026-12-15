@@ -33,8 +33,8 @@
     </testcase>
 {{/each}}
 {{#if this.systemOut}}
-    <system-out>{{#if this.targets}}Toward the target, not blocking yet:
-{{#each this.targets}}
+    <system-out>{{#if this.advisory}}Advisory, not blocking:
+{{#each this.advisory}}
 - {{{xmlEscape this.title}}} ({{{xmlEscape this.card}}}): {{{xmlEscape this.message}}}
 {{/each}}
 {{/if}}{{#if this.notes}}Items to track:
@@ -74,13 +74,13 @@ Tests: {{this.tests}}. Failed: {{this.failedCount}}. Passed: {{this.passedCount}
 {{/if}}
 {{/each}}
 {{/if}}
-{{#if this.targets}}
+{{#if this.advisory}}
 
-### Toward the target
+### Advisory
 
-These cards are not in order, but they do not block the gate yet.
+These cards are not in order, but they do not fail the check.
 
-{{#each this.targets}}
+{{#each this.advisory}}
 - {{{this.title}}} ({{{this.card}}}): {{{this.message}}}
 {{/each}}
 {{/if}}

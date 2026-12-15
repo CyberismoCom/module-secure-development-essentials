@@ -6,7 +6,7 @@
 % internal controls up to the required step block: a Draft release of the
 % project, and the security check of the project. The controls between the
 % required and the target step do not block. The gate check lists them under
-% "Toward the target" (base_gateTarget). Without a required step, no control
+% "Advisory" (base_gateAdvisoryScope). Without a required step, no control
 % blocks. The assessed security requirements and the security issues above
 % the deferrable severity always block.
 %
@@ -159,13 +159,13 @@ fieldCalculated(Project, "base/fieldTypes/assessmentExplanation", "The security 
 
 base_gateType("secdeva_gate_project", "Security project check").
 
-base_gate(Project, "secdeva_gate_project", Title) :-
+base_gateInstance(Project, "secdeva_gate_project", Title) :-
     secdeva_project2(Project),
     field(Project, "title", Title).
 
-base_gateScope(Project, Control) :- secdeva_projectRequiredControl(Project, Control).
-base_gateScope(Project, Requirement) :- secdeva_projectRequirement(Project, Requirement).
-base_gateTarget(Project, Control) :- secdeva_projectTargetControl(Project, Control).
+base_gateRequiredScope(Project, Control) :- secdeva_projectRequiredControl(Project, Control).
+base_gateRequiredScope(Project, Requirement) :- secdeva_projectRequirement(Project, Requirement).
+base_gateAdvisoryScope(Project, Control) :- secdeva_projectTargetControl(Project, Control).
 
 policyCheckFailure(
     Project,

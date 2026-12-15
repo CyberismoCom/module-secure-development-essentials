@@ -72,7 +72,7 @@ secdeva_releaseArchived(Release) :-
 % start to fail the policy check below when the project changes later.
 %
 % The scope rules read only the structure of the project, not assessments. The gate
-% check of base (base_gateScope) uses the same cards.
+% check of base (base_gateRequiredScope) uses the same cards.
 
 secdeva_releaseDraft(Release) :-
     secdeva_release(Release),
@@ -319,8 +319,8 @@ notification(
 % the gate type secdeva_gate_release. The verdict is the assessment of the release. The
 % scope is the cards that the gate check shows: the children of the release, and for a
 % Draft release, the internal controls and the security requirements of the wide scope.
-% The controls between the required and the target adoption step are its target
-% (base_gateTarget): the gate check lists them, but they do not block.
+% The controls between the required and the target adoption step are its advisory
+% scope (base_gateAdvisoryScope): the gate check lists them, but they do not block.
 % The security issues show as the policy checks and notifications of the release card.
 %
 % An archived release is not a gate, so an abandoned release does not hide a new release
@@ -347,11 +347,11 @@ fieldCalculated(Release, "secdeva/fieldTypes/releaseIdentifier", Identifier) :-
 % The display name of the gate type names the test suite of the gate check.
 base_gateType("secdeva_gate_release", "Release check").
 
-base_gate(Release, "secdeva_gate_release", Version) :-
+base_gateInstance(Release, "secdeva_gate_release", Version) :-
     secdeva_releaseGate(Release),
     field(Release, "secdeva/fieldTypes/version", Version).
 
-base_gate(Release, "secdeva_gate_release", Identifier) :-
+base_gateInstance(Release, "secdeva_gate_release", Identifier) :-
     secdeva_releaseIdentifier(Release, Identifier).
 
 % Another release that is a gate has the same version.
@@ -374,13 +374,13 @@ notification(
     field(Release, "secdeva/fieldTypes/version", Version),
     secdeva_releaseIdentifier(Release, Identifier).
 
-base_gateScope(Release, Item) :-
+base_gateRequiredScope(Release, Item) :-
     secdeva_release(Release),
     parent(Item, Release).
 
-base_gateScope(Release, Control) :- secdeva_releaseScopeControl(Release, Control).
-base_gateScope(Release, Requirement) :- secdeva_releaseScopeRequirement(Release, Requirement).
-base_gateTarget(Release, Control) :-
+base_gateRequiredScope(Release, Control) :- secdeva_releaseScopeControl(Release, Control).
+base_gateRequiredScope(Release, Requirement) :- secdeva_releaseScopeRequirement(Release, Requirement).
+base_gateAdvisoryScope(Release, Control) :-
     secdeva_releaseProject(Release, Project),
     secdeva_projectTargetControl(Project, Control).
 

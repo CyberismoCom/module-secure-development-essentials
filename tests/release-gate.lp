@@ -218,14 +218,14 @@ secdeva_test_failure(released, "the released release has the wide scope") :-
 % The gate for CI/CD pipelines.
 secdeva_test_failure(S, "no gate with the version") :-
     secdeva_test_scenario(S), S != noversion, S != archived,
-    not base_gate((S, release), "secdeva_gate_release", "1.0.0").
+    not base_gateInstance((S, release), "secdeva_gate_release", "1.0.0").
 
 secdeva_test_failure(noversion, "a gate without a version") :-
-    base_gate((noversion, release), _, _).
+    base_gateInstance((noversion, release), _, _).
 
 % An archived release is not a gate, and has no identifier.
 secdeva_test_failure(archived, "the archived release is a gate") :-
-    base_gate((archived, release), _, _).
+    base_gateInstance((archived, release), _, _).
 
 secdeva_test_failure(archived, "the archived release has an identifier") :-
     field((archived, release), "secdeva/fieldTypes/releaseIdentifier", _).
@@ -238,11 +238,11 @@ secdeva_test_failure(S, "no release identifier") :-
 
 secdeva_test_failure(S, "no gate with the release identifier") :-
     S = (pass; released),
-    not base_gate((S, release), "secdeva_gate_release", @concatenate("Project ", S, "/1.0.0")).
+    not base_gateInstance((S, release), "secdeva_gate_release", @concatenate("Project ", S, "/1.0.0")).
 
 secdeva_test_failure(S, "the release identifier is an instance name of several gates") :-
     S = (pass; released),
-    #count { G : base_gate(G, "secdeva_gate_release", @concatenate("Project ", S, "/1.0.0")) } != 1.
+    #count { G : base_gateInstance(G, "secdeva_gate_release", @concatenate("Project ", S, "/1.0.0")) } != 1.
 
 % The gate type has a display name.
 secdeva_test_failure(pass, "the gate type has no display name") :-
@@ -276,26 +276,26 @@ secdeva_test_scopeExpected(target, (review; notes; control; requirement)).
 
 secdeva_test_failure(S, @concatenate("not in the gate scope: ", Part)) :-
     secdeva_test_scopeExpected(S, Part),
-    not base_gateScope((S, release), (S, Part)).
+    not base_gateRequiredScope((S, release), (S, Part)).
 
 secdeva_test_failure(S, @concatenate("in the gate scope: ", Card)) :-
     secdeva_test_scenario(S), S = (pass; released; notrequired; target),
-    base_gateScope((S, release), Card),
+    base_gateRequiredScope((S, release), Card),
     Card = (S, Part),
     not secdeva_test_scopeExpected(S, Part).
 
-% The controls above the required adoption step are the target of a Draft
+% The controls above the required adoption step are the advisory scope of a Draft
 % release: listed, not blocking.
 secdeva_test_targetExpected(notrequired, control).
 secdeva_test_targetExpected(target, control2).
 
-secdeva_test_failure(S, @concatenate("not in the gate target: ", Part)) :-
+secdeva_test_failure(S, @concatenate("not in the advisory scope: ", Part)) :-
     secdeva_test_targetExpected(S, Part),
-    not base_gateTarget((S, release), (S, Part)).
+    not base_gateAdvisoryScope((S, release), (S, Part)).
 
-secdeva_test_failure(S, @concatenate("in the gate target: ", Card)) :-
+secdeva_test_failure(S, @concatenate("in the advisory scope: ", Card)) :-
     secdeva_test_scenario(S),
-    base_gateTarget((S, release), Card),
+    base_gateAdvisoryScope((S, release), Card),
     Card = (S, Part),
     not secdeva_test_targetExpected(S, Part).
 
@@ -316,7 +316,7 @@ secdeva_test_failure(control, "the security check explanation does not name the 
 
 secdeva_test_failure(S, "no project gate with the title") :-
     secdeva_test_scenario(S),
-    not base_gate((S, project), "secdeva_gate_project", @concatenate("Project ", S)).
+    not base_gateInstance((S, project), "secdeva_gate_project", @concatenate("Project ", S)).
 
 secdeva_test_failure(pass, "the project gate type has no display name") :-
     not base_gateType("secdeva_gate_project", "Security project check").
@@ -328,16 +328,16 @@ secdeva_test_projectScopeExpected(target, (control; requirement)).
 
 secdeva_test_failure(S, @concatenate("not in the project scope: ", Part)) :-
     secdeva_test_projectScopeExpected(S, Part),
-    not base_gateScope((S, project), (S, Part)).
+    not base_gateRequiredScope((S, project), (S, Part)).
 
 secdeva_test_failure(S, @concatenate("in the project scope: ", Card)) :-
     S = (pass; notrequired; target),
-    base_gateScope((S, project), Card),
+    base_gateRequiredScope((S, project), Card),
     Card = (S, Part),
     not secdeva_test_projectScopeExpected(S, Part).
 
-secdeva_test_failure(target, "the control at step 2 is not in the project target") :-
-    not base_gateTarget((target, project), (target, control2)).
+secdeva_test_failure(target, "the control at step 2 is not in the advisory scope of the project") :-
+    not base_gateAdvisoryScope((target, project), (target, control2)).
 
 secdeva_test_failure(issue, "no policy check failure on the project for the blocking issue") :-
     not policyCheckFailure((issue, project), "Security check", @concatenate("Security issue is open: High issue (", (issue, high), ")"), _).
