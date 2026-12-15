@@ -2,8 +2,9 @@
 % shows the assessment, the policy checks, and the notifications of the gate
 % card and of the cards in its scope (base/calculations/gate).
 %
-% Exit codes: 0 when the assessment of the gate is OK, 10 when it is not, 11
-% when there is no gate, and 12 when there are several gates.
+% Exit codes: 0 when the assessment of the gate is OK, 10 when it is not or
+% when it is overridden without an explanation, 11 when there is no gate, and
+% 12 when there are several gates.
 
 base_gateCheckFound(Gate) :- base_gate(Gate, "{{gate}}", "{{instance}}").
 base_gateCheckCount(Count) :- Count = #count { Gate : base_gateCheckFound(Gate) }.
@@ -15,8 +16,18 @@ base_gateCheckAssessment(Gate, Assessment) :-
 
 exitCode(11) :- base_gateCheckCount(0).
 exitCode(12) :- base_gateCheckCount(Count), Count > 1.
-exitCode(0) :- base_gateCheckAssessment(_, "ok").
-exitCode(10) :- base_gateCheckGate(Gate), not base_gateCheckAssessment(Gate, "ok").
+% An override of the assessment is a waiver only with an explanation: an
+% override of the assessment explanation too.
+base_gateCheckUnexplained(Gate) :-
+    base_gateCheckGate(Gate),
+    fieldOverride(Gate, "base/fieldTypes/assessment", _),
+    not fieldOverride(Gate, "base/fieldTypes/assessmentExplanation", _).
+base_gateCheckPassed(Gate) :-
+    base_gateCheckAssessment(Gate, "ok"),
+    not base_gateCheckUnexplained(Gate).
+
+exitCode(0) :- base_gateCheckPassed(_).
+exitCode(10) :- base_gateCheckGate(Gate), not base_gateCheckPassed(Gate).
 
 % The cards to show: the gate first, then the cards in its scope. The group
 % of a test case sorts the cases: the assessment of the gate (0), the policy
@@ -62,6 +73,12 @@ base_gateCheckMessage(("assessment", Gate), "The gate has no assessment.") :-
     base_gateCheckGate(Gate),
     not field(Gate, "base/fieldTypes/assessment", _).
 
+% An override without an explanation is a failed case of its own.
+base_gateCheckCase(("override", Gate), Gate, 0, "Override explained", "failed") :-
+    base_gateCheckUnexplained(Gate).
+base_gateCheckMessage(("override", Gate), "The assessment of the gate is overridden without an explanation. Explain the override, or remove it.") :-
+    base_gateCheckUnexplained(Gate).
+
 base_gateCheckMessage(("assessment", Card), @concatenate("Assessment: ", Display, ". ", Explanation)) :-
     base_gateCheckCard(Card, _),
     field(Card, "base/fieldTypes/assessment", Assessment),
@@ -104,7 +121,8 @@ resultField(check, "gateKey", Gate, "shortText") :- base_gateCheckGate(Gate).
 resultField(check, "gateTitle", Title, "shortText") :-
     base_gateCheckGate(Gate),
     base_gateCheckTitle(Gate, Title).
-resultField(check, "passed", "true", "boolean") :- base_gateCheckAssessment(_, "ok").
+resultField(check, "passed", "true", "boolean") :- base_gateCheckPassed(_).
+resultField(check, "unexplained", "true", "boolean") :- base_gateCheckUnexplained(_).
 resultField(check, "assessment", Display, "shortText") :-
     base_gateCheckAssessment(_, Assessment),
     base_gateCheckDisplay(Assessment, Display).
@@ -135,6 +153,7 @@ childResult(check, Case, "cases") :- base_gateCheckCase(Case, _, _, _, _).
 resultField(Case, "classname", Card, "shortText") :- base_gateCheckCase(Case, Card, _, _, _).
 resultField(Case, "group", Group, "integer") :- base_gateCheckCase(Case, _, Group, _, _).
 resultField(("assessment", Card), "kind", 0, "integer") :- base_gateCheckCase(("assessment", Card), _, _, _, _).
+resultField(("override", Gate), "kind", 0, "integer") :- base_gateCheckCase(("override", Gate), _, _, _, _).
 resultField(("check", Card, Category, Title), "kind", 1, "integer") :-
     base_gateCheckCase(("check", Card, Category, Title), _, _, _, _).
 resultField(Case, "name", Name, "shortText") :- base_gateCheckCase(Case, _, _, Name, _).

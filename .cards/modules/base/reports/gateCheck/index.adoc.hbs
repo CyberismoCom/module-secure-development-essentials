@@ -55,7 +55,7 @@
 **{{#if this.passed}}Passed{{else}}Failed{{/if}}.** Gate: {{{this.gateTitle}}} ({{{this.gateKey}}}). Assessment: {{#if this.assessment}}{{{this.assessment}}}{{else}}none{{/if}}.
 {{#if this.overridden}}
 
-The assessment of the gate is overridden{{#if this.calculatedAssessment}}. The calculated assessment is {{{this.calculatedAssessment}}}{{/if}}.{{#if this.explanation}} Explanation: {{{this.explanation}}}{{/if}}
+The assessment of the gate is overridden{{#if this.calculatedAssessment}}. The calculated assessment is {{{this.calculatedAssessment}}}{{/if}}.{{#if this.unexplained}} The override has no explanation, so the check fails.{{else}}{{#if this.explanation}} Explanation: {{{this.explanation}}}{{/if}}{{/if}}
 {{/if}}
 
 Tests: {{this.tests}}. Failed: {{this.failedCount}}. Passed: {{this.passedCount}}. Skipped: {{this.skippedCount}}.
