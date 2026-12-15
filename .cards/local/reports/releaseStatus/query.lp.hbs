@@ -69,7 +69,22 @@ field(Issue, "severity", Display) :-
 % The version that a CI/CD pipeline uses to find the release.
 
 field(result, "version", Version) :-
-    base_gate({{cardKey}}, "secdeva_gate_release", Version).
+    secdeva_releaseGate({{cardKey}}),
+    field({{cardKey}}, "secdeva/fieldTypes/version", Version).
+
+% When another release has the same version, the pipeline uses the release identifier.
+
+field(result, "instance", Version) :-
+    secdeva_releaseGate({{cardKey}}),
+    field({{cardKey}}, "secdeva/fieldTypes/version", Version),
+    not secdeva_releaseVersionShared({{cardKey}}).
+
+field(result, "instance", Identifier) :-
+    secdeva_releaseVersionShared({{cardKey}}),
+    secdeva_releaseIdentifier({{cardKey}}, Identifier).
+
+field(result, "versionShared", "void") :-
+    secdeva_releaseVersionShared({{cardKey}}).
 
 field(result, "draft", "void") :-
     secdeva_releaseDraft({{cardKey}}).

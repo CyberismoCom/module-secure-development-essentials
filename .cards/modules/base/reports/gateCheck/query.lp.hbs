@@ -49,7 +49,8 @@ base_gateCheckDisplay(Assessment, Display) :-
     field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", Display).
 
 % A test case for the assessment of each card that has one: OK passes, Not
-% needed is skipped, and any other value fails.
+% needed is skipped, and any other value fails. For the gate itself, only OK
+% passes: the check exits with 10 for any other value, so its case fails too.
 base_gateCheckStatus("ok", "passed").
 base_gateCheckStatus("notApplicable", "skipped").
 base_gateCheckStatus(Assessment, "failed") :-
@@ -57,11 +58,17 @@ base_gateCheckStatus(Assessment, "failed") :-
     Assessment != "ok",
     Assessment != "notApplicable".
 
+base_gateCheckCardStatus(2, Assessment, Status) :- base_gateCheckStatus(Assessment, Status).
+base_gateCheckCardStatus(0, "ok", "passed").
+base_gateCheckCardStatus(0, Assessment, "failed") :-
+    enumValue("base/fieldTypes/assessment", Assessment),
+    Assessment != "ok".
+
 base_gateCheckCase(("assessment", Card), Card, Order, Title, Status) :-
     base_gateCheckCard(Card, Order),
     base_gateCheckTitle(Card, Title),
     field(Card, "base/fieldTypes/assessment", Assessment),
-    base_gateCheckStatus(Assessment, Status).
+    base_gateCheckCardStatus(Order, Assessment, Status).
 
 % A gate without an assessment fails: the report shows why. A card in scope
 % without an assessment has no test case.
@@ -92,18 +99,20 @@ base_gateCheckMessage(("assessment", Card), @concatenate("Assessment: ", Display
 
 % A test case for each policy check of the cards. CI tools follow a test by
 % its class name (the card key) and its name (the title of the check), so the
-% title of a policy check must stay the same between versions.
+% title of a policy check must stay the same between versions. The status is
+% part of the key: a passing and a failing check with the same title are two
+% cases.
 base_gateCheckCheckGroup(0, 1).
 base_gateCheckCheckGroup(2, 2).
-base_gateCheckCase(("check", Card, Category, Title), Card, Group, @concatenate(Category, ": ", Title), "passed") :-
+base_gateCheckCase(("check", Card, Category, Title, "passed"), Card, Group, @concatenate(Category, ": ", Title), "passed") :-
     base_gateCheckCard(Card, Order),
     base_gateCheckCheckGroup(Order, Group),
     policyCheckSuccess(Card, Category, Title).
-base_gateCheckCase(("check", Card, Category, Title), Card, Group, @concatenate(Category, ": ", Title), "failed") :-
+base_gateCheckCase(("check", Card, Category, Title, "failed"), Card, Group, @concatenate(Category, ": ", Title), "failed") :-
     base_gateCheckCard(Card, Order),
     base_gateCheckCheckGroup(Order, Group),
     base_policyCheckFailure(Card, Category, Title, _).
-base_gateCheckMessage(("check", Card, Category, Title), Message) :-
+base_gateCheckMessage(("check", Card, Category, Title, "failed"), Message) :-
     base_gateCheckCard(Card, _),
     base_policyCheckFailure(Card, Category, Title, Message).
 
@@ -154,8 +163,8 @@ resultField(Case, "classname", Card, "shortText") :- base_gateCheckCase(Case, Ca
 resultField(Case, "group", Group, "integer") :- base_gateCheckCase(Case, _, Group, _, _).
 resultField(("assessment", Card), "kind", 0, "integer") :- base_gateCheckCase(("assessment", Card), _, _, _, _).
 resultField(("override", Gate), "kind", 0, "integer") :- base_gateCheckCase(("override", Gate), _, _, _, _).
-resultField(("check", Card, Category, Title), "kind", 1, "integer") :-
-    base_gateCheckCase(("check", Card, Category, Title), _, _, _, _).
+resultField(("check", Card, Category, Title, Status), "kind", 1, "integer") :-
+    base_gateCheckCase(("check", Card, Category, Title, Status), _, _, _, _).
 resultField(Case, "name", Name, "shortText") :- base_gateCheckCase(Case, _, _, Name, _).
 resultField(Case, "status", Status, "shortText") :- base_gateCheckCase(Case, _, _, _, Status).
 resultField(Case, "failed", "true", "boolean") :- base_gateCheckCase(Case, _, _, _, "failed").
@@ -174,6 +183,7 @@ order(2, "cases", 1, "group", "ASC").
 order(2, "cases", 2, "classname", "ASC").
 order(2, "cases", 3, "kind", "ASC").
 order(2, "cases", 4, "name", "ASC").
+order(2, "cases", 5, "status", "ASC").
 order(3, "messages", 1, "text", "ASC").
 
 % The notifications are the items to track to closure.

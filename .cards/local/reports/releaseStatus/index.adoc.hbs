@@ -70,15 +70,19 @@
 
 === CI/CD gate
 
-{{#if this.version}}
+{{#if this.instance}}
+{{#if this.versionShared}}
+Another release in this Cyberismo project has the version *{{this.version}}*. A CI/CD pipeline checks this release with its release identifier *{{this.instance}}*:
+{{else}}
 A CI/CD pipeline checks this release with the version *{{this.version}}*:
+{{/if}}
 
 [source,bash]
 ----
-cyberismo report base/reports/gateCheck --param gate=secdeva_gate_release --param "instance={{this.version}}" --param format=junit
+cyberismo report base/reports/gateCheck --param gate=secdeva_gate_release --param instance={{{shellEscape this.instance}}} --param format=junit
 ----
 
-The command exits with 0 when the assessment of the release is OK, and with 10 when it is not.
+The command exits with 0 when the assessment of the release is OK and any override of it is explained, and with 10 otherwise.
 {{else}}
 {{#if this.draft}}
 This release has no version. Set the field Version, so that a CI/CD pipeline can find the release.

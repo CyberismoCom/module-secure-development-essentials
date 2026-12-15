@@ -36,7 +36,9 @@ A release card has the field Version. A CI/CD pipeline finds the release by its 
 cyberismo report base/reports/gateCheck --param gate=secdeva_gate_release --param instance=1.4.0 --param format=junit
 ----
 
-The command exits with 0 when the assessment of the release is OK, and with 10 when it is not. It exits with 11 when no release has the version, and with 12 when several releases have it.
+The command exits with 0 when the assessment of the release is OK and any override of it is explained, and with 10 otherwise. It exits with 11 when no release has the version, and with 12 when several releases have it. An archived release is not checked, so it can have the same version as a new release.
+
+Two security projects in one Cyberismo project can each have a release with the same version. Then a pipeline finds each release by its release identifier, which is the name of the security project and the version, for example `--param instance='Mobile app/1.4.0'`. The release card has the field Release identifier, and the release status page shows the command to use.
 
 The assessment of a release in the state Draft covers the security work of its security project:
 

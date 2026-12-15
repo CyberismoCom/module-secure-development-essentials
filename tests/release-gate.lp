@@ -22,16 +22,22 @@ The scenarios:
 - released: a Released release in a project with a blocking control keeps
   the narrow scope,
 - override: a blocked Draft release with an explained override,
-- noversion: a Draft release without a version.
+- noversion: a Draft release without a version,
+- openscope: a Draft release with an open review and a blocking control,
+- archived: an archived release.
+
+Every release with a version has the version 1.0.0, in its own security
+project, so each release has the same version as the others. The release
+identifier names the project, so it differs.
 *%
 
-secdeva_test_scenario(pass; control; requirement; issue; released; override; noversion).
+secdeva_test_scenario(pass; control; requirement; issue; released; override; noversion; openscope; archived).
 
 % Each scenario: a security project with the deferrable severity "medium", a
 % release with a review and release notes that are OK, a control and a
 % requirement that are OK.
 
-secdeva_test_card((S, project), "secdeva/cardTypes/project", "Project") :- secdeva_test_scenario(S).
+secdeva_test_card((S, project), "secdeva/cardTypes/project", @concatenate("Project ", S)) :- secdeva_test_scenario(S).
 secdeva_test_card((S, release), "secdeva/cardTypes/release", "Release") :- secdeva_test_scenario(S).
 secdeva_test_card((S, review), "base/cardTypes/review", "Release review") :- secdeva_test_scenario(S).
 secdeva_test_card((S, notes), "base/cardTypes/controlledDocument", "Release notes") :- secdeva_test_scenario(S).
@@ -49,11 +55,13 @@ parent((S, review), (S, release)) :- secdeva_test_scenario(S).
 parent((S, notes), (S, release)) :- secdeva_test_scenario(S).
 secdeva_projectStepControl((S, project), (S, control)) :- secdeva_test_scenario(S).
 
-field((S, release), "workflowState", "Draft") :- secdeva_test_scenario(S), S != released.
+field((S, release), "workflowState", "Draft") :- secdeva_test_scenario(S), S != released, S != archived.
 field((released, release), "workflowState", "Released").
+field((archived, release), "workflowState", "Archived").
 field((S, release), "secdeva/fieldTypes/version", "1.0.0") :- secdeva_test_scenario(S), S != noversion.
 
-fieldOverride((S, review), "base/fieldTypes/assessment", "ok") :- secdeva_test_scenario(S).
+fieldOverride((S, review), "base/fieldTypes/assessment", "ok") :- secdeva_test_scenario(S), S != openscope.
+fieldOverride((openscope, review), "base/fieldTypes/assessment", "open").
 % The release notes are an approved controlled document, which ismsa assesses as OK.
 field((S, notes), "workflowState", "Approved") :- secdeva_test_scenario(S).
 field((S, notes), "workflowStateCategory", "closed") :- secdeva_test_scenario(S).
@@ -67,8 +75,8 @@ field((S, notesReview), "workflowState", "Closed as done") :- secdeva_test_scena
 field((S, notesReview), "workflowStateCategory", "closed") :- secdeva_test_scenario(S).
 field((S, notesReview), "base/fieldTypes/owner", "reviewer@example.com") :- secdeva_test_scenario(S).
 field((S, notesReview), "base/fieldTypes/lastReviewed", @today) :- secdeva_test_scenario(S).
-fieldOverride((S, control), "base/fieldTypes/assessment", "notOk") :- S = (control; released; override).
-fieldOverride((S, control), "base/fieldTypes/assessment", "ok") :- secdeva_test_scenario(S), S != control, S != released, S != override.
+fieldOverride((S, control), "base/fieldTypes/assessment", "notOk") :- S = (control; released; override; openscope).
+fieldOverride((S, control), "base/fieldTypes/assessment", "ok") :- secdeva_test_scenario(S), S != control, S != released, S != override, S != openscope.
 fieldOverride((S, requirement), "base/fieldTypes/assessment", "inProgress") :- S = requirement.
 fieldOverride((S, requirement), "base/fieldTypes/assessment", "ok") :- secdeva_test_scenario(S), S != requirement.
 
@@ -82,6 +90,12 @@ secdeva_test_card((pass, deferred), "secdeva/cardTypes/securityIssue", "Deferred
 field((pass, deferred), "workflowState", "Fix deferred").
 field((pass, deferred), "secdeva/fieldTypes/severity", "low").
 
+% An issue within the deferrable severity whose fix is not deferred has no
+% notification.
+secdeva_test_card((pass, low), "secdeva/cardTypes/securityIssue", "Low issue").
+field((pass, low), "workflowState", "In progress").
+field((pass, low), "secdeva/fieldTypes/severity", "low").
+
 secdeva_test_card((pass, closed), "secdeva/cardTypes/securityIssue", "Closed issue").
 field((pass, closed), "workflowState", "Closed as verified").
 field((pass, closed), "secdeva/fieldTypes/severity", "critical").
@@ -94,6 +108,11 @@ field((issue, high), "secdeva/fieldTypes/severity", "high").
 secdeva_test_card((issue, high2), "secdeva/cardTypes/securityIssue", "High issue").
 field((issue, high2), "workflowState", "In progress").
 field((issue, high2), "secdeva/fieldTypes/severity", "high").
+% A deferred issue above the deferrable severity blocks, and has no
+% notification.
+secdeva_test_card((issue, deferredHigh), "secdeva/cardTypes/securityIssue", "Deferred high issue").
+field((issue, deferredHigh), "workflowState", "Fix deferred").
+field((issue, deferredHigh), "secdeva/fieldTypes/severity", "high").
 
 % override: the assessment of the release is overridden and explained.
 fieldOverride((override, release), "base/fieldTypes/assessment", "ok").
@@ -108,23 +127,25 @@ secdeva_test_expect(issue, "notOk").
 secdeva_test_expect(released, "ok").
 secdeva_test_expect(override, "ok").
 secdeva_test_expect(noversion, "ok").
+secdeva_test_expect(openscope, "notOk").
 
 secdeva_test_failure(S, @concatenate("the assessment of the release is not ", Expected)) :-
     secdeva_test_expect(S, Expected),
     not field((S, release), "base/fieldTypes/assessment", Expected).
 
 secdeva_test_failure(S, "the assessment of the release has several values") :-
-    secdeva_test_scenario(S),
+    secdeva_test_scenario(S), S != archived,
     #count { A : field((S, release), "base/fieldTypes/assessment", A) } != 1.
 
 secdeva_test_failure(S, "the assessment explanation of the release has several values") :-
-    secdeva_test_scenario(S),
+    secdeva_test_scenario(S), S != archived,
     #count { E : field((S, release), "base/fieldTypes/assessmentExplanation", E) } != 1.
 
 % The explanation names the part that blocks.
 secdeva_test_explains(control, "The security work of the project blocks the release. Internal controls at the adoption step that are not OK: 1.").
 secdeva_test_explains(requirement, "The security work of the project blocks the release. Security requirements that are not OK: 1.").
-secdeva_test_explains(issue, "The security work of the project blocks the release. Security issues above the deferrable severity that are not closed: 2.").
+secdeva_test_explains(issue, "The security work of the project blocks the release. Security issues above the deferrable severity that are not closed: 3.").
+secdeva_test_explains(openscope, "The security work of the project blocks the release. Internal controls at the adoption step that are not OK: 1.").
 secdeva_test_explains(released, "The release review has passed and the release notes have been approved").
 
 secdeva_test_failure(S, @concatenate("the explanation is not: ", Text)) :-
@@ -146,6 +167,14 @@ secdeva_test_failure(issue, @concatenate("no policy check failure for the blocki
     Issue = ((issue, high); (issue, high2)),
     not policyCheckFailure((issue, release), "Release", @concatenate("Security issue blocks the release: High issue (", Issue, ")"), _).
 
+secdeva_test_failure(issue, "no policy check failure for the deferred high issue") :-
+    not policyCheckFailure((issue, release), "Release", @concatenate("Security issue blocks the release: Deferred high issue (", (issue, deferredHigh), ")"), _).
+
+secdeva_test_failure(S, @concatenate("a notification for the issue that is not deferred within the threshold: ", Issue)) :-
+    Issue = ((pass, low); (issue, deferredHigh)), Issue = (S, _),
+    field(Issue, "title", Title),
+    notification((S, release), "Release", @concatenate("Deferred security issue: ", Title, " (", Issue, ")"), _).
+
 secdeva_test_failure(pass, "no notification for the deferred issue") :-
     not notification((pass, release), "Release", @concatenate("Deferred security issue: Deferred issue (", (pass, deferred), ")"), _).
 
@@ -162,11 +191,47 @@ secdeva_test_failure(released, "the released release has the wide scope") :-
 
 % The gate for CI/CD pipelines.
 secdeva_test_failure(S, "no gate with the version") :-
-    secdeva_test_scenario(S), S != noversion,
+    secdeva_test_scenario(S), S != noversion, S != archived,
     not base_gate((S, release), "secdeva_gate_release", "1.0.0").
 
 secdeva_test_failure(noversion, "a gate without a version") :-
     base_gate((noversion, release), _, _).
+
+% An archived release is not a gate, and has no identifier.
+secdeva_test_failure(archived, "the archived release is a gate") :-
+    base_gate((archived, release), _, _).
+
+secdeva_test_failure(archived, "the archived release has an identifier") :-
+    field((archived, release), "secdeva/fieldTypes/releaseIdentifier", _).
+
+% The release identifier is the name of the project and the version. It is an
+% instance name of the gate, and of no other gate.
+secdeva_test_failure(S, "no release identifier") :-
+    S = (pass; released),
+    not field((S, release), "secdeva/fieldTypes/releaseIdentifier", @concatenate("Project ", S, "/1.0.0")).
+
+secdeva_test_failure(S, "no gate with the release identifier") :-
+    S = (pass; released),
+    not base_gate((S, release), "secdeva_gate_release", @concatenate("Project ", S, "/1.0.0")).
+
+secdeva_test_failure(S, "the release identifier is an instance name of several gates") :-
+    S = (pass; released),
+    #count { G : base_gate(G, "secdeva_gate_release", @concatenate("Project ", S, "/1.0.0")) } != 1.
+
+% The other releases have the same version: the notification gives the identifier.
+secdeva_test_failure(pass, "no notification for the shared version") :-
+    not notification((pass, release), "Release", "Another release has the same version", "Another release in this Cyberismo project has the version 1.0.0. A CI/CD pipeline must find this release by its release identifier: Project pass/1.0.0.").
+
+secdeva_test_failure(released, "a notification for the shared version of a Released release") :-
+    notification((released, release), "Release", "Another release has the same version", _).
+
+% A Draft release whose version no other release has: no notification.
+secdeva_test_card((pass, unique), "secdeva/cardTypes/release", "Unique release").
+field((pass, unique), "workflowState", "Draft").
+field((pass, unique), "secdeva/fieldTypes/version", "9.9.9").
+
+secdeva_test_failure(pass, "a notification for a version that no other release has") :-
+    notification((pass, unique), "Release", "Another release has the same version", _).
 
 secdeva_test_failure(noversion, "no notification for the missing version") :-
     not notification((noversion, release), "Release", "CI cannot find this release", _).

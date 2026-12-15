@@ -362,10 +362,54 @@ notification(
 % scope is the cards that the gate check shows: the children of the release, and for a
 % Draft release, the internal controls and the security requirements of the wide scope.
 % The security issues show as the policy checks and notifications of the release card.
+%
+% An archived release is not a gate, so an abandoned release does not hide a new release
+% with the same version.
+%
+% A release has a second instance name, the release identifier: the name of its security
+% project and its version. The version does not name the project, because the release
+% card is in its project. When two security projects have a release with the same
+% version, a pipeline finds each release by its identifier.
+
+secdeva_releaseGate(Release) :-
+    secdeva_release(Release),
+    not secdeva_releaseArchived(Release).
+
+secdeva_releaseIdentifier(Release, @concatenate(ProjectTitle, "/", Version)) :-
+    secdeva_releaseGate(Release),
+    field(Release, "secdeva/fieldTypes/version", Version),
+    secdeva_closestProject(Release, Project),
+    field(Project, "title", ProjectTitle).
+
+fieldCalculated(Release, "secdeva/fieldTypes/releaseIdentifier", Identifier) :-
+    secdeva_releaseIdentifier(Release, Identifier).
 
 base_gate(Release, "secdeva_gate_release", Version) :-
-    secdeva_release(Release),
+    secdeva_releaseGate(Release),
     field(Release, "secdeva/fieldTypes/version", Version).
+
+base_gate(Release, "secdeva_gate_release", Identifier) :-
+    secdeva_releaseIdentifier(Release, Identifier).
+
+% Another release that is a gate has the same version.
+
+secdeva_releaseVersionShared(Release) :-
+    secdeva_releaseGate(Release),
+    field(Release, "secdeva/fieldTypes/version", Version),
+    secdeva_releaseGate(Other),
+    Other != Release,
+    field(Other, "secdeva/fieldTypes/version", Version).
+
+notification(
+    Release,
+    "Release",
+    "Another release has the same version",
+    @concatenate("Another release in this Cyberismo project has the version ", Version, ". A CI/CD pipeline must find this release by its release identifier: ", Identifier, ".")
+) :-
+    secdeva_releaseDraft(Release),
+    secdeva_releaseVersionShared(Release),
+    field(Release, "secdeva/fieldTypes/version", Version),
+    secdeva_releaseIdentifier(Release, Identifier).
 
 base_gateScope(Release, Item) :-
     secdeva_release(Release),

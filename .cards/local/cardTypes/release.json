@@ -15,6 +15,11 @@
             "isCalculated": false
         },
         {
+            "name": "secdeva/fieldTypes/releaseIdentifier",
+            "displayName": "",
+            "isCalculated": true
+        },
+        {
             "name": "secdeva/fieldTypes/releaseDate",
             "displayName": "",
             "isCalculated": false
@@ -50,6 +55,7 @@
         "base/fieldTypes/assessmentExplanation"
     ],
     "optionallyVisibleFields": [
+        "secdeva/fieldTypes/releaseIdentifier",
         "secdeva/fieldTypes/releaseAssessmentExplanation",
         "base/fieldTypes/informationClassification"
     ],
