@@ -45,13 +45,26 @@ Two security projects in one Cyberismo project can each have a release with the 
 The assessment of a release in the state Draft covers the security work of its security project:
 
 * the release review and the release notes, as before,
-* the internal controls at the adoption step of the project,
+* the internal controls up to the required adoption step of the project,
 * the assessed security requirements,
 * the security issues that are not closed and that have a severity above the deferrable severity.
+
+A security project has a target adoption step and a required adoption step. The team works toward the target step, and the activities up to the required step must be in order before a release. So a team that starts to use the module can set the target to step 1 and leave the required step empty, and make releases while it works on step 1. Without a required step, only the security requirements and the security issues block. The activities between the required and the target step do not block: the release status page and the Markdown report list them, and the JUnit report does not fail on them.
 
 An internal control or a security requirement blocks the release unless its assessment is OK or Not needed. A blocking security issue also fails a policy check of the release. A deferred security issue within the deferrable severity shows as a notification.
 
 A release in the state Released keeps the narrow assessment: the release review and the release notes. The Release transition stores the assessment explanation in the field "Assessment explanation at release", so the card keeps what the gate checked.
+
+=== Checking a security project on each commit
+
+A CI/CD pipeline can also check a security project on each commit to the main branch, outside releases. The gate type is `secdeva_gate_project`, and the instance name is the title of the security project:
+
+[source,sh]
+----
+cyberismo report base/reports/gateCheck --param gate=secdeva_gate_project --param instance='Mobile app' --param format=markdown
+----
+
+The check covers the same security work as a Draft release, without the release review and the release notes. Its verdict is the field Security check of the security project. A team that does not want the check to stop the pipeline can let the job fail and still post the Markdown report.
 
 === Exporting a project
 

@@ -20,10 +20,17 @@
 % check report shows the assessment, the policy checks, and the notifications
 % of each card in scope. Rules only add cards. Base gives no default scope.
 %
-% A rule for base_gateScope must not read assessments, policy checks, or
+% base_gateTarget(Gate, Card): the card Card is in the target of Gate: the
+% gate works toward it, but it does not block the gate. The gate check lists
+% the cards in the target that are not OK or Not needed, apart from the test
+% cases: in Markdown, and in the system-out of the JUnit test suite. A card
+% in the scope of the gate is not shown in its target.
+%
+% A rule for base_gateScope or base_gateTarget must not read assessments, policy checks, or
 % notifications. The module calculates the gate assessment from the scope,
 % so such a rule makes a loop through negation, and the program can have no
 % answer.
 #defined base_gate/3.
 #defined base_gateType/2.
 #defined base_gateScope/2.
+#defined base_gateTarget/2.

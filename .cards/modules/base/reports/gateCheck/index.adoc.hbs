@@ -32,11 +32,16 @@
 {{/if}}
     </testcase>
 {{/each}}
-{{#if this.notes}}
-    <system-out>Items to track:
+{{#if this.systemOut}}
+    <system-out>{{#if this.targets}}Toward the target, not blocking yet:
+{{#each this.targets}}
+- {{{xmlEscape this.title}}} ({{{xmlEscape this.card}}}): {{{xmlEscape this.message}}}
+{{/each}}
+{{/if}}{{#if this.notes}}Items to track:
 {{#each this.notes}}
 - {{{xmlEscape this.cardTitle}}} ({{{xmlEscape this.card}}}): {{{xmlEscape this.title}}}. {{{xmlEscape this.message}}}
 {{/each}}
+{{/if}}
     </system-out>
 {{/if}}
   </testsuite>
@@ -67,6 +72,16 @@ Tests: {{this.tests}}. Failed: {{this.failedCount}}. Passed: {{this.passedCount}
 {{#if this.failed}}
 - {{{this.name}}} ({{{this.classname}}}): {{#each this.messages}}{{#unless @first}} {{/unless}}{{{this.text}}}{{/each}}
 {{/if}}
+{{/each}}
+{{/if}}
+{{#if this.targets}}
+
+### Toward the target
+
+These cards are not in order, but they do not block the gate yet.
+
+{{#each this.targets}}
+- {{{this.title}}} ({{{this.card}}}): {{{this.message}}}
 {{/each}}
 {{/if}}
 {{#if this.notes}}

@@ -58,6 +58,19 @@ field(Card, "blockingAssessment", Display) :-
     field(Card, "base/fieldTypes/assessment", Value),
     field(("base/fieldTypes/assessment", Value), "enumDisplayValue", Display).
 
+% The internal controls between the required and the target adoption step that are
+% not OK or not needed. They do not block the release.
+
+childResult(result, Control, "target") :-
+    secdeva_releaseProject({{cardKey}}, Project),
+    secdeva_projectTargetControl(Project, Control),
+    not secdeva_passing(Control).
+
+field(Control, "targetAssessment", Display) :-
+    childResult(result, Control, "target"),
+    field(Control, "base/fieldTypes/assessment", Value),
+    field(("base/fieldTypes/assessment", Value), "enumDisplayValue", Display).
+
 childResult(result, Issue, "blockingIssues") :-
     secdeva_releaseBlockingIssue({{cardKey}}, Issue, _).
 
@@ -91,3 +104,4 @@ field(result, "draft", "void") :-
 
 order(2, "blocking", 1, "title", "ASC").
 order(2, "blockingIssues", 1, "title", "ASC").
+order(2, "target", 1, "title", "ASC").

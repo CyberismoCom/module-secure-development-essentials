@@ -1,0 +1,20 @@
+{
+    "name": "secdeva/fieldTypes/requiredAdoptionStep",
+    "displayName": "Required adoption step",
+    "dataType": "enum",
+    "enumValues": [
+        {
+            "enumValue": "step1",
+            "enumDisplayValue": "Step 1"
+        },
+        {
+            "enumValue": "step2",
+            "enumDisplayValue": "Step 2"
+        },
+        {
+            "enumValue": "step3",
+            "enumDisplayValue": "Step 3"
+        }
+    ],
+    "description": "The adoption step whose activities must be in order before a release can be made, and for the continuous check of the project in CI/CD pipelines. The activities between the required and the target adoption step do not block. Empty means none: then only the security requirements and the security issues block"
+}

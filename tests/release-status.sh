@@ -48,15 +48,23 @@ if ! (cd "$PROJECT" && "$CYBERISMO" report secdeva/reports/releaseStatus \
   exit 1
 fi
 
-COMMAND=$(grep -F 'cyberismo report base/reports/gateCheck' "$OUT")
+COMMAND=$(grep -F 'cyberismo report base/reports/gateCheck' "$OUT" | grep -F -- '--param format=junit')
 if [ -z "$COMMAND" ]; then
-  echo "FAIL: the page has no CI/CD command"
+  echo "FAIL: the page has no command for the JUnit report"
+  exit 1
+fi
+if ! grep -F 'cyberismo report base/reports/gateCheck' "$OUT" | grep -qF -- '--param format=markdown'; then
+  echo "FAIL: the page has no command for the Markdown report"
+  exit 1
+fi
+if ! grep -qF '.Running this release check on the command line' "$OUT"; then
+  echo "FAIL: the page has no block \"Running this release check on the command line\""
   exit 1
 fi
 
 # The arguments after "--param instance=" and before " --param format".
 QUOTED=${COMMAND#*--param instance=}
-QUOTED=${QUOTED% --param format=junit}
+QUOTED=${QUOTED% --param format=junit*}
 READ=$(cd "$WORK" && sh -c "printf %s $QUOTED")
 
 failed=0

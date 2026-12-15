@@ -1,6 +1,7 @@
 %* Assertion tests for the security gate of a release
 (secdeva/calculations/release) and its gate for CI/CD pipelines
-(base_gate and base_gateScope of base/calculations/gate)
+and of a security project (secdeva/calculations/securityCheck), and their
+gates for CI/CD pipelines (base/calculations/gate)
 
 Run from the project root:
 
@@ -24,20 +25,29 @@ The scenarios:
 - override: a blocked Draft release with an explained override,
 - noversion: a Draft release without a version,
 - openscope: a Draft release with an open review and a blocking control,
-- archived: an archived release.
+- archived: an archived release,
+- notrequired: a project without a required adoption step, whose control
+  needs attention: the control does not block,
+- target: a control at step 2, above the required step 1, needs attention:
+  it does not block,
+- above: the required adoption step is above the target adoption step.
+
+Each project has the target adoption step 1 and the required adoption step
+1, unless the scenario says otherwise.
 
 Every release with a version has the version 1.0.0, in its own security
 project, so each release has the same version as the others. The release
 identifier names the project, so it differs.
 *%
 
-secdeva_test_scenario(pass; control; requirement; issue; released; override; noversion; openscope; archived).
+secdeva_test_scenario(pass; control; requirement; issue; released; override; noversion; openscope; archived; notrequired; target; above).
 
-% Each scenario: a security project with the deferrable severity "medium", a
+% Each scenario: a security project whose issue register has the deferrable
+% severity "medium", a
 % release with a review and release notes that are OK, a control and a
 % requirement that are OK.
 
-secdeva_test_card((S, project), "secdeva/cardTypes/project", @concatenate("Project ", S)) :- secdeva_test_scenario(S).
+secdeva_test_card((S, project), "secdeva/cardTypes/project2", @concatenate("Project ", S)) :- secdeva_test_scenario(S).
 secdeva_test_card((S, release), "secdeva/cardTypes/release", "Release") :- secdeva_test_scenario(S).
 secdeva_test_card((S, review), "base/cardTypes/review", "Release review") :- secdeva_test_scenario(S).
 secdeva_test_card((S, notes), "base/cardTypes/controlledDocument", "Release notes") :- secdeva_test_scenario(S).
@@ -49,7 +59,15 @@ field(Card, "container", "project") :- secdeva_test_card(Card, _, _).
 field(Card, "title", Title) :- secdeva_test_card(Card, _, Title).
 field(Card, "base/fieldTypes/informationClassification", "internal") :- secdeva_test_card(Card, _, _).
 
-field((S, project), "secdeva/fieldTypes/deferrableSeverity", "medium") :- secdeva_test_scenario(S).
+% In a project2, the deferrable severity is a field of the security issue register.
+secdeva_test_card((S, issues), "secdeva/cardTypes/securityIssueRegister", "Security issues") :- secdeva_test_scenario(S).
+field((S, issues), "secdeva/fieldTypes/deferrableSeverity", "medium") :- secdeva_test_scenario(S).
+secdeva_registerMember(Issue, (S, issues)) :-
+    secdeva_test_card(Issue, "secdeva/cardTypes/securityIssue", _),
+    Issue = (S, _).
+field((S, project), "base/fieldTypes/adoptionStep", "step1") :- secdeva_test_scenario(S).
+field((S, project), "secdeva/fieldTypes/requiredAdoptionStep", "step1") :- secdeva_test_scenario(S), S != notrequired, S != above.
+field((above, project), "secdeva/fieldTypes/requiredAdoptionStep", "step2").
 secdeva_closestProject(Card, (S, project)) :- secdeva_test_card(Card, _, _), Card = (S, _).
 parent((S, review), (S, release)) :- secdeva_test_scenario(S).
 parent((S, notes), (S, release)) :- secdeva_test_scenario(S).
@@ -75,8 +93,8 @@ field((S, notesReview), "workflowState", "Closed as done") :- secdeva_test_scena
 field((S, notesReview), "workflowStateCategory", "closed") :- secdeva_test_scenario(S).
 field((S, notesReview), "base/fieldTypes/owner", "reviewer@example.com") :- secdeva_test_scenario(S).
 field((S, notesReview), "base/fieldTypes/lastReviewed", @today) :- secdeva_test_scenario(S).
-fieldOverride((S, control), "base/fieldTypes/assessment", "notOk") :- S = (control; released; override; openscope).
-fieldOverride((S, control), "base/fieldTypes/assessment", "ok") :- secdeva_test_scenario(S), S != control, S != released, S != override, S != openscope.
+fieldOverride((S, control), "base/fieldTypes/assessment", "notOk") :- S = (control; released; override; openscope; notrequired).
+fieldOverride((S, control), "base/fieldTypes/assessment", "ok") :- secdeva_test_scenario(S), S != control, S != released, S != override, S != openscope, S != notrequired.
 fieldOverride((S, requirement), "base/fieldTypes/assessment", "inProgress") :- S = requirement.
 fieldOverride((S, requirement), "base/fieldTypes/assessment", "ok") :- secdeva_test_scenario(S), S != requirement.
 
@@ -114,6 +132,12 @@ secdeva_test_card((issue, deferredHigh), "secdeva/cardTypes/securityIssue", "Def
 field((issue, deferredHigh), "workflowState", "Fix deferred").
 field((issue, deferredHigh), "secdeva/fieldTypes/severity", "high").
 
+% target: a control at step 2 that needs attention.
+secdeva_test_card((target, control2), "base/cardTypes/page", "Control at step 2").
+secdeva_projectStepControl((target, project), (target, control2)).
+field((target, control2), "base/fieldTypes/adoptionStep", "step2").
+fieldOverride((target, control2), "base/fieldTypes/assessment", "notOk").
+
 % override: the assessment of the release is overridden and explained.
 fieldOverride((override, release), "base/fieldTypes/assessment", "ok").
 fieldOverride((override, release), "base/fieldTypes/assessmentExplanation", "Accepted by the product owner").
@@ -128,6 +152,8 @@ secdeva_test_expect(released, "ok").
 secdeva_test_expect(override, "ok").
 secdeva_test_expect(noversion, "ok").
 secdeva_test_expect(openscope, "notOk").
+secdeva_test_expect(notrequired, "ok").
+secdeva_test_expect(target, "ok").
 
 secdeva_test_failure(S, @concatenate("the assessment of the release is not ", Expected)) :-
     secdeva_test_expect(S, Expected),
@@ -142,10 +168,10 @@ secdeva_test_failure(S, "the assessment explanation of the release has several v
     #count { E : field((S, release), "base/fieldTypes/assessmentExplanation", E) } != 1.
 
 % The explanation names the part that blocks.
-secdeva_test_explains(control, "The security work of the project blocks the release. Internal controls at the adoption step that are not OK: 1.").
+secdeva_test_explains(control, "The security work of the project blocks the release. Internal controls at the required adoption step that are not OK: 1.").
 secdeva_test_explains(requirement, "The security work of the project blocks the release. Security requirements that are not OK: 1.").
 secdeva_test_explains(issue, "The security work of the project blocks the release. Security issues above the deferrable severity that are not closed: 3.").
-secdeva_test_explains(openscope, "The security work of the project blocks the release. Internal controls at the adoption step that are not OK: 1.").
+secdeva_test_explains(openscope, "The security work of the project blocks the release. Internal controls at the required adoption step that are not OK: 1.").
 secdeva_test_explains(released, "The release review has passed and the release notes have been approved").
 
 secdeva_test_failure(S, @concatenate("the explanation is not: ", Text)) :-
@@ -245,16 +271,92 @@ secdeva_test_failure(pass, "a notification for the version of a release that has
 
 secdeva_test_scopeExpected(pass, (review; notes; control; controlNa; requirement)).
 secdeva_test_scopeExpected(released, (review; notes)).
+secdeva_test_scopeExpected(notrequired, (review; notes; requirement)).
+secdeva_test_scopeExpected(target, (review; notes; control; requirement)).
 
 secdeva_test_failure(S, @concatenate("not in the gate scope: ", Part)) :-
     secdeva_test_scopeExpected(S, Part),
     not base_gateScope((S, release), (S, Part)).
 
 secdeva_test_failure(S, @concatenate("in the gate scope: ", Card)) :-
-    secdeva_test_scenario(S), S = (pass; released),
+    secdeva_test_scenario(S), S = (pass; released; notrequired; target),
     base_gateScope((S, release), Card),
     Card = (S, Part),
     not secdeva_test_scopeExpected(S, Part).
+
+% The controls above the required adoption step are the target of a Draft
+% release: listed, not blocking.
+secdeva_test_targetExpected(notrequired, control).
+secdeva_test_targetExpected(target, control2).
+
+secdeva_test_failure(S, @concatenate("not in the gate target: ", Part)) :-
+    secdeva_test_targetExpected(S, Part),
+    not base_gateTarget((S, release), (S, Part)).
+
+secdeva_test_failure(S, @concatenate("in the gate target: ", Card)) :-
+    secdeva_test_scenario(S),
+    base_gateTarget((S, release), Card),
+    Card = (S, Part),
+    not secdeva_test_targetExpected(S, Part).
+
+% The security check of a project.
+secdeva_test_projectExpect(S, "ok") :- S = (pass; notrequired; target; noversion; archived).
+secdeva_test_projectExpect(S, "notOk") :- S = (control; requirement; issue; released; override; openscope).
+
+secdeva_test_failure(S, @concatenate("the security check of the project is not ", Expected)) :-
+    secdeva_test_projectExpect(S, Expected),
+    not field((S, project), "base/fieldTypes/assessment", Expected).
+
+secdeva_test_failure(S, "the security check of the project has several values") :-
+    secdeva_test_scenario(S),
+    #count { A : field((S, project), "base/fieldTypes/assessment", A) } != 1.
+
+secdeva_test_failure(control, "the security check explanation does not name the control") :-
+    not field((control, project), "base/fieldTypes/assessmentExplanation", "The security work of the project is not in order. Internal controls at the required adoption step that are not OK: 1.").
+
+secdeva_test_failure(S, "no project gate with the title") :-
+    secdeva_test_scenario(S),
+    not base_gate((S, project), "secdeva_gate_project", @concatenate("Project ", S)).
+
+secdeva_test_failure(pass, "the project gate type has no display name") :-
+    not base_gateType("secdeva_gate_project", "Security project check").
+
+% The scope of the project: no releases.
+secdeva_test_projectScopeExpected(pass, (control; controlNa; requirement)).
+secdeva_test_projectScopeExpected(notrequired, requirement).
+secdeva_test_projectScopeExpected(target, (control; requirement)).
+
+secdeva_test_failure(S, @concatenate("not in the project scope: ", Part)) :-
+    secdeva_test_projectScopeExpected(S, Part),
+    not base_gateScope((S, project), (S, Part)).
+
+secdeva_test_failure(S, @concatenate("in the project scope: ", Card)) :-
+    S = (pass; notrequired; target),
+    base_gateScope((S, project), Card),
+    Card = (S, Part),
+    not secdeva_test_projectScopeExpected(S, Part).
+
+secdeva_test_failure(target, "the control at step 2 is not in the project target") :-
+    not base_gateTarget((target, project), (target, control2)).
+
+secdeva_test_failure(issue, "no policy check failure on the project for the blocking issue") :-
+    not policyCheckFailure((issue, project), "Security check", @concatenate("Security issue is open: High issue (", (issue, high), ")"), _).
+
+secdeva_test_failure(pass, "no notification on the project for the deferred issue") :-
+    not notification((pass, project), "Security check", @concatenate("Deferred security issue: Deferred issue (", (pass, deferred), ")"), _).
+
+secdeva_test_failure(issue, "a notification on the project for the deferred high issue") :-
+    notification((issue, project), "Security check", @concatenate("Deferred security issue: Deferred high issue (", (issue, deferredHigh), ")"), _).
+
+secdeva_test_failure(pass, "a policy check of the project fails for an issue") :-
+    policyCheckFailure((pass, project), "Security check", _, _).
+
+% A required step above the target step gives a notification.
+secdeva_test_failure(above, "no notification for the required step above the target step") :-
+    not notification((above, project), "Secure development", "The required adoption step is above the target adoption step", _).
+
+secdeva_test_failure(pass, "a notification for the required step") :-
+    notification((pass, project), "Secure development", "The required adoption step is above the target adoption step", _).
 
 % The Release transition stores the explanation, and users cannot edit it.
 secdeva_test_failure(pass, "the Release transition does not store the explanation") :-

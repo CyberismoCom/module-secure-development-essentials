@@ -66,8 +66,8 @@ secdeva_releaseArchived(Release) :-
 % The wide scope of a Draft release
 %
 % A release that is being prepared must also have the security work of its security
-% project in order: the internal controls at the adoption step of the project, the
-% assessed security requirements, and the security issues. A release that has been made
+% project in order: the internal controls up to the required adoption step of the
+% project, the assessed security requirements, and the security issues. A release that has been made
 % keeps the narrow scope of its review and release notes, so that old releases do not
 % start to fail the policy check below when the project changes later.
 %
@@ -82,78 +82,37 @@ secdeva_releaseProject(Release, Project) :-
     secdeva_releaseDraft(Release),
     secdeva_closestProject(Release, Project).
 
+% The scope comes from the security work that the project requires
+% (secdeva/calculations/securityCheck): the controls up to the required adoption
+% step, the assessed security requirements, and the security issues.
+
 secdeva_releaseScopeControl(Release, Control) :-
     secdeva_releaseProject(Release, Project),
-    secdeva_projectStepControl(Project, Control).
+    secdeva_projectRequiredControl(Project, Control).
 
 secdeva_releaseScopeRequirement(Release, Requirement) :-
     secdeva_releaseProject(Release, Project),
-    base_projectCardType(Requirement, "ismsa/cardTypes/assessedSecurityRequirement"),
-    secdeva_closestProject(Requirement, Project).
-
-% The security issues of the project that are not closed.
+    secdeva_projectRequirement(Project, Requirement).
 
 secdeva_releaseIssue(Release, Issue) :-
     secdeva_releaseProject(Release, Project),
-    base_projectCardType(Issue, "secdeva/cardTypes/securityIssue"),
-    secdeva_closestProject(Issue, Project),
-    not field(Issue, "workflowStateCategory", "closed").
-
-% An internal control or a requirement blocks the release unless it is OK or not needed.
-% The gate check of base marks the same cards as failed. A card without an assessment
-% blocks too, because nothing says that it is in order.
-
-secdeva_releasePassingAssessment("ok").
-secdeva_releasePassingAssessment("notApplicable").
-
-secdeva_releasePassing(Card) :-
-    field(Card, "base/fieldTypes/assessment", Assessment),
-    secdeva_releasePassingAssessment(Assessment).
+    secdeva_projectIssue(Project, Issue).
 
 secdeva_releaseBlockingControl(Release, Control) :-
-    secdeva_releaseScopeControl(Release, Control),
-    not secdeva_releasePassing(Control).
+    secdeva_releaseProject(Release, Project),
+    secdeva_projectBlockingControl(Project, Control).
 
 secdeva_releaseBlockingRequirement(Release, Requirement) :-
-    secdeva_releaseScopeRequirement(Release, Requirement),
-    not secdeva_releasePassing(Requirement).
-
-% A security issue blocks the release when its severity is above the deferrable
-% severity of the project.
+    secdeva_releaseProject(Release, Project),
+    secdeva_projectBlockingRequirement(Project, Requirement).
 
 secdeva_releaseBlockingIssue(Release, Issue, DeferrableSeverityDisplayValue) :-
-    secdeva_releaseIssue(Release, Issue),
-    secdeva_severityExceedsDeferrable(Issue, DeferrableSeverityDisplayValue).
+    secdeva_releaseProject(Release, Project),
+    secdeva_projectBlockingIssue(Project, Issue, DeferrableSeverityDisplayValue).
 
 secdeva_releaseScopeBlocked(Release) :- secdeva_releaseBlockingControl(Release, _).
 secdeva_releaseScopeBlocked(Release) :- secdeva_releaseBlockingRequirement(Release, _).
 secdeva_releaseScopeBlocked(Release) :- secdeva_releaseBlockingIssue(Release, _, _).
-
-% The explanation names each part that blocks, with the number of cards.
-
-secdeva_releaseBlockCount(Release, 1, Count) :-
-    secdeva_releaseScopeBlocked(Release),
-    Count = #count { Control : secdeva_releaseBlockingControl(Release, Control) }.
-
-secdeva_releaseBlockCount(Release, 2, Count) :-
-    secdeva_releaseScopeBlocked(Release),
-    Count = #count { Requirement : secdeva_releaseBlockingRequirement(Release, Requirement) }.
-
-secdeva_releaseBlockCount(Release, 3, Count) :-
-    secdeva_releaseScopeBlocked(Release),
-    Count = #count { Issue : secdeva_releaseBlockingIssue(Release, Issue, _) }.
-
-secdeva_releaseBlockLabel(1, " Internal controls at the adoption step that are not OK: ").
-secdeva_releaseBlockLabel(2, " Security requirements that are not OK: ").
-secdeva_releaseBlockLabel(3, " Security issues above the deferrable severity that are not closed: ").
-
-secdeva_releaseBlockText(Release, Part, @concatenate(Label, Count, ".")) :-
-    secdeva_releaseBlockCount(Release, Part, Count),
-    Count > 0,
-    secdeva_releaseBlockLabel(Part, Label).
-
-secdeva_releaseBlockText(Release, Part, "") :-
-    secdeva_releaseBlockCount(Release, Part, 0).
 
 %
 % Not applicable: the release has been archived
@@ -219,15 +178,14 @@ fieldCalculated(Release, "base/fieldTypes/assessment", "notOk") :-
     not secdeva_releaseItemNotOk(Release),
     secdeva_releaseScopeBlocked(Release).
 
-fieldCalculated(Release, "base/fieldTypes/assessmentExplanation", @concatenate("The security work of the project blocks the release.", Controls, Requirements, Issues)) :-
+fieldCalculated(Release, "base/fieldTypes/assessmentExplanation", @concatenate("The security work of the project blocks the release.", Texts)) :-
     secdeva_release(Release),
     not secdeva_releaseArchived(Release),
     not secdeva_releaseMissingItem(Release),
     not secdeva_releaseItemNotOk(Release),
     secdeva_releaseScopeBlocked(Release),
-    secdeva_releaseBlockText(Release, 1, Controls),
-    secdeva_releaseBlockText(Release, 2, Requirements),
-    secdeva_releaseBlockText(Release, 3, Issues).
+    secdeva_releaseProject(Release, Project),
+    secdeva_projectBlockTexts(Project, Texts).
 
 %
 % Open: the release review and the release notes are still being worked on
@@ -361,6 +319,8 @@ notification(
 % the gate type secdeva_gate_release. The verdict is the assessment of the release. The
 % scope is the cards that the gate check shows: the children of the release, and for a
 % Draft release, the internal controls and the security requirements of the wide scope.
+% The controls between the required and the target adoption step are its target
+% (base_gateTarget): the gate check lists them, but they do not block.
 % The security issues show as the policy checks and notifications of the release card.
 %
 % An archived release is not a gate, so an abandoned release does not hide a new release
@@ -420,6 +380,9 @@ base_gateScope(Release, Item) :-
 
 base_gateScope(Release, Control) :- secdeva_releaseScopeControl(Release, Control).
 base_gateScope(Release, Requirement) :- secdeva_releaseScopeRequirement(Release, Requirement).
+base_gateTarget(Release, Control) :-
+    secdeva_releaseProject(Release, Project),
+    secdeva_projectTargetControl(Project, Control).
 
 notification(
     Release,
