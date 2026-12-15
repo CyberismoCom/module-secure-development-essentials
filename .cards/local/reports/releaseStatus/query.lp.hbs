@@ -19,10 +19,6 @@ field(result, "assessmentExplanation", Explanation) :-
 
 % The release review and the release notes. Any child that carries an assessment is
 % listed, which matches how secdeva/calculations/release rolls them up.
-%
-% The state of the project as a whole is deliberately not reported here. The release
-% review checks the internal controls, the security issues and the automated policy
-% checks, and repeating them on this page would only duplicate that review.
 
 childResult(result, Item, "items") :-
     parent(Item, {{cardKey}}),
@@ -40,3 +36,43 @@ field(result, "missingNotes", "void") :-
     secdeva_releaseMissingNotes({{cardKey}}).
 
 order(2, "items", 1, "rank", "ASC").
+
+% A Draft release also lists the security work of the project that blocks it: the
+% internal controls and the security requirements that are not OK, and the security
+% issues above the deferrable severity. secdeva/calculations/release finds them.
+
+childResult(result, Card, "blocking") :-
+    secdeva_releaseBlockingControl({{cardKey}}, Card).
+
+childResult(result, Card, "blocking") :-
+    secdeva_releaseBlockingRequirement({{cardKey}}, Card).
+
+field(Card, "blockingKind", "Internal control") :-
+    secdeva_releaseBlockingControl({{cardKey}}, Card).
+
+field(Card, "blockingKind", "Security requirement") :-
+    secdeva_releaseBlockingRequirement({{cardKey}}, Card).
+
+field(Card, "blockingAssessment", Display) :-
+    childResult(result, Card, "blocking"),
+    field(Card, "base/fieldTypes/assessment", Value),
+    field(("base/fieldTypes/assessment", Value), "enumDisplayValue", Display).
+
+childResult(result, Issue, "blockingIssues") :-
+    secdeva_releaseBlockingIssue({{cardKey}}, Issue, _).
+
+field(Issue, "severity", Display) :-
+    childResult(result, Issue, "blockingIssues"),
+    field(Issue, "secdeva/fieldTypes/severity", Value),
+    field(("secdeva/fieldTypes/severity", Value), "enumDisplayValue", Display).
+
+% The version that a CI/CD pipeline uses to find the release.
+
+field(result, "version", Version) :-
+    base_gate({{cardKey}}, "secdeva_gate_release", Version).
+
+field(result, "draft", "void") :-
+    secdeva_releaseDraft({{cardKey}}).
+
+order(2, "blocking", 1, "title", "ASC").
+order(2, "blockingIssues", 1, "title", "ASC").

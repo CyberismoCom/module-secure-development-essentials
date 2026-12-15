@@ -1,0 +1,29 @@
+{
+  "$id": "gateCheckMacroSchema",
+  "additionalProperties": false,
+  "description": "The parameters of the gate check report",
+  "properties": {
+    "name": {
+      "description": "The name of the report",
+      "type": "string"
+    },
+    "gate": {
+      "description": "The gate type, for example secdeva_gate_release",
+      "pattern": "^[a-z0-9]+(_[a-z0-9-]+)+$",
+      "type": "string"
+    },
+    "instance": {
+      "description": "The instance name of the gate, for example the version 1.4.0",
+      "pattern": "^[0-9A-Za-z.+_-]+$",
+      "type": "string"
+    },
+    "format": {
+      "description": "The output format: junit (JUnit XML) or markdown",
+      "enum": ["junit", "markdown"],
+      "type": "string"
+    }
+  },
+  "required": ["name", "gate", "instance", "format"],
+  "title": "Gate check",
+  "type": "object"
+}

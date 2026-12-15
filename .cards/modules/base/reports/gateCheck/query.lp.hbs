@@ -1,0 +1,153 @@
+% The gate check finds the gate of the gate type and the instance name, and
+% shows the assessment, the policy checks, and the notifications of the gate
+% card and of the cards in its scope (base/calculations/gate).
+%
+% Exit codes: 0 when the assessment of the gate is OK, 10 when it is not, 11
+% when there is no gate, and 12 when there are several gates.
+
+base_gateCheckFound(Gate) :- base_gate(Gate, "{{gate}}", "{{instance}}").
+base_gateCheckCount(Count) :- Count = #count { Gate : base_gateCheckFound(Gate) }.
+base_gateCheckGate(Gate) :- base_gateCheckFound(Gate), base_gateCheckCount(1).
+
+base_gateCheckAssessment(Gate, Assessment) :-
+    base_gateCheckGate(Gate),
+    field(Gate, "base/fieldTypes/assessment", Assessment).
+
+exitCode(11) :- base_gateCheckCount(0).
+exitCode(12) :- base_gateCheckCount(Count), Count > 1.
+exitCode(0) :- base_gateCheckAssessment(_, "ok").
+exitCode(10) :- base_gateCheckGate(Gate), not base_gateCheckAssessment(Gate, "ok").
+
+% The cards to show: the gate first, then the cards in its scope. The group
+% of a test case sorts the cases: the assessment of the gate (0), the policy
+% checks of the gate (1), and the cards in scope (2).
+base_gateCheckCard(Gate, 0) :- base_gateCheckGate(Gate).
+base_gateCheckCard(Card, 2) :-
+    base_gateCheckGate(Gate),
+    base_gateScope(Gate, Card),
+    Card != Gate.
+
+base_gateCheckTitle(Card, Title) :-
+    base_gateCheckCard(Card, _),
+    field(Card, "title", Title).
+base_gateCheckTitle(Card, Card) :-
+    base_gateCheckCard(Card, _),
+    not field(Card, "title", _).
+
+base_gateCheckDisplay(Assessment, Display) :-
+    field(("base/fieldTypes/assessment", Assessment), "enumDisplayValue", Display).
+
+% A test case for the assessment of each card that has one: OK passes, Not
+% needed is skipped, and any other value fails.
+base_gateCheckStatus("ok", "passed").
+base_gateCheckStatus("notApplicable", "skipped").
+base_gateCheckStatus(Assessment, "failed") :-
+    enumValue("base/fieldTypes/assessment", Assessment),
+    Assessment != "ok",
+    Assessment != "notApplicable".
+
+base_gateCheckCase(("assessment", Card), Card, Order, Title, Status) :-
+    base_gateCheckCard(Card, Order),
+    base_gateCheckTitle(Card, Title),
+    field(Card, "base/fieldTypes/assessment", Assessment),
+    base_gateCheckStatus(Assessment, Status).
+
+base_gateCheckMessage(("assessment", Card), @concatenate("Assessment: ", Display, ". ", Explanation)) :-
+    base_gateCheckCard(Card, _),
+    field(Card, "base/fieldTypes/assessment", Assessment),
+    base_gateCheckDisplay(Assessment, Display),
+    field(Card, "base/fieldTypes/assessmentExplanation", Explanation).
+base_gateCheckMessage(("assessment", Card), @concatenate("Assessment: ", Display, ".")) :-
+    base_gateCheckCard(Card, _),
+    field(Card, "base/fieldTypes/assessment", Assessment),
+    base_gateCheckDisplay(Assessment, Display),
+    not field(Card, "base/fieldTypes/assessmentExplanation", _).
+
+% A test case for each policy check of the cards. CI tools follow a test by
+% its class name (the card key) and its name (the title of the check), so the
+% title of a policy check must stay the same between versions.
+base_gateCheckCheckGroup(0, 1).
+base_gateCheckCheckGroup(2, 2).
+base_gateCheckCase(("check", Card, Category, Title), Card, Group, @concatenate(Category, ": ", Title), "passed") :-
+    base_gateCheckCard(Card, Order),
+    base_gateCheckCheckGroup(Order, Group),
+    policyCheckSuccess(Card, Category, Title).
+base_gateCheckCase(("check", Card, Category, Title), Card, Group, @concatenate(Category, ": ", Title), "failed") :-
+    base_gateCheckCard(Card, Order),
+    base_gateCheckCheckGroup(Order, Group),
+    base_policyCheckFailure(Card, Category, Title, _).
+base_gateCheckMessage(("check", Card, Category, Title), Message) :-
+    base_gateCheckCard(Card, _),
+    base_policyCheckFailure(Card, Category, Title, Message).
+
+base_gateCheckNote(("note", Card, Category, Title, Message), Card, Category, Title, Message) :-
+    base_gateCheckCard(Card, _),
+    notification(Card, Category, Title, Message).
+
+result(check).
+resultField(check, "gate", "{{gate}}", "shortText").
+resultField(check, "instance", "{{instance}}", "shortText").
+resultField(check, "gateCount", Count, "integer") :- base_gateCheckCount(Count).
+resultField(check, "several", "true", "boolean") :- base_gateCheckCount(Count), Count > 1.
+
+resultField(check, "gateKey", Gate, "shortText") :- base_gateCheckGate(Gate).
+resultField(check, "gateTitle", Title, "shortText") :-
+    base_gateCheckGate(Gate),
+    base_gateCheckTitle(Gate, Title).
+resultField(check, "passed", "true", "boolean") :- base_gateCheckAssessment(_, "ok").
+resultField(check, "assessment", Display, "shortText") :-
+    base_gateCheckAssessment(_, Assessment),
+    base_gateCheckDisplay(Assessment, Display).
+resultField(check, "explanation", Explanation, "longText") :-
+    base_gateCheckGate(Gate),
+    field(Gate, "base/fieldTypes/assessmentExplanation", Explanation).
+
+% An override of the gate assessment is a waiver: the report shows it.
+resultField(check, "overridden", "true", "boolean") :-
+    base_gateCheckGate(Gate),
+    fieldOverride(Gate, "base/fieldTypes/assessment", _).
+resultField(check, "calculatedAssessment", Display, "shortText") :-
+    base_gateCheckGate(Gate),
+    fieldOverride(Gate, "base/fieldTypes/assessment", _),
+    fieldCalculated(Gate, "base/fieldTypes/assessment", Assessment),
+    base_gateCheckDisplay(Assessment, Display).
+
+resultField(check, "tests", Count, "integer") :-
+    base_gateCheckGate(_),
+    Count = #count { Case : base_gateCheckCase(Case, _, _, _, _) }.
+resultField(check, @concatenate(Status, "Count"), Count, "integer") :-
+    base_gateCheckGate(_),
+    base_gateCheckStatus(_, Status),
+    Count = #count { Case : base_gateCheckCase(Case, _, _, _, Status) }.
+
+childResultCollection(check, "cases").
+childResult(check, Case, "cases") :- base_gateCheckCase(Case, _, _, _, _).
+resultField(Case, "classname", Card, "shortText") :- base_gateCheckCase(Case, Card, _, _, _).
+resultField(Case, "group", Group, "integer") :- base_gateCheckCase(Case, _, Group, _, _).
+resultField(("assessment", Card), "kind", 0, "integer") :- base_gateCheckCase(("assessment", Card), _, _, _, _).
+resultField(("check", Card, Category, Title), "kind", 1, "integer") :-
+    base_gateCheckCase(("check", Card, Category, Title), _, _, _, _).
+resultField(Case, "name", Name, "shortText") :- base_gateCheckCase(Case, _, _, Name, _).
+resultField(Case, "status", Status, "shortText") :- base_gateCheckCase(Case, _, _, _, Status).
+resultField(Case, "failed", "true", "boolean") :- base_gateCheckCase(Case, _, _, _, "failed").
+resultField(Case, "skipped", "true", "boolean") :- base_gateCheckCase(Case, _, _, _, "skipped").
+resultField(Case, "message", Message, "longText") :-
+    base_gateCheckCase(Case, _, _, _, _),
+    base_gateCheckMessage(Case, Message).
+order(2, "cases", 1, "group", "ASC").
+order(2, "cases", 2, "classname", "ASC").
+order(2, "cases", 3, "kind", "ASC").
+order(2, "cases", 4, "name", "ASC").
+
+% The notifications are the items to track to closure.
+childResultCollection(check, "notes").
+childResult(check, Note, "notes") :- base_gateCheckNote(Note, _, _, _, _).
+resultField(Note, "card", Card, "shortText") :- base_gateCheckNote(Note, Card, _, _, _).
+resultField(Note, "cardTitle", Title, "shortText") :-
+    base_gateCheckNote(Note, Card, _, _, _),
+    base_gateCheckTitle(Card, Title).
+resultField(Note, "title", @concatenate(Category, ": ", Title), "shortText") :-
+    base_gateCheckNote(Note, _, Category, Title, _).
+resultField(Note, "message", Message, "longText") :- base_gateCheckNote(Note, _, _, _, Message).
+order(2, "notes", 1, "card", "ASC").
+order(2, "notes", 2, "title", "ASC").

@@ -1,0 +1,205 @@
+%* Assertion tests for the security gate of a release
+(secdeva/calculations/release) and its gate for CI/CD pipelines
+(base_gate and base_gateScope of base/calculations/gate)
+
+Run from the project root:
+
+    cyberismo calc run tests/release-gate.lp
+
+The tests pass when "results" is empty. Each result is one failed assertion.
+
+The fixtures are facts in this file. Each scenario has its own security
+project, so that the scopes do not mix. The assessments of the fixture cards
+are overrides, so that no other calculation changes them. The internal
+controls at the adoption step are facts of secdeva_projectStepControl.
+
+The scenarios:
+- pass: a Draft release whose scope is in order, with a deferred issue within
+  the deferrable severity, a closed issue above it, and a control that is not
+  needed,
+- control, requirement, issue: a Draft release blocked by each part. The
+  control needs attention, and the requirement is in progress,
+- released: a Released release in a project with a blocking control keeps
+  the narrow scope,
+- override: a blocked Draft release with an explained override,
+- noversion: a Draft release without a version.
+*%
+
+secdeva_test_scenario(pass; control; requirement; issue; released; override; noversion).
+
+% Each scenario: a security project with the deferrable severity "medium", a
+% release with a review and release notes that are OK, a control and a
+% requirement that are OK.
+
+secdeva_test_card((S, project), "secdeva/cardTypes/project", "Project") :- secdeva_test_scenario(S).
+secdeva_test_card((S, release), "secdeva/cardTypes/release", "Release") :- secdeva_test_scenario(S).
+secdeva_test_card((S, review), "base/cardTypes/review", "Release review") :- secdeva_test_scenario(S).
+secdeva_test_card((S, notes), "base/cardTypes/controlledDocument", "Release notes") :- secdeva_test_scenario(S).
+secdeva_test_card((S, control), "base/cardTypes/page", "Control") :- secdeva_test_scenario(S).
+secdeva_test_card((S, requirement), "ismsa/cardTypes/assessedSecurityRequirement", "Requirement") :- secdeva_test_scenario(S).
+
+field(Card, "cardType", Type) :- secdeva_test_card(Card, Type, _).
+field(Card, "container", "project") :- secdeva_test_card(Card, _, _).
+field(Card, "title", Title) :- secdeva_test_card(Card, _, Title).
+field(Card, "base/fieldTypes/informationClassification", "internal") :- secdeva_test_card(Card, _, _).
+
+field((S, project), "secdeva/fieldTypes/deferrableSeverity", "medium") :- secdeva_test_scenario(S).
+secdeva_closestProject(Card, (S, project)) :- secdeva_test_card(Card, _, _), Card = (S, _).
+parent((S, review), (S, release)) :- secdeva_test_scenario(S).
+parent((S, notes), (S, release)) :- secdeva_test_scenario(S).
+secdeva_projectStepControl((S, project), (S, control)) :- secdeva_test_scenario(S).
+
+field((S, release), "workflowState", "Draft") :- secdeva_test_scenario(S), S != released.
+field((released, release), "workflowState", "Released").
+field((S, release), "secdeva/fieldTypes/version", "1.0.0") :- secdeva_test_scenario(S), S != noversion.
+
+fieldOverride((S, review), "base/fieldTypes/assessment", "ok") :- secdeva_test_scenario(S).
+% The release notes are an approved controlled document, which ismsa assesses as OK.
+field((S, notes), "workflowState", "Approved") :- secdeva_test_scenario(S).
+field((S, notes), "workflowStateCategory", "closed") :- secdeva_test_scenario(S).
+field((S, notes), "base/fieldTypes/owner", "owner@example.com") :- secdeva_test_scenario(S).
+field((S, notes), "base/fieldTypes/approver", "approver@example.com") :- secdeva_test_scenario(S).
+field((S, notes), "base/fieldTypes/approvalDate", @today) :- secdeva_test_scenario(S).
+field((S, notes), "base/fieldTypes/reviewPeriod", 365) :- secdeva_test_scenario(S).
+secdeva_test_card((S, notesReview), "base/cardTypes/reviewTask", "Review of the release notes") :- secdeva_test_scenario(S).
+parent((S, notesReview), (S, notes)) :- secdeva_test_scenario(S).
+field((S, notesReview), "workflowState", "Closed as done") :- secdeva_test_scenario(S).
+field((S, notesReview), "workflowStateCategory", "closed") :- secdeva_test_scenario(S).
+field((S, notesReview), "base/fieldTypes/owner", "reviewer@example.com") :- secdeva_test_scenario(S).
+field((S, notesReview), "base/fieldTypes/lastReviewed", @today) :- secdeva_test_scenario(S).
+fieldOverride((S, control), "base/fieldTypes/assessment", "notOk") :- S = (control; released; override).
+fieldOverride((S, control), "base/fieldTypes/assessment", "ok") :- secdeva_test_scenario(S), S != control, S != released, S != override.
+fieldOverride((S, requirement), "base/fieldTypes/assessment", "inProgress") :- S = requirement.
+fieldOverride((S, requirement), "base/fieldTypes/assessment", "ok") :- secdeva_test_scenario(S), S != requirement.
+
+% pass: a control that is not needed, a deferred issue within the deferrable
+% severity, and a closed issue above it.
+secdeva_test_card((pass, controlNa), "base/cardTypes/page", "Control not needed").
+secdeva_projectStepControl((pass, project), (pass, controlNa)).
+fieldOverride((pass, controlNa), "base/fieldTypes/assessment", "notApplicable").
+
+secdeva_test_card((pass, deferred), "secdeva/cardTypes/securityIssue", "Deferred issue").
+field((pass, deferred), "workflowState", "Fix deferred").
+field((pass, deferred), "secdeva/fieldTypes/severity", "low").
+
+secdeva_test_card((pass, closed), "secdeva/cardTypes/securityIssue", "Closed issue").
+field((pass, closed), "workflowState", "Closed as verified").
+field((pass, closed), "secdeva/fieldTypes/severity", "critical").
+
+% issue: an issue above the deferrable severity that is not closed.
+secdeva_test_card((issue, high), "secdeva/cardTypes/securityIssue", "High issue").
+field((issue, high), "workflowState", "In progress").
+field((issue, high), "secdeva/fieldTypes/severity", "high").
+
+% override: the assessment of the release is overridden and explained.
+fieldOverride((override, release), "base/fieldTypes/assessment", "ok").
+fieldOverride((override, release), "base/fieldTypes/assessmentExplanation", "Accepted by the product owner").
+
+% Assertions
+
+secdeva_test_expect(pass, "ok").
+secdeva_test_expect(control, "notOk").
+secdeva_test_expect(requirement, "notOk").
+secdeva_test_expect(issue, "notOk").
+secdeva_test_expect(released, "ok").
+secdeva_test_expect(override, "ok").
+secdeva_test_expect(noversion, "ok").
+
+secdeva_test_failure(S, @concatenate("the assessment of the release is not ", Expected)) :-
+    secdeva_test_expect(S, Expected),
+    not field((S, release), "base/fieldTypes/assessment", Expected).
+
+secdeva_test_failure(S, "the assessment of the release has several values") :-
+    secdeva_test_scenario(S),
+    #count { A : field((S, release), "base/fieldTypes/assessment", A) } != 1.
+
+secdeva_test_failure(S, "the assessment explanation of the release has several values") :-
+    secdeva_test_scenario(S),
+    #count { E : field((S, release), "base/fieldTypes/assessmentExplanation", E) } != 1.
+
+% The explanation names the part that blocks.
+secdeva_test_explains(control, "The security work of the project blocks the release. Internal controls at the adoption step that are not OK: 1.").
+secdeva_test_explains(requirement, "The security work of the project blocks the release. Security requirements that are not OK: 1.").
+secdeva_test_explains(issue, "The security work of the project blocks the release. Security issues above the deferrable severity that are not closed: 1.").
+secdeva_test_explains(released, "The release review has passed and the release notes have been approved").
+
+secdeva_test_failure(S, @concatenate("the explanation is not: ", Text)) :-
+    secdeva_test_explains(S, Text),
+    not field((S, release), "base/fieldTypes/assessmentExplanation", Text).
+
+% The release is denied unless it is OK; the override allows it.
+secdeva_test_failure(S, "the Release transition is not denied") :-
+    secdeva_test_expect(S, "notOk"),
+    not transitionDenied((S, release), "Release", _).
+
+secdeva_test_failure(override, "the Release transition is denied after an explained override") :-
+    transitionDenied((override, release), "Release", _).
+
+% A blocking issue fails a policy check of the release. A deferred issue within
+% the threshold is a notification. A closed issue is left out.
+secdeva_test_failure(issue, "no policy check failure for the blocking issue") :-
+    not policyCheckFailure((issue, release), "Release", "Security issue blocks the release: High issue", _).
+
+secdeva_test_failure(pass, "no notification for the deferred issue") :-
+    not notification((pass, release), "Release", "Deferred security issue: Deferred issue", _).
+
+secdeva_test_failure(pass, "the closed issue is in the scope") :-
+    secdeva_releaseIssue((pass, release), (pass, closed)).
+
+secdeva_test_failure(S, "a policy check of the release fails") :-
+    S = (pass; released; override; noversion),
+    policyCheckFailure((S, release), _, _, _).
+
+% The released release keeps the narrow scope: no controls.
+secdeva_test_failure(released, "the released release has the wide scope") :-
+    secdeva_releaseScopeControl((released, release), _).
+
+% The gate for CI/CD pipelines.
+secdeva_test_failure(S, "no gate with the version") :-
+    secdeva_test_scenario(S), S != noversion,
+    not base_gate((S, release), "secdeva_gate_release", "1.0.0").
+
+secdeva_test_failure(noversion, "a gate without a version") :-
+    base_gate((noversion, release), _, _).
+
+secdeva_test_failure(noversion, "no notification for the missing version") :-
+    not notification((noversion, release), "Release", "CI cannot find this release", _).
+
+secdeva_test_failure(pass, "a notification for the version of a release that has one") :-
+    notification((pass, release), "Release", "CI cannot find this release", _).
+
+secdeva_test_scopeExpected(pass, (review; notes; control; controlNa; requirement)).
+secdeva_test_scopeExpected(released, (review; notes)).
+
+secdeva_test_failure(S, @concatenate("not in the gate scope: ", Part)) :-
+    secdeva_test_scopeExpected(S, Part),
+    not base_gateScope((S, release), (S, Part)).
+
+secdeva_test_failure(S, @concatenate("in the gate scope: ", Card)) :-
+    secdeva_test_scenario(S), S = (pass; released),
+    base_gateScope((S, release), Card),
+    Card = (S, Part),
+    not secdeva_test_scopeExpected(S, Part).
+
+% The Release transition stores the explanation, and users cannot edit it.
+secdeva_test_failure(pass, "the Release transition does not store the explanation") :-
+    not onTransitionSetField((pass, release), "Release", (pass, release), "secdeva/fieldTypes/releaseAssessmentExplanation", "The release review has passed and the release notes have been approved").
+
+% The field is open only on a Released card without a stored explanation, so
+% that the change of the Release transition is allowed. Core checks it after
+% the card has moved to Released.
+secdeva_test_failure(pass, "the explanation at release can be edited on a Draft release") :-
+    not editingFieldDenied((pass, release), "secdeva/fieldTypes/releaseAssessmentExplanation", _).
+
+secdeva_test_failure(released, "the Release transition cannot store the explanation") :-
+    editingFieldDenied((released, release), "secdeva/fieldTypes/releaseAssessmentExplanation", _).
+
+field((override, stored), "cardType", "secdeva/cardTypes/release").
+field((override, stored), "container", "project").
+field((override, stored), "workflowState", "Released").
+field((override, stored), "secdeva/fieldTypes/releaseAssessmentExplanation", "Stored").
+
+secdeva_test_failure(override, "the stored explanation can be edited") :-
+    not editingFieldDenied((override, stored), "secdeva/fieldTypes/releaseAssessmentExplanation", _).
+
+result((Subject, Reason)) :- secdeva_test_failure(Subject, Reason).

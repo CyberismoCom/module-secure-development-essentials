@@ -36,4 +36,53 @@
 
 {{/if}}
 
+{{#if this.blocking}}
+
+.Security work that blocks the release
+[cols="4,2,4"]
+|===
+| Card | Type | Assessment
+
+{{#each this.blocking}}
+|xref:{{this.key}}.adoc[{{this.title}}]
+|{{this.blockingKind}}
+|{{this.blockingAssessment}}: {{this.[base/fieldTypes/assessmentExplanation]}}
+{{/each}}
+|===
+
+{{/if}}
+
+{{#if this.blockingIssues}}
+
+.Security issues that block the release
+[cols="6,2,2"]
+|===
+| Security issue | Severity | Workflow state
+
+{{#each this.blockingIssues}}
+|xref:{{this.key}}.adoc[{{this.title}}]
+|{{this.severity}}
+|{{this.workflowState}}
+{{/each}}
+|===
+
+{{/if}}
+
+=== CI/CD gate
+
+{{#if this.version}}
+A CI/CD pipeline checks this release with the version *{{this.version}}*:
+
+[source,bash]
+----
+cyberismo report base/reports/gateCheck --param gate=secdeva_gate_release --param instance={{this.version}} --param format=junit
+----
+
+The command exits with 0 when the assessment of the release is OK, and with 10 when it is not.
+{{else}}
+{{#if this.draft}}
+This release has no version. Set the field Version, so that a CI/CD pipeline can find the release.
+{{/if}}
+{{/if}}
+
 {{/each}}
