@@ -159,7 +159,7 @@ Every user, administrator, service, and device has its own identity, and the pro
 * Privileged actions and sensitive operations need stronger authentication, for example multi-factor authentication, device binding, or cryptographic credentials.
 * Where the intended users must apply multi-factor authentication, for example organisations under NIS2, the product supports it for all interactive users, natively or through the identity provider of the customer. Remote access and privileged access then require it by default. For privileged local access, the risk assessment can accept another control where multi-factor authentication would prevent safe operation. For a consumer product, multi-factor authentication for all users can be an option that the user turns on.
 * The team sets the required strength of authenticators. The product limits repeated failed authentication attempts, for example with delays or a lockout. Where a lockout could block an essential function, the product uses delays and alerts instead.
-* Where the product has sessions, they are time-limited, bound to an identity, and invalidated on log-out or credential change. Where the product has interactive sessions, it locks idle sessions.
+* Where the product has sessions, they are time-limited, bound to an identity, and invalidated on log-out or credential change. Where the product has interactive sessions, it locks a session after a period of inactivity that the operator can set, and the user can lock it at once. A locked session shows no protected information and needs authentication to unlock. Where a lock could block the monitoring of a safety or a critical process, the risk assessment can accept a view that stays open without control actions.
 * The product revokes, rotates, or expires credentials when they are no longer needed or when compromise is suspected. Tokens and service credentials have a limited lifetime.
 * The product reports possible unauthorised access (with the essential "Security event logging").
 
@@ -168,12 +168,14 @@ Some bullets above depend on the product. Decide these questions from the intend
 * Must the intended users apply multi-factor authentication, so that the product supports it for all interactive users and requires it for privileged and remote access?
 * Does the product use the identity provider of the customer, or local accounts?
 * Which access paths does the risk assessment accept without authentication or with a shared operator account, and what compensates for it?
+* Which views must stay open for the monitoring of a safety or a critical process, so that the session lock leaves them open without control actions?
 
 == Basis
 
 * CRA Annex I Part I (2)(d): on the basis of the cybersecurity risk assessment, and where applicable.
 * ENISA Secure by Design and Default Playbooks (guidance): 02 "Least privilege", 03 "Strong identity and authentication architecture", 05 "Defence in depth", 08 "User-centric design", 10 "Logging, monitoring and alerting", 17 "Secure communication by default", 22 "Secure recovery and ownership life cycle".
 * NIS2, for customers that it covers: the basic hygiene practices 11.6 "Identity and access management" and 11.7 "Privileged access management"; Article 21(2)(j), multi-factor authentication, for the bullet about the intended users who must apply it.
+* The bullet about the session lock follows the clear screen practice for users in recital 20 of Commission Implementing Regulation (EU) 2024/2690, and IEC 62443-3-3 SR 2.5 "Session lock". The IEC reference is not checked against the text yet.
 
 {{/if}}
 {{#if (eq ../requirement "access-control")}}
