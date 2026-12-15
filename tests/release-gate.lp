@@ -218,6 +218,10 @@ secdeva_test_failure(S, "the release identifier is an instance name of several g
     S = (pass; released),
     #count { G : base_gate(G, "secdeva_gate_release", @concatenate("Project ", S, "/1.0.0")) } != 1.
 
+% The gate type has a display name.
+secdeva_test_failure(pass, "the gate type has no display name") :-
+    not base_gateType("secdeva_gate_release", "Release check").
+
 % The other releases have the same version: the notification gives the identifier.
 secdeva_test_failure(pass, "no notification for the shared version") :-
     not notification((pass, release), "Release", "Another release has the same version", "Another release in this Cyberismo project has the version 1.0.0. A CI/CD pipeline must find this release by its release identifier: Project pass/1.0.0.").

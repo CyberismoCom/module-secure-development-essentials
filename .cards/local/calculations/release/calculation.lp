@@ -384,6 +384,9 @@ secdeva_releaseIdentifier(Release, @concatenate(ProjectTitle, "/", Version)) :-
 fieldCalculated(Release, "secdeva/fieldTypes/releaseIdentifier", Identifier) :-
     secdeva_releaseIdentifier(Release, Identifier).
 
+% The display name of the gate type names the test suite of the gate check.
+base_gateType("secdeva_gate_release", "Release check").
+
 base_gate(Release, "secdeva_gate_release", Version) :-
     secdeva_releaseGate(Release),
     field(Release, "secdeva/fieldTypes/version", Version).

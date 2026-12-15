@@ -1,9 +1,9 @@
 {{#each results}}
 {{#if (eq ../format "junit")}}
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="{{{xmlEscape this.gate}}} {{{xmlEscape this.instance}}}">
+<testsuites name="{{{xmlEscape this.suite}}}">
 {{#if this.gateKey}}
-  <testsuite name="{{{xmlEscape this.gate}}} {{{xmlEscape this.instance}}}" tests="{{this.tests}}" failures="{{this.failedCount}}" errors="0" skipped="{{this.skippedCount}}">
+  <testsuite name="{{{xmlEscape this.suite}}}" tests="{{this.tests}}" failures="{{this.failedCount}}" errors="0" skipped="{{this.skippedCount}}">
 {{#if this.overridden}}
     <properties>
       <property name="override" value="The assessment of the gate is overridden{{#if this.calculatedAssessment}}. The calculated assessment is {{{xmlEscape this.calculatedAssessment}}}{{/if}}."/>
@@ -41,7 +41,7 @@
 {{/if}}
   </testsuite>
 {{else}}
-  <testsuite name="{{{xmlEscape this.gate}}} {{{xmlEscape this.instance}}}" tests="1" failures="0" errors="1" skipped="0">
+  <testsuite name="{{{xmlEscape this.suite}}}" tests="1" failures="0" errors="1" skipped="0">
     <testcase classname="gate" name="Find the gate">
       <error message="{{#if this.several}}There are {{this.gateCount}} gates{{else}}There is no gate{{/if}} of the type {{{xmlEscape this.gate}}} with the instance name {{{xmlEscape this.instance}}}."/>
     </testcase>
@@ -49,7 +49,7 @@
 {{/if}}
 </testsuites>
 {{else}}
-## Gate check: {{{this.gate}}} {{{this.instance}}}
+## {{{this.suite}}}
 
 {{#if this.gateKey}}
 **{{#if this.passed}}Passed{{else}}Failed{{/if}}.** Gate: {{{this.gateTitle}}} ({{{this.gateKey}}}). Assessment: {{#if this.assessment}}{{{this.assessment}}}{{else}}none{{/if}}.

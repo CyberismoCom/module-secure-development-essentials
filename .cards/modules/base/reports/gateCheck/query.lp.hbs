@@ -10,6 +10,15 @@ base_gateCheckFound(Gate) :- base_gate(Gate, "{{gate}}", "{{instance}}").
 base_gateCheckCount(Count) :- Count = #count { Gate : base_gateCheckFound(Gate) }.
 base_gateCheckGate(Gate) :- base_gateCheckFound(Gate), base_gateCheckCount(1).
 
+% The name of the test suite: the display name of the gate type
+% (base_gateType), or the gate type, then the title of the gate, or the
+% instance name when there is no gate or there are several. If a module gives
+% a gate type several names, the first in the sort order wins.
+base_gateCheckTypeName(Name) :-
+    base_gateType("{{gate}}", _),
+    Name = #min { N : base_gateType("{{gate}}", N) }.
+base_gateCheckTypeName("{{gate}}") :- not base_gateType("{{gate}}", _).
+
 base_gateCheckAssessment(Gate, Assessment) :-
     base_gateCheckGate(Gate),
     field(Gate, "base/fieldTypes/assessment", Assessment).
@@ -125,6 +134,14 @@ resultField(check, "gate", "{{gate}}", "shortText").
 resultField(check, "instance", "{{instance}}", "shortText").
 resultField(check, "gateCount", Count, "integer") :- base_gateCheckCount(Count).
 resultField(check, "several", "true", "boolean") :- base_gateCheckCount(Count), Count > 1.
+
+resultField(check, "suite", @concatenate(TypeName, ": ", Title), "shortText") :-
+    base_gateCheckTypeName(TypeName),
+    base_gateCheckGate(Gate),
+    base_gateCheckTitle(Gate, Title).
+resultField(check, "suite", @concatenate(TypeName, ": ", "{{instance}}"), "shortText") :-
+    base_gateCheckTypeName(TypeName),
+    not base_gateCheckGate(_).
 
 resultField(check, "gateKey", Gate, "shortText") :- base_gateCheckGate(Gate).
 resultField(check, "gateTitle", Title, "shortText") :-

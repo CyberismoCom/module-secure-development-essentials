@@ -12,6 +12,10 @@
 % for example the version "1.4.0". A gate with two instance names has two
 % facts.
 %
+% base_gateType(Type, Name): the gate type Type has the display name Name,
+% for example "Release check". The gate check report names its test suite
+% with it. Without it, the report uses the gate type.
+%
 % base_gateScope(Gate, Card): the card Card is in the scope of Gate. The gate
 % check report shows the assessment, the policy checks, and the notifications
 % of each card in scope. Rules only add cards. Base gives no default scope.
@@ -21,4 +25,5 @@
 % so such a rule makes a loop through negation, and the program can have no
 % answer.
 #defined base_gate/3.
+#defined base_gateType/2.
 #defined base_gateScope/2.
