@@ -75,8 +75,9 @@ secdeva_projectBlockingRequirement(Project, Requirement) :-
 % A security issue that is not closed blocks when its severity is above the
 % deferrable severity of the security issue register. When the register has
 % no deferrable severity, or a value that is not one of its values, no issue
-% can be deferred, so every issue that is not closed blocks. Reason says why,
-% for the policy checks.
+% can be deferred, so every issue that is not closed blocks. An issue without
+% a valid severity blocks too, also in its initial state, until someone
+% assesses it. Reason says why, for the policy checks.
 
 secdeva_deferrableSeveritySet(Issue) :-
     secdeva_deferrableSeverity(Issue, DeferrableSeverity),
@@ -89,6 +90,15 @@ secdeva_projectBlockingIssue(Project, Issue, @concatenate("its severity is not "
 secdeva_projectBlockingIssue(Project, Issue, "the security issue register has no deferrable severity, so no issue can be deferred") :-
     secdeva_projectIssue(Project, Issue),
     not secdeva_deferrableSeveritySet(Issue).
+
+secdeva_severitySet(Issue) :-
+    field(Issue, "secdeva/fieldTypes/severity", Severity),
+    field(("secdeva/fieldTypes/severity", Severity), "enumDisplayValue", _).
+
+secdeva_projectBlockingIssue(Project, Issue, "its severity is not set, so it cannot be deferred") :-
+    secdeva_projectIssue(Project, Issue),
+    secdeva_deferrableSeveritySet(Issue),
+    not secdeva_severitySet(Issue).
 
 secdeva_projectBlocked(Project) :- secdeva_projectBlockingControl(Project, _).
 secdeva_projectBlocked(Project) :- secdeva_projectBlockingRequirement(Project, _).

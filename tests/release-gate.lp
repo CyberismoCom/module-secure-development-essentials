@@ -32,7 +32,9 @@ The scenarios:
   it does not block,
 - above: the required adoption step is above the target adoption step,
 - noseverity, emptyseverity: the security issue register has no deferrable
-  severity, or an empty one. A deferred low issue then blocks.
+  severity, or an empty one. A deferred low issue then blocks,
+- unrated: open issues without a valid severity: one in its initial state,
+  one in progress, and one with an empty severity. All block.
 
 Each project has the target adoption step 1 and the required adoption step
 1, unless the scenario says otherwise.
@@ -42,7 +44,7 @@ project, so each release has the same version as the others. The release
 identifier names the project, so it differs.
 *%
 
-secdeva_test_scenario(pass; control; requirement; issue; released; override; noversion; openscope; archived; notrequired; target; above; noseverity; emptyseverity).
+secdeva_test_scenario(pass; control; requirement; issue; released; override; noversion; openscope; archived; notrequired; target; above; noseverity; emptyseverity; unrated).
 
 % Each scenario: a security project whose issue register has the deferrable
 % severity "medium", a
@@ -141,6 +143,21 @@ secdeva_test_card((S, deferredLow), "secdeva/cardTypes/securityIssue", "Deferred
 field((S, deferredLow), "workflowState", "Fix deferred") :- S = (noseverity; emptyseverity).
 field((S, deferredLow), "secdeva/fieldTypes/severity", "low") :- S = (noseverity; emptyseverity).
 
+% unrated: issues without a severity.
+secdeva_test_card((unrated, new), "secdeva/cardTypes/securityIssue", "New issue").
+field((unrated, new), "workflowState", "New").
+field((unrated, new), "workflowStateCategory", "initial").
+secdeva_test_card((unrated, open), "secdeva/cardTypes/securityIssue", "Open issue").
+field((unrated, open), "workflowState", "In progress").
+secdeva_test_card((unrated, empty), "secdeva/cardTypes/securityIssue", "Empty issue").
+field((unrated, empty), "workflowState", "In progress").
+field((unrated, empty), "secdeva/fieldTypes/severity", "").
+
+% noseverity: an issue without a severity in a register without a deferrable
+% severity blocks for one reason only.
+secdeva_test_card((noseverity, unrated), "secdeva/cardTypes/securityIssue", "Unrated issue").
+field((noseverity, unrated), "workflowState", "In progress").
+
 % target: a control at step 2 that needs attention.
 secdeva_test_card((target, control2), "base/cardTypes/page", "Control at step 2").
 secdeva_projectStepControl((target, project), (target, control2)).
@@ -165,6 +182,7 @@ secdeva_test_expect(notrequired, "ok").
 secdeva_test_expect(target, "ok").
 secdeva_test_expect(noseverity, "notOk").
 secdeva_test_expect(emptyseverity, "notOk").
+secdeva_test_expect(unrated, "notOk").
 
 secdeva_test_failure(S, @concatenate("the assessment of the release is not ", Expected)) :-
     secdeva_test_expect(S, Expected),
@@ -182,7 +200,8 @@ secdeva_test_failure(S, "the assessment explanation of the release has several v
 secdeva_test_explains(control, "The security work of the project blocks the release. Internal controls at the required adoption step that are not OK: 1.").
 secdeva_test_explains(requirement, "The security work of the project blocks the release. Security requirements that are not OK: 1.").
 secdeva_test_explains(issue, "The security work of the project blocks the release. Security issues that are not closed and cannot be deferred: 3.").
-secdeva_test_explains(S, "The security work of the project blocks the release. Security issues that are not closed and cannot be deferred: 1.") :- S = (noseverity; emptyseverity).
+secdeva_test_explains(noseverity, "The security work of the project blocks the release. Security issues that are not closed and cannot be deferred: 2.").
+secdeva_test_explains(emptyseverity, "The security work of the project blocks the release. Security issues that are not closed and cannot be deferred: 1.").
 secdeva_test_explains(openscope, "The security work of the project blocks the release. Internal controls at the required adoption step that are not OK: 1.").
 secdeva_test_explains(released, "The release review has passed and the release notes have been approved").
 
@@ -222,6 +241,14 @@ secdeva_test_failure(S, "no policy check failure for the deferred low issue with
 secdeva_test_failure(S, "a notification for the deferred issue without a deferrable severity") :-
     S = (noseverity; emptyseverity),
     notification((S, release), "Release", @concatenate("Deferred security issue: Deferred low issue (", (S, deferredLow), ")"), _).
+
+secdeva_test_failure(unrated, @concatenate("no policy check failure for the issue without a severity: ", Issue)) :-
+    Issue = ((unrated, new); (unrated, open); (unrated, empty)),
+    field(Issue, "title", Title),
+    not policyCheckFailure((unrated, release), "Release", @concatenate("Security issue blocks the release: ", Title, " (", Issue, ")"), @concatenate("The security issue \"", Title, "\" is not closed, and its severity is not set, so it cannot be deferred. Fix the issue before the release, or override the assessment of the release and explain why.")).
+
+secdeva_test_failure(noseverity, "the unrated issue blocks for more than one reason") :-
+    #count { Reason : secdeva_projectBlockingIssue((noseverity, project), (noseverity, unrated), Reason) } != 1.
 
 secdeva_test_failure(issue, "the policy check does not give the deferrable severity") :-
     not policyCheckFailure((issue, release), "Release", @concatenate("Security issue blocks the release: High issue (", (issue, high), ")"), "The security issue \"High issue\" is not closed, and its severity is not Medium or lower. Fix the issue before the release, or override the assessment of the release and explain why.").
@@ -306,6 +333,45 @@ secdeva_test_failure(notrequired, "the version that is the identifier of another
 secdeva_test_failure(notrequired, "the identifier of the alias release is not unique") :-
     #count { G : base_gateInstance(G, "secdeva_gate_release", "Project notrequired/Project pass/1.0.0") } != 1.
 
+% Two releases with the same release identifier: the project "Mobile" with the
+% version "app/1.0", and the project "Mobile/app" with the version "1.0". The
+% project "Other" has releases with these versions too, so the versions are
+% shared, and a pipeline cannot find the first two releases. The releases of
+% "Other" have unique identifiers.
+secdeva_test_clash(mobile, "Mobile", "app/1.0").
+secdeva_test_clash(mobileApp, "Mobile/app", "1.0").
+secdeva_test_clash(other, "Other", "app/1.0").
+% The projects "Solo" and "Solo/x" share the identifier "Solo/x/2.0", but their
+% versions are unique, so a pipeline finds each release by its version.
+secdeva_test_clash(solo, "Solo", "x/2.0").
+secdeva_test_clash(soloX, "Solo/x", "2.0").
+secdeva_test_card((C, project), "secdeva/cardTypes/project2", Title) :- secdeva_test_clash(C, Title, _).
+secdeva_test_card((C, release), "secdeva/cardTypes/release", "Release") :- secdeva_test_clash(C, _, _).
+field((C, release), "workflowState", "Draft") :- secdeva_test_clash(C, _, _).
+field((C, release), "secdeva/fieldTypes/version", Version) :- secdeva_test_clash(C, _, Version).
+secdeva_test_card((other, release2), "secdeva/cardTypes/release", "Release 2").
+field((other, release2), "workflowState", "Draft").
+field((other, release2), "secdeva/fieldTypes/version", "1.0").
+
+secdeva_test_failure(C, "the release with a shared version and identifier is findable") :-
+    C = (mobile; mobileApp),
+    not secdeva_releaseUnfindable((C, release)).
+
+secdeva_test_failure(C, "no notification for the release that CI cannot find") :-
+    C = (mobile; mobileApp),
+    not notification((C, release), "Release", "CI cannot find this release", _).
+
+secdeva_test_failure(C, "a release with a unique version is not findable") :-
+    C = (solo; soloX),
+    secdeva_releaseUnfindable((C, release)).
+
+secdeva_test_failure(other, "a release with a unique identifier is not findable") :-
+    Release = ((other, release); (other, release2)),
+    secdeva_releaseUnfindable(Release).
+
+secdeva_test_failure(mobile, "the identifier Mobile/app/1.0 is not on two releases") :-
+    #count { R : secdeva_releaseIdentifier(R, "Mobile/app/1.0") } != 2.
+
 secdeva_test_failure(noversion, "no notification for the missing version") :-
     not notification((noversion, release), "Release", "CI cannot find this release", _).
 
@@ -344,7 +410,7 @@ secdeva_test_failure(S, @concatenate("in the advisory scope: ", Card)) :-
 
 % The security check of a project.
 secdeva_test_projectExpect(S, "ok") :- S = (pass; notrequired; target; noversion; archived).
-secdeva_test_projectExpect(S, "notOk") :- S = (control; requirement; issue; released; override; openscope; noseverity; emptyseverity).
+secdeva_test_projectExpect(S, "notOk") :- S = (control; requirement; issue; released; override; openscope; noseverity; emptyseverity; unrated).
 
 secdeva_test_failure(S, @concatenate("the security check of the project is not ", Expected)) :-
     secdeva_test_projectExpect(S, Expected),

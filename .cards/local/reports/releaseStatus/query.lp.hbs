@@ -95,7 +95,13 @@ field(result, "instance", Version) :-
 
 field(result, "instance", Identifier) :-
     secdeva_releaseVersionShared({{cardKey}}),
+    not secdeva_releaseIdentifierShared({{cardKey}}),
     secdeva_releaseIdentifier({{cardKey}}, Identifier).
+
+% When the release identifier is shared too, no instance name finds the release.
+
+field(result, "unfindable", "void") :-
+    secdeva_releaseUnfindable({{cardKey}}).
 
 field(result, "versionShared", "void") :-
     secdeva_releaseVersionShared({{cardKey}}).

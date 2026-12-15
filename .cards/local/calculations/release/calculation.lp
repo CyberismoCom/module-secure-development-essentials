@@ -408,6 +408,29 @@ notification(
     secdeva_releaseDraft(Release),
     not field(Release, "secdeva/fieldTypes/version", _).
 
+% Two releases can have the same release identifier when a project title or a
+% version has a slash: the project "Mobile" with the version "app/1.0", and the
+% project "Mobile/app" with the version "1.0". When the version of such a
+% release is shared too, a pipeline cannot find it.
+
+secdeva_releaseIdentifierShared(Release) :-
+    secdeva_releaseIdentifier(Release, Identifier),
+    secdeva_releaseIdentifier(Other, Identifier),
+    Other != Release.
+
+secdeva_releaseUnfindable(Release) :-
+    secdeva_releaseVersionShared(Release),
+    secdeva_releaseIdentifierShared(Release).
+
+notification(
+    Release,
+    "Release",
+    "CI cannot find this release",
+    "Another release has the same version, and another release has the same release identifier. Change the version or the title of the security project, so that a CI/CD pipeline can find the release with the gate check."
+) :-
+    secdeva_releaseDraft(Release),
+    secdeva_releaseUnfindable(Release).
+
 %
 % The assessment at release
 %

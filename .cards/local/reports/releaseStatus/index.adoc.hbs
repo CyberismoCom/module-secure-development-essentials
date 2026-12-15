@@ -111,11 +111,12 @@ cyberismo report base/reports/gateCheck --param gate=secdeva_gate_release --para
 
 The command exits with 0 when the assessment of the release is OK and any override of it is explained, and with 10 otherwise. The JUnit report fails only on what blocks the release. The Markdown report also lists the activities that are needed for the target adoption step.
 ====
-{{else}}
-{{#if this.draft}}
+{{else if this.unfindable}}
+
+Another release has the same version, and another release has the same release identifier, so a CI/CD pipeline cannot find this release. Change the version or the title of the security project.
+{{else if this.draft}}
 
 This release has no version. Set the field Version, so that a CI/CD pipeline can find the release.
-{{/if}}
 {{/if}}
 
 {{/each}}

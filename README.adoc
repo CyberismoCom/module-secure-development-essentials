@@ -40,14 +40,14 @@ The test suite of the report is named after the release, for example "Release ch
 
 The command exits with 0 when the assessment of the release is OK and any override of it is explained, and with 10 otherwise. It exits with 11 when no release has the version, and with 12 when several releases have it. An archived release is not checked, so it can have the same version as a new release.
 
-Two security projects in one Cyberismo project can each have a release with the same version. Then a pipeline finds each release by its release identifier, which is the name of the security project and the version, for example `--param instance='Mobile app/1.4.0'`. A version that is the release identifier of another release is not an instance name, so each release identifier finds one release. The release card has the field Release identifier, and the release status page shows the command to use.
+Two security projects in one Cyberismo project can each have a release with the same version. Then a pipeline finds each release by its release identifier, which is the name of the security project and the version, for example `--param instance='Mobile app/1.4.0'`. A version that is the release identifier of another release is not an instance name, so each release identifier finds one release. If a project title or a version has a slash, two releases can still have the same release identifier. When their versions are shared too, a pipeline cannot find them, and the release card and the release status page say so. The release card has the field Release identifier, and the release status page shows the command to use.
 
 The assessment of a release in the state Draft covers the security work of its security project:
 
 * the release review and the release notes, as before,
 * the internal controls up to the required adoption step of the project,
 * the assessed security requirements,
-* the security issues that are not closed and that have a severity above the deferrable severity of the security issue register. If the register has no deferrable severity, every security issue that is not closed blocks.
+* the security issues that are not closed and that have a severity above the deferrable severity of the security issue register. If the register has no deferrable severity, every security issue that is not closed blocks. A security issue without a severity blocks too, until someone assesses it.
 
 A security project has a target adoption step and a required adoption step. The team works toward the target step, and the activities up to the required step must be in order before a release. So a team that starts to use the module can set the target to step 1 and leave the required step empty, and make releases while it works on step 1. Without a required step, only the security requirements and the security issues block. The activities between the required and the target step do not block: the release status page and the Markdown report list them, and the JUnit report does not fail on them.
 
