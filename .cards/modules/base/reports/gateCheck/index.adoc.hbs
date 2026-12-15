@@ -17,7 +17,7 @@
 {{#if this.skipped}}
       <skipped message="{{#each this.messages}}{{#unless @first}} {{/unless}}{{{xmlEscape this.text}}}{{/each}}"/>
 {{/if}}
-{{#if this.waiver}}
+{{#if this.gateOverride}}
       <system-out>The assessment of the gate is overridden{{#if ../this.calculatedAssessment}}. The calculated assessment is {{{xmlEscape ../this.calculatedAssessment}}}{{/if}}. {{#each this.messages}}{{#unless @first}} {{/unless}}{{{xmlEscape this.text}}}{{/each}}</system-out>
 {{else if this.passed}}
 {{#if this.messages}}

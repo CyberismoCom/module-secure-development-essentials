@@ -106,9 +106,9 @@ secdeva_releaseBlockingRequirement(Release, Requirement) :-
     secdeva_releaseProject(Release, Project),
     secdeva_projectBlockingRequirement(Project, Requirement).
 
-secdeva_releaseBlockingIssue(Release, Issue, DeferrableSeverityDisplayValue) :-
+secdeva_releaseBlockingIssue(Release, Issue, Reason) :-
     secdeva_releaseProject(Release, Project),
-    secdeva_projectBlockingIssue(Project, Issue, DeferrableSeverityDisplayValue).
+    secdeva_projectBlockingIssue(Project, Issue, Reason).
 
 secdeva_releaseScopeBlocked(Release) :- secdeva_releaseBlockingControl(Release, _).
 secdeva_releaseScopeBlocked(Release) :- secdeva_releaseBlockingRequirement(Release, _).
@@ -290,9 +290,9 @@ policyCheckFailure(
     Release,
     "Release",
     @concatenate("Security issue blocks the release: ", Title, " (", Issue, ")"),
-    @concatenate("The security issue \"", Title, "\" is not closed, and its severity is not ", DeferrableSeverityDisplayValue, " or lower. Fix the issue before the release, or override the assessment of the release and explain why.")
+    @concatenate("The security issue \"", Title, "\" is not closed, and ", Reason, ". Fix the issue before the release, or override the assessment of the release and explain why.")
 ) :-
-    secdeva_releaseBlockingIssue(Release, Issue, DeferrableSeverityDisplayValue),
+    secdeva_releaseBlockingIssue(Release, Issue, Reason),
     field(Issue, "title", Title).
 
 % The titles name the issue card, so that two issues with the same title are two
@@ -349,12 +349,25 @@ base_gateType("secdeva_gate_release", "Release check").
 
 base_gateInstance(Release, "secdeva_gate_release", Version) :-
     secdeva_releaseGate(Release),
-    field(Release, "secdeva/fieldTypes/version", Version).
+    field(Release, "secdeva/fieldTypes/version", Version),
+    not secdeva_releaseVersionIsIdentifier(Release).
 
 base_gateInstance(Release, "secdeva_gate_release", Identifier) :-
     secdeva_releaseIdentifier(Release, Identifier).
 
-% Another release that is a gate has the same version.
+% The version of the release is the release identifier of another release. For
+% example, the version "Mobile app/1.4.0" of a release in the project "Other" is
+% the release identifier of the version "1.4.0" in the project "Mobile app". The
+% release identifier wins: such a version is not an instance name, so each
+% release identifier stays unique.
+
+secdeva_releaseVersionIsIdentifier(Release) :-
+    secdeva_releaseGate(Release),
+    field(Release, "secdeva/fieldTypes/version", Version),
+    secdeva_releaseIdentifier(_, Version).
+
+% A pipeline cannot find the release by its version: another release has the same
+% version, or the version is the release identifier of another release.
 
 secdeva_releaseVersionShared(Release) :-
     secdeva_releaseGate(Release),
@@ -363,11 +376,13 @@ secdeva_releaseVersionShared(Release) :-
     Other != Release,
     field(Other, "secdeva/fieldTypes/version", Version).
 
+secdeva_releaseVersionShared(Release) :- secdeva_releaseVersionIsIdentifier(Release).
+
 notification(
     Release,
     "Release",
     "Another release has the same version",
-    @concatenate("Another release in this Cyberismo project has the version ", Version, ". A CI/CD pipeline must find this release by its release identifier: ", Identifier, ".")
+    @concatenate("Another release in this Cyberismo project has the version or the release identifier ", Version, ". A CI/CD pipeline must find this release by its release identifier: ", Identifier, ".")
 ) :-
     secdeva_releaseDraft(Release),
     secdeva_releaseVersionShared(Release),

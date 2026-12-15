@@ -135,24 +135,48 @@ base_gateCheckMessage(("override", Gate), "The assessment of the gate is overrid
 
 % A test case for each policy check of the gate and of the cards in the
 % required scope. CI tools follow a test by its class name (the card key) and
-% its name (the title of the check), so the title of a policy check must stay
-% the same between versions. The status is part of the key: a passing and a
-% failing check with the same title are two cases. A case has a message for
-% each failure with its category and title.
-base_gateCheckCase(("check", Card, Category, Title, "passed"), Card, check, @concatenate(Category, ": ", Title), "passed") :-
-    base_gateCheckCard(Card, Role), Role != advisory,
-    policyCheckSuccess(Card, Category, Title).
-base_gateCheckCase(("check", Card, Category, Title, "failed"), Card, check, @concatenate(Category, ": ", Title), "failed") :-
+% its name (the category and title of the check), so the title of a policy
+% check must stay the same between versions. A card has one case for each
+% category and title. The case fails when the card has a failure with them,
+% even if it also has a success, and it has a message for each failure.
+base_gateCheckCase(("check", Card, Category, Title), Card, check, @concatenate(Category, ": ", Title), "failed") :-
     base_gateCheckCard(Card, Role), Role != advisory,
     base_policyCheckFailure(Card, Category, Title, _).
-base_gateCheckMessage(("check", Card, Category, Title, "failed"), Message) :-
-    base_gateCheckCase(("check", Card, Category, Title, "failed"), _, _, _, _),
+base_gateCheckCase(("check", Card, Category, Title), Card, check, @concatenate(Category, ": ", Title), "passed") :-
+    base_gateCheckCard(Card, Role), Role != advisory,
+    policyCheckSuccess(Card, Category, Title),
+    not base_policyCheckFailure(Card, Category, Title, _).
+base_gateCheckMessage(("check", Card, Category, Title), Message) :-
+    base_gateCheckCase(("check", Card, Category, Title), _, _, _, "failed"),
     base_policyCheckFailure(Card, Category, Title, Message).
+
+% A waiver: the assessment of the gate is overridden with an explanation, so
+% the check passes. Then the failed cases are skipped in the output, and each
+% of their messages starts with "Waived: ". Without the waiver, the output
+% has the status and the messages of the case.
+base_gateCheckWaived(Gate) :-
+    base_gateCheckPassed(Gate),
+    fieldOverride(Gate, "base/fieldTypes/assessment", _).
+base_gateCheckWaivedCase(Case) :-
+    base_gateCheckWaived(_),
+    base_gateCheckCase(Case, _, _, _, "failed").
+
+base_gateCheckOutputStatus(Case, Status) :-
+    base_gateCheckCase(Case, _, _, _, Status),
+    not base_gateCheckWaivedCase(Case).
+base_gateCheckOutputStatus(Case, "skipped") :- base_gateCheckWaivedCase(Case).
+
+base_gateCheckOutputMessage(Case, Message) :-
+    base_gateCheckMessage(Case, Message),
+    not base_gateCheckWaivedCase(Case).
+base_gateCheckOutputMessage(Case, @concatenate("Waived: ", Message)) :-
+    base_gateCheckMessage(Case, Message),
+    base_gateCheckWaivedCase(Case).
 
 % The order of the test cases: the assessment of the gate, the policy checks
 % of the gate, then the cards in the required scope by card key, each with
 % its assessment first. Within a group, the cases sort by card key, then by
-% this rank, then by name and status.
+% this rank, then by name.
 %
 % base_gateCheckSort(Role, Kind, Group, Rank)
 base_gateCheckSort(gate, assessment, 1, 1).
@@ -227,17 +251,17 @@ resultField(check, "tests", Count, "integer") :-
 resultField(check, @concatenate(Status, "Count"), Count, "integer") :-
     base_gateCheckGate(_),
     base_gateCheckStatus(Status),
-    Count = #count { Case : base_gateCheckCase(Case, _, _, _, Status) }.
+    Count = #count { Case : base_gateCheckOutputStatus(Case, Status) }.
 
-% The test cases. "waiver" marks the cases of the gate assessment when the
-% assessment is overridden: their JUnit output says so.
+% The test cases. "gateOverride" marks the cases of the gate assessment when
+% the assessment is overridden: their JUnit output says so.
 childResultCollection(check, "cases").
 childResult(check, Case, "cases") :- base_gateCheckCase(Case, _, _, _, _).
 resultField(Case, "classname", Card, "shortText") :- base_gateCheckCase(Case, Card, _, _, _).
 resultField(Case, "name", Name, "shortText") :- base_gateCheckCase(Case, _, _, Name, _).
-resultField(Case, "status", Status, "shortText") :- base_gateCheckCase(Case, _, _, _, Status).
-resultField(Case, Status, "true", "boolean") :- base_gateCheckCase(Case, _, _, _, Status).
-resultField(Case, "waiver", "true", "boolean") :-
+resultField(Case, "status", Status, "shortText") :- base_gateCheckOutputStatus(Case, Status).
+resultField(Case, Status, "true", "boolean") :- base_gateCheckOutputStatus(Case, Status).
+resultField(Case, "gateOverride", "true", "boolean") :-
     base_gateCheckCase(Case, Gate, Kind, _, _),
     base_gateCheckSort(gate, Kind, 1, _),
     fieldOverride(Gate, "base/fieldTypes/assessment", _).
@@ -253,13 +277,12 @@ order(2, "cases", 1, "group", "ASC").
 order(2, "cases", 2, "classname", "ASC").
 order(2, "cases", 3, "rank", "ASC").
 order(2, "cases", 4, "name", "ASC").
-order(2, "cases", 5, "status", "ASC").
 
 % A case can have several messages: for example, two failures of one card
 % with the same category and title. Each message is a child of its case.
 childResultCollection(Case, "messages") :- base_gateCheckCase(Case, _, _, _, _).
-childResult(Case, (Case, Message), "messages") :- base_gateCheckMessage(Case, Message).
-resultField((Case, Message), "text", Message, "longText") :- base_gateCheckMessage(Case, Message).
+childResult(Case, (Case, Message), "messages") :- base_gateCheckOutputMessage(Case, Message).
+resultField((Case, Message), "text", Message, "longText") :- base_gateCheckOutputMessage(Case, Message).
 order(3, "messages", 1, "text", "ASC").
 
 % The advisory cards, apart from the test cases.

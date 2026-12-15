@@ -85,7 +85,8 @@ field(result, "version", Version) :-
     secdeva_releaseGate({{cardKey}}),
     field({{cardKey}}, "secdeva/fieldTypes/version", Version).
 
-% When another release has the same version, the pipeline uses the release identifier.
+% When another release has the same version or a release identifier that is the
+% version, the pipeline uses the release identifier.
 
 field(result, "instance", Version) :-
     secdeva_releaseGate({{cardKey}}),

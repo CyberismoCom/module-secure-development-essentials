@@ -72,12 +72,23 @@ secdeva_projectBlockingRequirement(Project, Requirement) :-
     secdeva_projectRequirement(Project, Requirement),
     not secdeva_passing(Requirement).
 
-% A security issue blocks when its severity is above the deferrable severity
-% of the project.
+% A security issue that is not closed blocks when its severity is above the
+% deferrable severity of the security issue register. When the register has
+% no deferrable severity, or a value that is not one of its values, no issue
+% can be deferred, so every issue that is not closed blocks. Reason says why,
+% for the policy checks.
 
-secdeva_projectBlockingIssue(Project, Issue, DeferrableSeverityDisplayValue) :-
+secdeva_deferrableSeveritySet(Issue) :-
+    secdeva_deferrableSeverity(Issue, DeferrableSeverity),
+    field(("secdeva/fieldTypes/deferrableSeverity", DeferrableSeverity), "enumDisplayValue", _).
+
+secdeva_projectBlockingIssue(Project, Issue, @concatenate("its severity is not ", DeferrableSeverityDisplayValue, " or lower")) :-
     secdeva_projectIssue(Project, Issue),
     secdeva_severityExceedsDeferrable(Issue, DeferrableSeverityDisplayValue).
+
+secdeva_projectBlockingIssue(Project, Issue, "the security issue register has no deferrable severity, so no issue can be deferred") :-
+    secdeva_projectIssue(Project, Issue),
+    not secdeva_deferrableSeveritySet(Issue).
 
 secdeva_projectBlocked(Project) :- secdeva_projectBlockingControl(Project, _).
 secdeva_projectBlocked(Project) :- secdeva_projectBlockingRequirement(Project, _).
@@ -99,7 +110,7 @@ secdeva_projectBlockCount(Project, 3, Count) :-
 
 secdeva_projectBlockLabel(1, " Internal controls at the required adoption step that are not OK: ").
 secdeva_projectBlockLabel(2, " Security requirements that are not OK: ").
-secdeva_projectBlockLabel(3, " Security issues above the deferrable severity that are not closed: ").
+secdeva_projectBlockLabel(3, " Security issues that are not closed and cannot be deferred: ").
 
 secdeva_projectBlockText(Project, Part, @concatenate(Label, Count, ".")) :-
     secdeva_projectBlockCount(Project, Part, Count),
@@ -171,9 +182,9 @@ policyCheckFailure(
     Project,
     "Security check",
     @concatenate("Security issue is open: ", Title, " (", Issue, ")"),
-    @concatenate("The security issue \"", Title, "\" is not closed, and its severity is not ", DeferrableSeverityDisplayValue, " or lower. Fix the issue.")
+    @concatenate("The security issue \"", Title, "\" is not closed, and ", Reason, ". Fix the issue.")
 ) :-
-    secdeva_projectBlockingIssue(Project, Issue, DeferrableSeverityDisplayValue),
+    secdeva_projectBlockingIssue(Project, Issue, Reason),
     field(Issue, "title", Title).
 
 notification(
