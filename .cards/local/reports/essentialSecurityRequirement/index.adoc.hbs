@@ -16,7 +16,8 @@ The product or solution is released and delivered without known exploitable vuln
 
 * CRA Annex I Part I (2)(a): on the basis of the cybersecurity risk assessment, and where applicable.
 * ENISA Secure by Design and Default Playbooks (guidance): 07 "Life-cycle management", 09 "Secure coding and verification practices", 13 "Vulnerability and patch management", 14 "Supply-chain controls".
-* NIS2, for customers that it covers: the basic hygiene practice 11.9 "Vulnerability and patch management".
+* NIS2, for customers that it covers: Article 21(2)(e).
+* Implementing Regulation (EU) 2024/2690, annex 6.6 "Security patch management" and 6.10 "Vulnerability handling and disclosure". It binds only the digital service providers of NIS2 Article 21(5). Other entities can use it as guidance.
 
 {{/if}}
 {{#if (eq ../requirement "secure-by-default")}}
@@ -40,7 +41,8 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * CRA Annex I Part I (2)(b): on the basis of the cybersecurity risk assessment, and where applicable.
 * ENISA Secure by Design and Default Playbooks (guidance): 01 "Trust boundaries and threat modelling", 08 "User-centric design", 11 "Configuration and change management", 15 "Minimisation of default services", 21 "Transparent security posture".
-* NIS2, for customers that it covers: the basic hygiene practices 11.3 "Security of networks and information systems" and 11.10 "Secure configuration".
+* NIS2, for customers that it covers: Article 21(2)(e).
+* Implementing Regulation (EU) 2024/2690, annex 6.3 "Configuration management" and 6.7 "Network security". It binds only the digital service providers of NIS2 Article 21(5). Other entities can use it as guidance.
 
 {{/if}}
 {{#if (eq ../requirement "minimal-default-functionality")}}
@@ -60,7 +62,8 @@ Only the functions and services that the intended purpose needs are on by defaul
 
 * CRA Annex I Part I (2)(b) and (2)(j): on the basis of the cybersecurity risk assessment, and where applicable.
 * ENISA Secure by Design and Default Playbooks (guidance): 04 "Attack surface minimisation", 08 "User-centric design", 15 "Minimisation of default services".
-* NIS2, for customers that it covers: the basic hygiene practices 11.3 "Security of networks and information systems" and 11.10 "Secure configuration".
+* NIS2, for customers that it covers: Article 21(2)(e).
+* Implementing Regulation (EU) 2024/2690, annex 6.3 "Configuration management" and 6.7 "Network security". It binds only the digital service providers of NIS2 Article 21(5). Other entities can use it as guidance.
 
 {{/if}}
 {{#if (eq ../requirement "secure-initial-access")}}
@@ -88,7 +91,8 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * CRA Annex I Part I (2)(b) and (2)(d): on the basis of the cybersecurity risk assessment, and where applicable.
 * ENISA Secure by Design and Default Playbooks (guidance): 08 "User-centric design", 16 "Restrictive initial access", 19 "Mandatory security onboarding".
-* NIS2, for customers that it covers: the basic hygiene practices 11.6 "Identity and access management" and 11.10 "Secure configuration".
+* NIS2, for customers that it covers: Article 21(2)(e) and (i).
+* Implementing Regulation (EU) 2024/2690, annex 6.3 "Configuration management", 11.5 "Identification", and 11.6 "Authentication". It binds only the digital service providers of NIS2 Article 21(5). Other entities can use it as guidance.
 
 {{/if}}
 {{#if (eq ../requirement "security-updates")}}
@@ -114,7 +118,8 @@ Some bullets above depend on the product. Decide these questions from the intend
 * CRA Annex I Part I (2)(c): on the basis of the cybersecurity risk assessment, and where applicable.
 * CRA Annex I Part II (2): security updates separately from functionality updates, where technically feasible.
 * ENISA Secure by Design and Default Playbooks (guidance): 07 "Life-cycle management", 13 "Vulnerability and patch management", 20 "Automated maintenance and updates".
-* NIS2, for customers that it covers: the basic hygiene practice 11.9 "Vulnerability and patch management".
+* NIS2, for customers that it covers: Article 21(2)(e).
+* Implementing Regulation (EU) 2024/2690, annex 6.6 "Security patch management" and 6.10 "Vulnerability handling and disclosure". It binds only the digital service providers of NIS2 Article 21(5). Other entities can use it as guidance.
 
 == Guidance
 
@@ -143,7 +148,8 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * CRA Annex I Part I (2)(c) and (2)(f): on the basis of the cybersecurity risk assessment, and where applicable.
 * ENISA Secure by Design and Default Playbooks (guidance): 07 "Life-cycle management", 11 "Configuration and change management", 12 "Incident response and recovery", 13 "Vulnerability and patch management", 14 "Supply-chain controls", 20 "Automated maintenance and updates".
-* NIS2, for customers that it covers: the basic hygiene practices 11.5 "Malware protection" and 11.9 "Vulnerability and patch management".
+* NIS2, for customers that it covers: Article 21(2)(e).
+* Implementing Regulation (EU) 2024/2690, annex 6.6 "Security patch management", 6.9 "Protection against malicious and unauthorised software", and 6.10 "Vulnerability handling and disclosure". It binds only the digital service providers of NIS2 Article 21(5). Other entities can use it as guidance.
 
 {{/if}}
 {{#if (eq ../requirement "identification-and-authentication")}}
@@ -174,8 +180,9 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * CRA Annex I Part I (2)(d): on the basis of the cybersecurity risk assessment, and where applicable.
 * ENISA Secure by Design and Default Playbooks (guidance): 02 "Least privilege", 03 "Strong identity and authentication architecture", 05 "Defence in depth", 08 "User-centric design", 10 "Logging, monitoring and alerting", 17 "Secure communication by default", 22 "Secure recovery and ownership life cycle".
-* NIS2, for customers that it covers: the basic hygiene practices 11.6 "Identity and access management" and 11.7 "Privileged access management"; Article 21(2)(j), multi-factor authentication, for the bullet about the intended users who must apply it.
-* The bullet about the session lock follows the clear screen practice for users in recital 20 of Commission Implementing Regulation (EU) 2024/2690, and IEC 62443-3-3 SR 2.5 "Session lock". The IEC reference is not checked against the text yet.
+* NIS2, for customers that it covers: Article 21(2)(i), and point (j) for the bullet about the intended users who must apply multi-factor authentication.
+* Implementing Regulation (EU) 2024/2690, annex 11.3 "Privileged accounts and system administration accounts", 11.5 "Identification", 11.6 "Authentication", and 11.7 "Multi-factor authentication". It binds only the digital service providers of NIS2 Article 21(5). Other entities can use it as guidance.
+* The bullet about the session lock follows the clear screen practice for users in recital 20 of Implementing Regulation (EU) 2024/2690, and IEC 62443-3-3 SR 2.5 "Session lock". The IEC reference is not checked against the text yet.
 
 {{/if}}
 {{#if (eq ../requirement "access-control")}}
@@ -198,7 +205,8 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * CRA Annex I Part I (2)(d): on the basis of the cybersecurity risk assessment, and where applicable.
 * ENISA Secure by Design and Default Playbooks (guidance): 02 "Least privilege", 03 "Strong identity and authentication architecture", 04 "Attack surface minimisation", 08 "User-centric design", 16 "Restrictive initial access".
-* NIS2, for customers that it covers: the basic hygiene practice 11.7 "Privileged access management".
+* NIS2, for customers that it covers: Article 21(2)(i).
+* Implementing Regulation (EU) 2024/2690, annex 11.3 "Privileged accounts and system administration accounts". It binds only the digital service providers of NIS2 Article 21(5). Other entities can use it as guidance.
 
 {{/if}}
 {{#if (eq ../requirement "unique-instance-identity-and-secrets")}}
@@ -222,7 +230,8 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * CRA Annex I Part I (2)(d) and (2)(e): on the basis of the cybersecurity risk assessment, and where applicable.
 * ENISA Secure by Design and Default Playbooks (guidance): 03 "Strong identity and authentication architecture", 07 "Life-cycle management", 09 "Secure coding and verification practices", 12 "Incident response and recovery", 16 "Restrictive initial access", 18 "Unique device identity and secrets by default", 22 "Secure recovery and ownership life cycle".
-* NIS2, for customers that it covers: the basic hygiene practice 11.6 "Identity and access management".
+* NIS2, for customers that it covers: Article 21(2)(i).
+* Implementing Regulation (EU) 2024/2690, annex 11.5 "Identification" and 11.6 "Authentication". It binds only the digital service providers of NIS2 Article 21(5). Other entities can use it as guidance.
 
 {{/if}}
 {{#if (eq ../requirement "confidentiality-of-data")}}
@@ -245,7 +254,8 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * CRA Annex I Part I (2)(e): on the basis of the cybersecurity risk assessment, and where applicable.
 * ENISA Secure by Design and Default Playbooks (guidance): 17 "Secure communication by default".
-* NIS2, for customers that it covers: the basic hygiene practice 11.8 "Protection of information".
+* NIS2, for customers that it covers: Article 21(2)(h).
+* Implementing Regulation (EU) 2024/2690, annex 9 "Cryptography". It binds only the digital service providers of NIS2 Article 21(5). Other entities can use it as guidance.
 
 {{/if}}
 {{#if (eq ../requirement "secure-communication")}}
@@ -277,7 +287,8 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * CRA Annex I Part I (2)(e) and (2)(f): on the basis of the cybersecurity risk assessment, and where applicable.
 * ENISA Secure by Design and Default Playbooks (guidance): 06 "Open design", 17 "Secure communication by default".
-* NIS2, for customers that it covers: the basic hygiene practices 11.3 "Security of networks and information systems" and 11.8 "Protection of information"; Article 21(2)(h), policies on cryptography, for the bullet about the cryptography policy of the intended users.
+* NIS2, for customers that it covers: Article 21(2)(e) and (h), and point (h) also for the bullet about the cryptography policy of the intended users.
+* Implementing Regulation (EU) 2024/2690, annex 6.7 "Network security" and 9 "Cryptography". It binds only the digital service providers of NIS2 Article 21(5). Other entities can use it as guidance.
 
 == Guidance
 
@@ -306,7 +317,8 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * CRA Annex I Part I (2)(f): on the basis of the cybersecurity risk assessment, and where applicable.
 * ENISA Secure by Design and Default Playbooks (guidance): 04 "Attack surface minimisation", 05 "Defence in depth", 09 "Secure coding and verification practices", 11 "Configuration and change management", 17 "Secure communication by default".
-* NIS2, for customers that it covers: the basic hygiene practice 11.5 "Malware protection".
+* NIS2, for customers that it covers: Article 21(2)(e).
+* Implementing Regulation (EU) 2024/2690, annex 6.9 "Protection against malicious and unauthorised software". It binds only the digital service providers of NIS2 Article 21(5). Other entities can use it as guidance.
 
 {{/if}}
 {{#if (eq ../requirement "data-minimisation")}}
@@ -330,7 +342,8 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * CRA Annex I Part I (2)(g): on the basis of the cybersecurity risk assessment, and where applicable.
 * ENISA Secure by Design and Default Playbooks (guidance): 04 "Attack surface minimisation".
-* NIS2, for customers that it covers: the basic hygiene practice 11.8 "Protection of information".
+* NIS2, for customers that it covers: Article 21(2)(h).
+* Implementing Regulation (EU) 2024/2690, annex 9 "Cryptography". It binds only the digital service providers of NIS2 Article 21(5). Other entities can use it as guidance.
 
 {{/if}}
 {{#if (eq ../requirement "availability-of-essential-functions")}}
@@ -359,7 +372,8 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * CRA Annex I Part I (2)(h): on the basis of the cybersecurity risk assessment, and where applicable.
 * ENISA Secure by Design and Default Playbooks (guidance): 12 "Incident response and recovery".
-* NIS2, for customers that it covers: the basic hygiene practices 11.11 "Backups" and 11.12 "Incident management and business continuity".
+* NIS2, for customers that it covers: Article 21(2)(b) and (c).
+* Implementing Regulation (EU) 2024/2690, annex 3.5 "Incident response", 4.1 "Business continuity and disaster recovery plan", and 4.2 "Backup and redundancy management". It binds only the digital service providers of NIS2 Article 21(5). Other entities can use it as guidance.
 * The bullet about safety functions comes from safety practice. No source above names it.
 
 {{/if}}
@@ -377,7 +391,8 @@ The product or solution minimises its negative impact on the availability of ser
 == Basis
 
 * CRA Annex I Part I (2)(i): on the basis of the cybersecurity risk assessment, and where applicable.
-* NIS2, for customers that it covers: the basic hygiene practice 11.4 "Network segregation".
+* NIS2, for customers that it covers: Article 21(2)(e).
+* Implementing Regulation (EU) 2024/2690, annex 6.8 "Network segmentation". It binds only the digital service providers of NIS2 Article 21(5). Other entities can use it as guidance.
 
 {{/if}}
 {{#if (eq ../requirement "limit-attack-surfaces")}}
@@ -402,7 +417,8 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * CRA Annex I Part I (2)(j): on the basis of the cybersecurity risk assessment, and where applicable.
 * ENISA Secure by Design and Default Playbooks (guidance): 02 "Least privilege", 04 "Attack surface minimisation", 15 "Minimisation of default services", 16 "Restrictive initial access".
-* NIS2, for customers that it covers: the basic hygiene practices 11.2 "Asset management", 11.3 "Security of networks and information systems", and 11.4 "Network segregation".
+* NIS2, for customers that it covers: Article 21(2)(e) and (i).
+* Implementing Regulation (EU) 2024/2690, annex 6.7 "Network security", 6.8 "Network segmentation", and 12.4 "Asset inventory". It binds only the digital service providers of NIS2 Article 21(5). Other entities can use it as guidance.
 
 {{/if}}
 {{#if (eq ../requirement "reduce-the-impact-of-incidents")}}
@@ -428,7 +444,8 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * CRA Annex I Part I (2)(k): on the basis of the cybersecurity risk assessment, and where applicable.
 * ENISA Secure by Design and Default Playbooks (guidance): 05 "Defence in depth", 12 "Incident response and recovery".
-* NIS2, for customers that it covers: the basic hygiene practices 11.3 "Security of networks and information systems", 11.4 "Network segregation", 11.5 "Malware protection", and 11.12 "Incident management and business continuity".
+* NIS2, for customers that it covers: Article 21(2)(b), (c), and (e).
+* Implementing Regulation (EU) 2024/2690, annex 3.5 "Incident response", 4.1 "Business continuity and disaster recovery plan", 6.7 "Network security", 6.8 "Network segmentation", and 6.9 "Protection against malicious and unauthorised software". It binds only the digital service providers of NIS2 Article 21(5). Other entities can use it as guidance.
 
 {{/if}}
 {{#if (eq ../requirement "monitoring")}}
@@ -458,7 +475,8 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * CRA Annex I Part I (2)(l) and (2)(d) (report on possible unauthorised access): on the basis of the cybersecurity risk assessment, and where applicable.
 * ENISA Secure by Design and Default Playbooks (guidance): 02 "Least privilege", 05 "Defence in depth", 07 "Life-cycle management", 10 "Logging, monitoring and alerting", 22 "Secure recovery and ownership life cycle".
-* NIS2, for customers that it covers: the basic hygiene practices 11.12 "Incident management and business continuity" and 11.13 "Logging and monitoring".
+* NIS2, for customers that it covers: Article 21(2)(b) and (c).
+* Implementing Regulation (EU) 2024/2690, annex 3.2 "Monitoring and logging", 3.5 "Incident response", and 4.1 "Business continuity and disaster recovery plan". It binds only the digital service providers of NIS2 Article 21(5). Other entities can use it as guidance.
 * The opt-out bullet and its guidance are an interpretation of the CRA and the GDPR. A lawyer has not checked them yet.
 
 == Guidance
@@ -484,7 +502,8 @@ The user can see whether the product or solution is in its secure baseline, is w
 
 * CRA: no direct requirement.
 * ENISA Secure by Design and Default Playbooks (guidance): 08 "User-centric design", 15 "Minimisation of default services", 19 "Mandatory security onboarding", 20 "Automated maintenance and updates", 21 "Transparent security posture", 22 "Secure recovery and ownership life cycle".
-* NIS2, for customers that it covers: the basic hygiene practices 11.10 "Secure configuration" and 11.13 "Logging and monitoring".
+* NIS2, for customers that it covers: Article 21(2)(b) and (e).
+* Implementing Regulation (EU) 2024/2690, annex 3.2 "Monitoring and logging" and 6.3 "Configuration management". It binds only the digital service providers of NIS2 Article 21(5). Other entities can use it as guidance.
 
 {{/if}}
 {{#if (eq ../requirement "secure-deletion-recovery-and-transfer")}}
@@ -510,7 +529,8 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * CRA Annex I Part I (2)(m) and (2)(b) (reset to the original state): on the basis of the cybersecurity risk assessment, and where applicable.
 * ENISA Secure by Design and Default Playbooks (guidance): 04 "Attack surface minimisation", 07 "Life-cycle management", 08 "User-centric design", 21 "Transparent security posture", 22 "Secure recovery and ownership life cycle".
-* NIS2, for customers that it covers: the basic hygiene practices 11.8 "Protection of information", 11.11 "Backups", and 11.12 "Incident management and business continuity".
+* NIS2, for customers that it covers: Article 21(2)(b), (c), and (h).
+* Implementing Regulation (EU) 2024/2690, annex 3.5 "Incident response", 4.1 "Business continuity and disaster recovery plan", 4.2 "Backup and redundancy management", and 9 "Cryptography". It binds only the digital service providers of NIS2 Article 21(5). Other entities can use it as guidance.
 * The reset keeps the identity that the manufacturer provisioned, so that the device can still authenticate after the reset. No source above asks for this.
 
 == Guidance
@@ -538,7 +558,8 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * CRA Article 13(19): the end date of the support period at the time of purchase, and the notification at the end of support where technically feasible.
 * ENISA Secure by Design and Default Playbooks (guidance): 07 "Life-cycle management".
-* NIS2, for customers that it covers: the basic hygiene practice 11.9 "Vulnerability and patch management".
+* NIS2, for customers that it covers: Article 21(2)(e).
+* Implementing Regulation (EU) 2024/2690, annex 6.6 "Security patch management" and 6.10 "Vulnerability handling and disclosure". It binds only the digital service providers of NIS2 Article 21(5). Other entities can use it as guidance.
 
 {{/if}}
 {{#if (eq ../requirement "component-inventory")}}
@@ -563,7 +584,8 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * CRA Article 13(15): an element that identifies the product, or where that is not possible, the information on the packaging or in an accompanying document.
 * ENISA Secure by Design and Default Playbooks (guidance): 06 "Open design", 14 "Supply-chain controls".
-* NIS2, for customers that it covers: the basic hygiene practices 11.2 "Asset management" and 11.9 "Vulnerability and patch management".
+* NIS2, for customers that it covers: Article 21(2)(e) and (i).
+* Implementing Regulation (EU) 2024/2690, annex 6.6 "Security patch management", 6.10 "Vulnerability handling and disclosure", and 12.4 "Asset inventory". It binds only the digital service providers of NIS2 Article 21(5). Other entities can use it as guidance.
 * IEC 62443-3-3 SR 7.8 and IEC 62443-4-2 CR 7.8 "Control system component inventory".
 
 {{/if}}
