@@ -104,6 +104,29 @@ secdeva_projectBlocked(Project) :- secdeva_projectBlockingControl(Project, _).
 secdeva_projectBlocked(Project) :- secdeva_projectBlockingRequirement(Project, _).
 secdeva_projectBlocked(Project) :- secdeva_projectBlockingIssue(Project, _, _).
 
+% The project card is the gate card of the security check, and the gate check of
+% base fails the test case of each failing policy check of the gate card. So any
+% failing policy check of the project card blocks the security check too, for
+% example "Target adoption step is a required field". The "Security check"
+% policy checks are left out, because they come from the blocking issues above.
+% These checks do not block a release: they are not policy checks of the release.
+
+secdeva_projectFailingCheck(Project, Category, Title) :-
+    secdeva_project2(Project),
+    base_policyCheckFailure(Project, Category, Title, _),
+    Category != "Security check".
+
+secdeva_projectBlocked(Project) :- secdeva_projectFailingCheck(Project, _, _).
+
+secdeva_projectCheckText(Project, @concatenate(" Policy checks of the project that fail: ", Count, ".")) :-
+    secdeva_projectBlocked(Project),
+    Count = #count { Category, Title : secdeva_projectFailingCheck(Project, Category, Title) },
+    Count > 0.
+
+secdeva_projectCheckText(Project, "") :-
+    secdeva_projectBlocked(Project),
+    not secdeva_projectFailingCheck(Project, _, _).
+
 % The explanation names each part that blocks, with the number of cards.
 
 secdeva_projectBlockCount(Project, 1, Count) :-
@@ -165,10 +188,11 @@ fieldCalculated(Project, "base/fieldTypes/assessment", "notOk") :-
     secdeva_project2(Project),
     secdeva_projectBlocked(Project).
 
-fieldCalculated(Project, "base/fieldTypes/assessmentExplanation", @concatenate("The security work of the project is not in order.", Texts)) :-
+fieldCalculated(Project, "base/fieldTypes/assessmentExplanation", @concatenate("The security work of the project is not in order.", Texts, CheckText)) :-
     secdeva_project2(Project),
     secdeva_projectBlocked(Project),
-    secdeva_projectBlockTexts(Project, Texts).
+    secdeva_projectBlockTexts(Project, Texts),
+    secdeva_projectCheckText(Project, CheckText).
 
 fieldCalculated(Project, "base/fieldTypes/assessment", "ok") :-
     secdeva_project2(Project),

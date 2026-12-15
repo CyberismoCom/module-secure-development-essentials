@@ -37,7 +37,12 @@ The scenarios:
   one in progress, and one with an empty severity. All block,
 - scopechecks: two internal controls of ismsa with failing policy checks and
   an assessment that passes: one Not needed without a justification, and one
-  with an override to OK without an explanation. They do not block.
+  with an override to OK without an explanation. They do not block,
+- childprogress: a third card of the release is in progress, so the release
+  is Open,
+- notarget: the project has no target adoption step, so its policy check
+  "Target adoption step is a required field" fails, and the security check of
+  the project fails too.
 
 Each project has the target adoption step 1 and the required adoption step
 1, unless the scenario says otherwise.
@@ -47,7 +52,7 @@ project, so each release has the same version as the others. The release
 identifier names the project, so it differs.
 *%
 
-secdeva_test_scenario(pass; control; requirement; issue; released; override; noversion; openscope; archived; notrequired; target; above; noseverity; emptyseverity; unrated; scopechecks).
+secdeva_test_scenario(pass; control; requirement; issue; released; override; noversion; openscope; archived; notrequired; target; above; noseverity; emptyseverity; unrated; scopechecks; childprogress; notarget).
 
 % Each scenario: a security project whose issue register has the deferrable
 % severity "medium", a
@@ -73,7 +78,9 @@ field((emptyseverity, issues), "secdeva/fieldTypes/deferrableSeverity", "").
 secdeva_registerMember(Issue, (S, issues)) :-
     secdeva_test_card(Issue, "secdeva/cardTypes/securityIssue", _),
     Issue = (S, _).
-field((S, project), "base/fieldTypes/adoptionStep", "step1") :- secdeva_test_scenario(S).
+field((S, project), "base/fieldTypes/adoptionStep", "step1") :- secdeva_test_scenario(S), S != notarget.
+% A project needs an owner: without one, a policy check of the project fails.
+field((S, project), "base/fieldTypes/owner", "owner@example.com") :- secdeva_test_scenario(S).
 field((S, project), "secdeva/fieldTypes/requiredAdoptionStep", "step1") :- secdeva_test_scenario(S), S != notrequired, S != above.
 field((above, project), "secdeva/fieldTypes/requiredAdoptionStep", "step2").
 secdeva_closestProject(Card, (S, project)) :- secdeva_test_card(Card, _, _), Card = (S, _).
@@ -170,6 +177,16 @@ field((scopechecks, overridden), "workflowState", "Needed").
 fieldOverride((scopechecks, overridden), "base/fieldTypes/assessment", "ok").
 secdeva_projectStepControl((scopechecks, project), (scopechecks, overridden)).
 
+% pass: a third card of the release that is not needed does not block.
+secdeva_test_card((pass, extra), "base/cardTypes/page", "Release extra").
+parent((pass, extra), (pass, release)).
+fieldOverride((pass, extra), "base/fieldTypes/assessment", "notApplicable").
+
+% childprogress: a third card of the release, in progress.
+secdeva_test_card((childprogress, checklist), "base/cardTypes/page", "Release checklist").
+parent((childprogress, checklist), (childprogress, release)).
+fieldOverride((childprogress, checklist), "base/fieldTypes/assessment", "inProgress").
+
 % target: a control at step 2 that needs attention.
 secdeva_test_card((target, control2), "base/cardTypes/page", "Control at step 2").
 secdeva_projectStepControl((target, project), (target, control2)).
@@ -196,6 +213,7 @@ secdeva_test_expect(noseverity, "notOk").
 secdeva_test_expect(emptyseverity, "notOk").
 secdeva_test_expect(unrated, "notOk").
 secdeva_test_expect(scopechecks, "ok").
+secdeva_test_expect(childprogress, "open").
 
 secdeva_test_failure(S, @concatenate("the assessment of the release is not ", Expected)) :-
     secdeva_test_expect(S, Expected),
@@ -217,6 +235,7 @@ secdeva_test_explains(noseverity, "The security work of the project blocks the r
 secdeva_test_explains(emptyseverity, "The security work of the project blocks the release. Security issues that are not closed and cannot be deferred: 1.").
 secdeva_test_explains(openscope, "The security work of the project blocks the release. Internal controls at the required adoption step that are not OK: 1.").
 secdeva_test_explains(released, "The release review has passed and the release notes have been approved").
+secdeva_test_explains(childprogress, "A card of the release is not completed yet, for example the release review or the release notes").
 
 secdeva_test_failure(S, @concatenate("the explanation is not: ", Text)) :-
     secdeva_test_explains(S, Text),
@@ -404,7 +423,7 @@ secdeva_test_failure(noversion, "no notification for the missing version") :-
 secdeva_test_failure(pass, "a notification for the version of a release that has one") :-
     notification((pass, release), "Release", "CI cannot find this release", _).
 
-secdeva_test_scopeExpected(pass, (review; notes; control; controlNa; requirement)).
+secdeva_test_scopeExpected(pass, (review; notes; extra; control; controlNa; requirement)).
 secdeva_test_scopeExpected(released, (review; notes)).
 secdeva_test_scopeExpected(notrequired, (review; notes; requirement)).
 secdeva_test_scopeExpected(target, (review; notes; control; requirement)).
@@ -435,8 +454,20 @@ secdeva_test_failure(S, @concatenate("in the advisory scope: ", Card)) :-
     not secdeva_test_targetExpected(S, Part).
 
 % The security check of a project.
-secdeva_test_projectExpect(S, "ok") :- S = (pass; notrequired; target; noversion; archived; scopechecks).
-secdeva_test_projectExpect(S, "notOk") :- S = (control; requirement; issue; released; override; openscope; noseverity; emptyseverity; unrated).
+secdeva_test_projectExpect(S, "ok") :- S = (pass; notrequired; target; noversion; archived; scopechecks; childprogress).
+secdeva_test_projectExpect(S, "notOk") :- S = (control; requirement; issue; released; override; openscope; noseverity; emptyseverity; unrated; notarget).
+
+% notarget: the policy check of the project fails, and the explanation counts it.
+secdeva_test_failure(notarget, "the project without a target step has no failing policy check") :-
+    not policyCheckFailure((notarget, project), "Secure development", "Target adoption step is a required field", _, _).
+
+secdeva_test_failure(notarget, "the security check explanation does not count the policy check") :-
+    not field((notarget, project), "base/fieldTypes/assessmentExplanation", "The security work of the project is not in order. Policy checks of the project that fail: 1.").
+
+% A blocking issue is a "Security check" policy check of the project: it is
+% counted once, as an issue, and not as a failing policy check.
+secdeva_test_failure(issue, "the security check explanation counts the issues twice") :-
+    not field((issue, project), "base/fieldTypes/assessmentExplanation", "The security work of the project is not in order. Security issues that are not closed and cannot be deferred: 3.").
 
 secdeva_test_failure(S, @concatenate("the security check of the project is not ", Expected)) :-
     secdeva_test_projectExpect(S, Expected),

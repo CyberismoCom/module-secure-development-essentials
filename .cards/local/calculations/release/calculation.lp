@@ -54,9 +54,14 @@ secdeva_releaseItemNotOk(Release) :-
     secdeva_releaseItem(Release, Item),
     field(Item, "base/fieldTypes/assessment", "notOk").
 
+% A card of the release that is not done: any assessment other than OK and Not
+% needed. The gate check fails the test case of such a card, so the release is
+% not OK either. Needs attention has its own rule, which comes first.
 secdeva_releaseItemOpen(Release) :-
     secdeva_releaseItem(Release, Item),
-    field(Item, "base/fieldTypes/assessment", "open").
+    field(Item, "base/fieldTypes/assessment", Assessment),
+    Assessment != "ok",
+    Assessment != "notApplicable".
 
 secdeva_releaseArchived(Release) :-
     secdeva_release(Release),
@@ -188,7 +193,8 @@ fieldCalculated(Release, "base/fieldTypes/assessmentExplanation", @concatenate("
     secdeva_projectBlockTexts(Project, Texts).
 
 %
-% Open: the release review and the release notes are still being worked on
+% Open: a card of the release, such as the release review or the release notes,
+% is still being worked on
 %
 
 fieldCalculated(Release, "base/fieldTypes/assessment", "open") :-
@@ -199,7 +205,7 @@ fieldCalculated(Release, "base/fieldTypes/assessment", "open") :-
     not secdeva_releaseScopeBlocked(Release),
     secdeva_releaseItemOpen(Release).
 
-fieldCalculated(Release, "base/fieldTypes/assessmentExplanation", "The release review or the release notes have not been completed yet") :-
+fieldCalculated(Release, "base/fieldTypes/assessmentExplanation", "A card of the release is not completed yet, for example the release review or the release notes") :-
     secdeva_release(Release),
     not secdeva_releaseArchived(Release),
     not secdeva_releaseMissingItem(Release),

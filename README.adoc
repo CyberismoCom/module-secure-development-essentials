@@ -44,7 +44,7 @@ Two security projects in one Cyberismo project can each have a release with the 
 
 The assessment of a release in the state Draft covers the security work of its security project:
 
-* the release review and the release notes, as before,
+* the release review, the release notes, and any other card of the release with an assessment, as before: each must be OK or Not needed,
 * the internal controls up to the required adoption step of the project,
 * the assessed security requirements,
 * the security issues that are not closed and that have a severity above the deferrable severity of the security issue register. If the register has no deferrable severity, every security issue that is not closed blocks. A security issue without a severity blocks too, until someone assesses it.
@@ -64,7 +64,7 @@ A CI/CD pipeline can also check a security project on each commit to the main br
 cyberismo report base/reports/gateCheck --param gate=secdeva_gate_project --param instance='Mobile app' --param format=markdown
 ----
 
-The check covers the same security work as a Draft release, without the release review and the release notes. Its verdict is the field Security check of the security project. A team that does not want the check to stop the pipeline can let the job fail and still post the Markdown report.
+The check covers the same security work as a Draft release, without the release review and the release notes. A failing policy check of the security project card also fails the check, for example when the project has no target adoption step or no owner. Its verdict is the field Security check of the security project. A team that does not want the check to stop the pipeline can let the job fail and still post the Markdown report.
 
 === Exporting a project
 
