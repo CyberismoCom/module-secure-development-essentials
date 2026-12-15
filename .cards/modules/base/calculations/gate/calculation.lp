@@ -17,10 +17,11 @@
 % with it. Without it, the report uses the gate type.
 %
 % base_gateRequiredScope(Gate, Card): the card Card is in the required scope
-% of Gate. The gate check report shows the assessment, the policy checks, and
-% the notifications of each card in the required scope as test cases. Only
-% the required scope can fail the check. Rules only add cards. Base gives no
-% default scope.
+% of Gate. The gate check report shows the assessment and the policy checks
+% of each card in the required scope as test cases. Only the required scope
+% can fail the check: a card fails it unless its assessment is OK or Not
+% needed. A failed policy check of the card is a skipped case. Rules only add
+% cards. Base gives no default scope.
 %
 % base_gateAdvisoryScope(Gate, Card): the card Card is in the advisory scope
 % of Gate: the gate reports it, but it does not fail the check. The gate

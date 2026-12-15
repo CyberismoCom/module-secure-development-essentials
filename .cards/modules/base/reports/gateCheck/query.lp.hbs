@@ -137,10 +137,19 @@ base_gateCheckMessage(("override", Gate), "The assessment of the gate is overrid
 % required scope. CI tools follow a test by its class name (the card key) and
 % its name (the category and title of the check), so the title of a policy
 % check must stay the same between versions. A card has one case for each
-% category and title. The case fails when the card has a failure with them,
-% even if it also has a success, and it has a message for each failure.
-base_gateCheckCase(("check", Card, Category, Title), Card, check, @concatenate(Category, ": ", Title), "failed") :-
-    base_gateCheckCard(Card, Role), Role != advisory,
+% category and title, with a message for each failure.
+%
+% A failure of the gate card fails its case: the policy checks of the gate are
+% blockers, and the module fails the gate assessment for them. For a card in
+% the required scope, only its assessment decides, so a failure is a skipped
+% case, and each message starts with "Not blocking: ". Then a failed case in
+% the report is always a blocker.
+base_gateCheckFailureStatus(gate, "failed").
+base_gateCheckFailureStatus(required, "skipped").
+
+base_gateCheckCase(("check", Card, Category, Title), Card, check, @concatenate(Category, ": ", Title), Status) :-
+    base_gateCheckCard(Card, Role),
+    base_gateCheckFailureStatus(Role, Status),
     base_policyCheckFailure(Card, Category, Title, _).
 base_gateCheckCase(("check", Card, Category, Title), Card, check, @concatenate(Category, ": ", Title), "passed") :-
     base_gateCheckCard(Card, Role), Role != advisory,
@@ -148,6 +157,9 @@ base_gateCheckCase(("check", Card, Category, Title), Card, check, @concatenate(C
     not base_policyCheckFailure(Card, Category, Title, _).
 base_gateCheckMessage(("check", Card, Category, Title), Message) :-
     base_gateCheckCase(("check", Card, Category, Title), _, _, _, "failed"),
+    base_policyCheckFailure(Card, Category, Title, Message).
+base_gateCheckMessage(("check", Card, Category, Title), @concatenate("Not blocking: ", Message)) :-
+    base_gateCheckCase(("check", Card, Category, Title), _, _, _, "skipped"),
     base_policyCheckFailure(Card, Category, Title, Message).
 
 % A waiver: the assessment of the gate is overridden with an explanation, so

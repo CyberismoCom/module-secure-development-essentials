@@ -34,7 +34,10 @@ The scenarios:
 - noseverity, emptyseverity: the security issue register has no deferrable
   severity, or an empty one. A deferred low issue then blocks,
 - unrated: open issues without a valid severity: one in its initial state,
-  one in progress, and one with an empty severity. All block.
+  one in progress, and one with an empty severity. All block,
+- scopechecks: two internal controls of ismsa with failing policy checks and
+  an assessment that passes: one Not needed without a justification, and one
+  with an override to OK without an explanation. They do not block.
 
 Each project has the target adoption step 1 and the required adoption step
 1, unless the scenario says otherwise.
@@ -44,7 +47,7 @@ project, so each release has the same version as the others. The release
 identifier names the project, so it differs.
 *%
 
-secdeva_test_scenario(pass; control; requirement; issue; released; override; noversion; openscope; archived; notrequired; target; above; noseverity; emptyseverity; unrated).
+secdeva_test_scenario(pass; control; requirement; issue; released; override; noversion; openscope; archived; notrequired; target; above; noseverity; emptyseverity; unrated; scopechecks).
 
 % Each scenario: a security project whose issue register has the deferrable
 % severity "medium", a
@@ -158,6 +161,15 @@ field((unrated, empty), "secdeva/fieldTypes/severity", "").
 secdeva_test_card((noseverity, unrated), "secdeva/cardTypes/securityIssue", "Unrated issue").
 field((noseverity, unrated), "workflowState", "In progress").
 
+% scopechecks: internal controls of ismsa whose policy checks fail.
+secdeva_test_card((scopechecks, notNeeded), "ismsa/cardTypes/internalControl", "Control not needed").
+field((scopechecks, notNeeded), "workflowState", "Not needed").
+secdeva_projectStepControl((scopechecks, project), (scopechecks, notNeeded)).
+secdeva_test_card((scopechecks, overridden), "ismsa/cardTypes/internalControl", "Control overridden").
+field((scopechecks, overridden), "workflowState", "Needed").
+fieldOverride((scopechecks, overridden), "base/fieldTypes/assessment", "ok").
+secdeva_projectStepControl((scopechecks, project), (scopechecks, overridden)).
+
 % target: a control at step 2 that needs attention.
 secdeva_test_card((target, control2), "base/cardTypes/page", "Control at step 2").
 secdeva_projectStepControl((target, project), (target, control2)).
@@ -183,6 +195,7 @@ secdeva_test_expect(target, "ok").
 secdeva_test_expect(noseverity, "notOk").
 secdeva_test_expect(emptyseverity, "notOk").
 secdeva_test_expect(unrated, "notOk").
+secdeva_test_expect(scopechecks, "ok").
 
 secdeva_test_failure(S, @concatenate("the assessment of the release is not ", Expected)) :-
     secdeva_test_expect(S, Expected),
@@ -249,6 +262,19 @@ secdeva_test_failure(unrated, @concatenate("no policy check failure for the issu
 
 secdeva_test_failure(noseverity, "the unrated issue blocks for more than one reason") :-
     #count { Reason : secdeva_projectBlockingIssue((noseverity, project), (noseverity, unrated), Reason) } != 1.
+
+% The fixtures are real: the policy checks of the controls fail. The gate
+% check shows them as skipped cases, because only the assessment of a card in
+% the required scope decides.
+secdeva_test_failure(scopechecks, "the control not needed has no failing policy check") :-
+    not policyCheckFailure((scopechecks, notNeeded), "Activity", "Justification missing", _, _).
+
+secdeva_test_failure(scopechecks, "the overridden control has no failing policy check") :-
+    not policyCheckFailure((scopechecks, overridden), "Activity", "Assessment explanation not given for overridden assessment", _, _).
+
+secdeva_test_failure(scopechecks, @concatenate("not in the gate scope: ", Part)) :-
+    Part = (notNeeded; overridden),
+    not base_gateRequiredScope((scopechecks, release), (scopechecks, Part)).
 
 secdeva_test_failure(issue, "the policy check does not give the deferrable severity") :-
     not policyCheckFailure((issue, release), "Release", @concatenate("Security issue blocks the release: High issue (", (issue, high), ")"), "The security issue \"High issue\" is not closed, and its severity is not Medium or lower. Fix the issue before the release, or override the assessment of the release and explain why.").
@@ -409,7 +435,7 @@ secdeva_test_failure(S, @concatenate("in the advisory scope: ", Card)) :-
     not secdeva_test_targetExpected(S, Part).
 
 % The security check of a project.
-secdeva_test_projectExpect(S, "ok") :- S = (pass; notrequired; target; noversion; archived).
+secdeva_test_projectExpect(S, "ok") :- S = (pass; notrequired; target; noversion; archived; scopechecks).
 secdeva_test_projectExpect(S, "notOk") :- S = (control; requirement; issue; released; override; openscope; noseverity; emptyseverity; unrated).
 
 secdeva_test_failure(S, @concatenate("the security check of the project is not ", Expected)) :-
