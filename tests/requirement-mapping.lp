@@ -268,6 +268,74 @@ secdeva_test_failure("Mapping test: project with a programme in another workspac
     secdeva_test_externalProject(Project),
     notification(Project, "Governance programme", _, _).
 
+% A project inside the project with a programme in another workspace has an
+% empty field. It has the setting of the project above it, so its compliance
+% requirement H is external as a whole, and not missing.
+
+secdeva_test_innerH(Card) :-
+    field(Card, "title", "Mapping test: compliance requirement H in the inner project"),
+    base_projectCardType(Card, "ismsa/cardTypes/assessedComplianceRequirement").
+
+secdeva_test_failure("Inner requirement H", "fixture missing") :-
+    not secdeva_test_innerH(_).
+
+secdeva_test_failure("Inner requirement H", "assessment is not open") :-
+    secdeva_test_innerH(Card),
+    not field(Card, "base/fieldTypes/assessment", "open").
+
+secdeva_test_failure("Inner requirement H", "not external as a whole") :-
+    secdeva_test_innerH(Card),
+    not ismsa_assessedRequirementExternal(Card).
+
+secdeva_test_failure("Inner requirement H", "a mapped implementation is reported missing") :-
+    secdeva_test_innerH(Card),
+    ismsa_missingImplementation(Card, _).
+
+% Only the project that answers "In another workspace" and the project inside it
+% have a programme in another workspace. The project inside the project that
+% answers "In this workspace" does not.
+
+secdeva_test_externalSetting("Mapping test: project with a programme in another workspace").
+secdeva_test_externalSetting("Mapping test: project inside the project with a programme in another workspace").
+secdeva_test_externalSetting("Mapping test: project inside a programme that says the programme is in another workspace").
+
+secdeva_test_failure(Title, "programme in another workspace") :-
+    ismsa_programmeExternal(Project),
+    field(Project, "title", Title),
+    not secdeva_test_externalSetting(Title).
+
+secdeva_test_failure(Title, "no programme in another workspace") :-
+    secdeva_test_externalSetting(Title),
+    not ismsa_programmeExternal(Project) : field(Project, "title", Title).
+
+secdeva_test_failure("Mapping test: project inside the project with the programme in this workspace", "fixture missing") :-
+    not field(_, "title", "Mapping test: project inside the project with the programme in this workspace").
+
+% A project that answers "In this workspace" gets the policy failure, and not the
+% notification about several programmes.
+
+secdeva_test_failure("Mapping test: project with the programme in this workspace", "notification about several programmes") :-
+    secdeva_test_hereProject(Project),
+    notification(Project, "Governance programme", "Several governance programmes", _).
+
+% A project inside a programme that answers "In another workspace" keeps the
+% programme of the tree, and a notification says so.
+
+secdeva_test_inProgrammeElsewhere(Project) :-
+    projectCard(Project),
+    field(Project, "title", "Mapping test: project inside a programme that says the programme is in another workspace").
+
+secdeva_test_failure("Project inside a programme, answer elsewhere", "fixture missing") :-
+    not secdeva_test_inProgrammeElsewhere(_).
+
+secdeva_test_failure("Project inside a programme, answer elsewhere", "no notification about the programme in this workspace") :-
+    secdeva_test_inProgrammeElsewhere(Project),
+    not notification(Project, "Governance programme", "Governance programme in this workspace", _).
+
+secdeva_test_failure("Project inside a programme, answer elsewhere", "programme in another workspace is active") :-
+    secdeva_test_inProgrammeElsewhere(Project),
+    ismsa_programmeExternalActive(Project).
+
 % The project inside a programme keeps the programme of the tree, and its
 % compliance requirement is not external.
 
