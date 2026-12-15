@@ -75,7 +75,7 @@ A CI/CD pipeline checks this release with the version *{{this.version}}*:
 
 [source,bash]
 ----
-cyberismo report base/reports/gateCheck --param gate=secdeva_gate_release --param instance={{this.version}} --param format=junit
+cyberismo report base/reports/gateCheck --param gate=secdeva_gate_release --param "instance={{this.version}}" --param format=junit
 ----
 
 The command exits with 0 when the assessment of the release is OK, and with 10 when it is not.

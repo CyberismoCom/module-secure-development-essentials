@@ -331,11 +331,14 @@ policyCheckSuccess(
 policyCheckFailure(
     Release,
     "Release",
-    @concatenate("Security issue blocks the release: ", Title),
+    @concatenate("Security issue blocks the release: ", Title, " (", Issue, ")"),
     @concatenate("The security issue \"", Title, "\" is not closed, and its severity is not ", DeferrableSeverityDisplayValue, " or lower. Fix the issue before the release, or override the assessment of the release and explain why.")
 ) :-
     secdeva_releaseBlockingIssue(Release, Issue, DeferrableSeverityDisplayValue),
     field(Issue, "title", Title).
+
+% The titles name the issue card, so that two issues with the same title are two
+% checks, and two notifications.
 
 % A deferred issue within the deferrable severity does not block the release. It is an
 % item to track to closure after the release.
@@ -343,7 +346,7 @@ policyCheckFailure(
 notification(
     Release,
     "Release",
-    @concatenate("Deferred security issue: ", Title),
+    @concatenate("Deferred security issue: ", Title, " (", Issue, ")"),
     "The fix of this security issue is deferred. Track it to closure after the release."
 ) :-
     secdeva_releaseIssue(Release, Issue),

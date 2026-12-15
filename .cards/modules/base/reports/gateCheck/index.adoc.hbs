@@ -12,14 +12,22 @@
 {{#each this.cases}}
     <testcase classname="{{{xmlEscape this.classname}}}" name="{{{xmlEscape this.name}}}">
 {{#if this.failed}}
-      <failure message="{{{xmlEscape this.message}}}">{{{xmlEscape this.message}}}</failure>
+      <failure message="{{#each this.messages}}{{#unless @first}} {{/unless}}{{{xmlEscape this.text}}}{{/each}}">{{#each this.messages}}{{#unless @first}} {{/unless}}{{{xmlEscape this.text}}}{{/each}}</failure>
 {{/if}}
 {{#if this.skipped}}
-      <skipped message="{{{xmlEscape this.message}}}"/>
+      <skipped message="{{#each this.messages}}{{#unless @first}} {{/unless}}{{{xmlEscape this.text}}}{{/each}}"/>
 {{/if}}
 {{#if (eq this.group 0)}}
 {{#if ../this.overridden}}
-      <system-out>The assessment of the gate is overridden{{#if ../this.calculatedAssessment}}. The calculated assessment is {{{xmlEscape ../this.calculatedAssessment}}}{{/if}}. {{{xmlEscape this.message}}}</system-out>
+      <system-out>The assessment of the gate is overridden{{#if ../this.calculatedAssessment}}. The calculated assessment is {{{xmlEscape ../this.calculatedAssessment}}}{{/if}}. {{#each this.messages}}{{#unless @first}} {{/unless}}{{{xmlEscape this.text}}}{{/each}}</system-out>
+{{else if this.passed}}
+{{#if this.messages}}
+      <system-out>{{#each this.messages}}{{#unless @first}} {{/unless}}{{{xmlEscape this.text}}}{{/each}}</system-out>
+{{/if}}
+{{/if}}
+{{else if this.passed}}
+{{#if this.messages}}
+      <system-out>{{#each this.messages}}{{#unless @first}} {{/unless}}{{{xmlEscape this.text}}}{{/each}}</system-out>
 {{/if}}
 {{/if}}
     </testcase>
@@ -57,7 +65,7 @@ Tests: {{this.tests}}. Failed: {{this.failedCount}}. Passed: {{this.passedCount}
 
 {{#each this.cases}}
 {{#if this.failed}}
-- {{{this.name}}} ({{{this.classname}}}): {{{this.message}}}
+- {{{this.name}}} ({{{this.classname}}}): {{#each this.messages}}{{#unless @first}} {{/unless}}{{{this.text}}}{{/each}}
 {{/if}}
 {{/each}}
 {{/if}}
@@ -67,6 +75,16 @@ Tests: {{this.tests}}. Failed: {{this.failedCount}}. Passed: {{this.passedCount}
 
 {{#each this.notes}}
 - {{{this.cardTitle}}} ({{{this.card}}}): {{{this.title}}}. {{{this.message}}}
+{{/each}}
+{{/if}}
+{{#if this.passedCount}}
+
+### Passed
+
+{{#each this.cases}}
+{{#if this.passed}}
+- {{{this.name}}} ({{{this.classname}}}){{#if this.messages}}: {{#each this.messages}}{{#unless @first}} {{/unless}}{{{this.text}}}{{/each}}{{/if}}
+{{/if}}
 {{/each}}
 {{/if}}
 {{#if this.skippedCount}}

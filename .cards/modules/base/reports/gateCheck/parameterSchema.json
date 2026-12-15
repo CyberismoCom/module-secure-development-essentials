@@ -13,8 +13,8 @@
       "type": "string"
     },
     "instance": {
-      "description": "The instance name of the gate, for example the version 1.4.0",
-      "pattern": "^[0-9A-Za-z.+_-]+$",
+      "description": "The instance name of the gate, for example the version 1.4.0 or release/1.4.0. Any text without control characters",
+      "pattern": "^[^\\u0000-\\u001f\\u007f]+$",
       "type": "string"
     },
     "format": {

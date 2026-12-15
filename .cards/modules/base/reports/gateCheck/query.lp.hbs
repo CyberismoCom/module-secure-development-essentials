@@ -52,6 +52,16 @@ base_gateCheckCase(("assessment", Card), Card, Order, Title, Status) :-
     field(Card, "base/fieldTypes/assessment", Assessment),
     base_gateCheckStatus(Assessment, Status).
 
+% A gate without an assessment fails: the report shows why. A card in scope
+% without an assessment has no test case.
+base_gateCheckCase(("assessment", Gate), Gate, 0, Title, "failed") :-
+    base_gateCheckGate(Gate),
+    base_gateCheckTitle(Gate, Title),
+    not field(Gate, "base/fieldTypes/assessment", _).
+base_gateCheckMessage(("assessment", Gate), "The gate has no assessment.") :-
+    base_gateCheckGate(Gate),
+    not field(Gate, "base/fieldTypes/assessment", _).
+
 base_gateCheckMessage(("assessment", Card), @concatenate("Assessment: ", Display, ". ", Explanation)) :-
     base_gateCheckCard(Card, _),
     field(Card, "base/fieldTypes/assessment", Assessment),
@@ -131,13 +141,21 @@ resultField(Case, "name", Name, "shortText") :- base_gateCheckCase(Case, _, _, N
 resultField(Case, "status", Status, "shortText") :- base_gateCheckCase(Case, _, _, _, Status).
 resultField(Case, "failed", "true", "boolean") :- base_gateCheckCase(Case, _, _, _, "failed").
 resultField(Case, "skipped", "true", "boolean") :- base_gateCheckCase(Case, _, _, _, "skipped").
-resultField(Case, "message", Message, "longText") :-
+resultField(Case, "passed", "true", "boolean") :- base_gateCheckCase(Case, _, _, _, "passed").
+% A case can have several messages: for example, two failures of one card
+% with the same category and title. Each message is a child of its case.
+childResultCollection(Case, "messages") :- base_gateCheckCase(Case, _, _, _, _).
+childResult(Case, (Case, Message), "messages") :-
+    base_gateCheckCase(Case, _, _, _, _),
+    base_gateCheckMessage(Case, Message).
+resultField((Case, Message), "text", Message, "longText") :-
     base_gateCheckCase(Case, _, _, _, _),
     base_gateCheckMessage(Case, Message).
 order(2, "cases", 1, "group", "ASC").
 order(2, "cases", 2, "classname", "ASC").
 order(2, "cases", 3, "kind", "ASC").
 order(2, "cases", 4, "name", "ASC").
+order(3, "messages", 1, "text", "ASC").
 
 % The notifications are the items to track to closure.
 childResultCollection(check, "notes").

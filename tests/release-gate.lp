@@ -90,6 +90,10 @@ field((pass, closed), "secdeva/fieldTypes/severity", "critical").
 secdeva_test_card((issue, high), "secdeva/cardTypes/securityIssue", "High issue").
 field((issue, high), "workflowState", "In progress").
 field((issue, high), "secdeva/fieldTypes/severity", "high").
+% A second blocking issue with the same title.
+secdeva_test_card((issue, high2), "secdeva/cardTypes/securityIssue", "High issue").
+field((issue, high2), "workflowState", "In progress").
+field((issue, high2), "secdeva/fieldTypes/severity", "high").
 
 % override: the assessment of the release is overridden and explained.
 fieldOverride((override, release), "base/fieldTypes/assessment", "ok").
@@ -120,7 +124,7 @@ secdeva_test_failure(S, "the assessment explanation of the release has several v
 % The explanation names the part that blocks.
 secdeva_test_explains(control, "The security work of the project blocks the release. Internal controls at the adoption step that are not OK: 1.").
 secdeva_test_explains(requirement, "The security work of the project blocks the release. Security requirements that are not OK: 1.").
-secdeva_test_explains(issue, "The security work of the project blocks the release. Security issues above the deferrable severity that are not closed: 1.").
+secdeva_test_explains(issue, "The security work of the project blocks the release. Security issues above the deferrable severity that are not closed: 2.").
 secdeva_test_explains(released, "The release review has passed and the release notes have been approved").
 
 secdeva_test_failure(S, @concatenate("the explanation is not: ", Text)) :-
@@ -137,11 +141,13 @@ secdeva_test_failure(override, "the Release transition is denied after an explai
 
 % A blocking issue fails a policy check of the release. A deferred issue within
 % the threshold is a notification. A closed issue is left out.
-secdeva_test_failure(issue, "no policy check failure for the blocking issue") :-
-    not policyCheckFailure((issue, release), "Release", "Security issue blocks the release: High issue", _).
+% Two issues with the same title are two policy checks: the title names the card.
+secdeva_test_failure(issue, @concatenate("no policy check failure for the blocking issue ", Issue)) :-
+    Issue = ((issue, high); (issue, high2)),
+    not policyCheckFailure((issue, release), "Release", @concatenate("Security issue blocks the release: High issue (", Issue, ")"), _).
 
 secdeva_test_failure(pass, "no notification for the deferred issue") :-
-    not notification((pass, release), "Release", "Deferred security issue: Deferred issue", _).
+    not notification((pass, release), "Release", @concatenate("Deferred security issue: Deferred issue (", (pass, deferred), ")"), _).
 
 secdeva_test_failure(pass, "the closed issue is in the scope") :-
     secdeva_releaseIssue((pass, release), (pass, closed)).
