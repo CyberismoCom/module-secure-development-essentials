@@ -64,7 +64,7 @@ A CI/CD pipeline can also check a security project on each commit to the main br
 cyberismo report base/reports/gateCheck --param gate=secdeva_gate_project --param instance='Mobile app' --param format=markdown
 ----
 
-The check covers the same security work as a Draft release, without the release review and the release notes. A failing policy check of the security project card also fails the check, for example when the project has no target adoption step or no owner. Its verdict is the field Security check of the security project. A team that does not want the check to stop the pipeline can let the job fail and still post the Markdown report.
+The check covers the same security work as a Draft release, without the release review and the release notes. A failing policy check of the security project card also fails the check, for example when the project has no target adoption step or no owner. Its verdict is the field Security check of the security project. A team that does not want the check to stop the pipeline can add `--param mode=advisory`. Then the check exits with 0 when the project is not in order, and the report shows the test cases that would fail. A wrong gate type or instance name still fails the job. The release check takes the same parameter, for example on pull requests before a release.
 
 === Exporting a project
 

@@ -7,6 +7,11 @@
 % Exit codes: 0 when the assessment of the gate is OK, 10 when it is not or
 % when it is overridden without an explanation, 11 when there is no gate, and
 % 12 when there are several gates.
+%
+% The parameter mode is blocking (the default) or advisory. An advisory run
+% does not fail when the gate fails: it exits with 0, and the failed test
+% cases are skipped, with messages that start with "Would fail: ". A run that
+% finds no gate, or several, still exits with 11 or 12.
 
 %
 % The gate and the exit code
@@ -28,8 +33,14 @@ base_gateCheckPassed(Gate) :-
     field(Gate, "base/fieldTypes/assessment", "ok"),
     not base_gateCheckUnexplained(Gate).
 
+{{#if mode}}
+base_gateCheckMode("{{mode}}").
+{{/if}}
+base_gateCheckAdvisoryRun :- base_gateCheckMode("advisory").
+
 exitCode(0) :- base_gateCheckPassed(_).
-exitCode(10) :- base_gateCheckGate(Gate), not base_gateCheckPassed(Gate).
+exitCode(0) :- base_gateCheckGate(Gate), not base_gateCheckPassed(Gate), base_gateCheckAdvisoryRun.
+exitCode(10) :- base_gateCheckGate(Gate), not base_gateCheckPassed(Gate), not base_gateCheckAdvisoryRun.
 exitCode(11) :- base_gateCheckCount(0).
 exitCode(12) :- base_gateCheckCount(Count), Count > 1.
 
@@ -162,28 +173,33 @@ base_gateCheckMessage(("check", Card, Category, Title), @concatenate("Not blocki
     base_gateCheckCase(("check", Card, Category, Title), _, _, _, "skipped"),
     base_policyCheckFailure(Card, Category, Title, Message).
 
-% A waiver: the assessment of the gate is overridden with an explanation, so
-% the check passes. Then the failed cases are skipped in the output, and each
-% of their messages starts with "Waived: ". Without the waiver, the output
-% has the status and the messages of the case.
+% The output can skip a failed case, with a prefix on each of its messages
+% (base_gateCheckSkippedAs). A waiver: the assessment of the gate is
+% overridden with an explanation, so the check passes, and the prefix is
+% "Waived: ". An advisory run without a waiver: the prefix is "Would fail: ".
+% Otherwise, the output has the status and the messages of the case.
 base_gateCheckWaived(Gate) :-
     base_gateCheckPassed(Gate),
     fieldOverride(Gate, "base/fieldTypes/assessment", _).
-base_gateCheckWaivedCase(Case) :-
+base_gateCheckSkippedAs(Case, "Waived: ") :-
     base_gateCheckWaived(_),
+    base_gateCheckCase(Case, _, _, _, "failed").
+base_gateCheckSkippedAs(Case, "Would fail: ") :-
+    base_gateCheckAdvisoryRun,
+    not base_gateCheckWaived(_),
     base_gateCheckCase(Case, _, _, _, "failed").
 
 base_gateCheckOutputStatus(Case, Status) :-
     base_gateCheckCase(Case, _, _, _, Status),
-    not base_gateCheckWaivedCase(Case).
-base_gateCheckOutputStatus(Case, "skipped") :- base_gateCheckWaivedCase(Case).
+    not base_gateCheckSkippedAs(Case, _).
+base_gateCheckOutputStatus(Case, "skipped") :- base_gateCheckSkippedAs(Case, _).
 
 base_gateCheckOutputMessage(Case, Message) :-
     base_gateCheckMessage(Case, Message),
-    not base_gateCheckWaivedCase(Case).
-base_gateCheckOutputMessage(Case, @concatenate("Waived: ", Message)) :-
+    not base_gateCheckSkippedAs(Case, _).
+base_gateCheckOutputMessage(Case, @concatenate(Prefix, Message)) :-
     base_gateCheckMessage(Case, Message),
-    base_gateCheckWaivedCase(Case).
+    base_gateCheckSkippedAs(Case, Prefix).
 
 % The order of the test cases: the assessment of the gate, the policy checks
 % of the gate, then the cards in the required scope by card key, each with
@@ -238,6 +254,10 @@ resultField(check, "gateTitle", Title, "shortText") :-
     base_gateCheckTitle(Gate, Title).
 resultField(check, "passed", "true", "boolean") :- base_gateCheckPassed(_).
 resultField(check, "unexplained", "true", "boolean") :- base_gateCheckUnexplained(_).
+resultField(check, "advisoryRun", "true", "boolean") :- base_gateCheckAdvisoryRun.
+resultField(check, "wouldFailCount", Count, "integer") :-
+    base_gateCheckAdvisoryRun,
+    Count = #count { Case : base_gateCheckSkippedAs(Case, "Would fail: ") }.
 resultField(check, "assessment", Display, "shortText") :-
     base_gateCheckGate(Gate),
     field(Gate, "base/fieldTypes/assessment", Assessment),
@@ -256,6 +276,12 @@ resultField(check, "calculatedAssessment", Display, "shortText") :-
     fieldOverride(Gate, "base/fieldTypes/assessment", _),
     fieldCalculated(Gate, "base/fieldTypes/assessment", Assessment),
     base_gateCheckDisplay(Assessment, Display).
+
+% The JUnit test suite has properties for an advisory run and for an override.
+resultField(check, "properties", "true", "boolean") :- base_gateCheckAdvisoryRun.
+resultField(check, "properties", "true", "boolean") :-
+    base_gateCheckGate(Gate),
+    fieldOverride(Gate, "base/fieldTypes/assessment", _).
 
 resultField(check, "tests", Count, "integer") :-
     base_gateCheckGate(_),

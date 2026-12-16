@@ -17,6 +17,11 @@
       "pattern": "^[^\\u0000-\\u001f\\u007f]+$",
       "type": "string"
     },
+    "mode": {
+      "description": "The mode of the run: blocking (the default), or advisory. An advisory run exits with 0 when the gate fails, and skips the test cases that would fail",
+      "enum": ["blocking", "advisory"],
+      "type": "string"
+    },
     "format": {
       "description": "The output format: junit (JUnit XML) or markdown",
       "enum": ["junit", "markdown"],
