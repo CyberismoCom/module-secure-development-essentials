@@ -27,6 +27,46 @@ This module defines basic workflows, card types, and templates for managing secu
 
 See https://docs.cyberismo.com/cards/docs_krxdf4ke.html[Cyberismo documentation].
 
+=== Checking a release in a CI/CD pipeline
+
+A release card has the field Version. A CI/CD pipeline finds the release by its version with the gate check of the base module. The gate type is `secdeva_gate_release`:
+
+[source,sh]
+----
+cyberismo report base/reports/gateCheck --param gate=secdeva_gate_release --param instance=1.4.0 --param format=junit
+----
+
+The test suite of the report is named after the release, for example "Release check: Mobile app 1.4.0".
+
+The command exits with 0 when the assessment of the release is OK and any override of it is explained, and with 10 otherwise. It exits with 11 when no release has the version, and with 12 when several releases have it. An archived release is not checked, so it can have the same version as a new release.
+
+Two security projects in one Cyberismo project can each have a release with the same version. Then a pipeline finds each release by its release identifier, which is the name of the security project and the version, for example `--param instance='Mobile app/1.4.0'`. A version that is the release identifier of another release is not an instance name, so each release identifier finds one release. If a project title or a version has a slash, two releases can still have the same release identifier. When their versions are shared too, a pipeline cannot find them, and the release card and the release status page say so. The release card has the field Release identifier, and the release status page shows the command to use.
+
+The assessment of a release in the state Draft covers the security work of its security project:
+
+* the release card itself: it needs an owner and a classification, and none of its policy checks may fail,
+* the release review, the release notes, and any other card of the release with an assessment, as before: each must be OK or Not needed,
+* the internal controls up to the required adoption step of the project,
+* the assessed security requirements,
+* the security issues that are not closed and that have a severity above the deferrable severity of the security issue register. If the register has no deferrable severity, every security issue that is not closed blocks. A security issue without a severity blocks too, until someone assesses it.
+
+A security project has a target adoption step and a required adoption step. The team works toward the target step, and the activities up to the required step must be in order before a release. So a team that starts to use the module can set the target to step 1 and leave the required step empty, and make releases while it works on step 1. Without a required step, only the security requirements and the security issues block. The activities between the required and the target step do not block: the release status page and the Markdown report list them, and the JUnit report does not fail on them.
+
+An internal control or a security requirement blocks the release unless its assessment is OK or Not needed. A blocking security issue also fails a policy check of the release. A deferred security issue within the deferrable severity shows as a notification.
+
+A release in the state Released keeps the narrow assessment: the release card, the release review, and the release notes. The Release transition stores the assessment explanation in the field "Assessment explanation at release", so the card keeps what the gate checked.
+
+=== Checking a security project on each commit
+
+A CI/CD pipeline can also check a security project on each commit to the main branch, outside releases. The gate type is `secdeva_gate_project`, and the instance name is the title of the security project:
+
+[source,sh]
+----
+cyberismo report base/reports/gateCheck --param gate=secdeva_gate_project --param instance='Mobile app' --param format=markdown
+----
+
+The check covers the same security work as a Draft release, without the release review and the release notes. A failing policy check of the security project card also fails the check, for example when the project has no target adoption step or no owner. Its verdict is the field Security check of the security project. A team that does not want the check to stop the pipeline can add `--param mode=advisory`. Then the check exits with 0 when the project is not in order, and the report shows the test cases that would fail. A wrong gate type or instance name still fails the job. The release check takes the same parameter, for example on pull requests before a release.
+
 === Exporting a project
 
 The tree of a security project does not show the evidence of its activities, such as reviews and controlled documents. It also does not show risks, assets, and some other register items. The phase pages and the activity pages link to these cards.
@@ -47,7 +87,7 @@ The test content is under the page _Test content_ in `cardRoot`. It has two test
 * _Test project_, with a deep dataflow model and the solution structure test fixture.
 * _Layered test project_, for the threat modelling features. It has two threat models: _Threat model - Layered test project_ uses the diagram layout _Zones in tree order_, and _Threat model - Grouped test project_ uses the default layout _Follow the dataflows_ with groups.
 
-The project has schema version 9, so the tests need Cyberismo 1.6.0 or later.
+The project has schema version 10, so the tests need a Cyberismo version that supports schema version 10.
 
 To run the tests:
 
@@ -55,6 +95,6 @@ To run the tests:
 . Render the assertion reports and check that they report no failed test cases. Their pages are _Testing - solution structure_, _Testing - threat modelling_, _Testing - acceptable risk level_, and _Testing - project split_; for example, with the CLI, `cyberismo report <parameters file>`, where the parameters file is `{"name": "secdeva/reports/testingThreatModelling", "parameters": {"name": "secdeva/reports/testingThreatModelling", "cardKey": "secdeva_b4xs25d7"}}`, where the card key is the page that shows the report.
 . Run the assertion tests of the checklists: `cyberismo calc run tests/checklists.lp`. The tests pass when the "results" array is empty. The fixtures are on the page _Checklist tests_.
 . Run the assertion tests of the first use of a project: `cyberismo calc run tests/project-first-use.lp`. The tests pass when the "results" array is empty. The fixtures are facts in the file. The tests cover the set-up steps, the tree, the next steps, the activities of a phase page and their order, and the parts of the secure development library that the action buttons add.
-. Run the assertion tests of the other calculations in the same way: `tests/activity-status.lp`, `tests/development-tools.lp`, `tests/planned-evidence.lp`, `tests/project-update.lp`, `tests/requirement-mapping.lp`, `tests/requirement-review-setting.lp`, and `tests/threat-models.lp`. Each file says where its fixtures are.
+. Run the assertion tests of the other calculations in the same way: `tests/activity-status.lp`, `tests/development-tools.lp`, `tests/planned-evidence.lp`, `tests/project-update.lp`, `tests/release-gate.lp`, `tests/requirement-mapping.lp`, `tests/requirement-review-setting.lp`, and `tests/threat-models.lp`. Each file says where its fixtures are.
 . Run the assertion tests of the graph models: `node tests/run-graph-tests.mjs`. The graph models are not part of the project's calculations, so assertion reports cannot test them; see `tests/run-graph-tests.mjs` for how the test cases in `tests/graphModels` are written.
 . Check the rendered diagrams on the page _Testing - dataflow diagrams_ against the checklists on the page.
