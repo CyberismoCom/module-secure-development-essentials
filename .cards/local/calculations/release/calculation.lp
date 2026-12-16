@@ -120,6 +120,54 @@ secdeva_releaseScopeBlocked(Release) :- secdeva_releaseBlockingRequirement(Relea
 secdeva_releaseScopeBlocked(Release) :- secdeva_releaseBlockingIssue(Release, _, _).
 
 %
+% The release card itself
+%
+% The release card is the gate card of the release check, and the gate check of
+% base fails the test case of each failing policy check of the gate card. So any
+% failing policy check of the release card blocks the release, for example
+% "Owner is a required field" of ismsa. The "Release" policy checks are left
+% out: they come from the assessment, the override, and the blocking issues.
+%
+% ismsa checks the owner and the classification only outside the initial state.
+% Draft is the initial state of a release, so a Draft release without them is
+% blocked here. Otherwise the release would pass, and fail right after the
+% Release transition.
+
+secdeva_releaseRequiredField("base/fieldTypes/owner", "owner").
+secdeva_releaseRequiredField("base/fieldTypes/informationClassification", "classification").
+
+secdeva_releaseFieldMissing(Release, Name) :-
+    secdeva_releaseDraft(Release),
+    secdeva_releaseRequiredField(Field, Name),
+    not field(Release, Field, _).
+
+secdeva_releaseFailingCheck(Release, Category, Title) :-
+    secdeva_release(Release),
+    base_policyCheckFailure(Release, Category, Title, _),
+    Category != "Release".
+
+secdeva_releaseCardBlocked(Release) :- secdeva_releaseFieldMissing(Release, _).
+secdeva_releaseCardBlocked(Release) :- secdeva_releaseFailingCheck(Release, _, _).
+
+secdeva_releaseFieldText(Release, " Set the owner and the classification of the release.") :-
+    secdeva_releaseFieldMissing(Release, "owner"),
+    secdeva_releaseFieldMissing(Release, "classification").
+secdeva_releaseFieldText(Release, @concatenate(" Set the ", Name, " of the release.")) :-
+    secdeva_releaseFieldMissing(Release, Name),
+    #count { Other : secdeva_releaseFieldMissing(Release, Other) } = 1.
+secdeva_releaseFieldText(Release, "") :-
+    secdeva_releaseCardBlocked(Release),
+    not secdeva_releaseFieldMissing(Release, _).
+
+secdeva_releaseCheckText(Release, @concatenate(" Policy checks of the release that fail: ", Count, ".")) :-
+    secdeva_releaseCardBlocked(Release),
+    Count = #count { Category, Title : secdeva_releaseFailingCheck(Release, Category, Title) },
+    Count > 0.
+secdeva_releaseCheckText(Release, "") :-
+    secdeva_releaseCardBlocked(Release),
+    not secdeva_releaseFailingCheck(Release, _, _).
+
+%
 % Not applicable: the release has been archived
 %
 
@@ -173,6 +221,26 @@ fieldCalculated(Release, "base/fieldTypes/assessmentExplanation", "The release r
     secdeva_releaseItemNotOk(Release).
 
 %
+% Not OK: the release card is not complete
+%
+
+fieldCalculated(Release, "base/fieldTypes/assessment", "notOk") :-
+    secdeva_release(Release),
+    not secdeva_releaseArchived(Release),
+    not secdeva_releaseMissingItem(Release),
+    not secdeva_releaseItemNotOk(Release),
+    secdeva_releaseCardBlocked(Release).
+
+fieldCalculated(Release, "base/fieldTypes/assessmentExplanation", @concatenate("The release card is not complete.", FieldText, CheckText)) :-
+    secdeva_release(Release),
+    not secdeva_releaseArchived(Release),
+    not secdeva_releaseMissingItem(Release),
+    not secdeva_releaseItemNotOk(Release),
+    secdeva_releaseCardBlocked(Release),
+    secdeva_releaseFieldText(Release, FieldText),
+    secdeva_releaseCheckText(Release, CheckText).
+
+%
 % Not OK: the security work of the project blocks a Draft release
 %
 
@@ -181,6 +249,7 @@ fieldCalculated(Release, "base/fieldTypes/assessment", "notOk") :-
     not secdeva_releaseArchived(Release),
     not secdeva_releaseMissingItem(Release),
     not secdeva_releaseItemNotOk(Release),
+    not secdeva_releaseCardBlocked(Release),
     secdeva_releaseScopeBlocked(Release).
 
 fieldCalculated(Release, "base/fieldTypes/assessmentExplanation", @concatenate("The security work of the project blocks the release.", Texts)) :-
@@ -188,6 +257,7 @@ fieldCalculated(Release, "base/fieldTypes/assessmentExplanation", @concatenate("
     not secdeva_releaseArchived(Release),
     not secdeva_releaseMissingItem(Release),
     not secdeva_releaseItemNotOk(Release),
+    not secdeva_releaseCardBlocked(Release),
     secdeva_releaseScopeBlocked(Release),
     secdeva_releaseProject(Release, Project),
     secdeva_projectBlockTexts(Project, Texts).
@@ -202,6 +272,7 @@ fieldCalculated(Release, "base/fieldTypes/assessment", "open") :-
     not secdeva_releaseArchived(Release),
     not secdeva_releaseMissingItem(Release),
     not secdeva_releaseItemNotOk(Release),
+    not secdeva_releaseCardBlocked(Release),
     not secdeva_releaseScopeBlocked(Release),
     secdeva_releaseItemOpen(Release).
 
@@ -210,6 +281,7 @@ fieldCalculated(Release, "base/fieldTypes/assessmentExplanation", "A card of the
     not secdeva_releaseArchived(Release),
     not secdeva_releaseMissingItem(Release),
     not secdeva_releaseItemNotOk(Release),
+    not secdeva_releaseCardBlocked(Release),
     not secdeva_releaseScopeBlocked(Release),
     secdeva_releaseItemOpen(Release).
 
@@ -222,6 +294,7 @@ fieldCalculated(Release, "base/fieldTypes/assessment", "ok") :-
     not secdeva_releaseArchived(Release),
     not secdeva_releaseMissingItem(Release),
     not secdeva_releaseItemNotOk(Release),
+    not secdeva_releaseCardBlocked(Release),
     not secdeva_releaseScopeBlocked(Release),
     not secdeva_releaseItemOpen(Release).
 
@@ -230,6 +303,7 @@ fieldCalculated(Release, "base/fieldTypes/assessmentExplanation", "The release r
     not secdeva_releaseArchived(Release),
     not secdeva_releaseMissingItem(Release),
     not secdeva_releaseItemNotOk(Release),
+    not secdeva_releaseCardBlocked(Release),
     not secdeva_releaseScopeBlocked(Release),
     not secdeva_releaseItemOpen(Release).
 
@@ -244,7 +318,7 @@ fieldCalculated(Release, "base/fieldTypes/assessmentExplanation", "The release r
 transitionDenied(
     Release,
     "Release",
-    "The release review, the release notes, and the security work of the project must be in an acceptable state before the release can be made. Complete them, or override the assessment field and justify the override in the assessment explanation field."
+    "The release card needs an owner and a classification, and the release review, the release notes, and the security work of the project must be in an acceptable state before the release can be made. Complete them, or override the assessment field and justify the override in the assessment explanation field."
 ) :-
     secdeva_release(Release),
     not field(Release, "base/fieldTypes/assessment", "ok").

@@ -42,7 +42,16 @@ The scenarios:
   is Open,
 - notarget: the project has no target adoption step, so its policy check
   "Target adoption step is a required field" fails, and the security check of
-  the project fails too.
+  the project fails too,
+- noclass: a Draft release without a classification is blocked, also with
+  a card of the release in progress,
+- nofields: a Draft release without an owner and a classification is blocked,
+- releasedowner: a Released release without an owner fails the policy check
+  "Owner is a required field" of ismsa, so it needs attention,
+- cardscope: a Draft release without a classification, and a control that
+  needs attention: the explanation names the release card,
+- cardreview: a Draft release without a classification, and a release review
+  that needs attention: the explanation names the review.
 
 Each project has the target adoption step 1 and the required adoption step
 1, unless the scenario says otherwise.
@@ -52,7 +61,7 @@ project, so each release has the same version as the others. The release
 identifier names the project, so it differs.
 *%
 
-secdeva_test_scenario(pass; control; requirement; issue; released; override; noversion; openscope; archived; notrequired; target; above; noseverity; emptyseverity; unrated; scopechecks; childprogress; notarget).
+secdeva_test_scenario(pass; control; requirement; issue; released; override; noversion; openscope; archived; notrequired; target; above; noseverity; emptyseverity; unrated; scopechecks; childprogress; notarget; noclass; nofields; releasedowner; cardscope; cardreview).
 
 % Each scenario: a security project whose issue register has the deferrable
 % severity "medium", a
@@ -69,7 +78,14 @@ secdeva_test_card((S, requirement), "ismsa/cardTypes/assessedSecurityRequirement
 field(Card, "cardType", Type) :- secdeva_test_card(Card, Type, _).
 field(Card, "container", "project") :- secdeva_test_card(Card, _, _).
 field(Card, "title", Title) :- secdeva_test_card(Card, _, Title).
-field(Card, "base/fieldTypes/informationClassification", "internal") :- secdeva_test_card(Card, _, _).
+field(Card, "base/fieldTypes/informationClassification", "internal") :-
+    secdeva_test_card(Card, _, _),
+    Card != (noclass, release), Card != (nofields, release),
+    Card != (cardscope, release), Card != (cardreview, release).
+% A release needs an owner: without one, it is blocked.
+field(Card, "base/fieldTypes/owner", "owner@example.com") :-
+    secdeva_test_card(Card, "secdeva/cardTypes/release", _),
+    Card != (nofields, release), Card != (releasedowner, release).
 
 % In a project2, the deferrable severity is a field of the security issue register.
 secdeva_test_card((S, issues), "secdeva/cardTypes/securityIssueRegister", "Security issues") :- secdeva_test_scenario(S).
@@ -88,12 +104,14 @@ parent((S, review), (S, release)) :- secdeva_test_scenario(S).
 parent((S, notes), (S, release)) :- secdeva_test_scenario(S).
 secdeva_projectStepControl((S, project), (S, control)) :- secdeva_test_scenario(S).
 
-field((S, release), "workflowState", "Draft") :- secdeva_test_scenario(S), S != released, S != archived.
+field((S, release), "workflowState", "Draft") :- secdeva_test_scenario(S), S != released, S != archived, S != releasedowner.
 field((released, release), "workflowState", "Released").
+field((releasedowner, release), "workflowState", "Released").
 field((archived, release), "workflowState", "Archived").
 field((S, release), "secdeva/fieldTypes/version", "1.0.0") :- secdeva_test_scenario(S), S != noversion.
 
-fieldOverride((S, review), "base/fieldTypes/assessment", "ok") :- secdeva_test_scenario(S), S != openscope.
+fieldOverride((S, review), "base/fieldTypes/assessment", "ok") :- secdeva_test_scenario(S), S != openscope, S != cardreview.
+fieldOverride((cardreview, review), "base/fieldTypes/assessment", "notOk").
 fieldOverride((openscope, review), "base/fieldTypes/assessment", "open").
 % The release notes are an approved controlled document, which ismsa assesses as OK.
 field((S, notes), "workflowState", "Approved") :- secdeva_test_scenario(S).
@@ -108,8 +126,8 @@ field((S, notesReview), "workflowState", "Closed as done") :- secdeva_test_scena
 field((S, notesReview), "workflowStateCategory", "closed") :- secdeva_test_scenario(S).
 field((S, notesReview), "base/fieldTypes/owner", "reviewer@example.com") :- secdeva_test_scenario(S).
 field((S, notesReview), "base/fieldTypes/lastReviewed", @today) :- secdeva_test_scenario(S).
-fieldOverride((S, control), "base/fieldTypes/assessment", "notOk") :- S = (control; released; override; openscope; notrequired).
-fieldOverride((S, control), "base/fieldTypes/assessment", "ok") :- secdeva_test_scenario(S), S != control, S != released, S != override, S != openscope, S != notrequired.
+fieldOverride((S, control), "base/fieldTypes/assessment", "notOk") :- S = (control; released; override; openscope; notrequired; cardscope).
+fieldOverride((S, control), "base/fieldTypes/assessment", "ok") :- secdeva_test_scenario(S), S != control, S != released, S != override, S != openscope, S != notrequired, S != cardscope.
 fieldOverride((S, requirement), "base/fieldTypes/assessment", "inProgress") :- S = requirement.
 fieldOverride((S, requirement), "base/fieldTypes/assessment", "ok") :- secdeva_test_scenario(S), S != requirement.
 
@@ -182,6 +200,12 @@ secdeva_test_card((pass, extra), "base/cardTypes/page", "Release extra").
 parent((pass, extra), (pass, release)).
 fieldOverride((pass, extra), "base/fieldTypes/assessment", "notApplicable").
 
+% noclass: a third card of the release, in progress, does not change the
+% explanation.
+secdeva_test_card((noclass, checklist), "base/cardTypes/page", "Release checklist").
+parent((noclass, checklist), (noclass, release)).
+fieldOverride((noclass, checklist), "base/fieldTypes/assessment", "inProgress").
+
 % childprogress: a third card of the release, in progress.
 secdeva_test_card((childprogress, checklist), "base/cardTypes/page", "Release checklist").
 parent((childprogress, checklist), (childprogress, release)).
@@ -204,6 +228,7 @@ secdeva_test_expect(control, "notOk").
 secdeva_test_expect(requirement, "notOk").
 secdeva_test_expect(issue, "notOk").
 secdeva_test_expect(released, "ok").
+secdeva_test_expect(S, "notOk") :- S = (noclass; nofields; releasedowner; cardscope; cardreview).
 secdeva_test_expect(override, "ok").
 secdeva_test_expect(noversion, "ok").
 secdeva_test_expect(openscope, "notOk").
@@ -235,6 +260,11 @@ secdeva_test_explains(noseverity, "The security work of the project blocks the r
 secdeva_test_explains(emptyseverity, "The security work of the project blocks the release. Security issues that are not closed and cannot be deferred: 1.").
 secdeva_test_explains(openscope, "The security work of the project blocks the release. Internal controls at the required adoption step that are not OK: 1.").
 secdeva_test_explains(released, "The release review has passed and the release notes have been approved").
+secdeva_test_explains(noclass, "The release card is not complete. Set the classification of the release.").
+secdeva_test_explains(nofields, "The release card is not complete. Set the owner and the classification of the release.").
+secdeva_test_explains(cardscope, "The release card is not complete. Set the classification of the release.").
+secdeva_test_explains(cardreview, "The release review or the release notes are not in an acceptable state").
+secdeva_test_explains(releasedowner, "The release card is not complete. Policy checks of the release that fail: 1.").
 secdeva_test_explains(childprogress, "A card of the release is not completed yet, for example the release review or the release notes").
 
 secdeva_test_failure(S, @concatenate("the explanation is not: ", Text)) :-
@@ -305,8 +335,15 @@ secdeva_test_failure(pass, "the closed issue is in the scope") :-
     secdeva_releaseIssue((pass, release), (pass, closed)).
 
 secdeva_test_failure(S, "a policy check of the release fails") :-
-    S = (pass; released; override; noversion),
-    policyCheckFailure((S, release), _, _, _).
+    S = (pass; released; override; noversion; noclass; nofields),
+    base_policyCheckFailure((S, release), _, _, _).
+
+% releasedowner: the ismsa check fails, and so does the check of a release
+% that has been made although it is not ready.
+secdeva_test_failure(releasedowner, "the released release without an owner has no failing ismsa check") :-
+    not base_policyCheckFailure((releasedowner, release), "ISMS", "Owner is a required field", _).
+secdeva_test_failure(releasedowner, "the released release without an owner is not reported as not ready") :-
+    not base_policyCheckFailure((releasedowner, release), "Release", "The release has been made although it is not ready", _).
 
 % The released release keeps the narrow scope: no controls.
 secdeva_test_failure(released, "the released release has the wide scope") :-
@@ -454,8 +491,8 @@ secdeva_test_failure(S, @concatenate("in the advisory scope: ", Card)) :-
     not secdeva_test_targetExpected(S, Part).
 
 % The security check of a project.
-secdeva_test_projectExpect(S, "ok") :- S = (pass; notrequired; target; noversion; archived; scopechecks; childprogress).
-secdeva_test_projectExpect(S, "notOk") :- S = (control; requirement; issue; released; override; openscope; noseverity; emptyseverity; unrated; notarget).
+secdeva_test_projectExpect(S, "ok") :- S = (pass; notrequired; target; noversion; archived; scopechecks; childprogress; noclass; nofields; releasedowner; cardreview).
+secdeva_test_projectExpect(S, "notOk") :- S = (control; requirement; issue; released; override; openscope; noseverity; emptyseverity; unrated; notarget; cardscope).
 
 % notarget: the policy check of the project fails, and the explanation counts it.
 secdeva_test_failure(notarget, "the project without a target step has no failing policy check") :-

@@ -44,6 +44,7 @@ Two security projects in one Cyberismo project can each have a release with the 
 
 The assessment of a release in the state Draft covers the security work of its security project:
 
+* the release card itself: it needs an owner and a classification, and none of its policy checks may fail,
 * the release review, the release notes, and any other card of the release with an assessment, as before: each must be OK or Not needed,
 * the internal controls up to the required adoption step of the project,
 * the assessed security requirements,
@@ -53,7 +54,7 @@ A security project has a target adoption step and a required adoption step. The 
 
 An internal control or a security requirement blocks the release unless its assessment is OK or Not needed. A blocking security issue also fails a policy check of the release. A deferred security issue within the deferrable severity shows as a notification.
 
-A release in the state Released keeps the narrow assessment: the release review and the release notes. The Release transition stores the assessment explanation in the field "Assessment explanation at release", so the card keeps what the gate checked.
+A release in the state Released keeps the narrow assessment: the release card, the release review, and the release notes. The Release transition stores the assessment explanation in the field "Assessment explanation at release", so the card keeps what the gate checked.
 
 === Checking a security project on each commit
 
