@@ -72,7 +72,7 @@ secdeva_test_failure("Mapping test: project with a programme in another workspac
 
 % The shared activity of tests/requirement-mapping.lp
 
-ismsa_organisationImplementation("secdeva_test_map_central-control").
+ismsa_programmeImplementation("secdeva_test_map_central-control").
 secdeva_implements("secdeva_test_map_central-control", "secdeva_test_map_compliance-h", "").
 
 secdeva_test_failure("Compliance requirement H", "fixture missing") :-

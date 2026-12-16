@@ -36,21 +36,21 @@ link(Project, Home, "ismsa/linkTypes/governedBy") :-
   secdeva_programmeCount(1),
   base_projectCardType(Home, "ismsa/cardTypes/moduleHome").
 
-% A programme in another workspace. ismsa ignores the fact when the project has
-% a programme in this workspace (ismsa_programmeExternalActive). A project inside
-% another project, with the field empty, has the setting of the closest project
-% above it.
+% A programme in another workspace. secdeva declares it from the field, and
+% ismsa_programmeExternal holds when the project has no programme in this
+% workspace. A project inside another project, with the field empty, has the
+% setting of the closest project above it.
 
-ismsa_programmeExternal(Project) :-
+ismsa_programmeExternalDeclared(Project) :-
   secdeva_securityProject(Project),
   field(Project, "secdeva/fieldTypes/governanceProgramme", "elsewhere").
 
-ismsa_programmeExternal(Project) :-
+ismsa_programmeExternalDeclared(Project) :-
   secdeva_securityProject(Project),
   not field(Project, "secdeva/fieldTypes/governanceProgramme", _),
   parent(Project, Parent),
   secdeva_closestProject(Parent, Outer),
-  ismsa_programmeExternal(Outer).
+  ismsa_programmeExternalDeclared(Outer).
 
 %
 % Checks of the field "Governance programme"

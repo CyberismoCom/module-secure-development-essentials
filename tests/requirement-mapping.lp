@@ -186,10 +186,11 @@ secdeva_test_failure(Id, @concatenate("policy check failed: ", Title)) :-
 % root is linked to a programme automatically. The fixtures are under "Test
 % content" > "Mapping test: project with a programme in another workspace" and
 % "Mapping test: project with the programme in this workspace". The shared
-% activity of the test is organisation-level, as an extension module would say.
+% activity of the test is a programme implementation, as an extension module
+% would say.
 %
 
-ismsa_organisationImplementation("secdeva_test_map_central-control").
+ismsa_programmeImplementation("secdeva_test_map_central-control").
 secdeva_implements("secdeva_test_map_central-control", "secdeva_test_map_compliance-h", "").
 secdeva_implements("secdeva_test_map_central-control", "secdeva_test_map_compliance-i", "").
 secdeva_implements("secdeva_test_map_task-i", "secdeva_test_map_compliance-i", "").
@@ -242,12 +243,12 @@ secdeva_test_failure(Id, "a mapped implementation is reported missing") :-
 secdeva_test_failure(Id, "external as a whole is wrong") :-
     secdeva_test_expectExternal(Id, _, _, yes),
     secdeva_test_externalCard(Id, Card),
-    not ismsa_assessedRequirementExternal(Card).
+    not ismsa_assessedRequirementWhollyExternal(Card).
 
 secdeva_test_failure(Id, "external as a whole is wrong") :-
     secdeva_test_expectExternal(Id, _, _, no),
     secdeva_test_externalCard(Id, Card),
-    ismsa_assessedRequirementExternal(Card).
+    ismsa_assessedRequirementWhollyExternal(Card).
 
 secdeva_test_failure("secdeva_test_map_task-i -> secdeva_test_map_compliance-i", "link missing") :-
     secdeva_test_externalCard("secdeva_test_map_task-i", Task),
@@ -291,7 +292,7 @@ secdeva_test_failure("Inner requirement H", "assessment is not open") :-
 
 secdeva_test_failure("Inner requirement H", "not external as a whole") :-
     secdeva_test_innerH(Card),
-    not ismsa_assessedRequirementExternal(Card).
+    not ismsa_assessedRequirementWhollyExternal(Card).
 
 secdeva_test_failure("Inner requirement H", "a mapped implementation is reported missing") :-
     secdeva_test_innerH(Card),
@@ -337,13 +338,13 @@ secdeva_test_externalSetting("Mapping test: project inside a programme that says
 secdeva_test_externalSetting("Mapping test: legacy project linked to the second programme, inside the project with a programme in another workspace").
 
 secdeva_test_failure(Title, "programme in another workspace") :-
-    ismsa_programmeExternal(Project),
+    ismsa_programmeExternalDeclared(Project),
     field(Project, "title", Title),
     not secdeva_test_externalSetting(Title).
 
 secdeva_test_failure(Title, "no programme in another workspace") :-
     secdeva_test_externalSetting(Title),
-    not ismsa_programmeExternal(Project) : field(Project, "title", Title).
+    not ismsa_programmeExternalDeclared(Project) : field(Project, "title", Title).
 
 secdeva_test_failure("Mapping test: project inside the project with the programme in this workspace", "fixture missing") :-
     not field(_, "title", "Mapping test: project inside the project with the programme in this workspace").
@@ -369,9 +370,9 @@ secdeva_test_failure("Project inside a programme, answer elsewhere", "no notific
     secdeva_test_inProgrammeElsewhere(Project),
     not notification(Project, "Governance programme", "Governance programme in this workspace", _).
 
-secdeva_test_failure("Project inside a programme, answer elsewhere", "programme in another workspace is active") :-
+secdeva_test_failure("Project inside a programme, answer elsewhere", "programme in another workspace applies") :-
     secdeva_test_inProgrammeElsewhere(Project),
-    ismsa_programmeExternalActive(Project).
+    ismsa_programmeExternal(Project).
 
 % The project inside a programme keeps the programme of the tree, and its
 % compliance requirement is not external.
