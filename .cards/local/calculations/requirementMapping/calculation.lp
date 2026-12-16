@@ -85,7 +85,11 @@ ismsa_missingImplementation(Requirement, ImplementationIdentifier) :-
 % A governance programme in another workspace assesses the organisation-level
 % implementations (ismsa_organisationImplementation) of the requirements of the
 % project. They are external, not missing. A card of the project with the same
-% identifier still wins.
+% identifier still wins. A requirement with a programme in this workspace is
+% never external. This matters for a legacy project (secdeva/cardTypes/project)
+% inside a project2: the card then has two closest projects, and the outer one
+% can say "In another workspace" while the inner one is linked to a programme
+% here.
 
 ismsa_externalImplementation(Requirement, ImplementationIdentifier) :-
   secdeva_implements(ImplementationIdentifier, RequirementIdentifier, _),
@@ -94,4 +98,5 @@ ismsa_externalImplementation(Requirement, ImplementationIdentifier) :-
   base_projectCardType(Requirement, "ismsa/cardTypes/assessedComplianceRequirement"),
   secdeva_closestProject(Requirement, Project),
   ismsa_programmeExternalActive(Project),
+  not ismsa_programmeOf(Requirement, _),
   not secdeva_implementationLinked(Requirement, ImplementationIdentifier).

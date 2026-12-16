@@ -1,7 +1,7 @@
-% remove: secdeva_d4inr8t6 secdeva_e21home2
+% remove: secdeva_d4inr8t6 secdeva_e21home2 secdeva_e21legac
 %
 % A workspace with no governance programme. The two programmes of the test
-% content are removed. The project that answers "In this workspace" fails the
+% content are removed, and so is the legacy project with a link to one of them. The project that answers "In this workspace" fails the
 % policy check with the text for a workspace without a programme, and no
 % project is linked to a programme.
 
