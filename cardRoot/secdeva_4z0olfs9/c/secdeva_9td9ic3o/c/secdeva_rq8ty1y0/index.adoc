@@ -22,6 +22,13 @@ node tests/run-graph-tests.mjs
 ----
 +
 The graph models are not part of the calculations of the project, so assertion reports cannot test them. The file `tests/run-graph-tests.mjs` says how to write the test cases in `tests/graphModels`.
+. Run the assertion tests that need another workspace:
++
+----
+node tests/run-workspace-scenarios.mjs
+----
++
+Some rules depend on the whole workspace, for example on the number of governance programmes. Each case in `tests/workspaceScenarios` names the cards to remove. The runner runs each case on a temporary copy of the module.
 . Render the assertion reports of the test content and check that they report no failed test cases.
 . Check the rendered diagrams on the test page of the dataflow diagrams against the checklists on the page.
 

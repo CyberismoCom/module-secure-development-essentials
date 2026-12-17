@@ -12,7 +12,16 @@ Security project:
 
 * The security project has the field "Must meet the EU CRA" (`secdeva/fieldTypes/projectCra`). The secure development essentials module asks no question about it. The EU CRA module adds the question to the guided set-up.
 
-No migration is needed.
+Governance programme:
+
+This part needs ismsa 1.16.0 or later.
+
+* The security project has the field "Governance programme" (`secdeva/fieldTypes/governanceProgramme`), with the values "In this workspace" (`here`) and "In another workspace" (`elsewhere`). The field starts empty. While it is empty, the shared activities that the project needs count as missing, as before. A project inside another project, with the field empty, has the answer of the closest project above it.
+* The new calculation `secdeva/calculations/projectProgramme`. When the workspace has exactly one governance programme, a security project that is not inside a programme or another project gets an automatic "governed by" link to it. The policy check "Governance programme not found" fails when the field says "In this workspace" and the project has no programme. The notification "Several governance programmes" tells the user to move the project into its programme. The notification "Governance programme in this workspace" says that the scores use the programme in this workspace when the field says "In another workspace".
+* `secdeva/calculations/requirementMapping` finds the shared activities in the governance programme of the requirement (`ismsa_programmeOf`), so a project at the root of the workspace links them too. When the programme is in another workspace, the shared activities are external, and not missing. A requirement with a programme in this workspace is never external.
+* New tests: fixtures in "Test content" for a second programme, a project with the programme in another workspace, and a project that says "In this workspace", new assertions in `tests/requirement-mapping.lp`, and the runner `tests/run-workspace-scenarios.mjs`.
+
+No migration is needed: existing and new projects start with an empty field.
 
 == 1.16.0
 
