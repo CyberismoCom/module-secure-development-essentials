@@ -10,7 +10,7 @@ The project card has the card type "Security project" (`secdeva/cardTypes/projec
 * The page "Meetings".
 * The page "Registers", with the registers of the project: assets, security requirements, security issues, risks, compliance requirements, periodic reviews, activities, technology assessments, solution structure, and decisions.
 
-The fields of the project card hold the description of the product, the owner, the adoption step, the answers to the questions of the set-up, and the field "Guided set-up".
+The fields of the project card hold the description of the product, the owner, the adoption step, the answers to the questions of the set-up, and the field "Guided set-up". The field "Must meet the EU CRA" is for the EU CRA module, which adds its question to the set-up. Without the EU CRA module, the set-up does not ask it.
 
 === Adoption steps
 

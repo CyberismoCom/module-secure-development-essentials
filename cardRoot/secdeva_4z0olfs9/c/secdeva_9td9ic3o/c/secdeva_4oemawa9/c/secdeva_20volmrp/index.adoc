@@ -1,6 +1,6 @@
 == Parameters
 
-* `ImplementationIdentifier`: the identifier of the control or security requirement
+* `ImplementationIdentifier`: the identifier of the activity or the security requirement
 * `RequirementIdentifier`: the identifier of the compliance requirement
 * `Description`: which part of the requirement it implements, or ""
 

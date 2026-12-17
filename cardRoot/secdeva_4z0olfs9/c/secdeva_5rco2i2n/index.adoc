@@ -8,11 +8,18 @@ Documentation:
 * The page "Test content" has the label `test-content`, so exported sites and documents leave it out.
 * The new calculation `secdeva/calculations/moduleDocumentation` gives each card of the documentation tree the owner and the classification of its parent, so that the cards do not fail the policy checks for these fields.
 
+Security project:
+
+* The security project has the field "Must meet the EU CRA" (`secdeva/fieldTypes/projectCra`). The secure development essentials module asks no question about it. The EU CRA module adds the question to the guided set-up.
+
 No migration is needed.
 
 == 1.16.0
 
-* The module uses friendlier names for its card types, templates, and fields.
+This version needs ismsa 1.15.0 or later.
+
+* The module uses the names of ismsa 1.15.0. For example, "Development project" is now "Security project", and internal controls are now activities. The register card types are "Activity register" and "Compliance requirement register". The states are "Needed" and "Not needed" in place of "In scope" and "Out of scope".
+* New projects get the new titles, for example "Untitled security project". Existing projects keep their titles. The identifiers do not change.
 * A security project that was made from an earlier template gets a button that updates it, and the dynamic skill `secdeva/skills/projectUpdate`. See xref:secdeva_iink0yaj.adoc[Update an older project].
 
 == 1.15.0
@@ -42,7 +49,7 @@ This version needs base 1.15.0 or later.
 
 == 1.12.0
 
-This version needs base 1.13.0 or later.
+This version needs base 1.13.0 or later. It has no other changes.
 
 == 1.11.0
 
@@ -52,7 +59,7 @@ This version needs Cyberismo 1.5.0 or later, because the module is now at schema
 
 == 1.10.0
 
-* An activity that is not started or is in progress shows apart from an activity that fails.
+* The status report of a project lists the activities that are not started or in progress in groups of their own. It no longer lists them with the activities that need attention.
 * Buttons on the threat model elements and the products create links.
 * The acceptable risk level of the risk register of a project applies to its risks.
 
@@ -106,7 +113,7 @@ This version needs Cyberismo 1.5.0 or later, because the module is now at schema
 * Better technology assessments.
 * Faster rules, and a better threat model control.
 * The tree shows the risks that are not closed.
-* The module addresses use the format https.
+* The module locations use HTTPS.
 
 == 1.1.0
 

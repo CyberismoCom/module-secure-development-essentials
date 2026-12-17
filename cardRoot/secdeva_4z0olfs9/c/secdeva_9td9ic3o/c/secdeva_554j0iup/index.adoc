@@ -25,7 +25,7 @@ A module adds a library to a security project with `secdeva_installableExtension
 | The activities of the phase Operations.
 |===
 
-A library can have a template for each extension point. Give each fact of the library the same module description, so that the facts form one library with one button. For example:
+A library can have a template for each extension point. Give each fact of the library the same library name, so that the facts form one library with one button. For example:
 
 ----
 secdeva_installableExtension(
@@ -38,10 +38,10 @@ secdeva_installableExtension(
 
 A library is added when a card under the extension point was created from the template. The check uses the field "templateCardKey", so it needs Cyberismo 1.5.0 or later.
 
-To ask a question in the set-up of the project, add a yes or no field to the project card, and give these facts:
+A library can have a question in the set-up of the project. The answer is in a yes or no field of the security project card (`secdeva/cardTypes/project2`). Another module cannot add a field to this card type, so the field must be in the secure development essentials module. For example, the field "Must meet the EU CRA" (`secdeva/fieldTypes/projectCra`) is for the question of the EU CRA module. Give these facts:
 
 * `secdeva_projectQuestion(Ordinal, Field, Text)`: the question and its place in the list.
-* `secdeva_projectQuestionAdds(Field, Library)`: a "yes" needs the library. `Library` is the module description in the `secdeva_installableExtension` facts.
+* `secdeva_projectQuestionAdds(Field, Library)`: a "yes" needs the library. `Library` is the library name in the `secdeva_installableExtension` facts.
 
 The deprecated project (`secdeva/cardTypes/project`) uses `secdeva_installableExtension` facts with five arguments. The fifth argument is the identifier of a card of the extension, which shows that the extension is installed.
 
@@ -62,7 +62,7 @@ The default title of a new card comes from `secdeva_defaultTitle` or `secdeva_de
 A module that maps requirements gives these facts by identifier:
 
 * `secdeva_refines`: a detailed security requirement refines a more general one (link type "refines").
-* `secdeva_implements`: a control or a security requirement implements a compliance requirement (link type "implements").
+* `secdeva_implements`: an activity or a security requirement implements a compliance requirement (link type "implements").
 
 The rules link only the cards of one project, and not the cards of another project.
 

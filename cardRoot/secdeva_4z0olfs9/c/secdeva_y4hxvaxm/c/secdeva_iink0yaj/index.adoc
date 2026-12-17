@@ -4,7 +4,7 @@ A security project that was made from an earlier version of the template "Securi
 
 == How it works
 
-The content of most cards of a project comes from reports, so it changes with the module. The rules of the module find the rest.
+The content of most cards of a project comes from reports, so it changes with the module. The rules of the module find the other changes that an older project needs.
 
 The phase pages and the project card of an older project have a button that makes the changes that need no decision:
 

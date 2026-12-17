@@ -16,8 +16,8 @@ One button adds all the parts that the project does not have. A second click cre
 
 == What the rules check
 
-A project that was made before the library was a separate part has the library and no answer to the question. A part of the library in the project then counts as the answer.
+A project that was made before the library was a separate part has the library and no answer to the question. A part of the library in the project then counts as a "yes".
 
 == What you see
 
-The activities of the library show on the phase pages like the other activities. The control "Manage development tools" is in a part of its own. A project that was made before the control existed gets a button that adds it.
+The activities of the library show on the phase pages like the other activities. The activity "Manage development tools" is in a part of its own. A project that was made before the activity existed gets a button that adds it.

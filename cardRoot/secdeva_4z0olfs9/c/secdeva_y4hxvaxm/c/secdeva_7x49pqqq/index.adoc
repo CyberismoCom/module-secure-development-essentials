@@ -22,6 +22,6 @@ The rules of the ISMS essentials module check the activities and their evidence.
 == What you see
 
 * A phase page shows its activities, their assessment, and the reasons for the assessment.
-* An activity that is not started or is in progress shows apart from an activity that fails.
+* An activity that is not started or in progress is in a group of its own. It is not in the list of activities that need attention.
 * The phase has a progress in the tree.
 * The tree does not show the evidence of the activities. The phase pages and the activity pages link to it.

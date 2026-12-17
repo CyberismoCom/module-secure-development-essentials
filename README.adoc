@@ -4,7 +4,7 @@
 
 Copyright © Cyberismo Ltd and contributors 2025
 
-== License and trademark policy
+== Licence and trademark policy
 
 This is free content: you can redistribute it and/or modify it under the terms of the Creative Commons Attribution-ShareAlike 4.0 International Public License.
 
