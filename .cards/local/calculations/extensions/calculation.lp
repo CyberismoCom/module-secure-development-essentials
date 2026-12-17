@@ -60,6 +60,19 @@ secdeva_installableExtension(
     "Add the activity Manage development tools"
 ).
 
+% The essential security requirements: one card for each essential, with the
+% identifiers that compliance modules (for example eucra and the ENISA
+% playbooks) map their requirements to. The register shows the button until a
+% card with the identifier of the first essential is below it.
+
+secdeva_installableExtension(
+    "secdeva_register_security-requirements",
+    "the essential security requirements",
+    "secdeva/templates/essentialSecurityRequirements",
+    "Add the essential security requirements",
+    "secdeva_security-requirement_no-known-exploitable-vulnerabilities"
+).
+
 %
 % Extensions in a project (the format with four arguments)
 %

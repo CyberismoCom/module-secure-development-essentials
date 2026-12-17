@@ -1,0 +1,14 @@
+{
+    "title": "Visible security status and clear security messages",
+    "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
+    "workflowState": "",
+    "links": [],
+    "rank": "0|t",
+    "lastUpdated": "2026-12-09T14:37:12.119Z",
+    "base/fieldTypes/identifier": "secdeva_security-requirement_visible-security-status",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/architectureReview": "open",
+    "ismsa/fieldTypes/testReview": "open",
+    "ismsa/fieldTypes/securityReview": "open",
+    "ismsa/fieldTypes/productOwnerReview": "open"
+}

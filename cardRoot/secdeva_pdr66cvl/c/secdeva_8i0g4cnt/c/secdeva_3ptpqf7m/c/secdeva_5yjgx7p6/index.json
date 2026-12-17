@@ -1,0 +1,15 @@
+{
+    "rank": "0|d",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-09T14:40:42.580Z",
+    "links": [
+        {
+            "linkType": "ismsa/linkTypes/presentsRisk",
+            "cardKey": "secdeva_gu43p9wi"
+        }
+    ],
+    "cardType": "ismsa/cardTypes/asset",
+    "title": "Essentials test: asset that presents the risk",
+    "templateCardKey": "secdeva_wofd2kg4",
+    "lastUpdated": "2026-12-09T14:40:43.844Z"
+}
