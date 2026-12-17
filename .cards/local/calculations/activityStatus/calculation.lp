@@ -275,11 +275,12 @@ secdeva_assessmentOrder("notApplicable", 6).
 % archived document need no attention, because these do not count.
 %
 % The counts and the progress figures do not change. In a security project,
-% the rules that count cards and read "not hiddenInTreeView" count tasks, security targets,
-% registers, risks, requirements, and controls, not evidence. The evidence that
-% the tree shows and that these rules hid before has only review tasks and
-% checklist items under it. Only base/reports/usageMetrics, which counts the
-% cards that the tree shows, gives a larger number.
+% the rules that count cards and read "not hiddenInTreeView" count tasks,
+% security targets, registers, risks, requirements, and controls, not evidence.
+% These rules read hiddenInTreeView of the counted card only. The logic does not
+% hide the cards under hidden evidence, only the tree does. Only
+% base/reports/usageMetrics, which counts the cards that the tree shows, gives a
+% larger number.
 %
 % The progress of the phases does not change, because it is calculated from
 % the activities in the phase registers, whether the tree shows them or not.
