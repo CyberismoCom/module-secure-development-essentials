@@ -9,8 +9,8 @@
 %
 % The rule derives a value only for the cards of the documentation tree, and
 % not for the test content: its fixtures leave out the owner or the
-% classification on purpose. A card in the tree that has a value of its own
-% also gets the value of its parent.
+% classification on purpose. The other cards of the tree do not store an owner
+% or a classification, so that each card has one value.
 
 secdeva_documentationRoot(Root) :-
     field(Root, "templateCardKey", TemplateCard),

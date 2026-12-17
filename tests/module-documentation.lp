@@ -30,6 +30,15 @@ secdeva_test_docFailure(Title, Field) :-
     customField(CardType, Field),
     not field(Card, Field, _).
 
+% A card of the documentation tree has one value of each field
+secdeva_test_docFailure(Title, Field) :-
+    secdeva_documentationCard(Card),
+    field(Card, "title", Title),
+    secdeva_inheritedDocumentationField(Field),
+    field(Card, Field, Value1),
+    field(Card, Field, Value2),
+    Value1 != Value2.
+
 % The rule does not reach the test content: the fixture still fails
 secdeva_test_docFailure("PE4", "the fixture gets a classification") :-
     field(Card, "title", "PE4 Archived threat model without a classification"),

@@ -47,7 +47,7 @@ The deprecated project (`secdeva/cardTypes/project`) uses `secdeva_installableEx
 
 == Activities with planned evidence
 
-A module adds planned evidence to its activities with `secdeva_evidence` facts. Each fact names the identifier of the activity, the identifier of the evidence, and the title of the evidence. The activity then has a button that creates the evidence, and the evidence counts in the assessment of the activity.
+A module adds planned evidence to its activities with `secdeva_evidence` facts. Each fact names the identifier of the activity, the identifier of the evidence, and the title of the evidence. The evidence counts in the assessment of the activity. The activity has a button that creates the evidence only if a `secdeva_evidenceTemplate` fact names the template, the label of the button, and the identifier of the phase that gets the new card. The phase must be in the same project as the activity.
 
 These facts link activities and other cards of one project to each other:
 
@@ -64,7 +64,7 @@ A module that maps requirements gives these facts by identifier:
 * `secdeva_refines`: a detailed security requirement refines a more general one (link type "refines").
 * `secdeva_implements`: an activity or a security requirement implements a compliance requirement (link type "implements").
 
-The rules link only the cards of one project, and not the cards of another project.
+The rules link only the cards of one project, and not the cards of another project. If the project has no card with the identifier of the implementation, a card with that identifier in the closest ISMS home implements the requirement. That card must be outside all projects, so several projects can share one activity.
 
 == Extensions that this module registers
 

@@ -6,7 +6,6 @@
     "cardType": "base/cardTypes/page",
     "title": "Security issues",
     "templateCardKey": "base_2",
-    "base/fieldTypes/informationClassification": "internal",
     "lastUpdated": "2026-12-09T15:45:26.045Z",
     "lastTransitioned": "2026-12-09T15:45:26.045Z"
 }

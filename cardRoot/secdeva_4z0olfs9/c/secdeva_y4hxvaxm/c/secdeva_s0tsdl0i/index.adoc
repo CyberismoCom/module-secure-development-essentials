@@ -14,7 +14,7 @@ The fields of the project card hold the description of the product, the owner, t
 
 === Adoption steps
 
-The adoption step of the project decides which activities the project has. Step 1 has the essential activities. Step 2 adds more activities. An activity without an adoption step is in every project. The tree hides the activities that have a higher step than the project.
+The adoption step of the project decides which activities the project needs. Step 1 has the essential activities. Step 2 adds more activities. An activity without an adoption step is in every project. The dashboard and the progress count only the activities that the project needs. A phase page lists the activities of a higher step in a collapsed section. A change of the step does not create or remove activity cards.
 
 === Questions and libraries
 
