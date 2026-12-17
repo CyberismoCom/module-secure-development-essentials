@@ -1,0 +1,18 @@
+== What it is for
+
+A release card records one release of the product and shows whether it is ready.
+
+== How the cards work together
+
+Create a release from the template "Release" (`secdeva/templates/release`). Under a release are the release review, with a checklist, and the internal and external release notes. These cards have their own assessment. The module rolls them up to the assessment of the release. A release must have both a review and release notes.
+
+The transition "Release" sets the field "Release date" to the date of the transition, and not to the date when the card was created. You can correct the date by hand.
+
+== What the rules check
+
+* "The release has been made although it is not ready": the release is in the state Released, but its assessment says that it is not ready. The message gives the reason.
+* "Assessment explanation not given for overridden assessment": you overrode the assessment and did not explain it.
+
+== What you see
+
+The release card shows its assessment and the explanation of the assessment.

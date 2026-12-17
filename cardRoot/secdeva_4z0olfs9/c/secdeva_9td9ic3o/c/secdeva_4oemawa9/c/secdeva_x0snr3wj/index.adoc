@@ -1,0 +1,10 @@
+== Parameters
+
+* `ExtensionPoint`: the identifier of the card under which the button creates the template, for example `secdeva_register_design-controls`
+* `Library`: the name of the library, for example "the secure development library"
+* `Template`: the template of the part
+* `ButtonLabel`: the label of the button
+
+== Description
+
+The template is a part of a library of a security project (`secdeva/cardTypes/project2`). The project offers a button that creates the parts of the library that the project does not have. Facts with the same `Library` form one library. A part is added when a card under the extension point was created from the template.

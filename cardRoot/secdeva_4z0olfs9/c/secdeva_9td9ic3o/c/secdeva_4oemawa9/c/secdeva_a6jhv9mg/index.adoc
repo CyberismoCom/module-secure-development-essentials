@@ -1,0 +1,9 @@
+== Parameters
+
+* `Ordinal`: the place of the question in the set-up
+* `Field`: the yes or no field of the project card that holds the answer
+* `Text`: the question
+
+== Description
+
+The set-up of a security project asks the question. Use it with `secdeva_projectQuestionAdds`, so that a "yes" adds a library.

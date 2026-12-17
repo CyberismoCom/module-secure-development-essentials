@@ -1,0 +1,13 @@
+{
+    "rank": "0|j",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-09T15:44:56.073Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "secdeva_defaultTitle(Identifier, Prefix)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-09T15:46:09.230Z",
+    "base/fieldTypes/category": "Activities and evidence",
+    "base/fieldTypes/briefDescription": "The default title of a new card",
+    "lastTransitioned": "2026-12-09T15:46:09.230Z"
+}

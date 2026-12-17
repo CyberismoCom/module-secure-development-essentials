@@ -1,0 +1,11 @@
+== Parameters
+
+* `TaskIdentifier`: the identifier of the activity
+* `EvidenceIdentifier`: the identifier of the evidence
+* `EvidenceTitle`: the title of the evidence
+
+== Description
+
+The evidence is planned evidence of the activity. The evidence counts in the assessment of the activity. Only the cards of one project are linked.
+
+The activity gets a button that creates the evidence only if a `secdeva_evidenceTemplate` fact names the template, the label of the button, and the identifier of the phase that gets the new card. The phase must be in the same project as the activity.
