@@ -264,9 +264,15 @@ secdeva_assessmentOrder("notApplicable", 6).
 % approved document stay in the tree. Lists and pages have no closed state, so
 % they stay too.
 %
-% Closed evidence with child cards other than review tasks and checklist items
-% stays in the tree, because users work in them, for example an archived
-% threat model with its threats.
+% Closed evidence with cards other than review tasks and checklist items under
+% it, at any level, stays in the tree, because users work in them, for example
+% an archived threat model with its threats, or a task under a review task.
+%
+% Closed evidence that needs attention also stays in the tree:
+% secdeva_closedEvidenceNeedsAttention(Evidence) means that Evidence still counts
+% for the activity and fails a policy check, for example a passed review with no
+% owner. Its assessment is then "notOk". The failures of a replaced review or an
+% archived document need no attention, because these do not count.
 %
 % The counts and the progress figures do not change. In a security project,
 % the rules that count cards and read "not hiddenInTreeView" count tasks, security targets,
@@ -302,9 +308,10 @@ hiddenInTreeView(PhaseRegister) :-
   not secdeva_phaseRegisterHasSubproject(PhaseRegister).
 
 secdeva_evidenceHasWork(Evidence) :-
-  parent(Child, Evidence),
-  not base_projectCardType(Child, "base/cardTypes/reviewTask"),
-  not base_projectCardType(Child, "base/cardTypes/checklistItem").
+  secdeva_closedEvidence(_, Evidence),
+  ancestor(Card, Evidence),
+  not base_projectCardType(Card, "base/cardTypes/reviewTask"),
+  not base_projectCardType(Card, "base/cardTypes/checklistItem").
 
 secdeva_closedEvidence(Control, Review) :-
   secdeva_activity(Control),
@@ -321,8 +328,14 @@ secdeva_closedEvidence(Control, Document) :-
   link(Document, Control, "ismsa/linkTypes/evidences"),
   field(Document, "workflowState", "Archived").
 
+secdeva_closedEvidenceNeedsAttention(Evidence) :-
+  secdeva_closedEvidence(Control, Evidence),
+  secdeva_countedEvidence(Control, Evidence),
+  base_policyCheckFailure(Evidence, _, _, _).
+
 hiddenInTreeView(Evidence) :-
   secdeva_closedEvidence(Control, Evidence),
   secdeva_closestProject(Control, Project),
   secdeva_closestProject(Evidence, Project),
-  not secdeva_evidenceHasWork(Evidence).
+  not secdeva_evidenceHasWork(Evidence),
+  not secdeva_closedEvidenceNeedsAttention(Evidence).

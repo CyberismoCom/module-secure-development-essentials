@@ -347,6 +347,8 @@ secdeva_test_failure(Title, "evidence with cards that users work in is hidden in
 % - current evidence stays: a draft document, an approved document, a draft
 %   review, and a review that failed and that no later review replaces,
 % - a passed review with a task under it stays, because users work in the task,
+%   also when the task is under a review task,
+% - a passed review that fails a policy check stays, because it needs attention,
 % - a phase register under its phase is hidden, but a phase register under
 %   another phase, another register under a phase, and the phase stay.
 
@@ -365,6 +367,10 @@ secdeva_test_synthetic(tree_archivedDocument, "base/cardTypes/controlledDocument
 secdeva_test_synthetic(tree_draftReview, "base/cardTypes/review", tree_project).
 secdeva_test_synthetic(tree_failedReview, "base/cardTypes/review", tree_project).
 secdeva_test_synthetic(tree_reviewWithWork, "base/cardTypes/review", tree_project).
+secdeva_test_synthetic(tree_failingReview, "base/cardTypes/review", tree_project).
+secdeva_test_synthetic(tree_reviewWithDeepWork, "base/cardTypes/review", tree_project).
+secdeva_test_synthetic(tree_deepReviewTask, "base/cardTypes/reviewTask", tree_reviewWithDeepWork).
+secdeva_test_synthetic(tree_deepTask, "base/cardTypes/task", tree_deepReviewTask).
 secdeva_test_synthetic(tree_findingTask, "base/cardTypes/task", tree_reviewWithWork).
 secdeva_test_synthetic(tree_page, "secdeva/cardTypes/page", tree_project).
 secdeva_test_synthetic(tree_otherProject, "secdeva/cardTypes/project2", none).
@@ -388,6 +394,8 @@ field(tree_phaseOther, "base/fieldTypes/identifier", "secdeva_test_other-registe
 field(tree_review, "workflowState", "Passed").
 field(tree_otherReview, "workflowState", "Passed").
 field(tree_reviewWithWork, "workflowState", "Passed").
+field(tree_failingReview, "workflowState", "Passed").
+field(tree_reviewWithDeepWork, "workflowState", "Passed").
 field(tree_draftReview, "workflowState", "Draft").
 field(tree_failedReview, "workflowState", "Failed").
 field(tree_draftDocument, "workflowState", "Draft").
@@ -399,6 +407,26 @@ secdeva_test_treeEvidence(tree_review).
 secdeva_test_treeEvidence(tree_page).
 secdeva_test_treeEvidence(tree_otherReview).
 secdeva_test_treeEvidence(tree_reviewWithWork).
+secdeva_test_treeEvidence(tree_failingReview).
+secdeva_test_treeEvidence(tree_reviewWithDeepWork).
+
+% The passed reviews have an owner and a classification, so that they pass the
+% policy checks. tree_failingReview has neither, so it fails them.
+
+field(Review, "base/fieldTypes/owner", "test.owner@example.com") :-
+    secdeva_test_cleanReview(Review).
+field(Review, "base/fieldTypes/informationClassification", "internal") :-
+    secdeva_test_cleanReview(Review).
+secdeva_test_cleanReview(tree_review).
+secdeva_test_cleanReview(tree_otherReview).
+secdeva_test_cleanReview(tree_reviewWithWork).
+secdeva_test_cleanReview(tree_reviewWithDeepWork).
+
+secdeva_test_failure(Review, "a passed review of the tests fails a policy check") :-
+    secdeva_test_cleanReview(Review),
+    base_policyCheckFailure(Review, _, _, _).
+secdeva_test_failure(tree_failingReview, "the review does not fail a policy check") :-
+    not base_policyCheckFailure(tree_failingReview, _, _, _).
 secdeva_test_treeEvidence(tree_draftReview).
 secdeva_test_treeEvidence(tree_failedReview).
 secdeva_test_treeEvidence(tree_draftDocument).
@@ -442,6 +470,12 @@ secdeva_test_failure(tree_draftReview, "a review in progress is hidden in the tr
     hiddenInTreeView(tree_draftReview).
 secdeva_test_failure(tree_failedReview, "a failed review that no later review replaces is hidden in the tree") :-
     hiddenInTreeView(tree_failedReview).
+secdeva_test_failure(tree_failingReview, "a passed review that fails a policy check is hidden in the tree") :-
+    hiddenInTreeView(tree_failingReview).
+secdeva_test_failure(tree_reviewWithDeepWork, "a passed review with a task under a review task is hidden in the tree") :-
+    hiddenInTreeView(tree_reviewWithDeepWork).
+secdeva_test_failure(tree_deepTask, "a task under a review task of a passed review is hidden in the tree") :-
+    hiddenInTreeView(tree_deepTask).
 secdeva_test_failure(tree_reviewWithWork, "a passed review with a task under it is hidden in the tree") :-
     hiddenInTreeView(tree_reviewWithWork).
 secdeva_test_failure(tree_findingTask, "a task under a passed review is hidden in the tree") :-

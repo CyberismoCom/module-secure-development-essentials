@@ -24,4 +24,4 @@ The rules of the ISMS essentials module check the activities and their evidence.
 * A phase page shows its activities, their assessment, and the reasons for the assessment.
 * An activity that is not started or in progress is in a group of its own. It is not in the list of activities that need attention.
 * The phase has a progress in the tree.
-* The tree does not show the evidence of the activities. The phase pages and the activity pages link to it.
+* The tree shows the current documents, the lists, and the evidence that needs work. It does not show the closed evidence: passed reviews, reviews that a later review replaces, and archived documents. Closed evidence stays in the tree when it fails a policy check or has other cards than review tasks and checklist items under it. The phase pages and the activity pages link to all evidence.
