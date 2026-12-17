@@ -43,6 +43,11 @@
             "name": "secdeva/fieldTypes/projectWritesSoftware",
             "isCalculated": false,
             "displayName": "Writes software"
+        },
+        {
+            "name": "secdeva/fieldTypes/projectCra",
+            "isCalculated": false,
+            "displayName": "Must meet the EU CRA"
         }
     ],
     "alwaysVisibleFields": [
@@ -55,7 +60,8 @@
         "secdeva/fieldTypes/adoptionStepJustification",
         "base/fieldTypes/identifier",
         "secdeva/fieldTypes/guidedSetUp",
-        "secdeva/fieldTypes/projectWritesSoftware"
+        "secdeva/fieldTypes/projectWritesSoftware",
+        "secdeva/fieldTypes/projectCra"
     ],
     "description": "The security work of a software or hardware development project"
 }

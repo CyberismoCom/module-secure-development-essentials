@@ -452,3 +452,12 @@ secdeva_test_failure_(secdeva_test_noLevel, "should fail the adoption step check
 secdeva_test_failure_(P, "should not fail the adoption step check") :-
   secdeva_test_project(P, _), P != secdeva_test_noLevel,
   policyCheckFailure(P, "Secure development", "Adoption step is a required field", _, _).
+
+% secdeva asks no question about the field "Must meet the EU CRA"
+% (secdeva/fieldTypes/projectCra). The eu-cra module adds the question. The
+% projects that are set up have no answer to it.
+
+secdeva_test_failure_(secdeva_test_ready, "should not ask about the EU CRA in secdeva") :-
+  secdeva_projectQuestion(_, "secdeva/fieldTypes/projectCra", _).
+secdeva_test_failure_(secdeva_test_ready, "should not require a library for the EU CRA field in secdeva") :-
+  secdeva_projectQuestionAdds("secdeva/fieldTypes/projectCra", _).
