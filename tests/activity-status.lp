@@ -18,8 +18,10 @@ The tests cover:
 - the planned evidence that is missing, and the template to create it,
 - the tone of each assessment value,
 - the tree, which hides the phase registers with their activities, in both
-  layouts of a project, and the evidence of the same project, but not the other registers, the threat
-  models, evidence with cards that users work in, a phase register with a
+  layouts of a project, and the closed evidence of the same project (passed
+  reviews, replaced reviews, and archived documents), but not the current
+  documents, the reviews in progress, the registers, the threat models,
+  closed evidence with cards that users work in, a phase register with a
   subproject, or the phases. Synthetic cards cover the cases that the test
   project does not have.
 *%
@@ -247,11 +249,12 @@ secdeva_test_failure(Assessment, "the assessment has more than one tone") :-
 % them. "Test project" has the earlier layout, with the phase registers under
 % the Activities register. "Layered test project" has the layout of the
 % template, with each phase register under its phase. The Activities register stays,
-% because users decide on it which activities are needed. The reviews and documents that are
-% evidence of an activity are hidden too, for example the competence review AS2.
-% Evidence with cards that users work in stays, for example the development
-% tools document DT3 with its tools. Other registers and threat models stay. No
-% phase page is hidden, and each phase keeps its progress.
+% because users decide on it which activities are needed. The closed evidence of
+% an activity is hidden too: the passed competence review AS2, the earlier review
+% AS1 that AS2 replaces, and the archived security context document AS3. Current
+% documents and reviews in progress stay, for example the draft development tools
+% document DT3. Registers and threat models stay. No phase page is hidden, and
+% each phase keeps its progress.
 
 secdeva_test_failure(Title, "a phase register is shown in the tree") :-
     secdeva_copyProgressMetric(Identifier, _),
@@ -318,7 +321,9 @@ secdeva_test_failure(Title, "the evidence is shown in the tree") :-
     secdeva_test_card(Title, Card),
     not hiddenInTreeView(Card).
 
+secdeva_test_hiddenEvidence("AS1 Earlier competence review that failed").
 secdeva_test_hiddenEvidence("AS2 Later competence review that passed").
+secdeva_test_hiddenEvidence("AS3 Archived security context").
 
 secdeva_test_failure(Title, "the fixture is missing") :-
     secdeva_test_hiddenEvidence(Title),
@@ -337,7 +342,11 @@ secdeva_test_failure(Title, "evidence with cards that users work in is hidden in
 %   register stays,
 % - a review of another project that is linked as evidence stays in the tree
 %   of its own project,
-% - a review of the same project, with a review task, is hidden,
+% - closed evidence of the same project is hidden: a passed review with a
+%   review task, and an archived document,
+% - current evidence stays: a draft document, an approved document, a draft
+%   review, and a review that failed and that no later review replaces,
+% - a passed review with a task under it stays, because users work in the task,
 % - a phase register under its phase is hidden, but a phase register under
 %   another phase, another register under a phase, and the phase stay.
 
@@ -350,6 +359,14 @@ secdeva_test_synthetic(tree_other, "ismsa/cardTypes/register", tree_controls).
 secdeva_test_synthetic(tree_control, "ismsa/cardTypes/internalControl", tree_design).
 secdeva_test_synthetic(tree_review, "base/cardTypes/review", tree_project).
 secdeva_test_synthetic(tree_reviewTask, "base/cardTypes/reviewTask", tree_review).
+secdeva_test_synthetic(tree_draftDocument, "base/cardTypes/controlledDocument", tree_project).
+secdeva_test_synthetic(tree_approvedDocument, "base/cardTypes/controlledDocument", tree_project).
+secdeva_test_synthetic(tree_archivedDocument, "base/cardTypes/controlledDocument", tree_project).
+secdeva_test_synthetic(tree_draftReview, "base/cardTypes/review", tree_project).
+secdeva_test_synthetic(tree_failedReview, "base/cardTypes/review", tree_project).
+secdeva_test_synthetic(tree_reviewWithWork, "base/cardTypes/review", tree_project).
+secdeva_test_synthetic(tree_findingTask, "base/cardTypes/task", tree_reviewWithWork).
+secdeva_test_synthetic(tree_page, "secdeva/cardTypes/page", tree_project).
 secdeva_test_synthetic(tree_otherProject, "secdeva/cardTypes/project2", none).
 secdeva_test_synthetic(tree_otherReview, "base/cardTypes/review", tree_otherProject).
 secdeva_test_synthetic(tree_phase, "secdeva/cardTypes/phase", tree_project).
@@ -368,16 +385,34 @@ field(tree_phase, "base/fieldTypes/identifier", "secdeva_phase_verification").
 field(tree_activities, "base/fieldTypes/identifier", "secdeva_register_verification-controls").
 field(tree_wrongActivities, "base/fieldTypes/identifier", "secdeva_register_releases-controls").
 field(tree_phaseOther, "base/fieldTypes/identifier", "secdeva_test_other-register").
-link(tree_review, tree_control, "ismsa/linkTypes/evidences").
-link(tree_otherReview, tree_control, "ismsa/linkTypes/evidences").
+field(tree_review, "workflowState", "Passed").
+field(tree_otherReview, "workflowState", "Passed").
+field(tree_reviewWithWork, "workflowState", "Passed").
+field(tree_draftReview, "workflowState", "Draft").
+field(tree_failedReview, "workflowState", "Failed").
+field(tree_draftDocument, "workflowState", "Draft").
+field(tree_approvedDocument, "workflowState", "Approved").
+field(tree_archivedDocument, "workflowState", "Archived").
+link(Evidence, tree_control, "ismsa/linkTypes/evidences") :-
+    secdeva_test_treeEvidence(Evidence).
+secdeva_test_treeEvidence(tree_review).
+secdeva_test_treeEvidence(tree_page).
+secdeva_test_treeEvidence(tree_otherReview).
+secdeva_test_treeEvidence(tree_reviewWithWork).
+secdeva_test_treeEvidence(tree_draftReview).
+secdeva_test_treeEvidence(tree_failedReview).
+secdeva_test_treeEvidence(tree_draftDocument).
+secdeva_test_treeEvidence(tree_approvedDocument).
+secdeva_test_treeEvidence(tree_archivedDocument).
 
-% The reviews of the synthetic activity have no assessment. Each review gets a
-% status row without an assessment.
+% The page of the synthetic activity has no workflow state, so it has no
+% assessment. It gets a status row without an assessment.
 
-secdeva_test_failure(Review, "evidence without an assessment has no status row") :-
-    link(Review, tree_control, "ismsa/linkTypes/evidences"),
-    secdeva_closestProject(Review, tree_project),
-    not secdeva_activityEvidence(tree_control, Review, "", "").
+secdeva_test_failure(tree_page, "evidence without an assessment has no status row") :-
+    not secdeva_activityEvidence(tree_control, tree_page, "", "").
+
+secdeva_test_failure(tree_page, "a page is hidden in the tree") :-
+    hiddenInTreeView(tree_page).
 
 secdeva_test_failure(tree_foundation, "a phase register with a subproject is hidden in the tree") :-
     hiddenInTreeView(tree_foundation).
@@ -395,8 +430,22 @@ secdeva_test_failure(tree_phase, "a phase is hidden in the tree") :-
     hiddenInTreeView(tree_phase).
 secdeva_test_failure(tree_otherReview, "evidence of another project is hidden in the tree") :-
     hiddenInTreeView(tree_otherReview).
-secdeva_test_failure(tree_review, "the evidence is shown in the tree") :-
+secdeva_test_failure(tree_review, "a passed review is shown in the tree") :-
     not hiddenInTreeView(tree_review).
+secdeva_test_failure(tree_archivedDocument, "an archived document is shown in the tree") :-
+    not hiddenInTreeView(tree_archivedDocument).
+secdeva_test_failure(tree_draftDocument, "a draft document is hidden in the tree") :-
+    hiddenInTreeView(tree_draftDocument).
+secdeva_test_failure(tree_approvedDocument, "an approved document is hidden in the tree") :-
+    hiddenInTreeView(tree_approvedDocument).
+secdeva_test_failure(tree_draftReview, "a review in progress is hidden in the tree") :-
+    hiddenInTreeView(tree_draftReview).
+secdeva_test_failure(tree_failedReview, "a failed review that no later review replaces is hidden in the tree") :-
+    hiddenInTreeView(tree_failedReview).
+secdeva_test_failure(tree_reviewWithWork, "a passed review with a task under it is hidden in the tree") :-
+    hiddenInTreeView(tree_reviewWithWork).
+secdeva_test_failure(tree_findingTask, "a task under a passed review is hidden in the tree") :-
+    hiddenInTreeView(tree_findingTask).
 
 secdeva_test_failure(Title, "a register is hidden in the tree") :-
     secdeva_register(Register),
@@ -405,9 +454,22 @@ secdeva_test_failure(Title, "a register is hidden in the tree") :-
     hiddenInTreeView(Register),
     field(Register, "title", Title).
 
-secdeva_test_failure(Title, "a threat model is hidden in the tree") :-
+% A threat model is hidden only when it is archived and has no cards under it.
+% The archived threat model of the layered test project has its threats, so it
+% stays.
+
+secdeva_test_failure(Title, "a threat model that is not archived is hidden in the tree") :-
     base_projectCardType(ThreatModel, "secdeva/cardTypes/threatModel"),
     link(ThreatModel, _, "ismsa/linkTypes/evidences"),
+    not field(ThreatModel, "workflowState", "Archived"),
+    hiddenInTreeView(ThreatModel),
+    field(ThreatModel, "title", Title).
+
+secdeva_test_failure(Title, "an archived threat model with cards under it is hidden in the tree") :-
+    base_projectCardType(ThreatModel, "secdeva/cardTypes/threatModel"),
+    link(ThreatModel, _, "ismsa/linkTypes/evidences"),
+    field(ThreatModel, "workflowState", "Archived"),
+    parent(_, ThreatModel),
     hiddenInTreeView(ThreatModel),
     field(ThreatModel, "title", Title).
 

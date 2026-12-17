@@ -247,12 +247,33 @@ secdeva_assessmentOrder("notApplicable", 6).
 % users decide on it which activities are needed. A phase register that contains a
 % subproject stays, so that the tree shows the subproject.
 %
-% The tree also does not show the evidence of the activities: reviews and
-% documents of the same project, with their child cards. Dated reviews would
-% otherwise fill the tree. The activity pages and the phase pages link to the
-% evidence, and search finds it. These stay in the tree, because users work in
-% them: registers, threat models, and evidence with child cards other than
-% review tasks and checklist items, such as the development tools document.
+% The tree shows the current documents, the lists, and the active work of the
+% activities. It does not show the closed evidence of an activity of the same
+% project, with its child cards, so that dated reviews do not fill the tree
+% (decision E20-D14). The activity pages and the phase pages link to the closed
+% evidence, and search finds it.
+%
+% secdeva_closedEvidence(Control, Evidence): Evidence is linked to Control, and
+% its work is done:
+% - a review that passed (base/workflows/review: "Passed"),
+% - a review that a later review of the same activity replaces
+%   (ismsa_supersededReview), for example an earlier review that failed,
+% - an archived document, threat model, or role assignment ("Archived" in
+%   base/workflows/controlledDocument and base/workflows/roleAssignment).
+% A draft review, a review that failed and is not replaced, and a draft or
+% approved document stay in the tree. Lists and pages have no closed state, so
+% they stay too.
+%
+% Closed evidence with child cards other than review tasks and checklist items
+% stays in the tree, because users work in them, for example an archived
+% threat model with its threats.
+%
+% The counts and the progress figures do not change. In a security project,
+% the rules that count cards and read "not hiddenInTreeView" count tasks, security targets,
+% registers, risks, requirements, and controls, not evidence. The evidence that
+% the tree shows and that these rules hid before has only review tasks and
+% checklist items under it. Only base/reports/usageMetrics, which counts the
+% cards that the tree shows, gives a larger number.
 %
 % The progress of the phases does not change, because it is calculated from
 % the activities in the phase registers, whether the tree shows them or not.
@@ -285,11 +306,23 @@ secdeva_evidenceHasWork(Evidence) :-
   not base_projectCardType(Child, "base/cardTypes/reviewTask"),
   not base_projectCardType(Child, "base/cardTypes/checklistItem").
 
-hiddenInTreeView(Evidence) :-
+secdeva_closedEvidence(Control, Review) :-
   secdeva_activity(Control),
-  link(Evidence, Control, "ismsa/linkTypes/evidences"),
+  link(Review, Control, "ismsa/linkTypes/evidences"),
+  base_projectCardType(Review, "base/cardTypes/review"),
+  field(Review, "workflowState", "Passed").
+
+secdeva_closedEvidence(Control, Review) :-
+  secdeva_activity(Control),
+  ismsa_supersededReview(Control, Review).
+
+secdeva_closedEvidence(Control, Document) :-
+  secdeva_activity(Control),
+  link(Document, Control, "ismsa/linkTypes/evidences"),
+  field(Document, "workflowState", "Archived").
+
+hiddenInTreeView(Evidence) :-
+  secdeva_closedEvidence(Control, Evidence),
   secdeva_closestProject(Control, Project),
   secdeva_closestProject(Evidence, Project),
-  not secdeva_register(Evidence),
-  not base_projectCardType(Evidence, "secdeva/cardTypes/threatModel"),
   not secdeva_evidenceHasWork(Evidence).
