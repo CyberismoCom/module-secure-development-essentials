@@ -255,6 +255,43 @@ secdeva_test_failure("secdeva_test_map_task-i -> secdeva_test_map_compliance-i",
     secdeva_test_externalCard("secdeva_test_map_compliance-i", Requirement),
     not link(Task, Requirement, "ismsa/linkTypes/implements").
 
+% The planned controls of ismsa are in the programme too. A NIS2 requirement in
+% the project, or in the project inside it, has its planned controls in the
+% programme in another workspace: they are external, not missing, and the other
+% workspace assesses all of the requirement.
+
+% secdeva_test_nis2(Identifier, PlannedControl)
+secdeva_test_nis2("ismsa_nis2_art-23", "ismsa_control_contact-with-authorities").
+secdeva_test_nis2("ismsa_nis2_art-23", "ismsa_control_notify-about-vulnerabilities-and-incidents").
+secdeva_test_nis2("ismsa_nis2_art-20-2", "ismsa_control_training-and-awareness").
+
+secdeva_test_nis2Card(Id, Card) :-
+    secdeva_test_nis2(Id, _),
+    secdeva_test_externalProject(Project),
+    ancestor(Card, Project),
+    field(Card, "base/fieldTypes/identifier", Id).
+
+secdeva_test_failure(Id, "fixture missing") :-
+    secdeva_test_nis2(Id, _),
+    not secdeva_test_nis2Card(Id, _).
+
+secdeva_test_failure(Id, @concatenate("planned control is not external: ", Control)) :-
+    secdeva_test_nis2(Id, Control),
+    secdeva_test_nis2Card(Id, Card),
+    not ismsa_externalImplementation(Card, Control).
+
+secdeva_test_failure(Id, "a planned control is reported missing") :-
+    secdeva_test_nis2Card(Id, Card),
+    ismsa_missingImplementation(Card, _).
+
+secdeva_test_failure(Id, "not external as a whole") :-
+    secdeva_test_nis2Card(Id, Card),
+    not ismsa_assessedRequirementWhollyExternal(Card).
+
+secdeva_test_failure(Id, "assessment is not open") :-
+    secdeva_test_nis2Card(Id, Card),
+    not field(Card, "base/fieldTypes/assessment", "open").
+
 % With several programmes, no project is linked automatically, and a project
 % that is in no programme and has no answer gets a notification. Only the
 % legacy project below has a link, which a user made.
