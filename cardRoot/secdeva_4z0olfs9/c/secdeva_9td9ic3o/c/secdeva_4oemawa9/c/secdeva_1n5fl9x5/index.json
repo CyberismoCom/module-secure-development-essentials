@@ -1,0 +1,13 @@
+{
+    "rank": "0|i",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-09T15:44:53.598Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "secdeva_prerequisiteTask(First, Second)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-09T15:46:05.238Z",
+    "base/fieldTypes/category": "Activities and evidence",
+    "base/fieldTypes/briefDescription": "An activity needs another activity first",
+    "lastTransitioned": "2026-12-09T15:46:05.238Z"
+}

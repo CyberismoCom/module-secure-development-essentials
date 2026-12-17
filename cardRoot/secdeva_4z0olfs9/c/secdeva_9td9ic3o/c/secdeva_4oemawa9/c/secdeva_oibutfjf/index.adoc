@@ -1,0 +1,8 @@
+== Parameters
+
+* `First`: the identifier of the activity that comes first
+* `Second`: the identifier of the activity that comes after it
+
+== Description
+
+The rules link the two activities of one project with the link type "precedes" (`secdeva/linkTypes/precedes`). Cards that the tree hides are not linked.
