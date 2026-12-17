@@ -1,6 +1,8 @@
 The changes in each version, newest first.
 
-== Unreleased
+== 1.17.0
+
+This version needs ismsa 1.16.0 or later.
 
 Documentation:
 
@@ -13,8 +15,6 @@ Security project:
 * The security project has the field "Must meet the EU CRA" (`secdeva/fieldTypes/projectCra`). The secure development essentials module asks no question about it. The EU CRA module adds the question to the guided set-up.
 
 Governance programme:
-
-This part needs ismsa 1.16.0 or later.
 
 * The security project has the field "Governance programme" (`secdeva/fieldTypes/governanceProgramme`), with the values "In this workspace" (`here`) and "In another workspace" (`elsewhere`). The field starts empty. While it is empty, the shared activities that the project needs count as missing, as before. A project inside another project, with the field empty, has the answer of the closest project above it.
 * The new calculation `secdeva/calculations/projectProgramme`. When the workspace has exactly one governance programme, a security project that is not inside a programme or another project gets an automatic "governed by" link to it. The policy check "Governance programme not found" fails when the field says "In this workspace" and the project has no programme. The notification "Several governance programmes" tells the user to move the project into its programme. The notification "Governance programme in this workspace" says that the scores use the programme in this workspace when the field says "In another workspace".
