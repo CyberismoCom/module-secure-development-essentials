@@ -12,6 +12,16 @@ The project card has the card type "Security project" (`secdeva/cardTypes/projec
 
 The fields of the project card hold the description of the product, the owner, the adoption step, the answers to the questions of the set-up, and the field "Guided set-up". The field "Must meet the EU CRA" is for the EU CRA module, which adds its question to the set-up. Without the EU CRA module, the set-up does not ask it.
 
+=== The governance programme
+
+The project uses the shared activities of a governance programme of the ISMS essentials module, for example the activity "Contact with authorities". The project finds its programme in one of these ways:
+
+* The project is inside the programme.
+* The project is linked to the programme with "governed by" (`ismsa/linkTypes/governedBy`). When the workspace has exactly one programme, a project that is not inside a programme or another project gets this link automatically.
+* The field "Governance programme" (`secdeva/fieldTypes/governanceProgramme`) says "In another workspace". The programme in the other workspace then assesses the shared activities, and the compliance score of the project counts only the project work.
+
+A programme in this workspace wins over the field. The field starts empty. A project inside another project, with the field empty, takes the answer "In another workspace" from the closest project above it. With no programme and no answer, the shared activities that the project needs count as missing.
+
 === Adoption steps
 
 The adoption step of the project decides which activities the project needs. Step 1 has the essential activities. Step 2 adds more activities. An activity without an adoption step is in every project. The dashboard and the progress count only the activities that the project needs. A phase page lists the activities of a higher step in a collapsed section. A change of the step does not create or remove activity cards.
@@ -23,12 +33,15 @@ The set-up asks questions about the work. A "yes" adds a library to the project.
 == What the rules check
 
 * A project that is not in the state Draft must have an adoption step. Without one, the policy check "Adoption step is a required field" fails.
+* When the field "Governance programme" says "In this workspace", but the project has no programme, the policy check "Governance programme not found" fails.
 * Each set-up step is done when the project card has what the step asks for. For example, step 1 is done when the title is not the default title "Untitled security project".
 
 == What you see
 
 * While the project card is in the state Draft, it shows the guided set-up. The button of the last step adds the libraries, moves the card out of Draft, and sets the field "Guided set-up" to false. The card then shows the dashboard.
 * The dashboard shows the progress of each phase and the next steps.
+* When the workspace has several governance programmes, the field "Governance programme" is empty, and the project is not in a programme, the notification "Several governance programmes" tells you to move the project into its programme.
+* When the field says "In another workspace", but the project has a programme in this workspace, the notification "Governance programme in this workspace" says that the scores use the programme in this workspace.
 * The project card stays on the dashboard when someone clears the field "Guided set-up" or moves the card back to Draft. Other users work in the project, and their view must not change. Set-up steps that are still open show as a notice above the dashboard.
 
 The card type "Development project (deprecated)" (`secdeva/cardTypes/project`) is the old project. To bring a security project that was made from an older template up to date, see xref:secdeva_iink0yaj.adoc[Update an older project].

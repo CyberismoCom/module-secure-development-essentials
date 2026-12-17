@@ -64,8 +64,8 @@ A module that maps requirements gives these facts by identifier:
 * `secdeva_refines`: a detailed security requirement refines a more general one (link type "refines").
 * `secdeva_implements`: an activity or a security requirement implements a compliance requirement (link type "implements").
 
-The rules link only the cards of one project, and not the cards of another project. If the project has no card with the identifier of the implementation, a card with that identifier in the closest ISMS home implements the requirement. That card must be outside all projects, so several projects can share one activity.
+The rules link only the cards of one project, and not the cards of another project. If the project has no card with the identifier of the implementation, a card with that identifier in the governance programme of the requirement (`ismsa_programmeOf`) implements the requirement. That card must be outside all projects, so several projects can share one activity. When the programme is in another workspace (`ismsa_programmeExternal`), a shared activity of the programme (`ismsa_programmeImplementation`) is external, and not missing. The rules then declare `ismsa_externalImplementation` in place of `ismsa_missingImplementation`.
 
 == Extensions that this module registers
 
-The secure development essentials module registers no libraries in other modules. It gives facts to the ISMS essentials module, for example `ismsa_asset` for the elements of a threat model and for the products.
+The secure development essentials module registers no libraries in other modules. It gives facts to the ISMS essentials module, for example `ismsa_asset` for the elements of a threat model and for the products. It declares `ismsa_programmeExternalDeclared` for a security project whose governance programme is in another workspace, and it links a project to the only programme of the workspace with "governed by" (`secdeva/calculations/projectProgramme`).

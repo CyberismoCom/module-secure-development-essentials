@@ -1,0 +1,1 @@
+A copy of compliance requirement H. Its programme is in this workspace, so the shared activity that it needs is missing, not external.

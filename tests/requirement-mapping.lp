@@ -179,4 +179,243 @@ secdeva_test_failure(Id, @concatenate("policy check failed: ", Title)) :-
     base_policyCheckFailure(Card, _, Title, _),
     Title != "Requirement review differs from the register".
 
+%
+% A governance programme in another workspace (E21)
+%
+% The test content has two governance programmes, so no security project at the
+% root is linked to a programme automatically. The fixtures are under "Test
+% content" > "Mapping test: project with a programme in another workspace" and
+% "Mapping test: project with the programme in this workspace". The shared
+% activity of the test is a programme implementation, as an extension module
+% would say.
+%
+
+ismsa_programmeImplementation("secdeva_test_map_central-control").
+secdeva_implements("secdeva_test_map_central-control", "secdeva_test_map_compliance-h", "").
+secdeva_implements("secdeva_test_map_central-control", "secdeva_test_map_compliance-i", "").
+secdeva_implements("secdeva_test_map_task-i", "secdeva_test_map_compliance-i", "").
+
+secdeva_test_externalProject(Project) :-
+    projectCard(Project),
+    field(Project, "title", "Mapping test: project with a programme in another workspace").
+
+secdeva_test_hereProject(Project) :-
+    projectCard(Project),
+    field(Project, "title", "Mapping test: project with the programme in this workspace").
+
+% secdeva_test_expectExternal(Identifier, Assessment, Explanation, Whole)
+secdeva_test_expectExternal("secdeva_test_map_compliance-h", "open", "The requirement is needed. The governance programme in another workspace assesses it", yes).
+secdeva_test_expectExternal("secdeva_test_map_compliance-i", "notStarted", "The requirement is needed, but nothing that implements it has started yet. The governance programme in another workspace assesses the rest", no).
+
+% A card of the legacy project below also has the external project as a
+% closest project. Its tests are separate.
+
+secdeva_test_externalCard(Id, Card) :-
+    secdeva_test_externalProject(Project),
+    secdeva_closestProject(Card, Project),
+    not secdeva_test_legacyH(Card),
+    field(Card, "base/fieldTypes/identifier", Id).
+
+secdeva_test_failure(Id, "fixture missing") :-
+    secdeva_test_expectExternal(Id, _, _, _),
+    not secdeva_test_externalCard(Id, _).
+
+secdeva_test_failure(Id, @concatenate("assessment is not ", Expected)) :-
+    secdeva_test_expectExternal(Id, Expected, _, _),
+    secdeva_test_externalCard(Id, Card),
+    not field(Card, "base/fieldTypes/assessment", Expected).
+
+secdeva_test_failure(Id, @concatenate("explanation is not: ", Expected)) :-
+    secdeva_test_expectExternal(Id, _, Expected, _),
+    secdeva_test_externalCard(Id, Card),
+    not field(Card, "base/fieldTypes/assessmentExplanation", Expected).
+
+secdeva_test_failure(Id, "the shared activity is not external") :-
+    secdeva_test_expectExternal(Id, _, _, _),
+    secdeva_test_externalCard(Id, Card),
+    not ismsa_externalImplementation(Card, "secdeva_test_map_central-control").
+
+secdeva_test_failure(Id, "a mapped implementation is reported missing") :-
+    secdeva_test_expectExternal(Id, _, _, _),
+    secdeva_test_externalCard(Id, Card),
+    ismsa_missingImplementation(Card, _).
+
+secdeva_test_failure(Id, "external as a whole is wrong") :-
+    secdeva_test_expectExternal(Id, _, _, yes),
+    secdeva_test_externalCard(Id, Card),
+    not ismsa_assessedRequirementWhollyExternal(Card).
+
+secdeva_test_failure(Id, "external as a whole is wrong") :-
+    secdeva_test_expectExternal(Id, _, _, no),
+    secdeva_test_externalCard(Id, Card),
+    ismsa_assessedRequirementWhollyExternal(Card).
+
+secdeva_test_failure("secdeva_test_map_task-i -> secdeva_test_map_compliance-i", "link missing") :-
+    secdeva_test_externalCard("secdeva_test_map_task-i", Task),
+    secdeva_test_externalCard("secdeva_test_map_compliance-i", Requirement),
+    not link(Task, Requirement, "ismsa/linkTypes/implements").
+
+% The planned controls of ismsa are in the programme too. A NIS2 requirement in
+% the project, or in the project inside it, has its planned controls in the
+% programme in another workspace: they are external, not missing, and the other
+% workspace assesses all of the requirement.
+
+% secdeva_test_nis2(Identifier, PlannedControl)
+secdeva_test_nis2("ismsa_nis2_art-23", "ismsa_control_contact-with-authorities").
+secdeva_test_nis2("ismsa_nis2_art-23", "ismsa_control_notify-about-vulnerabilities-and-incidents").
+secdeva_test_nis2("ismsa_nis2_art-20-2", "ismsa_control_training-and-awareness").
+
+secdeva_test_nis2Card(Id, Card) :-
+    secdeva_test_nis2(Id, _),
+    secdeva_test_externalProject(Project),
+    ancestor(Card, Project),
+    field(Card, "base/fieldTypes/identifier", Id).
+
+secdeva_test_failure(Id, "fixture missing") :-
+    secdeva_test_nis2(Id, _),
+    not secdeva_test_nis2Card(Id, _).
+
+secdeva_test_failure(Id, @concatenate("planned control is not external: ", Control)) :-
+    secdeva_test_nis2(Id, Control),
+    secdeva_test_nis2Card(Id, Card),
+    not ismsa_externalImplementation(Card, Control).
+
+secdeva_test_failure(Id, "a planned control is reported missing") :-
+    secdeva_test_nis2Card(Id, Card),
+    ismsa_missingImplementation(Card, _).
+
+secdeva_test_failure(Id, "not external as a whole") :-
+    secdeva_test_nis2Card(Id, Card),
+    not ismsa_assessedRequirementWhollyExternal(Card).
+
+secdeva_test_failure(Id, "assessment is not open") :-
+    secdeva_test_nis2Card(Id, Card),
+    not field(Card, "base/fieldTypes/assessment", "open").
+
+% With several programmes, no project is linked automatically, and a project
+% that is in no programme and has no answer gets a notification. Only the
+% legacy project below has a link, which a user made.
+
+secdeva_test_failure(Project, "linked to a programme automatically") :-
+    link(Project, _, "ismsa/linkTypes/governedBy"),
+    not field(Project, "title", "Mapping test: legacy project linked to the second programme, inside the project with a programme in another workspace").
+
+secdeva_test_failure("Test project", "no notification about several programmes") :-
+    secdeva_test_mapProject(Project),
+    not notification(Project, "Governance programme", "Several governance programmes", _).
+
+secdeva_test_failure("Mapping test: project with the programme in this workspace", "no policy failure") :-
+    secdeva_test_hereProject(Project),
+    not policyCheckFailure(Project, "Governance programme", "Governance programme not found", _, _).
+
+secdeva_test_failure("Mapping test: project with a programme in another workspace", "unexpected notification") :-
+    secdeva_test_externalProject(Project),
+    notification(Project, "Governance programme", _, _).
+
+% A project inside the project with a programme in another workspace has an
+% empty field. It has the setting of the project above it, so its compliance
+% requirement H is external as a whole, and not missing.
+
+secdeva_test_innerH(Card) :-
+    field(Card, "title", "Mapping test: compliance requirement H in the inner project"),
+    base_projectCardType(Card, "ismsa/cardTypes/assessedComplianceRequirement").
+
+secdeva_test_failure("Inner requirement H", "fixture missing") :-
+    not secdeva_test_innerH(_).
+
+secdeva_test_failure("Inner requirement H", "assessment is not open") :-
+    secdeva_test_innerH(Card),
+    not field(Card, "base/fieldTypes/assessment", "open").
+
+secdeva_test_failure("Inner requirement H", "not external as a whole") :-
+    secdeva_test_innerH(Card),
+    not ismsa_assessedRequirementWhollyExternal(Card).
+
+secdeva_test_failure("Inner requirement H", "a mapped implementation is reported missing") :-
+    secdeva_test_innerH(Card),
+    ismsa_missingImplementation(Card, _).
+
+% A legacy project (secdeva/cardTypes/project) inside the project with a
+% programme in another workspace is linked to the second programme. A card in
+% it has two closest projects: the legacy project and the outer project. The
+% programme of the link wins, so requirement H in it is not external, and the
+% shared activity that the second programme does not have is missing.
+
+secdeva_test_legacyH(Card) :-
+    field(Card, "title", "Mapping test: compliance requirement H in the legacy project"),
+    base_projectCardType(Card, "ismsa/cardTypes/assessedComplianceRequirement").
+
+secdeva_test_failure("Legacy requirement H", "fixture missing") :-
+    not secdeva_test_legacyH(_).
+
+secdeva_test_failure("Legacy requirement H", "fixture does not have two closest projects") :-
+    secdeva_test_legacyH(Card),
+    not 2 = #count { Project : secdeva_closestProject(Card, Project) }.
+
+secdeva_test_failure("Legacy requirement H", "programme is not the second programme") :-
+    secdeva_test_legacyH(Card),
+    not ismsa_programmeOf(Card, Home) : field(Home, "title", "Testing - a second governance programme").
+
+secdeva_test_failure("Legacy requirement H", "has an external implementation") :-
+    secdeva_test_legacyH(Card),
+    ismsa_externalImplementation(Card, _).
+
+secdeva_test_failure("Legacy requirement H", "the shared activity is not missing") :-
+    secdeva_test_legacyH(Card),
+    not ismsa_missingImplementation(Card, "secdeva_test_map_central-control").
+
+% Only the project that answers "In another workspace", the projects inside it,
+% and the project inside a programme that answers so have a programme in
+% another workspace. The legacy project has one too, but its link wins. The project inside the project that
+% answers "In this workspace" does not.
+
+secdeva_test_externalSetting("Mapping test: project with a programme in another workspace").
+secdeva_test_externalSetting("Mapping test: project inside the project with a programme in another workspace").
+secdeva_test_externalSetting("Mapping test: project inside a programme that says the programme is in another workspace").
+secdeva_test_externalSetting("Mapping test: legacy project linked to the second programme, inside the project with a programme in another workspace").
+
+secdeva_test_failure(Title, "programme in another workspace") :-
+    ismsa_programmeExternalDeclared(Project),
+    field(Project, "title", Title),
+    not secdeva_test_externalSetting(Title).
+
+secdeva_test_failure(Title, "no programme in another workspace") :-
+    secdeva_test_externalSetting(Title),
+    not ismsa_programmeExternalDeclared(Project) : field(Project, "title", Title).
+
+secdeva_test_failure("Mapping test: project inside the project with the programme in this workspace", "fixture missing") :-
+    not field(_, "title", "Mapping test: project inside the project with the programme in this workspace").
+
+% A project that answers "In this workspace" gets the policy failure, and not the
+% notification about several programmes.
+
+secdeva_test_failure("Mapping test: project with the programme in this workspace", "notification about several programmes") :-
+    secdeva_test_hereProject(Project),
+    notification(Project, "Governance programme", "Several governance programmes", _).
+
+% A project inside a programme that answers "In another workspace" keeps the
+% programme of the tree, and a notification says so.
+
+secdeva_test_inProgrammeElsewhere(Project) :-
+    projectCard(Project),
+    field(Project, "title", "Mapping test: project inside a programme that says the programme is in another workspace").
+
+secdeva_test_failure("Project inside a programme, answer elsewhere", "fixture missing") :-
+    not secdeva_test_inProgrammeElsewhere(_).
+
+secdeva_test_failure("Project inside a programme, answer elsewhere", "no notification about the programme in this workspace") :-
+    secdeva_test_inProgrammeElsewhere(Project),
+    not notification(Project, "Governance programme", "Governance programme in this workspace", _).
+
+secdeva_test_failure("Project inside a programme, answer elsewhere", "programme in another workspace applies") :-
+    secdeva_test_inProgrammeElsewhere(Project),
+    ismsa_programmeExternal(Project).
+
+% The project inside a programme keeps the programme of the tree, and its
+% compliance requirement is not external.
+
+secdeva_test_failure("secdeva_test_map_compliance-g", "external in a project inside a programme") :-
+    field(Requirement, "base/fieldTypes/identifier", "secdeva_test_map_compliance-g"),
+    ismsa_externalImplementation(Requirement, _).
+
 result((Subject, Reason)) :- secdeva_test_failure(Subject, Reason).
