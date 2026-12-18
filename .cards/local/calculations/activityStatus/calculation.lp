@@ -91,7 +91,7 @@ secdeva_activityItemFailure(Control, Register, Item, Title, Message) :-
   secdeva_activity(Control),
   secdeva_countedEvidence(Control, Register),
   secdeva_register(Register),
-  secdeva_registerMember(Item, Register),
+  secdeva_registerItem(Item, Register),
   base_policyCheckFailure(Item, _, Title, Message).
 
 secdeva_activityFailedItem(Control, Register, Item, Failures) :-
@@ -231,8 +231,7 @@ secdeva_evidenceNextAction(Document, "Open the threat model and fix its policy c
   base_policyCheckFailure(Document, _, _, _).
 
 secdeva_evidenceNextAction(Register, "Add items to the list.") :-
-  secdeva_register(Register),
-  not secdeva_registerMember(_, Register).
+  secdeva_emptyRegister(Register).
 
 %
 % Tones for the content styles

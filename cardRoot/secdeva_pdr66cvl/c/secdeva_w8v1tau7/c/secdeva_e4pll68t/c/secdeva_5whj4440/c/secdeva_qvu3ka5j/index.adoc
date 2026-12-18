@@ -1,0 +1,1 @@
+Fixture for `tests/activity-status.lp`. The technology assessment is archived, and it is the only item of the register "Technology assessments" of the layered test project. An archived item does not count, so the register is still empty, and it is not evidence of the activity "Manage third-party technologies".

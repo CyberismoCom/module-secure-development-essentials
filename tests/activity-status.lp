@@ -17,7 +17,7 @@ The tests cover:
   limit of five failed items for each register in the lists of the reports,
 - the planned evidence that is missing, and the template to create it,
 - a planned register that is empty, which is not evidence yet, but has a
-  status row and is not missing,
+  status row and is not missing, and a register whose only item is archived,
 - the tone of each assessment value,
 - the tree, which hides the phase registers with their activities, in both
   layouts of a project, and the evidence of the same project, but not the other registers, the threat
@@ -182,6 +182,31 @@ secdeva_test_failure("Technology assessments", "the empty register has no status
 secdeva_test_failure("Technology assessments", "the empty register is listed as missing") :-
     secdeva_test_activity("Test project", "Manage third-party technologies", Control),
     secdeva_activityMissingEvidence(Control, "secdeva_register_technology-assessments", _).
+
+% An archived item does not count. AS4 is the only item of the register
+% "Technology assessments" of the layered test project, so that register is
+% empty, not linked, and "open", and its failed checks do not count.
+
+secdeva_test_failure("AS4 Archived technology assessment, the only item of its register", "the fixture is missing") :-
+    not secdeva_test_card("AS4 Archived technology assessment, the only item of its register", _).
+
+secdeva_test_failure("AS4 Archived technology assessment, the only item of its register", "a register with only an archived item is not empty") :-
+    secdeva_test_card("AS4 Archived technology assessment, the only item of its register", Item),
+    parent(Item, Register),
+    not secdeva_emptyRegister(Register).
+
+secdeva_test_failure("AS4 Archived technology assessment, the only item of its register", "a register with only an archived item is not 'open'") :-
+    secdeva_test_card("AS4 Archived technology assessment, the only item of its register", Item),
+    parent(Item, Register),
+    not field(Register, "base/fieldTypes/assessment", "open").
+
+secdeva_test_failure("AS4 Archived technology assessment, the only item of its register", "an archived item is a register item") :-
+    secdeva_test_card("AS4 Archived technology assessment, the only item of its register", Item),
+    secdeva_registerItem(Item, _).
+
+secdeva_test_failure("Manage third-party technologies", "the activity with only an archived item is not 'Not started'") :-
+    secdeva_test_activity("Layered test project", "Manage third-party technologies", Control),
+    not field(Control, "base/fieldTypes/assessment", "notStarted").
 
 secdeva_test_failure("Risks", "a register with items is not linked as evidence") :-
     secdeva_test_activity("Test project", "Manage high-level risks", Control),

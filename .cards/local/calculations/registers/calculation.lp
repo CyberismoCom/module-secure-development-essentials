@@ -135,6 +135,13 @@ secdeva_registerMember(Asset, Register) :-
 % Assessment
 %
 
+% secdeva_registerItem(Item, Register) means that Item is a member of Register that still
+% applies. An archived item does not count in the assessment of the register.
+
+secdeva_registerItem(Item, Register) :-
+  secdeva_registerMember(Item, Register),
+  not field(Item, "workflowState", "Archived").
+
 % secdeva_emptyRegister(Register) means that Register has no items. An empty register
 % has the assessment "open". It is not evidence of an activity yet (the link rule in
 % secdeva/calculations/evidence), so a new project does not show the activity as
@@ -142,7 +149,7 @@ secdeva_registerMember(Asset, Register) :-
 
 secdeva_emptyRegister(Register) :-
   secdeva_register(Register),
-  not secdeva_registerMember(_, Register).
+  not secdeva_registerItem(_, Register).
 
 field(Register, "base/fieldTypes/assessment", "open" ):-
   secdeva_emptyRegister(Register).
@@ -154,24 +161,24 @@ field(Register, "base/fieldTypes/assessmentExplanation", "The register does not 
 
 field(Register, "base/fieldTypes/assessment", "notOk" ):-
   secdeva_register(Register),
-  secdeva_registerMember(Item, Register),
+  secdeva_registerItem(Item, Register),
   base_policyCheckFailure(Item, _, _, _).
 
 field(Register, "base/fieldTypes/assessmentExplanation", "There are policy check failures in the items of this register. Fix the policy check failures." ):-
   secdeva_register(Register),
-  secdeva_registerMember(Item, Register),
+  secdeva_registerItem(Item, Register),
   base_policyCheckFailure(Item, _, _, _).
 
 % If all the items have no failures, then the assessment of the register is OK
 
 field(Register, "base/fieldTypes/assessment", "ok" ):-
   secdeva_register(Register),
-  secdeva_registerMember(_, Register),
+  not secdeva_emptyRegister(Register),
   not base_policyCheckFailure(Item, _, _, _) :
-  secdeva_registerMember(Item, Register).
+  secdeva_registerItem(Item, Register).
 
 field(Register, "base/fieldTypes/assessmentExplanation", "The register contains items and there are no policy check failures." ):-
   secdeva_register(Register),
-  secdeva_registerMember(_, Register),
+  not secdeva_emptyRegister(Register),
   not base_policyCheckFailure(Item, _, _, _) :
-  secdeva_registerMember(Item, Register).
+  secdeva_registerItem(Item, Register).
