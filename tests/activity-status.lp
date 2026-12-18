@@ -579,20 +579,23 @@ secdeva_test_failure(f, "the number of failed checks of an item is not two") :-
 % Closed register items that do not count
 %
 % Synthetic registers cover the closed states of items. A risk that is closed as a
-% duplicate or as not applicable does not count, so a register with only such
-% risks is empty. A risk closed as accepted and an approved technology assessment
-% are real records, so their registers are not empty.
+% duplicate or as not applicable, and a requirement that is closed as rejected, do
+% not count, so a register with only such items is empty. A risk closed as
+% accepted, a requirement closed as verified, and an approved technology
+% assessment are real records, so their registers are not empty.
 
 secdeva_test_closedItem(closed_duplicate_register, closed_duplicate_item, "Closed as duplicate").
 secdeva_test_closedItem(closed_not_applicable_register, closed_not_applicable_item, "Closed as not applicable").
 secdeva_test_closedItem(closed_accepted_register, closed_accepted_item, "Closed as accepted").
+secdeva_test_closedItem(closed_rejected_register, closed_rejected_item, "Closed as rejected").
+secdeva_test_closedItem(closed_verified_register, closed_verified_item, "Closed as verified").
 secdeva_test_closedItem(approved_register, approved_item, "Approved").
 
 base_projectCardType(Register, "secdeva/cardTypes/riskRegister") :- secdeva_test_closedItem(Register, _, _).
 secdeva_registerMember(Item, Register) :- secdeva_test_closedItem(Register, Item, _).
 field(Item, "workflowState", State) :- secdeva_test_closedItem(_, Item, State).
 
-secdeva_test_emptyRegister(closed_duplicate_register; closed_not_applicable_register).
+secdeva_test_emptyRegister(closed_duplicate_register; closed_not_applicable_register; closed_rejected_register).
 
 secdeva_test_failure(Register, "a register with only items that do not count is not empty") :-
     secdeva_test_emptyRegister(Register),

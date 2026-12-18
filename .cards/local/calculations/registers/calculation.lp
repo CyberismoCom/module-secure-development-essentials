@@ -142,6 +142,7 @@ secdeva_registerMember(Asset, Register) :-
 secdeva_registerItemNotCountedState("Archived").
 secdeva_registerItemNotCountedState("Closed as duplicate").
 secdeva_registerItemNotCountedState("Closed as not applicable").
+secdeva_registerItemNotCountedState("Closed as rejected").
 
 secdeva_registerItem(Item, Register) :-
   secdeva_registerMember(Item, Register),
