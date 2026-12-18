@@ -201,6 +201,11 @@ secdeva_test_failure("AS4 Archived technology assessment, the only item of its r
     parent(Item, Register),
     not field(Register, "base/fieldTypes/assessment", "open").
 
+secdeva_test_failure("AS4 Archived technology assessment, the only item of its register", "a register with only an archived item is 'notOk'") :-
+    secdeva_test_card("AS4 Archived technology assessment, the only item of its register", Item),
+    parent(Item, Register),
+    field(Register, "base/fieldTypes/assessment", "notOk").
+
 secdeva_test_failure("AS4 Archived technology assessment, the only item of its register", "an archived item is a register item") :-
     secdeva_test_card("AS4 Archived technology assessment, the only item of its register", Item),
     secdeva_registerItem(Item, _).
