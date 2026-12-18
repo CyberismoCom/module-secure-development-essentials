@@ -102,7 +102,10 @@ secdeva_registerCreate("secdeva_register_decisions", "base/templates/decision", 
 secdeva_registerCreate("secdeva_register_security-issues", "secdeva/templates/securityIssue", "Create a security issue").
 
 % secdeva_phasePageRegister(Phase, Register, Order): the register of the same
-% project that the phase card Phase uses.
+% project that the phase card Phase uses. A card inside a legacy project that is
+% inside a project2 has both projects as its closest project: such a card is
+% not a register of the project2 (secdeva_outerProject in
+% secdeva/calculations/projectUpdate).
 
 secdeva_phasePageRegister(Phase, Register, Order) :-
     base_projectCardType(Phase, "secdeva/cardTypes/phase"),
@@ -110,8 +113,10 @@ secdeva_phasePageRegister(Phase, Register, Order) :-
     secdeva_registerPhase(RegisterIdentifier, PhaseIdentifier, Order),
     secdeva_closestProject(Phase, Project),
     secdeva_project2(Project),
+    not secdeva_outerProject(Phase, Project),
     field(Register, "base/fieldTypes/identifier", RegisterIdentifier),
-    secdeva_closestProject(Register, Project).
+    secdeva_closestProject(Register, Project),
+    not secdeva_outerProject(Register, Project).
 
 %
 % The order of the registers
@@ -144,6 +149,7 @@ secdeva_registerPlace(Project, Card, (N, Card), (Rank, Card)) :-
     secdeva_project2(Project),
     field(Registers, "base/fieldTypes/identifier", "secdeva_registers"),
     secdeva_closestProject(Registers, Project),
+    not secdeva_outerProject(Registers, Project),
     parent(Card, Registers),
     field(Card, "base/fieldTypes/identifier", Identifier),
     secdeva_registerOrder(Identifier, N),

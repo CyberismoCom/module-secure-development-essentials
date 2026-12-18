@@ -218,3 +218,54 @@ secdeva_test_failure(P, "a program of the button ranks nothing in a project out 
     not secdeva_registerRank(P, _, _).
 
 result((Subject, Reason)) :- secdeva_test_failure(Subject, Reason).
+
+% A legacy project inside a project2: nest has a Design phase, Registers, and a
+% risk register. Its child legacy is a secdeva/cardTypes/project with its own
+% Design phase, Registers, and risk register. The closest project of the cards
+% of legacy is both projects (secdeva_outerProject in
+% secdeva/calculations/projectUpdate), but the phase page and the order of nest
+% must not use the cards of legacy, and the phase page of legacy must not show
+% the registers of nest.
+
+projectCard(nest; (nest, design); (nest, registers); (nest, risks);
+            legacy; (legacy, design); (legacy, registers); (legacy, risks)).
+parent((nest, design), nest).
+parent((nest, registers), nest).
+parent((nest, risks), (nest, registers)).
+parent(legacy, nest).
+parent((legacy, design), legacy).
+parent((legacy, registers), legacy).
+parent((legacy, risks), (legacy, registers)).
+field(nest, "cardType", "secdeva/cardTypes/project2").
+field(legacy, "cardType", "secdeva/cardTypes/project").
+field((P, design), "cardType", "secdeva/cardTypes/phase") :- P = (nest; legacy).
+field((P, design), "base/fieldTypes/identifier", "secdeva_phase_design") :- P = (nest; legacy).
+field((P, registers), "cardType", "secdeva/cardTypes/register") :- P = (nest; legacy).
+field((P, registers), "base/fieldTypes/identifier", "secdeva_registers") :- P = (nest; legacy).
+field((P, risks), "cardType", "secdeva/cardTypes/riskRegister") :- P = (nest; legacy).
+field((P, risks), "base/fieldTypes/identifier", "secdeva_register_risks") :- P = (nest; legacy).
+field((P, registers), "rank", "a") :- P = (nest; legacy).
+field((nest, risks), "rank", "b").
+field((legacy, risks), "rank", "a").
+field(nest, "title", "Nest test").
+field(legacy, "title", "Legacy test").
+field((P, design), "title", "Design") :- P = (nest; legacy).
+field((P, registers), "title", "Registers") :- P = (nest; legacy).
+field((P, risks), "title", "Risks") :- P = (nest; legacy).
+
+secdeva_test_failure(nest, "the fixture does not have a legacy project inside a project2") :-
+    not secdeva_outerProject((legacy, risks), nest).
+
+secdeva_test_failure(nest, "the phase page of nest does not show its own risk register") :-
+    not secdeva_phasePageRegister((nest, design), (nest, risks), _).
+
+secdeva_test_failure(Register, "the phase page of nest shows a register of a legacy project inside it") :-
+    secdeva_phasePageRegister((nest, design), Register, _),
+    Register != (nest, risks).
+
+secdeva_test_failure(Card, "the order of the registers of nest uses a card of a legacy project inside it") :-
+    secdeva_registerPlace(nest, Card, _, _),
+    Card != (nest, risks).
+
+secdeva_test_failure(Register, "the phase page of a legacy project inside a project2 shows a register of the project2") :-
+    secdeva_phasePageRegister((legacy, design), Register, _).
