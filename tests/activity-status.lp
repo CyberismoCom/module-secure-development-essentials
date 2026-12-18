@@ -521,6 +521,31 @@ secdeva_test_failure(tree_archivedWithDraftPage, "an archived document with a dr
 secdeva_test_failure(tree_roleReview, "a passed review with role assignments under it is shown in the tree") :-
     not hiddenInTreeView(tree_roleReview).
 
+% A review can be evidence of two activities. tree_sharedReview failed, and it is
+% evidence of tree_control and tree_otherControl. The later review
+% tree_laterReview replaces it for tree_control only, so it still counts as
+% failed evidence for tree_otherControl and stays in the tree.
+
+secdeva_test_synthetic(tree_otherControl, "ismsa/cardTypes/internalControl", tree_design).
+secdeva_test_synthetic(tree_sharedReview, "base/cardTypes/review", tree_project).
+secdeva_test_synthetic(tree_laterReview, "base/cardTypes/review", tree_project).
+field(tree_sharedReview, "workflowState", "Failed").
+field(tree_laterReview, "workflowState", "Passed").
+field(tree_sharedReview, "base/fieldTypes/lastReviewed", "2026-01-01").
+field(tree_laterReview, "base/fieldTypes/lastReviewed", "2026-02-01").
+field(tree_sharedReview, "lastTransitioned", "2026-01-01T00:00:00Z").
+field(tree_laterReview, "lastTransitioned", "2026-02-01T00:00:00Z").
+link(tree_sharedReview, tree_control, "ismsa/linkTypes/evidences").
+link(tree_sharedReview, tree_otherControl, "ismsa/linkTypes/evidences").
+link(tree_laterReview, tree_control, "ismsa/linkTypes/evidences").
+
+secdeva_test_failure(tree_sharedReview, "the fixture misses a review that is replaced for one activity only") :-
+    not ismsa_supersededReview(tree_control, tree_sharedReview).
+secdeva_test_failure(tree_sharedReview, "the fixture misses a review that still counts for another activity") :-
+    not secdeva_countedEvidence(tree_otherControl, tree_sharedReview).
+secdeva_test_failure(tree_sharedReview, "a review that still counts for another activity is hidden in the tree") :-
+    hiddenInTreeView(tree_sharedReview).
+
 secdeva_test_failure(Title, "a register is hidden in the tree") :-
     secdeva_register(Register),
     secdeva_closestProject(Register, Project),

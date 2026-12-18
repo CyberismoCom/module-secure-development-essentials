@@ -262,7 +262,10 @@ secdeva_assessmentOrder("notApplicable", 6).
 %   base/workflows/controlledDocument and base/workflows/roleAssignment).
 % A draft review, a review that failed and is not replaced, and a draft or
 % approved document stay in the tree. Lists and pages have no closed state, so
-% they stay too.
+% they stay too. Evidence is hidden only when it is closed for each activity that
+% it is evidence of (secdeva_openEvidence). For example, a review that a later
+% review replaces for one activity stays when it still counts for another
+% activity.
 %
 % Closed evidence with open work under it, at any level, stays in the tree, for
 % example a passed review with an open task under a review task
@@ -356,9 +359,15 @@ secdeva_closedEvidenceNeedsAttention(Evidence) :-
   secdeva_countedEvidence(Control, Evidence),
   base_policyCheckFailure(Evidence, _, _, _).
 
+secdeva_openEvidence(Evidence) :-
+  secdeva_activity(Control),
+  link(Evidence, Control, "ismsa/linkTypes/evidences"),
+  not secdeva_closedEvidence(Control, Evidence).
+
 hiddenInTreeView(Evidence) :-
   secdeva_closedEvidence(Control, Evidence),
   secdeva_closestProject(Control, Project),
   secdeva_closestProject(Evidence, Project),
+  not secdeva_openEvidence(Evidence),
   not secdeva_evidenceHasWork(Evidence),
   not secdeva_closedEvidenceNeedsAttention(Evidence).
