@@ -20,8 +20,8 @@ The tests cover:
 - the tree, which hides the phase registers with their activities, in both
   layouts of a project, and the closed evidence of the same project (passed
   reviews, replaced reviews, and archived documents), but not the current
-  documents, the reviews in progress, the registers, the threat models,
-  closed evidence with cards that users work in, a phase register with a
+  documents, the reviews in progress, the registers, the threat models that
+  are not archived, closed evidence with open work under it, a phase register with a
   subproject, or the phases. Synthetic cards cover the cases that the test
   project does not have.
 *%
@@ -346,8 +346,11 @@ secdeva_test_failure(Title, "evidence with cards that users work in is hidden in
 %   review task, and an archived document,
 % - current evidence stays: a draft document, an approved document, a draft
 %   review, and a review that failed and that no later review replaces,
-% - a passed review with a task under it stays, because users work in the task,
-%   also when the task is under a review task,
+% - a passed review with an open task under it stays, because users work in
+%   the task, also when the task is under a review task,
+% - closed evidence with only its items or closed work under it is hidden: a
+%   passed review with a closed task, an archived document with a use case and
+%   a page, and a passed review with role assignments (decision E18-D18),
 % - a passed review that fails a policy check stays, because it needs attention,
 % - a phase register under its phase is hidden, but a phase register under
 %   another phase, another register under a phase, and the phase stay.
@@ -373,6 +376,13 @@ secdeva_test_synthetic(tree_deepReviewTask, "base/cardTypes/reviewTask", tree_re
 secdeva_test_synthetic(tree_deepTask, "base/cardTypes/task", tree_deepReviewTask).
 secdeva_test_synthetic(tree_findingTask, "base/cardTypes/task", tree_reviewWithWork).
 secdeva_test_synthetic(tree_page, "secdeva/cardTypes/page", tree_project).
+secdeva_test_synthetic(tree_reviewWithClosedTask, "base/cardTypes/review", tree_project).
+secdeva_test_synthetic(tree_closedTask, "base/cardTypes/task", tree_reviewWithClosedTask).
+secdeva_test_synthetic(tree_archivedWithItems, "base/cardTypes/controlledDocument", tree_project).
+secdeva_test_synthetic(tree_useCase, "secdeva/cardTypes/cryptographyUseCase", tree_archivedWithItems).
+secdeva_test_synthetic(tree_documentPage, "secdeva/cardTypes/page", tree_archivedWithItems).
+secdeva_test_synthetic(tree_roleReview, "base/cardTypes/review", tree_project).
+secdeva_test_synthetic(tree_roleAssignment, "base/cardTypes/roleAssignment", tree_roleReview).
 secdeva_test_synthetic(tree_otherProject, "secdeva/cardTypes/project2", none).
 secdeva_test_synthetic(tree_otherReview, "base/cardTypes/review", tree_otherProject).
 secdeva_test_synthetic(tree_phase, "secdeva/cardTypes/phase", tree_project).
@@ -401,6 +411,15 @@ field(tree_failedReview, "workflowState", "Failed").
 field(tree_draftDocument, "workflowState", "Draft").
 field(tree_approvedDocument, "workflowState", "Approved").
 field(tree_archivedDocument, "workflowState", "Archived").
+field(tree_reviewWithClosedTask, "workflowState", "Passed").
+field(tree_closedTask, "workflowState", "Closed as done").
+field(tree_closedTask, "workflowStateCategory", "closed").
+field(tree_archivedWithItems, "workflowState", "Archived").
+field(tree_useCase, "workflowState", "Active").
+field(tree_useCase, "workflowStateCategory", "active").
+field(tree_roleReview, "workflowState", "Passed").
+field(tree_roleAssignment, "workflowState", "Draft").
+field(tree_roleAssignment, "workflowStateCategory", "initial").
 link(Evidence, tree_control, "ismsa/linkTypes/evidences") :-
     secdeva_test_treeEvidence(Evidence).
 secdeva_test_treeEvidence(tree_review).
@@ -409,6 +428,9 @@ secdeva_test_treeEvidence(tree_otherReview).
 secdeva_test_treeEvidence(tree_reviewWithWork).
 secdeva_test_treeEvidence(tree_failingReview).
 secdeva_test_treeEvidence(tree_reviewWithDeepWork).
+secdeva_test_treeEvidence(tree_reviewWithClosedTask).
+secdeva_test_treeEvidence(tree_archivedWithItems).
+secdeva_test_treeEvidence(tree_roleReview).
 
 % The passed reviews have an owner and a classification, so that they pass the
 % policy checks. tree_failingReview has neither, so it fails them.
@@ -421,6 +443,8 @@ secdeva_test_cleanReview(tree_review).
 secdeva_test_cleanReview(tree_otherReview).
 secdeva_test_cleanReview(tree_reviewWithWork).
 secdeva_test_cleanReview(tree_reviewWithDeepWork).
+secdeva_test_cleanReview(tree_reviewWithClosedTask).
+secdeva_test_cleanReview(tree_roleReview).
 
 secdeva_test_failure(Review, "a passed review of the tests fails a policy check") :-
     secdeva_test_cleanReview(Review),
@@ -480,6 +504,12 @@ secdeva_test_failure(tree_reviewWithWork, "a passed review with a task under it 
     hiddenInTreeView(tree_reviewWithWork).
 secdeva_test_failure(tree_findingTask, "a task under a passed review is hidden in the tree") :-
     hiddenInTreeView(tree_findingTask).
+secdeva_test_failure(tree_reviewWithClosedTask, "a passed review with only a closed task under it is shown in the tree") :-
+    not hiddenInTreeView(tree_reviewWithClosedTask).
+secdeva_test_failure(tree_archivedWithItems, "an archived document with a use case and a page under it is shown in the tree") :-
+    not hiddenInTreeView(tree_archivedWithItems).
+secdeva_test_failure(tree_roleReview, "a passed review with role assignments under it is shown in the tree") :-
+    not hiddenInTreeView(tree_roleReview).
 
 secdeva_test_failure(Title, "a register is hidden in the tree") :-
     secdeva_register(Register),
@@ -488,9 +518,9 @@ secdeva_test_failure(Title, "a register is hidden in the tree") :-
     hiddenInTreeView(Register),
     field(Register, "title", Title).
 
-% A threat model is hidden only when it is archived and has no cards under it.
-% The archived threat model of the layered test project has its threats, so it
-% stays.
+% A threat model is hidden only when it is archived. The archived threat model
+% of the layered test project has a review task and the elements of the model
+% under it, and these are not work, so it is hidden too (decision E18-D18).
 
 secdeva_test_failure(Title, "a threat model that is not archived is hidden in the tree") :-
     base_projectCardType(ThreatModel, "secdeva/cardTypes/threatModel"),
@@ -499,13 +529,23 @@ secdeva_test_failure(Title, "a threat model that is not archived is hidden in th
     hiddenInTreeView(ThreatModel),
     field(ThreatModel, "title", Title).
 
-secdeva_test_failure(Title, "an archived threat model with cards under it is hidden in the tree") :-
+secdeva_test_failure(Title, "an archived threat model with its elements under it is shown in the tree") :-
     base_projectCardType(ThreatModel, "secdeva/cardTypes/threatModel"),
-    link(ThreatModel, _, "ismsa/linkTypes/evidences"),
+    link(ThreatModel, Control, "ismsa/linkTypes/evidences"),
+    secdeva_activity(Control),
     field(ThreatModel, "workflowState", "Archived"),
     parent(_, ThreatModel),
-    hiddenInTreeView(ThreatModel),
+    not hiddenInTreeView(ThreatModel),
     field(ThreatModel, "title", Title).
+
+secdeva_test_failure("Threat model - Layered test project", "the fixture is missing") :-
+    not secdeva_test_archivedThreatModelWithElements.
+
+secdeva_test_archivedThreatModelWithElements :-
+    field(ThreatModel, "title", "Threat model - Layered test project"),
+    field(ThreatModel, "workflowState", "Archived"),
+    base_projectCardType(Element, "secdeva/cardTypes/person"),
+    parent(Element, ThreatModel).
 
 secdeva_test_failure(Title, "a phase is hidden in the tree") :-
     secdeva_test_phasePage(Phase, Title),

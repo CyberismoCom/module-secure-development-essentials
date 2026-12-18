@@ -264,9 +264,17 @@ secdeva_assessmentOrder("notApplicable", 6).
 % approved document stay in the tree. Lists and pages have no closed state, so
 % they stay too.
 %
-% Closed evidence with cards other than review tasks and checklist items under
-% it, at any level, stays in the tree, because users work in them, for example
-% an archived threat model with its threats, or a task under a review task.
+% Closed evidence with open work under it, at any level, stays in the tree, for
+% example a passed review with an open task under a review task
+% (secdeva_evidenceHasWork). Open work is a card that is not in a closed state
+% and that has a closed state in its workflow. These are not work:
+% - closed cards, for example a task that is done,
+% - cards with no closed state, for example pages and lists,
+% - the items of the evidence (secdeva_evidenceItemWorkflow): review tasks,
+%   checklist items, use cases, development tools, the elements of a threat
+%   model, and role assignments.
+% So an archived threat model or document hides with its items, and a passed
+% review of role assignments hides with its role assignments (decision E18-D18).
 %
 % Closed evidence that needs attention also stays in the tree:
 % secdeva_closedEvidenceNeedsAttention(Evidence) means that Evidence still counts
@@ -308,11 +316,22 @@ hiddenInTreeView(PhaseRegister) :-
   base_projectCardType(Project, "secdeva/cardTypes/project2"),
   not secdeva_phaseRegisterHasSubproject(PhaseRegister).
 
+secdeva_evidenceItemWorkflow("base/workflows/reviewTask").
+secdeva_evidenceItemWorkflow("base/workflows/checklistItem").
+secdeva_evidenceItemWorkflow("secdeva/workflows/entity").
+secdeva_evidenceItemWorkflow("base/workflows/roleAssignment").
+
+secdeva_workflowWithClosedState(Workflow) :-
+  workflowState(Workflow, _, "closed").
+
 secdeva_evidenceHasWork(Evidence) :-
   secdeva_closedEvidence(_, Evidence),
   ancestor(Card, Evidence),
-  not base_projectCardType(Card, "base/cardTypes/reviewTask"),
-  not base_projectCardType(Card, "base/cardTypes/checklistItem").
+  base_projectCardType(Card, CardType),
+  field(CardType, "workflow", Workflow),
+  secdeva_workflowWithClosedState(Workflow),
+  not secdeva_evidenceItemWorkflow(Workflow),
+  not field(Card, "workflowStateCategory", "closed").
 
 secdeva_closedEvidence(Control, Review) :-
   secdeva_activity(Control),
