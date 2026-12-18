@@ -16,6 +16,9 @@ The tests cover:
 - the register items that fail policy checks, for the risk register, and the
   limit of five failed items for each register in the lists of the reports,
 - the planned evidence that is missing, and the template to create it,
+- a planned register that is empty, which is not evidence yet, but has a
+  status row with the assessment of the register and is not missing, a
+  register whose only item is archived, and closed items that count or not,
 - the tone of each assessment value,
 - the tree, which hides the phase registers with their activities, in both
   layouts of a project, and the evidence of the same project, but not the other registers, the threat
@@ -157,6 +160,66 @@ secdeva_test_failure(Title, "the control misses planned evidence, but the activi
     secdeva_evidence(Identifier, _, _),
     not secdeva_activityMissingEvidence(Control, _, _),
     field(Control, "title", Title).
+
+% A planned register is evidence only when it has an item. The empty register
+% "Technology assessments" of the test project is not linked, so the activity
+% "Manage third-party technologies", which has no other evidence, is not
+% started. The status block still shows the register with its next action, and
+% does not list it as missing. The register "Risks" has items and stays linked.
+
+secdeva_test_failure(Title, "an empty planned register is linked as evidence") :-
+    secdeva_emptyRegister(Register),
+    link(Register, _, "ismsa/linkTypes/evidences"),
+    field(Register, "title", Title).
+
+secdeva_test_failure("Manage third-party technologies", "the activity with an empty register is not 'Not started'") :-
+    secdeva_test_activity("Test project", "Manage third-party technologies", Control),
+    not field(Control, "base/fieldTypes/assessment", "notStarted").
+
+secdeva_test_failure("Technology assessments", "the empty register has no status row") :-
+    secdeva_test_activity("Test project", "Manage third-party technologies", Control),
+    not secdeva_activityEvidence(Control, _, "open", _).
+
+secdeva_test_failure("Technology assessments", "the empty register is listed as missing") :-
+    secdeva_test_activity("Test project", "Manage third-party technologies", Control),
+    secdeva_activityMissingEvidence(Control, "secdeva_register_technology-assessments", _).
+
+% An archived item does not count. AS4 is the only item of the register
+% "Technology assessments" of the layered test project, so that register is
+% empty, not linked, and "open", and its failed checks do not count.
+
+secdeva_test_failure("AS4 Archived technology assessment, the only item of its register", "the fixture is missing") :-
+    not secdeva_test_card("AS4 Archived technology assessment, the only item of its register", _).
+
+secdeva_test_failure("AS4 Archived technology assessment, the only item of its register", "a register with only an archived item is not empty") :-
+    secdeva_test_card("AS4 Archived technology assessment, the only item of its register", Item),
+    parent(Item, Register),
+    not secdeva_emptyRegister(Register).
+
+secdeva_test_failure("AS4 Archived technology assessment, the only item of its register", "a register with only an archived item is not 'open'") :-
+    secdeva_test_card("AS4 Archived technology assessment, the only item of its register", Item),
+    parent(Item, Register),
+    not field(Register, "base/fieldTypes/assessment", "open").
+
+secdeva_test_failure("AS4 Archived technology assessment, the only item of its register", "a register with only an archived item is 'notOk'") :-
+    secdeva_test_card("AS4 Archived technology assessment, the only item of its register", Item),
+    parent(Item, Register),
+    field(Register, "base/fieldTypes/assessment", "notOk").
+
+secdeva_test_failure("AS4 Archived technology assessment, the only item of its register", "an archived item is a register item") :-
+    secdeva_test_card("AS4 Archived technology assessment, the only item of its register", Item),
+    secdeva_registerItem(Item, _).
+
+secdeva_test_failure("Manage third-party technologies", "the activity with only an archived item is not 'Not started'") :-
+    secdeva_test_activity("Layered test project", "Manage third-party technologies", Control),
+    not field(Control, "base/fieldTypes/assessment", "notStarted").
+
+secdeva_test_failure("Risks", "a register with items is not linked as evidence") :-
+    secdeva_test_activity("Test project", "Manage high-level risks", Control),
+    secdeva_closestProject(Control, Project),
+    field(Register, "base/fieldTypes/identifier", "secdeva_register_risks"),
+    secdeva_closestProject(Register, Project),
+    not link(Register, Control, "ismsa/linkTypes/evidences").
 
 % Each piece of planned evidence of an activity has a create button on the activity page,
 % except a register, which the project template creates. A review or a threat model
@@ -517,3 +580,51 @@ secdeva_test_failure(limit_register, "the link does not give the number of the o
     not secdeva_activityMoreFailedItems(limit_control, limit_register, 2).
 secdeva_test_failure(f, "the number of failed checks of an item is not two") :-
     not secdeva_activityFailedItem(limit_control, limit_register, f, 2).
+
+% Closed register items that do not count
+%
+% Synthetic registers cover the closed states of items. A risk closed as a
+% duplicate or as not applicable, a requirement closed as rejected, and an
+% assessed security requirement that is not needed do not count, so a register
+% with only such items is empty. A risk closed as
+% accepted, a requirement closed as verified, and an approved technology
+% assessment are real records, so their registers are not empty.
+
+secdeva_test_closedItem(closed_duplicate_register, closed_duplicate_item, "Closed as duplicate").
+secdeva_test_closedItem(closed_not_applicable_register, closed_not_applicable_item, "Closed as not applicable").
+secdeva_test_closedItem(closed_accepted_register, closed_accepted_item, "Closed as accepted").
+secdeva_test_closedItem(closed_rejected_register, closed_rejected_item, "Closed as rejected").
+secdeva_test_closedItem(not_needed_register, not_needed_item, "Not needed").
+secdeva_test_closedItem(closed_verified_register, closed_verified_item, "Closed as verified").
+secdeva_test_closedItem(approved_register, approved_item, "Approved").
+
+base_projectCardType(Register, "secdeva/cardTypes/riskRegister") :- secdeva_test_closedItem(Register, _, _).
+secdeva_registerMember(Item, Register) :- secdeva_test_closedItem(Register, Item, _).
+field(Item, "workflowState", State) :- secdeva_test_closedItem(_, Item, State).
+
+secdeva_test_emptyRegister(closed_duplicate_register; closed_not_applicable_register; closed_rejected_register; not_needed_register).
+
+secdeva_test_failure(Register, "a register with only items that do not count is not empty") :-
+    secdeva_test_emptyRegister(Register),
+    not secdeva_emptyRegister(Register).
+
+secdeva_test_failure(Register, "a register with a real closed item is empty") :-
+    secdeva_test_closedItem(Register, _, _),
+    not secdeva_test_emptyRegister(Register),
+    secdeva_emptyRegister(Register).
+
+% The status row of an empty register has the assessment and the explanation of
+% the register.
+
+secdeva_test_failure(Title, "the status row of an empty register does not have the assessment of the register") :-
+    secdeva_activityPendingEvidence(Control, Register),
+    secdeva_activityEvidence(Control, Register, Assessment, _),
+    not field(Register, "base/fieldTypes/assessment", Assessment),
+    field(Register, "title", Title).
+
+% The explanation of an empty register says that it has no items that apply, so
+% that it does not contradict a list that shows archived or closed items.
+
+secdeva_test_failure(Register, "an empty register does not say that it has no items that apply") :-
+    secdeva_test_emptyRegister(Register),
+    not field(Register, "base/fieldTypes/assessmentExplanation", "The register has no items that apply yet").

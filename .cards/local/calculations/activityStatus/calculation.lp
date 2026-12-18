@@ -24,6 +24,11 @@ secdeva_activity(Control) :-
 % Evidence counts when it applies and no later review replaces it
 % (secdeva_countedEvidence in secdeva/calculations/evidence).
 %
+% secdeva_activityPendingEvidence(Control, Register): the project has the planned register
+% Register of Control, but the register is not evidence yet, because it is empty
+% (secdeva_emptyRegister in secdeva/calculations/registers). The status block shows it with
+% its next action, and it is not missing.
+%
 % secdeva_activityEarlierEvidence(Control, Evidence): Evidence is linked to Control, but
 % it does not count, for example a superseded review or an archived document. The
 % activity page lists it, because the tree does not show it.
@@ -40,6 +45,20 @@ secdeva_activityEvidence(Control, Evidence, Assessment, "") :-
   secdeva_countedEvidence(Control, Evidence),
   field(Evidence, "base/fieldTypes/assessment", Assessment),
   not field(Evidence, "base/fieldTypes/assessmentExplanation", _).
+
+secdeva_activityPendingEvidence(Control, Register) :-
+  secdeva_activity(Control),
+  secdeva_closestProject(Control, Project),
+  field(Control, "base/fieldTypes/identifier", ControlIdentifier),
+  secdeva_evidence(ControlIdentifier, EvidenceIdentifier, _),
+  field(Register, "base/fieldTypes/identifier", EvidenceIdentifier),
+  secdeva_emptyRegister(Register),
+  secdeva_closestProject(Register, Project).
+
+secdeva_activityEvidence(Control, Register, Assessment, Explanation) :-
+  secdeva_activityPendingEvidence(Control, Register),
+  field(Register, "base/fieldTypes/assessment", Assessment),
+  field(Register, "base/fieldTypes/assessmentExplanation", Explanation).
 
 % Evidence without an assessment, such as a page, has the assessment "".
 
@@ -73,7 +92,7 @@ secdeva_activityItemFailure(Control, Register, Item, Title, Message) :-
   secdeva_activity(Control),
   secdeva_countedEvidence(Control, Register),
   secdeva_register(Register),
-  secdeva_registerMember(Item, Register),
+  secdeva_registerItem(Item, Register),
   base_policyCheckFailure(Item, _, Title, Message).
 
 secdeva_activityFailedItem(Control, Register, Item, Failures) :-
@@ -102,12 +121,17 @@ secdeva_activityMoreFailedItems(Control, Register, Count) :-
 % project has no counted card for the planned evidence EvidenceIdentifier of Control.
 % Evidence that does not count, such as an archived document or a superseded review,
 % does not fill the plan (secdeva_countedEvidence in secdeva/calculations/evidence).
+% An empty register is not missing (secdeva_activityPendingEvidence).
 %
 
 secdeva_activityHasEvidence(Control, EvidenceIdentifier) :-
   secdeva_activity(Control),
   secdeva_countedEvidence(Control, Evidence),
   field(Evidence, "base/fieldTypes/identifier", EvidenceIdentifier).
+
+secdeva_activityHasEvidence(Control, EvidenceIdentifier) :-
+  secdeva_activityPendingEvidence(Control, Register),
+  field(Register, "base/fieldTypes/identifier", EvidenceIdentifier).
 
 secdeva_activityMissingEvidence(Control, EvidenceIdentifier, Title) :-
   secdeva_activity(Control),
@@ -208,8 +232,7 @@ secdeva_evidenceNextAction(Document, "Open the threat model and fix its policy c
   base_policyCheckFailure(Document, _, _, _).
 
 secdeva_evidenceNextAction(Register, "Add items to the list.") :-
-  secdeva_register(Register),
-  not secdeva_registerMember(_, Register).
+  secdeva_emptyRegister(Register).
 
 %
 % Tones for the content styles

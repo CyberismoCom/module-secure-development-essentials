@@ -47,7 +47,7 @@ The deprecated project (`secdeva/cardTypes/project`) uses `secdeva_installableEx
 
 == Activities with planned evidence
 
-A module adds planned evidence to its activities with `secdeva_evidence` facts. Each fact names the identifier of the activity, the identifier of the evidence, and the title of the evidence. The evidence counts in the assessment of the activity. The activity has a button that creates the evidence only if a `secdeva_evidenceTemplate` fact names the template, the label of the button, and the identifier of the phase that gets the new card. The phase must be in the same project as the activity.
+A module adds planned evidence to its activities with `secdeva_evidence` facts. Each fact names the identifier of the activity, the identifier of the evidence, and the title of the evidence. The evidence counts in the assessment of the activity. A register counts only when it has an item that still applies. An archived item, a risk that is closed as a duplicate or as not applicable, a requirement that is closed as rejected, and a requirement that is not needed do not count. The activity has a button that creates the evidence only if a `secdeva_evidenceTemplate` fact names the template, the label of the button, and the identifier of the phase that gets the new card. The phase must be in the same project as the activity.
 
 These facts link activities and other cards of one project to each other:
 
