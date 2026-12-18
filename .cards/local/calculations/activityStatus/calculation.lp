@@ -269,10 +269,12 @@ secdeva_assessmentOrder("notApplicable", 6).
 % (secdeva_evidenceHasWork). Open work is a card that is not in a closed state
 % and that has a closed state in its workflow. These are not work:
 % - closed cards, for example a task that is done,
-% - cards with no closed state, for example pages and lists,
+% - cards with no closed state, for example the pages and lists of secdeva,
 % - the items of the evidence (secdeva_evidenceItemWorkflow): review tasks,
 %   checklist items, use cases, development tools, the elements of a threat
-%   model, and role assignments.
+%   model, role assignments, and the cards with base/workflows/page, for
+%   example base pages and the configuration items of secdevb. An extension
+%   module can add the workflows of its own items as facts.
 % So an archived threat model or document hides with its items, and a passed
 % review of role assignments hides with its role assignments (decision E18-D18).
 %
@@ -320,6 +322,7 @@ secdeva_evidenceItemWorkflow("base/workflows/reviewTask").
 secdeva_evidenceItemWorkflow("base/workflows/checklistItem").
 secdeva_evidenceItemWorkflow("secdeva/workflows/entity").
 secdeva_evidenceItemWorkflow("base/workflows/roleAssignment").
+secdeva_evidenceItemWorkflow("base/workflows/page").
 
 secdeva_workflowWithClosedState(Workflow) :-
   workflowState(Workflow, _, "closed").

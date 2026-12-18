@@ -350,7 +350,9 @@ secdeva_test_failure(Title, "evidence with cards that users work in is hidden in
 %   the task, also when the task is under a review task,
 % - closed evidence with only its items or closed work under it is hidden: a
 %   passed review with a closed task, an archived document with a use case and
-%   a page, and a passed review with role assignments (decision E18-D18),
+%   a page, an archived document with a draft page (base/workflows/page, which
+%   the configuration items of secdevb use), and a passed review with role
+%   assignments (decision E18-D18),
 % - a passed review that fails a policy check stays, because it needs attention,
 % - a phase register under its phase is hidden, but a phase register under
 %   another phase, another register under a phase, and the phase stay.
@@ -381,6 +383,8 @@ secdeva_test_synthetic(tree_closedTask, "base/cardTypes/task", tree_reviewWithCl
 secdeva_test_synthetic(tree_archivedWithItems, "base/cardTypes/controlledDocument", tree_project).
 secdeva_test_synthetic(tree_useCase, "secdeva/cardTypes/cryptographyUseCase", tree_archivedWithItems).
 secdeva_test_synthetic(tree_documentPage, "secdeva/cardTypes/page", tree_archivedWithItems).
+secdeva_test_synthetic(tree_archivedWithDraftPage, "base/cardTypes/controlledDocument", tree_project).
+secdeva_test_synthetic(tree_draftPage, "base/cardTypes/page", tree_archivedWithDraftPage).
 secdeva_test_synthetic(tree_roleReview, "base/cardTypes/review", tree_project).
 secdeva_test_synthetic(tree_roleAssignment, "base/cardTypes/roleAssignment", tree_roleReview).
 secdeva_test_synthetic(tree_otherProject, "secdeva/cardTypes/project2", none).
@@ -416,6 +420,9 @@ field(tree_closedTask, "workflowState", "Closed as done").
 field(tree_closedTask, "workflowStateCategory", "closed").
 field(tree_archivedWithItems, "workflowState", "Archived").
 field(tree_useCase, "workflowState", "Active").
+field(tree_archivedWithDraftPage, "workflowState", "Archived").
+field(tree_draftPage, "workflowState", "Draft").
+field(tree_draftPage, "workflowStateCategory", "initial").
 field(tree_useCase, "workflowStateCategory", "active").
 field(tree_roleReview, "workflowState", "Passed").
 field(tree_roleAssignment, "workflowState", "Draft").
@@ -430,6 +437,7 @@ secdeva_test_treeEvidence(tree_failingReview).
 secdeva_test_treeEvidence(tree_reviewWithDeepWork).
 secdeva_test_treeEvidence(tree_reviewWithClosedTask).
 secdeva_test_treeEvidence(tree_archivedWithItems).
+secdeva_test_treeEvidence(tree_archivedWithDraftPage).
 secdeva_test_treeEvidence(tree_roleReview).
 
 % The passed reviews have an owner and a classification, so that they pass the
@@ -508,6 +516,8 @@ secdeva_test_failure(tree_reviewWithClosedTask, "a passed review with only a clo
     not hiddenInTreeView(tree_reviewWithClosedTask).
 secdeva_test_failure(tree_archivedWithItems, "an archived document with a use case and a page under it is shown in the tree") :-
     not hiddenInTreeView(tree_archivedWithItems).
+secdeva_test_failure(tree_archivedWithDraftPage, "an archived document with a draft page under it is shown in the tree") :-
+    not hiddenInTreeView(tree_archivedWithDraftPage).
 secdeva_test_failure(tree_roleReview, "a passed review with role assignments under it is shown in the tree") :-
     not hiddenInTreeView(tree_roleReview).
 
