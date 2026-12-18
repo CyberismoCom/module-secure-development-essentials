@@ -53,6 +53,11 @@
             "name": "secdeva/fieldTypes/governanceProgramme",
             "isCalculated": false,
             "displayName": "Governance programme"
+        },
+        {
+            "name": "secdeva/fieldTypes/projectCommonCriteria",
+            "isCalculated": false,
+            "displayName": "Evaluated under Common Criteria"
         }
     ],
     "alwaysVisibleFields": [
@@ -67,7 +72,8 @@
         "base/fieldTypes/identifier",
         "secdeva/fieldTypes/guidedSetUp",
         "secdeva/fieldTypes/projectWritesSoftware",
-        "secdeva/fieldTypes/projectCra"
+        "secdeva/fieldTypes/projectCra",
+        "secdeva/fieldTypes/projectCommonCriteria"
     ],
     "description": "The security work of a software or hardware development project"
 }

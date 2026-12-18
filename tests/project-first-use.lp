@@ -461,3 +461,12 @@ secdeva_test_failure_(secdeva_test_ready, "should not ask about the EU CRA in se
   secdeva_projectQuestion(_, "secdeva/fieldTypes/projectCra", _).
 secdeva_test_failure_(secdeva_test_ready, "should not require a library for the EU CRA field in secdeva") :-
   secdeva_projectQuestionAdds("secdeva/fieldTypes/projectCra", _).
+
+% secdeva asks no question about the field "Evaluated under Common Criteria"
+% (secdeva/fieldTypes/projectCommonCriteria). The common-criteria module adds
+% the question.
+
+secdeva_test_failure_(secdeva_test_ready, "should not ask about Common Criteria in secdeva") :-
+  secdeva_projectQuestion(_, "secdeva/fieldTypes/projectCommonCriteria", _).
+secdeva_test_failure_(secdeva_test_ready, "should not require a library for the Common Criteria field in secdeva") :-
+  secdeva_projectQuestionAdds("secdeva/fieldTypes/projectCommonCriteria", _).
