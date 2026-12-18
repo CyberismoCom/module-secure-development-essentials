@@ -1,0 +1,21 @@
+{
+  "description": "the Design phase page shows the registers of the phase, with the first five failed items in the order of their titles and the number of the others (E18-D20)",
+  "report": {
+    "name": "secdeva/reports/phaseLists",
+    "parameters": {
+      "cardKey": "secdeva_88u7wx1u"
+    }
+  },
+  "contains": [
+    "== Registers of this phase",
+    "Assess a third-party technology before the team starts to use it.",
+    "The register has no items that apply yet.",
+    "[TC16 Active product with nothing filled in]: 3 failed checks",
+    "and 1 more]"
+  ],
+  "notContains": [
+    "TC17 Active own product with no delivery model",
+    "and 0 more",
+    "and -"
+  ]
+}

@@ -8,7 +8,7 @@ The project card has the card type "Security project" (`secdeva/cardTypes/projec
 
 * The phases Foundation, Design, Implementation, Verification, Releases, and Operations. Each phase has a register "Activities". See xref:secdeva_7x49pqqq.adoc[Phases and activities].
 * The page "Meetings".
-* The page "Registers", with the registers of the project: assets, security requirements, security issues, risks, compliance requirements, periodic reviews, activities, technology assessments, solution structure, and decisions.
+* The page "Registers", with the registers of the project in the order in which the phases use them: assets, solution structure, technology assessments, risks, security requirements, decisions, security issues, compliance requirements, periodic reviews, and activities. Each phase page shows the registers of its phase.
 
 The fields of the project card hold the description of the product, the owner, the adoption step, the answers to the questions of the set-up, and the field "Guided set-up". The field "Must meet the EU CRA" is for the EU CRA module, which adds its question to the set-up. Without the EU CRA module, the set-up does not ask it.
 
