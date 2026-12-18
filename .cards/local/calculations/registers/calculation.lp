@@ -135,15 +135,20 @@ secdeva_registerMember(Asset, Register) :-
 % Assessment
 %
 
-% An empty register has "open" assessment
+% secdeva_emptyRegister(Register) means that Register has no items. An empty register
+% has the assessment "open". It is not evidence of an activity yet (the link rule in
+% secdeva/calculations/evidence), so a new project does not show the activity as
+% "In progress" before anything is recorded.
+
+secdeva_emptyRegister(Register) :-
+  secdeva_register(Register),
+  not secdeva_registerMember(_, Register).
 
 field(Register, "base/fieldTypes/assessment", "open" ):-
-  secdeva_register(Register),
-  not secdeva_registerMember(_, Register).
-    
+  secdeva_emptyRegister(Register).
+
 field(Register, "base/fieldTypes/assessmentExplanation", "The register does not contain any items" ):-
-  secdeva_register(Register),
-  not secdeva_registerMember(_, Register).
+  secdeva_emptyRegister(Register).
 
 % The assessment of a register is Not OK, if there are items with policy check failures
 

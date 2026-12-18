@@ -16,6 +16,8 @@ The tests cover:
 - the register items that fail policy checks, for the risk register, and the
   limit of five failed items for each register in the lists of the reports,
 - the planned evidence that is missing, and the template to create it,
+- a planned register that is empty, which is not evidence yet, but has a
+  status row and is not missing,
 - the tone of each assessment value,
 - the tree, which hides the phase registers with their activities, in both
   layouts of a project, and the evidence of the same project, but not the other registers, the threat
@@ -157,6 +159,36 @@ secdeva_test_failure(Title, "the control misses planned evidence, but the activi
     secdeva_evidence(Identifier, _, _),
     not secdeva_activityMissingEvidence(Control, _, _),
     field(Control, "title", Title).
+
+% A planned register is evidence only when it has an item. The empty register
+% "Technology assessments" of the test project is not linked, so the activity
+% "Manage third-party technologies", which has no other evidence, is not
+% started. The status block still shows the register with its next action, and
+% does not list it as missing. The register "Risks" has items and stays linked.
+
+secdeva_test_failure(Title, "an empty planned register is linked as evidence") :-
+    secdeva_emptyRegister(Register),
+    link(Register, _, "ismsa/linkTypes/evidences"),
+    field(Register, "title", Title).
+
+secdeva_test_failure("Manage third-party technologies", "the activity with an empty register is not 'Not started'") :-
+    secdeva_test_activity("Test project", "Manage third-party technologies", Control),
+    not field(Control, "base/fieldTypes/assessment", "notStarted").
+
+secdeva_test_failure("Technology assessments", "the empty register has no status row") :-
+    secdeva_test_activity("Test project", "Manage third-party technologies", Control),
+    not secdeva_activityEvidence(Control, _, "open", _).
+
+secdeva_test_failure("Technology assessments", "the empty register is listed as missing") :-
+    secdeva_test_activity("Test project", "Manage third-party technologies", Control),
+    secdeva_activityMissingEvidence(Control, "secdeva_register_technology-assessments", _).
+
+secdeva_test_failure("Risks", "a register with items is not linked as evidence") :-
+    secdeva_test_activity("Test project", "Manage high-level risks", Control),
+    secdeva_closestProject(Control, Project),
+    field(Register, "base/fieldTypes/identifier", "secdeva_register_risks"),
+    secdeva_closestProject(Register, Project),
+    not link(Register, Control, "ismsa/linkTypes/evidences").
 
 % Each piece of planned evidence of an activity has a create button on the activity page,
 % except a register, which the project template creates. A review or a threat model
