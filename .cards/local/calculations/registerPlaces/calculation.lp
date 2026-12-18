@@ -101,10 +101,10 @@ secdeva_registerCreate("secdeva_register_security-requirements", "secdeva/templa
 secdeva_registerCreate("secdeva_register_decisions", "base/templates/decision", "Create a decision").
 secdeva_registerCreate("secdeva_register_security-issues", "secdeva/templates/securityIssue", "Create a security issue").
 
-% secdeva_phaseRegister(Phase, Register, Order): the register of the same
+% secdeva_phasePageRegister(Phase, Register, Order): the register of the same
 % project that the phase card Phase uses.
 
-secdeva_phaseRegister(Phase, Register, Order) :-
+secdeva_phasePageRegister(Phase, Register, Order) :-
     base_projectCardType(Phase, "secdeva/cardTypes/phase"),
     field(Phase, "base/fieldTypes/identifier", PhaseIdentifier),
     secdeva_registerPhase(RegisterIdentifier, PhaseIdentifier, Order),
@@ -183,44 +183,38 @@ secdeva_registerRank(Project, Card, After) :-
 %
 % The items of the registers on the phase pages
 %
-% secdeva_phaseRegisterItems(Register, Items, Open): the register on a phase page
+% secdeva_phasePageRegisterItems(Register, Items): the register on a phase page
 % has Items items that still apply (secdeva_registerItem in
-% secdeva/calculations/registers), and Open of them are not in a closed state.
+% secdeva/calculations/registers). secdeva_phasePageRegisterOpenItems(Register,
+% Open): Open of them are not in a closed state. Two rules, because two
+% aggregates in one rule ground each pair of their values.
 %
 % secdeva_registerFailedItem(Register, Item, Failures): an item of a register on a
 % phase page fails Failures policy checks. The phase page lists at most five of
-% them, in the order of their titles (secdeva_registerListedFailedItem), and a
-% link to the register gives the number of the others
-% (secdeva_registerMoreFailedItems), as for the activities
-% (secdeva_activityListedFailedItem in secdeva/calculations/activityStatus).
+% them, in the order of their titles, and a link to the register gives the number
+% of the others. The report template picks the first five
+% (secdeva/reports/phaseLists): a rule that counts the items before each item
+% would ground a rule for each pair of items, because the policy checks are not
+% known when the program is grounded.
 %
 
-secdeva_phaseRegisterShown(Register) :- secdeva_phaseRegister(_, Register, _).
+secdeva_phasePageRegisterShown(Register) :- secdeva_phasePageRegister(_, Register, _).
 
-secdeva_phaseRegisterItems(Register, Items, Open) :-
-    secdeva_phaseRegisterShown(Register),
-    Items = #count { Item : secdeva_registerItem(Item, Register) },
+secdeva_phasePageRegisterItems(Register, Items) :-
+    secdeva_phasePageRegisterShown(Register),
+    Items = #count { Item : secdeva_registerItem(Item, Register) }.
+
+secdeva_phasePageRegisterOpenItems(Register, Open) :-
+    secdeva_phasePageRegisterShown(Register),
     Open = #count { Item :
         secdeva_registerItem(Item, Register),
         not field(Item, "workflowStateCategory", "closed") }.
 
-secdeva_registerFailedItem(Register, Item, Failures) :-
-    secdeva_phaseRegisterShown(Register),
+secdeva_registerItemFailure(Register, Item, Title, Message) :-
+    secdeva_phasePageRegisterShown(Register),
     secdeva_registerItem(Item, Register),
-    base_policyCheckFailure(Item, _, _, _),
-    Failures = #count { Title, Message : base_policyCheckFailure(Item, _, Title, Message) }.
+    base_policyCheckFailure(Item, _, Title, Message).
 
-secdeva_registerListedFailedItem(Register, Item) :-
-    secdeva_registerFailedItem(Register, Item, _),
-    field(Item, "title", Title),
-    #count { Other :
-        secdeva_registerFailedItem(Register, Other, _),
-        field(Other, "title", OtherTitle),
-        (OtherTitle, Other) < (Title, Item) } < 5.
-
-secdeva_registerMoreFailedItems(Register, Count) :-
-    secdeva_registerFailedItem(Register, _, _),
-    Count = #count { Item :
-        secdeva_registerFailedItem(Register, Item, _),
-        not secdeva_registerListedFailedItem(Register, Item) },
-    Count > 0.
+secdeva_registerFailedItem(Register, Item, Failures) :-
+    secdeva_registerItemFailure(Register, Item, _, _),
+    Failures = #count { Title, Message : secdeva_registerItemFailure(Register, Item, Title, Message) }.

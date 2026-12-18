@@ -41,10 +41,10 @@ secdeva_test_testPhase(PhaseIdentifier, Phase) :-
 secdeva_test_failure(PhaseIdentifier, "the phase page of Test project does not show the right number of registers") :-
     secdeva_test_phaseCount(PhaseIdentifier, N),
     secdeva_test_testPhase(PhaseIdentifier, Phase),
-    #count { Register : secdeva_phaseRegister(Phase, Register, _) } != N.
+    #count { Register : secdeva_phasePageRegister(Phase, Register, _) } != N.
 
 secdeva_test_failure(Title, "a phase page shows a register of another project") :-
-    secdeva_phaseRegister(Phase, Register, _),
+    secdeva_phasePageRegister(Phase, Register, _),
     secdeva_closestProject(Phase, Project),
     not secdeva_closestProject(Register, Project),
     field(Register, "title", Title).
@@ -58,13 +58,14 @@ secdeva_test_failure(Title, "a register with a place on a phase page has no text
 
 secdeva_test_failure("secdeva_phase_meetings", "the Meetings page shows registers") :-
     secdeva_test_testPhase("secdeva_phase_meetings", Page),
-    secdeva_phaseRegister(Page, _, _).
+    secdeva_phasePageRegister(Page, _, _).
 
 %
 % The failed items of a register on a phase page
 %
 % The asset register of Test project has six items that fail policy checks.
-% Five are listed, and one more.
+% The report template lists five and gives the number of the others: the
+% report case phase-lists-design checks it.
 
 secdeva_test_assets(Register) :-
     secdeva_test_project("Test project", Project),
@@ -74,19 +75,6 @@ secdeva_test_assets(Register) :-
 secdeva_test_failure("Assets", "the assets of Test project do not have six failed items") :-
     secdeva_test_assets(Register),
     #count { Item : secdeva_registerFailedItem(Register, Item, _) } != 6.
-
-secdeva_test_failure("Assets", "the phase page does not list five failed items of the assets") :-
-    secdeva_test_assets(Register),
-    #count { Item : secdeva_registerListedFailedItem(Register, Item) } != 5.
-
-secdeva_test_failure("Assets", "the phase page does not give one more failed item of the assets") :-
-    secdeva_test_assets(Register),
-    not secdeva_registerMoreFailedItems(Register, 1).
-
-secdeva_test_failure(Title, "a register lists more than five failed items") :-
-    secdeva_registerListedFailedItem(Register, _),
-    #count { Item : secdeva_registerListedFailedItem(Register, Item) } > 5,
-    field(Register, "title", Title).
 
 secdeva_test_failure(Title, "an item without failed checks is listed as failed") :-
     secdeva_registerFailedItem(_, Item, _),

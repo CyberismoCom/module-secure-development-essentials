@@ -23,12 +23,13 @@ The register has no items that apply yet.
 Items that fail policy checks:
 
 {{#each this.failedItems}}
-{{#if this.more}}
-* xref:{{this.item}}.adoc[and {{this.more}} more]
-{{else}}
+{{#if (eq (min @index 4) @index)}}
 * xref:{{this.item}}.adoc[{{{this.itemTitle}}}]: {{this.failures}} failed {{#if (eq this.failures 1)}}check{{else}}checks{{/if}}
 {{/if}}
 {{/each}}
+{{#if (ne (min this.failedItems.length 5) this.failedItems.length)}}
+* xref:{{this.key}}.adoc[and {{subtract this.failedItems.length 5}} more]
+{{/if}}
 
 {{/if}}
 {{#if this.template}}
