@@ -578,9 +578,10 @@ secdeva_test_failure(f, "the number of failed checks of an item is not two") :-
 
 % Closed register items that do not count
 %
-% Synthetic registers cover the closed states of items. A risk that is closed as a
-% duplicate or as not applicable, and a requirement that is closed as rejected, do
-% not count, so a register with only such items is empty. A risk closed as
+% Synthetic registers cover the closed states of items. A risk closed as a
+% duplicate or as not applicable, a requirement closed as rejected, and an
+% assessed security requirement that is not needed do not count, so a register
+% with only such items is empty. A risk closed as
 % accepted, a requirement closed as verified, and an approved technology
 % assessment are real records, so their registers are not empty.
 
@@ -588,6 +589,7 @@ secdeva_test_closedItem(closed_duplicate_register, closed_duplicate_item, "Close
 secdeva_test_closedItem(closed_not_applicable_register, closed_not_applicable_item, "Closed as not applicable").
 secdeva_test_closedItem(closed_accepted_register, closed_accepted_item, "Closed as accepted").
 secdeva_test_closedItem(closed_rejected_register, closed_rejected_item, "Closed as rejected").
+secdeva_test_closedItem(not_needed_register, not_needed_item, "Not needed").
 secdeva_test_closedItem(closed_verified_register, closed_verified_item, "Closed as verified").
 secdeva_test_closedItem(approved_register, approved_item, "Approved").
 
@@ -595,7 +597,7 @@ base_projectCardType(Register, "secdeva/cardTypes/riskRegister") :- secdeva_test
 secdeva_registerMember(Item, Register) :- secdeva_test_closedItem(Register, Item, _).
 field(Item, "workflowState", State) :- secdeva_test_closedItem(_, Item, State).
 
-secdeva_test_emptyRegister(closed_duplicate_register; closed_not_applicable_register; closed_rejected_register).
+secdeva_test_emptyRegister(closed_duplicate_register; closed_not_applicable_register; closed_rejected_register; not_needed_register).
 
 secdeva_test_failure(Register, "a register with only items that do not count is not empty") :-
     secdeva_test_emptyRegister(Register),
@@ -614,3 +616,10 @@ secdeva_test_failure(Title, "the status row of an empty register does not have t
     secdeva_activityEvidence(Control, Register, Assessment, _),
     not field(Register, "base/fieldTypes/assessment", Assessment),
     field(Register, "title", Title).
+
+% The explanation of an empty register says that it has no items that apply, so
+% that it does not contradict a list that shows archived or closed items.
+
+secdeva_test_failure(Register, "an empty register does not say that it has no items that apply") :-
+    secdeva_test_emptyRegister(Register),
+    not field(Register, "base/fieldTypes/assessmentExplanation", "The register has no items that apply yet").

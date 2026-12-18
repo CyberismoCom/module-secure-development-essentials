@@ -143,6 +143,7 @@ secdeva_registerItemNotCountedState("Archived").
 secdeva_registerItemNotCountedState("Closed as duplicate").
 secdeva_registerItemNotCountedState("Closed as not applicable").
 secdeva_registerItemNotCountedState("Closed as rejected").
+secdeva_registerItemNotCountedState("Not needed").
 
 secdeva_registerItem(Item, Register) :-
   secdeva_registerMember(Item, Register),
@@ -160,7 +161,7 @@ secdeva_emptyRegister(Register) :-
 field(Register, "base/fieldTypes/assessment", "open" ):-
   secdeva_emptyRegister(Register).
 
-field(Register, "base/fieldTypes/assessmentExplanation", "The register does not contain any items" ):-
+field(Register, "base/fieldTypes/assessmentExplanation", "The register has no items that apply yet" ):-
   secdeva_emptyRegister(Register).
 
 % The assessment of a register is Not OK, if there are items with policy check failures
