@@ -270,12 +270,53 @@ secdeva_assessmentOrder("notApplicable", 6).
 % users decide on it which activities are needed. A phase register that contains a
 % subproject stays, so that the tree shows the subproject.
 %
-% The tree also does not show the evidence of the activities: reviews and
-% documents of the same project, with their child cards. Dated reviews would
-% otherwise fill the tree. The activity pages and the phase pages link to the
-% evidence, and search finds it. These stay in the tree, because users work in
-% them: registers, threat models, and evidence with child cards other than
-% review tasks and checklist items, such as the development tools document.
+% The tree shows the current documents, the lists, and the active work of the
+% activities. It does not show the closed evidence of an activity of the same
+% project, with its child cards, so that dated reviews do not fill the tree
+% (decision E20-D14). The activity pages and the phase pages link to the closed
+% evidence, and search finds it.
+%
+% secdeva_closedEvidence(Control, Evidence): Evidence is linked to Control, and
+% its work is done:
+% - a review that passed (base/workflows/review: "Passed"),
+% - a review that a later review of the same activity replaces
+%   (ismsa_supersededReview), for example an earlier review that failed,
+% - an archived document, threat model, or role assignment ("Archived" in
+%   base/workflows/controlledDocument and base/workflows/roleAssignment).
+% A draft review, a review that failed and is not replaced, and a draft or
+% approved document stay in the tree. Lists and pages have no closed state, so
+% they stay too. Evidence is hidden only when it is closed for each activity that
+% it is evidence of (secdeva_openEvidence). For example, a review that a later
+% review replaces for one activity stays when it still counts for another
+% activity.
+%
+% Closed evidence with open work under it, at any level, stays in the tree, for
+% example a passed review with an open task under a review task
+% (secdeva_evidenceHasWork). Open work is a card that is not in a closed state
+% and that has a closed state in its workflow. These are not work:
+% - closed cards, for example a task that is done,
+% - cards with no closed state, for example the pages and lists of secdeva,
+% - the items of the evidence (secdeva_evidenceItemWorkflow): review tasks,
+%   checklist items, use cases, development tools, the elements of a threat
+%   model, role assignments, and the cards with base/workflows/page, for
+%   example base pages and the configuration items of secdevb. An extension
+%   module can add the workflows of its own items as facts.
+% So an archived threat model or document hides with its items, and a passed
+% review of role assignments hides with its role assignments (decision E18-D18).
+%
+% Closed evidence that needs attention also stays in the tree:
+% secdeva_closedEvidenceNeedsAttention(Evidence) means that Evidence still counts
+% for the activity and fails a policy check, for example a passed review with no
+% owner. Its assessment is then "notOk". The failures of a replaced review or an
+% archived document need no attention, because these do not count.
+%
+% The counts and the progress figures do not change. In a security project,
+% the rules that count cards and read "not hiddenInTreeView" count tasks,
+% security targets, registers, risks, requirements, and controls, not evidence.
+% These rules read hiddenInTreeView of the counted card only. The logic does not
+% hide the cards under hidden evidence, only the tree does. Only
+% base/reports/usageMetrics, which counts the cards that the tree shows, gives a
+% larger number.
 %
 % The progress of the phases does not change, because it is calculated from
 % the activities in the phase registers, whether the tree shows them or not.
@@ -303,16 +344,53 @@ hiddenInTreeView(PhaseRegister) :-
   base_projectCardType(Project, "secdeva/cardTypes/project2"),
   not secdeva_phaseRegisterHasSubproject(PhaseRegister).
 
-secdeva_evidenceHasWork(Evidence) :-
-  parent(Child, Evidence),
-  not base_projectCardType(Child, "base/cardTypes/reviewTask"),
-  not base_projectCardType(Child, "base/cardTypes/checklistItem").
+secdeva_evidenceItemWorkflow("base/workflows/reviewTask").
+secdeva_evidenceItemWorkflow("base/workflows/checklistItem").
+secdeva_evidenceItemWorkflow("secdeva/workflows/entity").
+secdeva_evidenceItemWorkflow("base/workflows/roleAssignment").
+secdeva_evidenceItemWorkflow("base/workflows/page").
 
-hiddenInTreeView(Evidence) :-
+secdeva_workflowWithClosedState(Workflow) :-
+  workflowState(Workflow, _, "closed").
+
+secdeva_evidenceHasWork(Evidence) :-
+  secdeva_closedEvidence(_, Evidence),
+  ancestor(Card, Evidence),
+  base_projectCardType(Card, CardType),
+  field(CardType, "workflow", Workflow),
+  secdeva_workflowWithClosedState(Workflow),
+  not secdeva_evidenceItemWorkflow(Workflow),
+  not field(Card, "workflowStateCategory", "closed").
+
+secdeva_closedEvidence(Control, Review) :-
+  secdeva_activity(Control),
+  link(Review, Control, "ismsa/linkTypes/evidences"),
+  base_projectCardType(Review, "base/cardTypes/review"),
+  field(Review, "workflowState", "Passed").
+
+secdeva_closedEvidence(Control, Review) :-
+  secdeva_activity(Control),
+  ismsa_supersededReview(Control, Review).
+
+secdeva_closedEvidence(Control, Document) :-
+  secdeva_activity(Control),
+  link(Document, Control, "ismsa/linkTypes/evidences"),
+  field(Document, "workflowState", "Archived").
+
+secdeva_closedEvidenceNeedsAttention(Evidence) :-
+  secdeva_closedEvidence(Control, Evidence),
+  secdeva_countedEvidence(Control, Evidence),
+  base_policyCheckFailure(Evidence, _, _, _).
+
+secdeva_openEvidence(Evidence) :-
   secdeva_activity(Control),
   link(Evidence, Control, "ismsa/linkTypes/evidences"),
+  not secdeva_closedEvidence(Control, Evidence).
+
+hiddenInTreeView(Evidence) :-
+  secdeva_closedEvidence(Control, Evidence),
   secdeva_closestProject(Control, Project),
   secdeva_closestProject(Evidence, Project),
-  not secdeva_register(Evidence),
-  not base_projectCardType(Evidence, "secdeva/cardTypes/threatModel"),
-  not secdeva_evidenceHasWork(Evidence).
+  not secdeva_openEvidence(Evidence),
+  not secdeva_evidenceHasWork(Evidence),
+  not secdeva_closedEvidenceNeedsAttention(Evidence).
