@@ -71,11 +71,12 @@ The phase pages show the block "Update the project" with the button "Update the 
 - It moves the phase registers under their phases and renames them "Activities".
 - It updates the titles that are still the old titles of the template.
 - It sets the empty severities of the Security issues list.
+- It puts the registers under "Registers" in the order in which the phases use them (`secdeva_registerOrder` in `secdeva/calculations/registerPlaces`). A project in another order can need a second click.
 - It creates the page "Earlier project description" under the project card and copies the content of the project card to it. Then it copies the content of the project card of the template to the project card, and sets the field `secdeva/fieldTypes/guidedSetUp` to `false`. The card then shows the dashboard. In the state Draft, it also shows the open steps of the set-up.
 
 Ask the user to click the button on a phase page, and then get this skill again to see what is left. You cannot click the button.
 
-If the user wants you to make these changes instead, use `move_card` and `edit_card_metadata` for the registers, the titles, and the severities as listed above. For the project card, create the page with `create_card(template="base/templates/page", parentKey="<project>")`, set its title to "Earlier project description", and copy the content of the project card to it with `edit_card_content`. Then set the content of the project card to exactly:
+If the user wants you to make these changes instead, use `move_card` and `edit_card_metadata` for the registers, the titles, and the severities as listed above. For the order of the registers, use `rank_card_after` in the order of `secdeva_registerOrder`. For the project card, create the page with `create_card(template="base/templates/page", parentKey="<project>")`, set its title to "Earlier project description", and copy the content of the project card to it with `edit_card_content`. Then set the content of the project card to exactly:
 
 ```
 \{{#report}}

@@ -22,6 +22,20 @@ The rules of the ISMS essentials module check the activities and their evidence.
 == What you see
 
 * A phase page shows its activities, their assessment, and the reasons for the assessment.
+* A phase page shows the registers that the phase uses, under "Registers of this phase": what the register is for in the phase, the number of its items and of the open items, at most five items that fail policy checks, and a button that creates an item, where the register has one kind of item. For example, the Verification page shows the security requirements, the risks, and the security issues. The registers stay under "Registers", because most of them are used in more than one phase.
 * An activity that is not started or in progress is in a group of its own. It is not in the list of activities that need attention.
 * The phase has a progress in the tree.
 * The tree shows the current documents, the lists, and the evidence that needs work. It does not show the closed evidence: passed reviews, reviews that a later review replaces, and archived documents. A review that is evidence of two activities stays in the tree when a later review replaces it for one activity only. Closed evidence stays in the tree when it still counts for the activity and fails a policy check, or when it has open work under it, such as an open task. The items of the evidence are not work: review tasks, checklist items, use cases, development tools, the elements of a threat model, role assignments, and pages. Policy check failures alone do not keep replaced reviews or archived documents visible. The phase pages and the activity pages link to all evidence.
+
+== For extension modules
+
+The facts of `secdeva/calculations/registerPlaces` decide which registers a phase page shows. An extension module adds a register to a phase page with its own facts, for example:
+
+----
+secdeva_registerPhase("mymodule_register_evaluations", "secdeva_phase_releases", 40).
+secdeva_registerPhaseText("mymodule_register_evaluations", "secdeva_phase_releases", "The evaluations of the product.").
+secdeva_registerCreate("mymodule_register_evaluations", "mymodule/templates/evaluation", "Create an evaluation").
+secdeva_registerOrder("mymodule_register_evaluations", 95).
+----
+
+The last fact gives the register a place under "Registers". A register without a place stays where it is.

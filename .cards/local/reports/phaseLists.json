@@ -1,0 +1,6 @@
+{
+    "name": "secdeva/reports/phaseLists",
+    "displayName": "Registers of a phase",
+    "description": "The registers that a phase of a security project uses, with their items that need attention and their create buttons.",
+    "category": "Secure development"
+}

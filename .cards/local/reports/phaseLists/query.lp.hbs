@@ -1,0 +1,69 @@
+selectAll.
+
+% The registers that the phase uses (secdeva_phaseRegister in
+% secdeva/calculations/registerPlaces), in the order of the facts.
+
+result(Register) :- secdeva_phaseRegister({{cardKey}}, Register, _).
+
+resultFields(Register,
+  "listOrder", Order, "integer",
+  "items", Items, "integer",
+  "open", Open, "integer") :-
+  secdeva_phaseRegister({{cardKey}}, Register, Order),
+  secdeva_phaseRegisterItems(Register, Items, Open).
+
+resultField(Register, "text", Text, "shortText") :-
+  secdeva_phaseRegister({{cardKey}}, Register, _),
+  field(Register, "base/fieldTypes/identifier", Identifier),
+  field({{cardKey}}, "base/fieldTypes/identifier", PhaseIdentifier),
+  secdeva_registerPhaseText(Identifier, PhaseIdentifier, Text).
+
+resultFields(Register,
+  "template", Template, "shortText",
+  "buttonLabel", Label, "shortText") :-
+  secdeva_phaseRegister({{cardKey}}, Register, _),
+  field(Register, "base/fieldTypes/identifier", Identifier),
+  secdeva_registerCreate(Identifier, Template, Label).
+
+order(1, "results", 1, "listOrder", "ASC").
+
+% The items that fail policy checks: at most five, in the order of their
+% titles, and then a link to the register with the number of the others. The
+% keys are tuples, so that they do not collide with the keys of the registers.
+
+childResultCollection(Register, "failedItems") :- secdeva_phaseRegister({{cardKey}}, Register, _).
+
+childResult(Register, ("failure", Item), "failedItems") :-
+  secdeva_phaseRegister({{cardKey}}, Register, _),
+  secdeva_registerListedFailedItem(Register, Item).
+
+resultFields(("failure", Item),
+  "item", Item, "shortText",
+  "itemTitle", Title, "shortText",
+  "failures", Failures, "integer") :-
+  secdeva_phaseRegister({{cardKey}}, Register, _),
+  secdeva_registerListedFailedItem(Register, Item),
+  secdeva_registerFailedItem(Register, Item, Failures),
+  field(Item, "title", Title).
+
+resultField(("failure", Item), "failureOrder", 1, "integer") :-
+  secdeva_phaseRegister({{cardKey}}, Register, _),
+  secdeva_registerListedFailedItem(Register, Item).
+
+childResult(Register, ("more", Register), "failedItems") :-
+  secdeva_phaseRegister({{cardKey}}, Register, _),
+  secdeva_registerMoreFailedItems(Register, _).
+
+resultFields(("more", Register),
+  "item", Register, "shortText",
+  "itemTitle", "", "shortText",
+  "more", Count, "integer") :-
+  secdeva_phaseRegister({{cardKey}}, Register, _),
+  secdeva_registerMoreFailedItems(Register, Count).
+
+resultField(("more", Register), "failureOrder", 2, "integer") :-
+  secdeva_phaseRegister({{cardKey}}, Register, _),
+  secdeva_registerMoreFailedItems(Register, _).
+
+order(2, "failedItems", 1, "failureOrder", "ASC").
+order(2, "failedItems", 2, "itemTitle", "ASC").
