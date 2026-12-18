@@ -1,0 +1,12 @@
+{
+  "description": "a phase page shows the empty planned register of an activity that is not decided yet as open, not as missing",
+  "set": { "secdeva_q2mabv1v": { "workflowState": "Open" } },
+  "report": {
+    "name": "secdeva/reports/phase2",
+    "parameters": { "cardKey": "secdeva_2t0vvbzy", "controls": "secdeva_register_design-controls" }
+  },
+  "contains": [
+    "*Open* xref:secdeva_5whj4440.adoc[Technology assessments]: The register has no items that apply yet"
+  ],
+  "notContains": ["*Missing* xref:secdeva_5whj4440.adoc"]
+}
