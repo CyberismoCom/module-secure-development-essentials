@@ -66,8 +66,15 @@ _The next step of the project._
 {{#each this.items}}
 {{#if this.own}}
 * [.badge.{{this.tone}}]*{{this.label}}* {{{this.explanation}}}
-{{else if this.more}}
-* xref:{{this.card}}.adoc[and {{this.more}} more]
+{{else if this.failedItems}}
+{{#each this.failedItems}}
+{{#if (eq (min @index 4) @index)}}
+* [.badge.{{../tone}}]*{{../label}}* xref:{{this.card}}.adoc[{{{this.title}}}]: {{this.failures}} failed {{#if (eq this.failures 1)}}check{{else}}checks{{/if}}
+{{/if}}
+{{/each}}
+{{#if (ne (min this.failedItems.length 5) this.failedItems.length)}}
+* xref:{{this.card}}.adoc[and {{subtract this.failedItems.length 5}} more]
+{{/if}}
 {{else}}
 * {{#if this.missing}}[.badge.neutral]*Missing* {{else if this.label}}[.badge.{{this.tone}}]*{{this.label}}* {{/if}}xref:{{this.card}}.adoc[{{{this.title}}}]{{#if this.explanation}}: {{{this.explanation}}}{{/if}}{{#if this.failures}}: {{this.failures}} failed {{#if (eq this.failures 1)}}check{{else}}checks{{/if}}{{/if}}
 {{#if this.nextAction}}

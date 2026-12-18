@@ -1,0 +1,40 @@
+{
+  "description": "the activity page lists the first five failed items of a register in the order of their titles, and links to the register for the others",
+  "set": {
+    "secdeva_dbiy1nmp": {
+      "ismsa/fieldTypes/architectureReviewer": null
+    },
+    "secdeva_h9oyfpof": {
+      "ismsa/fieldTypes/architectureReviewer": null
+    },
+    "secdeva_twn2exky": {
+      "ismsa/fieldTypes/architectureReviewer": null
+    },
+    "secdeva_b95sky9d": {
+      "ismsa/fieldTypes/architectureReviewer": null
+    },
+    "secdeva_vtm2rovy": {
+      "ismsa/fieldTypes/architectureReview": "ok"
+    },
+    "secdeva_dxbmfzwt": {
+      "workflowState": "Content ready",
+      "base/fieldTypes/owner": null
+    }
+  },
+  "report": {
+    "name": "secdeva/reports/activityStatus",
+    "parameters": {
+      "cardKey": "secdeva_or87l2wr"
+    }
+  },
+  "contains": [
+    "** xref:secdeva_dxbmfzwt.adoc[Mapping test: refinement A2, draft]: 1 failed check",
+    "** xref:secdeva_dbiy1nmp.adoc[Mapping test: essential A]: 1 failed check",
+    "** xref:secdeva_zj1uuc6j.adoc[and 1 more]"
+  ],
+  "notContains": [
+    "Requirement mapping test: Review from the register]",
+    "and 0 more",
+    "and -"
+  ]
+}
