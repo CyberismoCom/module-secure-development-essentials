@@ -17,7 +17,8 @@ The tests cover:
   limit of five failed items for each register in the lists of the reports,
 - the planned evidence that is missing, and the template to create it,
 - a planned register that is empty, which is not evidence yet, but has a
-  status row and is not missing, and a register whose only item is archived,
+  status row with the assessment of the register and is not missing, a
+  register whose only item is archived, and closed items that count or not,
 - the tone of each assessment value,
 - the tree, which hides the phase registers with their activities, in both
   layouts of a project, and the evidence of the same project, but not the other registers, the threat
@@ -574,3 +575,39 @@ secdeva_test_failure(limit_register, "the link does not give the number of the o
     not secdeva_activityMoreFailedItems(limit_control, limit_register, 2).
 secdeva_test_failure(f, "the number of failed checks of an item is not two") :-
     not secdeva_activityFailedItem(limit_control, limit_register, f, 2).
+
+% Closed register items that do not count
+%
+% Synthetic registers cover the closed states of items. A risk that is closed as a
+% duplicate or as not applicable does not count, so a register with only such
+% risks is empty. A risk closed as accepted and an approved technology assessment
+% are real records, so their registers are not empty.
+
+secdeva_test_closedItem(closed_duplicate_register, closed_duplicate_item, "Closed as duplicate").
+secdeva_test_closedItem(closed_not_applicable_register, closed_not_applicable_item, "Closed as not applicable").
+secdeva_test_closedItem(closed_accepted_register, closed_accepted_item, "Closed as accepted").
+secdeva_test_closedItem(approved_register, approved_item, "Approved").
+
+base_projectCardType(Register, "secdeva/cardTypes/riskRegister") :- secdeva_test_closedItem(Register, _, _).
+secdeva_registerMember(Item, Register) :- secdeva_test_closedItem(Register, Item, _).
+field(Item, "workflowState", State) :- secdeva_test_closedItem(_, Item, State).
+
+secdeva_test_emptyRegister(closed_duplicate_register; closed_not_applicable_register).
+
+secdeva_test_failure(Register, "a register with only items that do not count is not empty") :-
+    secdeva_test_emptyRegister(Register),
+    not secdeva_emptyRegister(Register).
+
+secdeva_test_failure(Register, "a register with a real closed item is empty") :-
+    secdeva_test_closedItem(Register, _, _),
+    not secdeva_test_emptyRegister(Register),
+    secdeva_emptyRegister(Register).
+
+% The status row of an empty register has the assessment and the explanation of
+% the register.
+
+secdeva_test_failure(Title, "the status row of an empty register does not have the assessment of the register") :-
+    secdeva_activityPendingEvidence(Control, Register),
+    secdeva_activityEvidence(Control, Register, Assessment, _),
+    not field(Register, "base/fieldTypes/assessment", Assessment),
+    field(Register, "title", Title).

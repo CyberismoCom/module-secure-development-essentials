@@ -136,11 +136,16 @@ secdeva_registerMember(Asset, Register) :-
 %
 
 % secdeva_registerItem(Item, Register) means that Item is a member of Register that still
-% applies. An archived item does not count in the assessment of the register.
+% applies. An item in a state of secdeva_registerItemNotCountedState does not count in the
+% assessment of the register. Approved, accepted, and other closed records still count.
+
+secdeva_registerItemNotCountedState("Archived").
+secdeva_registerItemNotCountedState("Closed as duplicate").
+secdeva_registerItemNotCountedState("Closed as not applicable").
 
 secdeva_registerItem(Item, Register) :-
   secdeva_registerMember(Item, Register),
-  not field(Item, "workflowState", "Archived").
+  not field(Item, "workflowState", State) : secdeva_registerItemNotCountedState(State).
 
 % secdeva_emptyRegister(Register) means that Register has no items. An empty register
 % has the assessment "open". It is not evidence of an activity yet (the link rule in

@@ -55,8 +55,9 @@ secdeva_activityPendingEvidence(Control, Register) :-
   secdeva_emptyRegister(Register),
   secdeva_closestProject(Register, Project).
 
-secdeva_activityEvidence(Control, Register, "open", Explanation) :-
+secdeva_activityEvidence(Control, Register, Assessment, Explanation) :-
   secdeva_activityPendingEvidence(Control, Register),
+  field(Register, "base/fieldTypes/assessment", Assessment),
   field(Register, "base/fieldTypes/assessmentExplanation", Explanation).
 
 % Evidence without an assessment, such as a page, has the assessment "".
