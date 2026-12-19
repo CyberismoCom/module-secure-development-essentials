@@ -82,10 +82,10 @@ secdeva_activityEarlierEvidence(Control, Evidence) :-
 % secdeva_activityFailedItem(Control, Register, Item, Failures) means that Item fails
 % Failures policy checks.
 %
-% The reports list at most five failed items of each register, in the order of their
-% titles: secdeva_activityListedFailedItem(Control, Register, Item). A link to the
-% register gives the number of the others: secdeva_activityMoreFailedItems(Control,
-% Register, Count).
+% The reports list the failed items of each register in the order of their titles. The
+% report templates show the first five and a link to the register with the number of
+% the others. A rule that limits or orders the items here would ground a rule for each
+% pair of failed items.
 %
 
 secdeva_activityItemFailure(Control, Register, Item, Title, Message) :-
@@ -98,21 +98,6 @@ secdeva_activityItemFailure(Control, Register, Item, Title, Message) :-
 secdeva_activityFailedItem(Control, Register, Item, Failures) :-
   secdeva_activityItemFailure(Control, Register, Item, _, _),
   Failures = #count { Title, Message : secdeva_activityItemFailure(Control, Register, Item, Title, Message) }.
-
-secdeva_activityListedFailedItem(Control, Register, Item) :-
-  secdeva_activityFailedItem(Control, Register, Item, _),
-  field(Item, "title", Title),
-  #count { Other :
-    secdeva_activityFailedItem(Control, Register, Other, _),
-    field(Other, "title", OtherTitle),
-    (OtherTitle, Other) < (Title, Item) } < 5.
-
-secdeva_activityMoreFailedItems(Control, Register, Count) :-
-  secdeva_activityFailedItem(Control, Register, _, _),
-  Count = #count { Item :
-    secdeva_activityFailedItem(Control, Register, Item, _),
-    not secdeva_activityListedFailedItem(Control, Register, Item) },
-  Count > 0.
 
 %
 % Planned evidence that is missing

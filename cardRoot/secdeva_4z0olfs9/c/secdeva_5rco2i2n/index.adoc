@@ -1,5 +1,15 @@
 The changes in each version, newest first.
 
+== Next version
+
+Activity pages and phase pages:
+
+* The lists of register items that fail policy checks are lighter for the logic program. The queries of the activity page and the phase page give all failed items of a register in the order of their titles, and the report templates show the first five and the link "and N more" to the register. Before, a rule picked the first five, and it grew with the square of the number of failed items in a register. The pages show the same lists as before. On a phase page, the failed items of each register are now together.
+* The predicates `secdeva_activityListedFailedItem/3` and `secdeva_activityMoreFailedItems/3` are removed. Only the reports of this module read them. `secdeva_activityFailedItem/4` stays.
+* New tests: two report cases that check the first five items and the link on the activity page and the phase page.
+
+No migration is needed.
+
 == 1.17.0
 
 This version needs ismsa 1.16.0 or later.
