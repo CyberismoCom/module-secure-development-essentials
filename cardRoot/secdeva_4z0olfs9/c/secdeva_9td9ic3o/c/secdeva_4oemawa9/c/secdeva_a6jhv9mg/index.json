@@ -1,0 +1,13 @@
+{
+    "rank": "0|d",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-09T15:44:40.751Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "secdeva_projectQuestion(Ordinal, Field, Text)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-09T15:46:02.582Z",
+    "base/fieldTypes/category": "Libraries of a security project",
+    "base/fieldTypes/briefDescription": "A question of the set-up",
+    "lastTransitioned": "2026-12-09T15:46:02.582Z"
+}

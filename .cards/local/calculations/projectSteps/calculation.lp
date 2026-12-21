@@ -20,7 +20,7 @@ secdeva_project2(Project) :-
 secdeva_projectSetUpStep(1, "Give the project the name of the product").
 secdeva_projectSetUpStep(2, "Describe the product").
 secdeva_projectSetUpStep(3, "Set the owner of the project").
-secdeva_projectSetUpStep(4, "Choose the adoption step").
+secdeva_projectSetUpStep(4, "Choose the target adoption step").
 secdeva_projectSetUpStep(5, "Answer the questions about the work").
 secdeva_projectSetUpStep(6, "Add the libraries and finish the set-up").
 
@@ -105,6 +105,17 @@ secdeva_projectQuestion(1, "secdeva/fieldTypes/projectWritesSoftware",
   "Does the team write or change software for this product?").
 secdeva_projectQuestionAdds("secdeva/fieldTypes/projectWritesSoftware",
   "the secure development library").
+
+% A module cannot add a field to secdeva/cardTypes/project2, so the card type
+% has fields for the questions of other modules too. secdeva asks no question
+% about these fields:
+%
+% - secdeva/fieldTypes/projectCra: "Must the product meet the EU CRA?" The
+%   eu-cra module adds the question and its library "the EU CRA library".
+%
+% The field has no default from ismsa/fieldTypes/homeCra of the ISMS home. The
+% answer of the home is about all products of the governance programme, and
+% a field value that the logic derives cannot be edited by the user.
 
 % A project made before the split has the library and no answer, so a part of
 % the library counts as the answer.
