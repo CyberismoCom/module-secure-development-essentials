@@ -731,8 +731,8 @@ result((Subject, Reason)) :- secdeva_test_failure(Subject, Reason).
 
 % The failed items of a register. A synthetic register has seven failed items.
 % Item f fails two checks. The report cases activity-status-failed-items and
-% phase-failed-items check that the pages list the first five items and a link
-% to the register.
+% phase-failed-items check that the pages list the first five items in the
+% order of their titles and a link to the register.
 
 secdeva_test_limitItem(a; b; c; d; e; f; g).
 secdeva_activityItemFailure(limit_control, limit_register, Item, "Check", "Message") :-
@@ -740,7 +740,7 @@ secdeva_activityItemFailure(limit_control, limit_register, Item, "Check", "Messa
 secdeva_activityItemFailure(limit_control, limit_register, f, "Other check", "Message").
 field(Item, "title", Item) :- secdeva_test_limitItem(Item).
 
-secdeva_test_failure(Item, "a failed item is not listed") :-
+secdeva_test_failure(Item, "a synthetic item is not a failed item") :-
     secdeva_test_limitItem(Item),
     not secdeva_activityFailedItem(limit_control, limit_register, Item, _).
 secdeva_test_failure(f, "the number of failed checks of an item is not two") :-

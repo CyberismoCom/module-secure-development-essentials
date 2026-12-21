@@ -28,9 +28,7 @@
     }
   },
   "contains": [
-    "** xref:secdeva_dxbmfzwt.adoc[Mapping test: refinement A2, draft]: 1 failed check",
-    "** xref:secdeva_dbiy1nmp.adoc[Mapping test: essential A]: 1 failed check",
-    "** xref:secdeva_zj1uuc6j.adoc[and 1 more]"
+    "** xref:secdeva_dbiy1nmp.adoc[Mapping test: essential A]: 1 failed check\n** xref:secdeva_b95sky9d.adoc[Mapping test: essential B]: 1 failed check\n** xref:secdeva_twn2exky.adoc[Mapping test: essential D, refined only by a rejected requirement]: 1 failed check\n** xref:secdeva_h9oyfpof.adoc[Mapping test: refinement A1]: 1 failed check\n** xref:secdeva_dxbmfzwt.adoc[Mapping test: refinement A2, draft]: 1 failed check\n** xref:secdeva_zj1uuc6j.adoc[and 1 more]"
   ],
   "notContains": [
     "Requirement mapping test: Review from the register]",
