@@ -1,9 +1,10 @@
 {
   "description": "the Design phase page shows the registers of the phase, with the first five failed items in the order of their titles and the number of the others (E18-D20)",
   "report": {
-    "name": "secdeva/reports/phaseLists",
+    "name": "secdeva/reports/phase2",
     "parameters": {
-      "cardKey": "secdeva_88u7wx1u"
+      "cardKey": "secdeva_88u7wx1u",
+      "controls": "secdeva_register_design-controls"
     }
   },
   "contains": [

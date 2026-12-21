@@ -13,7 +13,7 @@
 %
 % secdeva_registerPhase(RegisterIdentifier, PhaseIdentifier, Order): the phase
 % uses the register. The phase page shows its registers in the order of Order
-% (secdeva/reports/phaseLists). An extension module can show its own register,
+% (secdeva/reports/phase2). An extension module can show its own register,
 % or a register of secdeva, on a phase page with a fact of its own.
 %
 % secdeva_registerPhaseText(RegisterIdentifier, PhaseIdentifier, Text): what the
@@ -199,7 +199,7 @@ secdeva_registerRank(Project, Card, After) :-
 % phase page fails Failures policy checks. The phase page lists at most five of
 % them, in the order of their titles, and a link to the register gives the number
 % of the others. The report template picks the first five
-% (secdeva/reports/phaseLists): a rule that counts the items before each item
+% (secdeva/reports/phase2): a rule that counts the items before each item
 % would ground a rule for each pair of items, because the policy checks are not
 % known when the program is grounded.
 %
