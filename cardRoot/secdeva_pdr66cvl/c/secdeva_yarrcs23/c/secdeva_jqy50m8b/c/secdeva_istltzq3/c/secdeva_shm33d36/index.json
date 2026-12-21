@@ -1,0 +1,16 @@
+{
+    "rank": "0|k",
+    "workflowState": "Needed",
+    "createdAt": "2026-12-18T21:28:55.822Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
+    "title": "Confidentiality of data at rest and in transit",
+    "templateCardKey": "secdeva_hlyumf7s",
+    "base/fieldTypes/identifier": "secdeva_security-requirement_confidentiality-of-data",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/architectureReview": "open",
+    "ismsa/fieldTypes/testReview": "open",
+    "ismsa/fieldTypes/securityReview": "open",
+    "ismsa/fieldTypes/productOwnerReview": "open",
+    "lastUpdated": "2026-12-18T21:28:55.827Z"
+}

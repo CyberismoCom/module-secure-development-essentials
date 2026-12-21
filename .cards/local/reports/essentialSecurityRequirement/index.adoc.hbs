@@ -1,5 +1,9 @@
 {{#each results}}
 {{#if (eq ../requirement "no-known-exploitable-vulnerabilities")}}
+== In short
+
+The product ships without security holes that are known and can be used against it, and the team keeps watching for new ones.
+
 == Outcome
 
 The product or solution is released and delivered without known exploitable vulnerabilities. During the support period, the team handles new vulnerabilities.
@@ -12,6 +16,33 @@ The product or solution is released and delivered without known exploitable vuln
 * An accepted residual risk has an owner and an expiry or review date.
 * During the support period, the team triages new vulnerabilities against each supported version.
 
+== Examples
+
+* Meets the requirement: Each release has a scan of its own code and its third-party components, and each finding is fixed, mitigated, or analysed as not exploitable.
+* Does not meet it: A release ships with a library that has a known exploitable vulnerability, and nobody has analysed it.
+
+== For your product
+
+{{#if this.anyType}}
+{{#if this.typeDevice}}
+* *Device:* The team checks each firmware and software release of the device, with the third-party components in the image.
+{{/if}}
+{{#if this.typeCloud}}
+* *Cloud service:* The check covers the components of the running service, not only each release.
+{{/if}}
+{{#if this.typeMobile}}
+* *Mobile app:* The check covers the third-party SDKs and libraries that the app bundles.
+{{/if}}
+{{#if this.typeDesktop}}
+* *Desktop app:* The check covers the third-party libraries and runtimes that the installer bundles.
+{{/if}}
+{{#if this.typeOt}}
+* *OT solution:* The team checks each release of the solution, with the third-party products that it integrates.
+{{/if}}
+{{else}}
+No product type is selected. {{#if this.register}}Select the product types of the project on the xref:{{this.register}}.adoc[security requirement register]{{else}}Select the product types of the project on the security requirement register{{/if}} to see here how the requirement applies to them.
+{{/if}}
+
 == Basis
 
 * CRA Annex I Part I (2)(a): on the basis of the cybersecurity risk assessment, and where applicable.
@@ -21,6 +52,10 @@ The product or solution is released and delivered without known exploitable vuln
 
 {{/if}}
 {{#if (eq ../requirement "secure-by-default")}}
+== In short
+
+The product is secure when the user first starts it, and a reset brings the secure settings back.
+
 == Outcome
 
 The product or solution starts in a secure configuration, and the user can return it to that configuration.
@@ -37,6 +72,33 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * Is the product tailor-made for a business user, with defaults that the manufacturer and the business user agreed?
 
+== Examples
+
+* Meets the requirement: A new installation has logging and encrypted communication on, and a reset brings these settings back.
+* Does not meet it: The user must turn on encryption after the installation, or a reset leaves the product open.
+
+== For your product
+
+{{#if this.anyType}}
+{{#if this.typeDevice}}
+* *Device:* The shipped default and the factory reset.
+{{/if}}
+{{#if this.typeCloud}}
+* *Cloud service:* The secure defaults of a new tenant or environment, and the configuration baseline of the service.
+{{/if}}
+{{#if this.typeMobile}}
+* *Mobile app:* The defaults of a new installation of the app.
+{{/if}}
+{{#if this.typeDesktop}}
+* *Desktop app:* The defaults of a new installation, also when an administrator deploys the app to many computers.
+{{/if}}
+{{#if this.typeOt}}
+* *OT solution:* The hardening plan and the commissioning procedure define the secure configuration of each site.
+{{/if}}
+{{else}}
+No product type is selected. {{#if this.register}}Select the product types of the project on the xref:{{this.register}}.adoc[security requirement register]{{else}}Select the product types of the project on the security requirement register{{/if}} to see here how the requirement applies to them.
+{{/if}}
+
 == Basis
 
 * CRA Annex I Part I (2)(b): on the basis of the cybersecurity risk assessment, and where applicable.
@@ -46,6 +108,10 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 {{/if}}
 {{#if (eq ../requirement "minimal-default-functionality")}}
+== In short
+
+Only what the product needs for its purpose is on at the start. The user turns on anything else on purpose.
+
 == Outcome
 
 Only the functions and services that the intended purpose needs are on by default. The user turns on any other function on purpose, and is told its security effect.
@@ -58,6 +124,33 @@ Only the functions and services that the intended purpose needs are on by defaul
 * Where an optional feature or service changes the security of the product, the user is told its security risks before they turn it on, in the product or in its documentation. Where the product has an interactive interface, it asks for an acknowledgement.
 * The team reassesses the default-enabled features and services when it adds a feature.
 
+== Examples
+
+* Meets the requirement: Remote access is off after the installation, and the product explains the risk when an administrator turns it on.
+* Does not meet it: Every optional service runs after the installation, in case somebody needs it.
+
+== For your product
+
+{{#if this.anyType}}
+{{#if this.typeDevice}}
+* *Device:* The services that run on the device as shipped.
+{{/if}}
+{{#if this.typeCloud}}
+* *Cloud service:* Optional features and integrations are off for a new tenant.
+{{/if}}
+{{#if this.typeMobile}}
+* *Mobile app:* The app asks for a permission of the platform only when the user turns on the feature that needs it.
+{{/if}}
+{{#if this.typeDesktop}}
+* *Desktop app:* Optional components, plug-ins, and network services of the app are off after the installation.
+{{/if}}
+{{#if this.typeOt}}
+* *OT solution:* The hardening plan lists the services that each asset type runs.
+{{/if}}
+{{else}}
+No product type is selected. {{#if this.register}}Select the product types of the project on the xref:{{this.register}}.adoc[security requirement register]{{else}}Select the product types of the project on the security requirement register{{/if}} to see here how the requirement applies to them.
+{{/if}}
+
 == Basis
 
 * CRA Annex I Part I (2)(b) and (2)(j): on the basis of the cybersecurity risk assessment, and where applicable.
@@ -67,6 +160,10 @@ Only the functions and services that the intended purpose needs are on by defaul
 
 {{/if}}
 {{#if (eq ../requirement "secure-initial-access")}}
+== In short
+
+No product ships with a password that is the same everywhere, and a new installation finishes its security set-up before normal use.
+
 == Outcome
 
 The product or solution is delivered without shared default credentials, and each installation completes its mandatory security set-up before normal use.
@@ -87,6 +184,33 @@ Some bullets above depend on the product. Decide these questions from the intend
 * Does the team set up the product at the site, or does the user?
 * Can blocking operation during the onboarding affect safety or availability?
 
+== Examples
+
+* Meets the requirement: Each device has its own initial password, and the set-up cannot be skipped.
+* Does not meet it: Every device ships with the same administrator password, or the user can skip the creation of an administrator account.
+
+== For your product
+
+{{#if this.anyType}}
+{{#if this.typeDevice}}
+* *Device:* The initial password or key of each device, and the set-up at first start.
+{{/if}}
+{{#if this.typeCloud}}
+* *Cloud service:* The set-up of a new tenant by its first administrator.
+{{/if}}
+{{#if this.typeMobile}}
+* *Mobile app:* The app has no built-in account or key that is the same in every copy. The user creates or links an account at first start.
+{{/if}}
+{{#if this.typeDesktop}}
+* *Desktop app:* The installer creates no account with a known password. The first start asks for the credentials.
+{{/if}}
+{{#if this.typeOt}}
+* *OT solution:* The mandatory security steps that the team completes at the site before handover, for example the replacement of default accounts.
+{{/if}}
+{{else}}
+No product type is selected. {{#if this.register}}Select the product types of the project on the xref:{{this.register}}.adoc[security requirement register]{{else}}Select the product types of the project on the security requirement register{{/if}} to see here how the requirement applies to them.
+{{/if}}
+
 == Basis
 
 * CRA Annex I Part I (2)(b) and (2)(d): on the basis of the cybersecurity risk assessment, and where applicable.
@@ -96,6 +220,10 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 {{/if}}
 {{#if (eq ../requirement "security-updates")}}
+== In short
+
+Security fixes reach the product, and by default without work by the user where that is safe.
+
 == Outcome
 
 Vulnerabilities in the product or solution can be fixed through security updates. Where applicable, the updates are installed automatically by default, the user is told about them, and the user can postpone them for a limited time.
@@ -113,6 +241,33 @@ Some bullets above depend on the product. Decide these questions from the intend
 * Who installs the security updates: the user, an operator, or the organisation that runs the service?
 * Can an unattended installation affect safety, availability, or operational continuity, so that updates need staged rollout, maintenance windows, and approval by an authorised operator?
 
+== Examples
+
+* Meets the requirement: The product installs security updates by itself, tells the user, and lets the user postpone an update for a few days.
+* Does not meet it: The user installs the updates, an unattended installation is safe, and the user must still find and install each fix by hand. Or a critical security fix waits for the next feature release.
+
+== For your product
+
+{{#if this.anyType}}
+{{#if this.typeDevice}}
+* *Device:* Automatic updates of the firmware, on by default where the user installs the updates and an unattended installation is safe.
+{{/if}}
+{{#if this.typeCloud}}
+* *Cloud service:* The organisation installs the fixes. The customer has no installation choice, so the opt-out and the postpone do not apply.
+{{/if}}
+{{#if this.typeMobile}}
+* *Mobile app:* The app store delivers the updates, and the automatic updates of the platform install them by default.
+{{/if}}
+{{#if this.typeDesktop}}
+* *Desktop app:* The updater of the app, or the software distribution of the customer where an administrator deploys the app.
+{{/if}}
+{{#if this.typeOt}}
+* *OT solution:* The update plan for the installed sites: who installs the updates, how fast, and with which approval.
+{{/if}}
+{{else}}
+No product type is selected. {{#if this.register}}Select the product types of the project on the xref:{{this.register}}.adoc[security requirement register]{{else}}Select the product types of the project on the security requirement register{{/if}} to see here how the requirement applies to them.
+{{/if}}
+
 == Basis
 
 * CRA Annex I Part I (2)(c): on the basis of the cybersecurity risk assessment, and where applicable.
@@ -127,6 +282,10 @@ In an OT solution, unattended installation can affect safety, availability, or c
 
 {{/if}}
 {{#if (eq ../requirement "authentic-and-safe-updates")}}
+== In short
+
+The product installs only updates that really come from the organisation, and a failed update does not break it.
+
 == Outcome
 
 The product or solution installs only authentic and intact updates, and a failed update leaves it secure and usable.
@@ -144,6 +303,33 @@ Some bullets above depend on the product. Decide these questions from the intend
 * Which components cannot verify updates themselves?
 * Can the product keep the previous version or roll back after a failed update?
 
+== Examples
+
+* Meets the requirement: The product checks the signature of each update, and keeps the previous version until the new one starts correctly.
+* Does not meet it: The product installs any package from the update server without a check, or a power cut during an update leaves it unusable.
+
+== For your product
+
+{{#if this.anyType}}
+{{#if this.typeDevice}}
+* *Device:* Signed firmware, and a second partition or another rollback.
+{{/if}}
+{{#if this.typeCloud}}
+* *Cloud service:* Signed artefacts and a rollback plan for each deployment.
+{{/if}}
+{{#if this.typeMobile}}
+* *Mobile app:* The app store and the platform verify the signature of the app.
+{{/if}}
+{{#if this.typeDesktop}}
+* *Desktop app:* The installer and the updates are signed, and the updater verifies the signature before it installs.
+{{/if}}
+{{#if this.typeOt}}
+* *OT solution:* The update path is tested on a reference installation, and the packages are verified at each site.
+{{/if}}
+{{else}}
+No product type is selected. {{#if this.register}}Select the product types of the project on the xref:{{this.register}}.adoc[security requirement register]{{else}}Select the product types of the project on the security requirement register{{/if}} to see here how the requirement applies to them.
+{{/if}}
+
 == Basis
 
 * CRA Annex I Part I (2)(c) and (2)(f): on the basis of the cybersecurity risk assessment, and where applicable.
@@ -153,6 +339,10 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 {{/if}}
 {{#if (eq ../requirement "identification-and-authentication")}}
+== In short
+
+No person, service, or device gets access without proving its identity, except on paths that the risk assessment accepts. Each has its own identity.
+
 == Outcome
 
 Every user, administrator, service, and device has its own identity, and the product or solution authenticates it on every access path before it gives access, except on paths that the risk assessment defines as public.
@@ -176,6 +366,33 @@ Some bullets above depend on the product. Decide these questions from the intend
 * Which access paths does the risk assessment accept without authentication or with a shared operator account, and what compensates for it?
 * Which views must stay open for the monitoring of a safety or a critical process, so that the session lock leaves them open without control actions?
 
+== Examples
+
+* Meets the requirement: Each administrator signs in with their own account and a second factor, and the product slows down repeated failed attempts.
+* Does not meet it: The service engineers share one password, or a management interface answers without authentication on the local network.
+
+== For your product
+
+{{#if this.anyType}}
+{{#if this.typeDevice}}
+* *Device:* The accounts and the authentication of the device, on its local and its remote interfaces.
+{{/if}}
+{{#if this.typeCloud}}
+* *Cloud service:* The identity design of the service, often with the identity provider of the customer.
+{{/if}}
+{{#if this.typeMobile}}
+* *Mobile app:* The app authenticates the user to its service and keeps tokens with a limited lifetime. It can use the authentication of the platform, for example a biometric check, to unlock a session.
+{{/if}}
+{{#if this.typeDesktop}}
+* *Desktop app:* The app can use the signed-in account of the operating system or the identity provider of the customer.
+{{/if}}
+{{#if this.typeOt}}
+* *OT solution:* The account and authentication plan of the solution.
+{{/if}}
+{{else}}
+No product type is selected. {{#if this.register}}Select the product types of the project on the xref:{{this.register}}.adoc[security requirement register]{{else}}Select the product types of the project on the security requirement register{{/if}} to see here how the requirement applies to them.
+{{/if}}
+
 == Basis
 
 * CRA Annex I Part I (2)(d): on the basis of the cybersecurity risk assessment, and where applicable.
@@ -186,6 +403,10 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 {{/if}}
 {{#if (eq ../requirement "access-control")}}
+== In short
+
+Each person and each service can do only what its role needs.
+
 == Outcome
 
 Each user, service, and device can use only the functions and data that its role needs.
@@ -201,6 +422,33 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * Which protocols cannot carry an identity, and what limits who can reach them?
 
+== Examples
+
+* Meets the requirement: An operator account can use the product but cannot change user accounts, and each service can call only the interfaces that it needs.
+* Does not meet it: Every user is an administrator, or one service account can reach every interface.
+
+== For your product
+
+{{#if this.anyType}}
+{{#if this.typeDevice}}
+* *Device:* The roles in the device.
+{{/if}}
+{{#if this.typeCloud}}
+* *Cloud service:* Roles and scopes in the service, and workload identities with minimum permissions.
+{{/if}}
+{{#if this.typeMobile}}
+* *Mobile app:* The service enforces the roles. The app does not decide access on its own.
+{{/if}}
+{{#if this.typeDesktop}}
+* *Desktop app:* The app runs with the rights of the user, and asks for administrator rights only for the action that needs them.
+{{/if}}
+{{#if this.typeOt}}
+* *OT solution:* The accounts and privileges of each asset, and the firewall rules between the zones.
+{{/if}}
+{{else}}
+No product type is selected. {{#if this.register}}Select the product types of the project on the xref:{{this.register}}.adoc[security requirement register]{{else}}Select the product types of the project on the security requirement register{{/if}} to see here how the requirement applies to them.
+{{/if}}
+
 == Basis
 
 * CRA Annex I Part I (2)(d): on the basis of the cybersecurity risk assessment, and where applicable.
@@ -210,6 +458,10 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 {{/if}}
 {{#if (eq ../requirement "unique-instance-identity-and-secrets")}}
+== In short
+
+A secret taken from one device or installation does not open another one.
+
 == Outcome
 
 Where a device, installation, or tenant uses secrets, it has its own identity and secrets. Controls that suit the platform protect them, so that a secret taken from one cannot be used against another. They can be revoked and replaced.
@@ -226,6 +478,33 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * Can the identities and secrets be rotated, or does the hardware fix them?
 
+== Examples
+
+* Meets the requirement: Each device has its own key pair in secure storage, and the team can revoke the certificate of one device.
+* Does not meet it: The same API key or private key is in every copy of the firmware or the app.
+
+== For your product
+
+{{#if this.anyType}}
+{{#if this.typeDevice}}
+* *Device:* The identity and the secrets of each device, in secure storage.
+{{/if}}
+{{#if this.typeCloud}}
+* *Cloud service:* Secrets for each environment and tenant in a secret manager.
+{{/if}}
+{{#if this.typeMobile}}
+* *Mobile app:* The app keeps its secrets in the key store of the platform, and the app package contains no secret.
+{{/if}}
+{{#if this.typeDesktop}}
+* *Desktop app:* The app keeps its secrets in the credential store of the operating system, and the installer contains no secret.
+{{/if}}
+{{#if this.typeOt}}
+* *OT solution:* The keys and certificates of each site and each asset.
+{{/if}}
+{{else}}
+No product type is selected. {{#if this.register}}Select the product types of the project on the xref:{{this.register}}.adoc[security requirement register]{{else}}Select the product types of the project on the security requirement register{{/if}} to see here how the requirement applies to them.
+{{/if}}
+
 == Basis
 
 * CRA Annex I Part I (2)(d) and (2)(e): on the basis of the cybersecurity risk assessment, and where applicable.
@@ -235,6 +514,10 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 {{/if}}
 {{#if (eq ../requirement "confidentiality-of-data")}}
+== In short
+
+People without permission cannot read the data that the product stores or sends.
+
 == Outcome
 
 Data that the product or solution stores, transmits, or processes is protected against unauthorised disclosure.
@@ -250,6 +533,33 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * Which confidential data is not encrypted, and what protects it?
 
+== Examples
+
+* Meets the requirement: The product encrypts stored credentials and personal data, and the logs show no passwords.
+* Does not meet it: Passwords are in a plain-text configuration file, or an error message prints a key.
+
+== For your product
+
+{{#if this.anyType}}
+{{#if this.typeDevice}}
+* *Device:* The protected storage of the device, and the data on removable media.
+{{/if}}
+{{#if this.typeCloud}}
+* *Cloud service:* Encryption of storage and transport, and key management of the service.
+{{/if}}
+{{#if this.typeMobile}}
+* *Mobile app:* The app stores confidential data in the protected storage of the platform.
+{{/if}}
+{{#if this.typeDesktop}}
+* *Desktop app:* The app protects confidential data in its files and caches on the computer of the user.
+{{/if}}
+{{#if this.typeOt}}
+* *OT solution:* The protection of process data and design information in the solution.
+{{/if}}
+{{else}}
+No product type is selected. {{#if this.register}}Select the product types of the project on the xref:{{this.register}}.adoc[security requirement register]{{else}}Select the product types of the project on the security requirement register{{/if}} to see here how the requirement applies to them.
+{{/if}}
+
 == Basis
 
 * CRA Annex I Part I (2)(e): on the basis of the cybersecurity risk assessment, and where applicable.
@@ -259,6 +569,10 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 {{/if}}
 {{#if (eq ../requirement "secure-communication")}}
+== In short
+
+The product talks to the outside over protected connections from the first moment, and does not fall back to an unprotected one.
+
 == Outcome
 
 External communication with the product or solution is protected from the first connection and fails closed. The risk assessment decides how communication between its parts is protected.
@@ -283,6 +597,33 @@ Some bullets above depend on the product. Decide these questions from the intend
 * Do the intended users have their own cryptography policy that the operator must be able to apply?
 * Which protocols cannot be protected, and how are they confined?
 
+== Examples
+
+* Meets the requirement: All interfaces use TLS with current settings, and a failed certificate check stops the connection.
+* Does not meet it: The product offers HTTP beside HTTPS by default, or continues after a certificate error.
+
+== For your product
+
+{{#if this.anyType}}
+{{#if this.typeDevice}}
+* *Device:* The protocols of the device towards its cloud service, its app, and other devices.
+{{/if}}
+{{#if this.typeCloud}}
+* *Cloud service:* TLS configuration of all endpoints and mutual authentication between services.
+{{/if}}
+{{#if this.typeMobile}}
+* *Mobile app:* The app validates the certificate of its service on every connection and uses no plain-text connection.
+{{/if}}
+{{#if this.typeDesktop}}
+* *Desktop app:* The app validates certificates on every connection and uses no plain-text connection.
+{{/if}}
+{{#if this.typeOt}}
+* *OT solution:* The communication protection and key management plan of the solution.
+{{/if}}
+{{else}}
+No product type is selected. {{#if this.register}}Select the product types of the project on the xref:{{this.register}}.adoc[security requirement register]{{else}}Select the product types of the project on the security requirement register{{/if}} to see here how the requirement applies to them.
+{{/if}}
+
 == Basis
 
 * CRA Annex I Part I (2)(e) and (2)(f): on the basis of the cybersecurity risk assessment, and where applicable.
@@ -296,6 +637,10 @@ ENISA playbook 17 is strict: plain-text and weak protocols must not be available
 
 {{/if}}
 {{#if (eq ../requirement "integrity-of-data")}}
+== In short
+
+The product notices or refuses changes that nobody authorised, in its data, commands, software, and settings.
+
 == Outcome
 
 The product or solution detects or rejects unauthorised or malformed changes to its data, commands, software, and configuration, and reports corruption.
@@ -313,6 +658,33 @@ Some bullets above depend on the product. Decide these questions from the intend
 * Which critical data and commands cross a trust boundary?
 * Does the hardware or platform support verification of the software before it runs?
 
+== Examples
+
+* Meets the requirement: The product verifies its software before it starts, rejects malformed input, and reports a failed integrity check.
+* Does not meet it: A changed configuration file or a modified firmware image runs without any warning.
+
+== For your product
+
+{{#if this.anyType}}
+{{#if this.typeDevice}}
+* *Device:* Secure boot and signed configuration, where the hardware supports them.
+{{/if}}
+{{#if this.typeCloud}}
+* *Cloud service:* Integrity of stored data, input validation, and drift detection of the configuration.
+{{/if}}
+{{#if this.typeMobile}}
+* *Mobile app:* The service validates all input from the app. The platform verifies the app package.
+{{/if}}
+{{#if this.typeDesktop}}
+* *Desktop app:* The signed installer, and the validation of the files that the app opens.
+{{/if}}
+{{#if this.typeOt}}
+* *OT solution:* The interfaces to the control systems of the customer, and the captured baseline of each site.
+{{/if}}
+{{else}}
+No product type is selected. {{#if this.register}}Select the product types of the project on the xref:{{this.register}}.adoc[security requirement register]{{else}}Select the product types of the project on the security requirement register{{/if}} to see here how the requirement applies to them.
+{{/if}}
+
 == Basis
 
 * CRA Annex I Part I (2)(f): on the basis of the cybersecurity risk assessment, and where applicable.
@@ -322,6 +694,10 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 {{/if}}
 {{#if (eq ../requirement "data-minimisation")}}
+== In short
+
+The product collects and keeps only the data that it needs for its purpose.
+
 == Outcome
 
 The product or solution processes only data that is adequate, relevant, and limited to its intended purpose.
@@ -338,6 +714,33 @@ Some bullets above depend on the product. Decide these questions from the intend
 * Who owns the data, and who sets the retention period?
 * Does the product use telemetry?
 
+== Examples
+
+* Meets the requirement: The product stores no personal data beyond the account name, and deletes logs after the retention period.
+* Does not meet it: The product sends detailed usage data to the manufacturer by default, and nobody can say why.
+
+== For your product
+
+{{#if this.anyType}}
+{{#if this.typeDevice}}
+* *Device:* The data that the device sends to the manufacturer or to a cloud service.
+{{/if}}
+{{#if this.typeCloud}}
+* *Cloud service:* Retention periods and the processing records of the service.
+{{/if}}
+{{#if this.typeMobile}}
+* *Mobile app:* The app asks only for the permissions and the data that its purpose needs.
+{{/if}}
+{{#if this.typeDesktop}}
+* *Desktop app:* Telemetry and crash reports of the app.
+{{/if}}
+{{#if this.typeOt}}
+* *OT solution:* The list of the data that leaves the site.
+{{/if}}
+{{else}}
+No product type is selected. {{#if this.register}}Select the product types of the project on the xref:{{this.register}}.adoc[security requirement register]{{else}}Select the product types of the project on the security requirement register{{/if}} to see here how the requirement applies to them.
+{{/if}}
+
 == Basis
 
 * CRA Annex I Part I (2)(g): on the basis of the cybersecurity risk assessment, and where applicable.
@@ -347,6 +750,10 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 {{/if}}
 {{#if (eq ../requirement "availability-of-essential-functions")}}
+== In short
+
+The functions that matter most keep working under load and faults, and can be brought back after an incident.
+
 == Outcome
 
 The essential functions of the product or solution stay available under the stated load and fault conditions, and can be restored after an incident.
@@ -368,6 +775,33 @@ Some bullets above depend on the product. Decide these questions from the intend
 * Does the organisation operate it as a service, so that the organisation makes the backups?
 * Which targets for recovery time and recovery point does the business need?
 
+== Examples
+
+* Meets the requirement: The product limits the request rate, keeps its essential function when a secondary service fails, and has a tested restore.
+* Does not meet it: A flood of requests stops the essential function, or the product holds configuration that the user cannot easily re-create and has no backup.
+
+== For your product
+
+{{#if this.anyType}}
+{{#if this.typeDevice}}
+* *Device:* The behaviour of the device under load, without power, and without its network.
+{{/if}}
+{{#if this.typeCloud}}
+* *Cloud service:* Redundancy, backups, and tested restores of the service.
+{{/if}}
+{{#if this.typeMobile}}
+* *Mobile app:* The app shows a clear state when its service is not available.
+{{/if}}
+{{#if this.typeDesktop}}
+* *Desktop app:* The behaviour of the app when it or its service fails, and the backup of its configuration and data.
+{{/if}}
+{{#if this.typeOt}}
+* *OT solution:* The backup, recovery, and resilience plan of the solution.
+{{/if}}
+{{else}}
+No product type is selected. {{#if this.register}}Select the product types of the project on the xref:{{this.register}}.adoc[security requirement register]{{else}}Select the product types of the project on the security requirement register{{/if}} to see here how the requirement applies to them.
+{{/if}}
+
 == Basis
 
 * CRA Annex I Part I (2)(h): on the basis of the cybersecurity risk assessment, and where applicable.
@@ -378,6 +812,10 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 {{/if}}
 {{#if (eq ../requirement "minimise-negative-impact")}}
+== In short
+
+The product puts no more load than necessary on the network and the systems around it, also when a fault occurs.
+
 == Outcome
 
 The product or solution minimises its negative impact on the availability of services that other devices or networks provide.
@@ -388,6 +826,33 @@ The product or solution minimises its negative impact on the availability of ser
 * Retries use back-off, so that a fault does not flood shared networks or services.
 * Outbound connections are limited to what the intended purpose needs.
 
+== Examples
+
+* Meets the requirement: When the server is down, the product retries with growing delays.
+* Does not meet it: After a network fault, every device reconnects at once and retries without limit.
+
+== For your product
+
+{{#if this.anyType}}
+{{#if this.typeDevice}}
+* *Device:* The traffic of the device in the network of the user.
+{{/if}}
+{{#if this.typeCloud}}
+* *Cloud service:* Rate limits on outbound calls, and the load on the systems of the customer.
+{{/if}}
+{{#if this.typeMobile}}
+* *Mobile app:* The calls of the app to its service use back-off.
+{{/if}}
+{{#if this.typeDesktop}}
+* *Desktop app:* The calls of the app to its service and to the network of the customer use back-off.
+{{/if}}
+{{#if this.typeOt}}
+* *OT solution:* The load on the control network and on the systems of the customer.
+{{/if}}
+{{else}}
+No product type is selected. {{#if this.register}}Select the product types of the project on the xref:{{this.register}}.adoc[security requirement register]{{else}}Select the product types of the project on the security requirement register{{/if}} to see here how the requirement applies to them.
+{{/if}}
+
 == Basis
 
 * CRA Annex I Part I (2)(i): on the basis of the cybersecurity risk assessment, and where applicable.
@@ -396,6 +861,10 @@ The product or solution minimises its negative impact on the availability of ser
 
 {{/if}}
 {{#if (eq ../requirement "limit-attack-surfaces")}}
+== In short
+
+The product has no open doors that its purpose does not need.
+
 == Outcome
 
 The product or solution exposes only the interfaces, ports, protocols, and functions that its intended use needs.
@@ -413,6 +882,33 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * Which old protocols are needed for compatibility?
 
+== Examples
+
+* Meets the requirement: The team has a list of every port and interface with its reason, and the production build has no debug access.
+* Does not meet it: A debug port or a test endpoint is open in the delivered product.
+
+== For your product
+
+{{#if this.anyType}}
+{{#if this.typeDevice}}
+* *Device:* The ports, the local interfaces, and the debug interfaces of the device.
+{{/if}}
+{{#if this.typeCloud}}
+* *Cloud service:* Exposed endpoints of the service, and minimal images.
+{{/if}}
+{{#if this.typeMobile}}
+* *Mobile app:* Exported components, deep links, and the permissions of the app. The release build has no debug features.
+{{/if}}
+{{#if this.typeDesktop}}
+* *Desktop app:* Local ports, interfaces between processes, and file type handlers of the app.
+{{/if}}
+{{#if this.typeOt}}
+* *OT solution:* The hardening plan and the zone and conduit design show the open interfaces of each asset type.
+{{/if}}
+{{else}}
+No product type is selected. {{#if this.register}}Select the product types of the project on the xref:{{this.register}}.adoc[security requirement register]{{else}}Select the product types of the project on the security requirement register{{/if}} to see here how the requirement applies to them.
+{{/if}}
+
 == Basis
 
 * CRA Annex I Part I (2)(j): on the basis of the cybersecurity risk assessment, and where applicable.
@@ -422,6 +918,10 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 {{/if}}
 {{#if (eq ../requirement "reduce-the-impact-of-incidents")}}
+== In short
+
+One broken protection does not give the attacker everything.
+
 == Outcome
 
 Based on the risk assessment, if an attacker defeats one protection of a critical asset, other independent protections limit what the attacker can reach, and the compromise can be contained.
@@ -440,6 +940,33 @@ Some bullets above depend on the product. Decide these questions from the intend
 * Which critical assets need more than one independent control, and which components or zones are isolated?
 * Which assets cannot run malicious code protection, and what compensates for it?
 
+== Examples
+
+* Meets the requirement: An attacker who takes over the web interface still cannot reach the keys or the data of other customers.
+* Does not meet it: One flaw in the web interface gives access to the keys and the data of every customer.
+
+== For your product
+
+{{#if this.anyType}}
+{{#if this.typeDevice}}
+* *Device:* The exploit mitigations of the platform, and isolation between the processes of the device.
+{{/if}}
+{{#if this.typeCloud}}
+* *Cloud service:* Isolation of tenants and workloads, and containment actions that are ready to use.
+{{/if}}
+{{#if this.typeMobile}}
+* *Mobile app:* The sandbox of the platform. The service does not trust the app.
+{{/if}}
+{{#if this.typeDesktop}}
+* *Desktop app:* The exploit mitigations of the operating system, and the least rights for the processes of the app.
+{{/if}}
+{{#if this.typeOt}}
+* *OT solution:* Zones and conduits, and malicious code protection on each asset or a compensating control.
+{{/if}}
+{{else}}
+No product type is selected. {{#if this.register}}Select the product types of the project on the xref:{{this.register}}.adoc[security requirement register]{{else}}Select the product types of the project on the security requirement register{{/if}} to see here how the requirement applies to them.
+{{/if}}
+
 == Basis
 
 * CRA Annex I Part I (2)(k): on the basis of the cybersecurity risk assessment, and where applicable.
@@ -449,6 +976,10 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 {{/if}}
 {{#if (eq ../requirement "monitoring")}}
+== In short
+
+The product keeps a record of security events, so that someone can see what happened and who did it.
+
 == Outcome
 
 The product or solution records security-relevant events with attribution and time, protects the records, and makes them available to monitoring.
@@ -471,6 +1002,33 @@ Some bullets above depend on the product. Decide these questions from the intend
 * Do the users operate an external monitoring system or a central log store?
 * Which logging records the use of the user without being needed for security, so that the user can opt out of it?
 
+== Examples
+
+* Meets the requirement: The product records each failed log-in with the account, the time, and the source, and can send the records to the monitoring system of the customer.
+* Does not meet it: Nobody can tell who changed a security setting, or the logs contain passwords.
+
+== For your product
+
+{{#if this.anyType}}
+{{#if this.typeDevice}}
+* *Device:* The security log of the device and its forwarding.
+{{/if}}
+{{#if this.typeCloud}}
+* *Cloud service:* The security events of the service, and their forwarding to the monitoring system of the customer where the customer has one.
+{{/if}}
+{{#if this.typeMobile}}
+* *Mobile app:* The service logs the security events of the app.
+{{/if}}
+{{#if this.typeDesktop}}
+* *Desktop app:* The app writes its security events to the log of the operating system or to its service.
+{{/if}}
+{{#if this.typeOt}}
+* *OT solution:* The security logging and monitoring plan of the solution.
+{{/if}}
+{{else}}
+No product type is selected. {{#if this.register}}Select the product types of the project on the xref:{{this.register}}.adoc[security requirement register]{{else}}Select the product types of the project on the security requirement register{{/if}} to see here how the requirement applies to them.
+{{/if}}
+
 == Basis
 
 * CRA Annex I Part I (2)(l) and (2)(d) (report on possible unauthorised access): on the basis of the cybersecurity risk assessment, and where applicable.
@@ -485,6 +1043,10 @@ The opt-out of the CRA protects the user whose activity the logs record. Logs th
 
 {{/if}}
 {{#if (eq ../requirement "visible-security-status")}}
+== In short
+
+The user can see whether the product is in a secure state, and gets clear warnings.
+
 == Outcome
 
 The user can see whether the product or solution is in its secure baseline, is warned before they reduce security, and gets security messages that say what to do.
@@ -498,6 +1060,33 @@ The user can see whether the product or solution is in its secure baseline, is w
 * Security warnings and error messages say what happened, the impact, and what to do next. They are not vague and do not blame the user.
 * In this essential, the user is the person who administers or operates the product: a consumer, an operator, or a tenant administrator.
 
+== Examples
+
+* Meets the requirement: The administration view shows that the security is degraded, with the reason, when someone turns off a protection.
+* Does not meet it: A protection is off and nothing shows it, or an error message gives only a number.
+
+== For your product
+
+{{#if this.anyType}}
+{{#if this.typeDevice}}
+* *Device:* The user interface of the device or its app.
+{{/if}}
+{{#if this.typeCloud}}
+* *Cloud service:* A security posture page in the administration console.
+{{/if}}
+{{#if this.typeMobile}}
+* *Mobile app:* A security view or security messages in the app.
+{{/if}}
+{{#if this.typeDesktop}}
+* *Desktop app:* A security status in the settings of the app.
+{{/if}}
+{{#if this.typeOt}}
+* *OT solution:* The HMI or the engineering station, or a security state that the solution reports to the monitoring of the customer.
+{{/if}}
+{{else}}
+No product type is selected. {{#if this.register}}Select the product types of the project on the xref:{{this.register}}.adoc[security requirement register]{{else}}Select the product types of the project on the security requirement register{{/if}} to see here how the requirement applies to them.
+{{/if}}
+
 == Basis
 
 * CRA: no direct requirement.
@@ -507,6 +1096,10 @@ The user can see whether the product or solution is in its secure baseline, is w
 
 {{/if}}
 {{#if (eq ../requirement "secure-deletion-recovery-and-transfer")}}
+== In short
+
+The user can wipe the product, get back in safely after losing access, and hand it over without leaving a back door.
+
 == Outcome
 
 The user can remove all data and settings securely and recover access safely. Where ownership transfer applies, the previous owner keeps no access.
@@ -525,6 +1118,33 @@ Some bullets above depend on the product. Decide these questions from the intend
 * Can data be transferred to other products or systems?
 * Does ownership transfer apply to the product?
 
+== Examples
+
+* Meets the requirement: A factory reset removes all user data and credentials, and needs physical access to the device.
+* Does not meet it: After a reset the previous owner can still log in, or a support call resets a password without an identity check.
+
+== For your product
+
+{{#if this.anyType}}
+{{#if this.typeDevice}}
+* *Device:* Factory reset and ownership transfer.
+{{/if}}
+{{#if this.typeCloud}}
+* *Cloud service:* Export and deletion of tenant data, account recovery, and deprovisioning.
+{{/if}}
+{{#if this.typeMobile}}
+* *Mobile app:* The local data and tokens of the app, and the deletion of the account.
+{{/if}}
+{{#if this.typeDesktop}}
+* *Desktop app:* The local data and stored credentials of the app.
+{{/if}}
+{{#if this.typeOt}}
+* *OT solution:* Data removal, access recovery, and deprovisioning at decommissioning.
+{{/if}}
+{{else}}
+No product type is selected. {{#if this.register}}Select the product types of the project on the xref:{{this.register}}.adoc[security requirement register]{{else}}Select the product types of the project on the security requirement register{{/if}} to see here how the requirement applies to them.
+{{/if}}
+
 == Basis
 
 * CRA Annex I Part I (2)(m) and (2)(b) (reset to the original state): on the basis of the cybersecurity risk assessment, and where applicable.
@@ -539,6 +1159,10 @@ Ownership transfer applies where applicable. It seldom applies to a cloud servic
 
 {{/if}}
 {{#if (eq ../requirement "notification-about-end-of-support")}}
+== In short
+
+Users know when security fixes stop.
+
 == Outcome
 
 Users know when the security support for their product or version ends. Where technically feasible, they are told when it has ended.
@@ -554,6 +1178,33 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * Can the product show a notification when its support period has ended? If not, how are the users told?
 
+== Examples
+
+* Meets the requirement: The product page shows the month and the year when the security updates end, and the product shows a notice when that date passes.
+* Does not meet it: Customers learn that the support has ended only when they ask for a fix.
+
+== For your product
+
+{{#if this.anyType}}
+{{#if this.typeDevice}}
+* *Device:* A notice in the device or its app, where technically feasible.
+{{/if}}
+{{#if this.typeCloud}}
+* *Cloud service:* A deprecation notice to each tenant.
+{{/if}}
+{{#if this.typeMobile}}
+* *Mobile app:* A notice in the app.
+{{/if}}
+{{#if this.typeDesktop}}
+* *Desktop app:* A notice in the app.
+{{/if}}
+{{#if this.typeOt}}
+* *OT solution:* The support end date in the user information, and a notice to each site.
+{{/if}}
+{{else}}
+No product type is selected. {{#if this.register}}Select the product types of the project on the xref:{{this.register}}.adoc[security requirement register]{{else}}Select the product types of the project on the security requirement register{{/if}} to see here how the requirement applies to them.
+{{/if}}
+
 == Basis
 
 * CRA Article 13(19): the end date of the support period at the time of purchase, and the notification at the end of support where technically feasible.
@@ -563,6 +1214,10 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 {{/if}}
 {{#if (eq ../requirement "component-inventory")}}
+== In short
+
+The operator can tell which product and version they have and, where needed, what is inside it.
+
 == Outcome
 
 The operator can identify the product or solution. Where the customer needs it, the operator can get the current list of its installed components, with their versions.
@@ -579,6 +1234,33 @@ Some bullets above depend on the product. Decide these questions from the intend
 
 * Does the customer need the list of installed components?
 * Does the team give the SBOM to the operator?
+
+== Examples
+
+* Meets the requirement: The device shows its model, firmware version, and serial number, and an inventory tool can read its component list.
+* Does not meet it: The product does not show its version, or two different versions report the same one.
+
+== For your product
+
+{{#if this.anyType}}
+{{#if this.typeDevice}}
+* *Device:* The type, version, and serial number of the device. Where the customer needs it, also its firmware and software components.
+{{/if}}
+{{#if this.typeCloud}}
+* *Cloud service:* The tenant sees the service version and the versions of the agents and clients that are installed at the customer.
+{{/if}}
+{{#if this.typeMobile}}
+* *Mobile app:* The app shows its version.
+{{/if}}
+{{#if this.typeDesktop}}
+* *Desktop app:* The app shows its version, and an inventory tool can read it from the operating system.
+{{/if}}
+{{#if this.typeOt}}
+* *OT solution:* The components and versions of each asset, for the asset inventory of the customer where the customer needs it.
+{{/if}}
+{{else}}
+No product type is selected. {{#if this.register}}Select the product types of the project on the xref:{{this.register}}.adoc[security requirement register]{{else}}Select the product types of the project on the security requirement register{{/if}} to see here how the requirement applies to them.
+{{/if}}
 
 == Basis
 

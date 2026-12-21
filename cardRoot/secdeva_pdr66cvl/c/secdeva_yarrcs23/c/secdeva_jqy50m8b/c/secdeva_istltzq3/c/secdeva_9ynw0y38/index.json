@@ -1,0 +1,16 @@
+{
+    "rank": "0|w",
+    "workflowState": "Needed",
+    "createdAt": "2026-12-18T21:28:55.822Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
+    "title": "Identification and component inventory",
+    "templateCardKey": "secdeva_zchk203q",
+    "base/fieldTypes/identifier": "secdeva_security-requirement_component-inventory",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/architectureReview": "open",
+    "ismsa/fieldTypes/testReview": "open",
+    "ismsa/fieldTypes/securityReview": "open",
+    "ismsa/fieldTypes/productOwnerReview": "open",
+    "lastUpdated": "2026-12-18T21:28:55.832Z"
+}

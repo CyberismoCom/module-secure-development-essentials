@@ -1,0 +1,16 @@
+{
+    "rank": "0|u",
+    "workflowState": "Needed",
+    "createdAt": "2026-12-18T21:28:55.822Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
+    "title": "Secure deletion, reset, recovery, and ownership transfer",
+    "templateCardKey": "secdeva_x3t3a9c6",
+    "base/fieldTypes/identifier": "secdeva_security-requirement_secure-deletion-recovery-and-transfer",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/architectureReview": "open",
+    "ismsa/fieldTypes/testReview": "open",
+    "ismsa/fieldTypes/securityReview": "open",
+    "ismsa/fieldTypes/productOwnerReview": "open",
+    "lastUpdated": "2026-12-18T21:28:55.831Z"
+}

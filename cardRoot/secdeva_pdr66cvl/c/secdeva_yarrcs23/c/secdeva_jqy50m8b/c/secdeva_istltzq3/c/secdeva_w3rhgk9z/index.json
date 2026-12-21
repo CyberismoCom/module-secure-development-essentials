@@ -1,0 +1,16 @@
+{
+    "rank": "0|m",
+    "workflowState": "Needed",
+    "createdAt": "2026-12-18T21:28:55.822Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
+    "title": "Integrity of data, commands, software, and configuration",
+    "templateCardKey": "secdeva_i8wiwebd",
+    "base/fieldTypes/identifier": "secdeva_security-requirement_integrity-of-data",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/architectureReview": "open",
+    "ismsa/fieldTypes/testReview": "open",
+    "ismsa/fieldTypes/securityReview": "open",
+    "ismsa/fieldTypes/productOwnerReview": "open",
+    "lastUpdated": "2026-12-18T21:28:55.828Z"
+}

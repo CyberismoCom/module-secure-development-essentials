@@ -1,0 +1,11 @@
+{
+  "description": "an essential of a project without product types points to the security requirement register",
+  "report": {
+    "name": "secdeva/reports/essentialSecurityRequirement",
+    "parameters": { "cardKey": "secdeva_e6h0ihzo", "requirement": "no-known-exploitable-vulnerabilities" }
+  },
+  "contains": [
+    "No product type is selected. Select the product types of the project on the xref:secdeva_hbj2br6g.adoc[security requirement register] to see here how the requirement applies to them."
+  ],
+  "notContains": ["*Device:*", "*Cloud service:*", "*Mobile app:*", "*Desktop app:*", "*OT solution:*"]
+}

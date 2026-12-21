@@ -1,0 +1,16 @@
+{
+  "description": "an essential shows the notes for the product types of its project only, below the text for every product",
+  "report": {
+    "name": "secdeva/reports/essentialSecurityRequirement",
+    "parameters": { "cardKey": "secdeva_k2nfziej", "requirement": "availability-of-essential-functions" }
+  },
+  "contains": [
+    "== In short",
+    "For a service that the organisation operates, the organisation backs up the data of the customers",
+    "For a device, this includes the behaviour on loss of power and when power returns.",
+    "* Meets the requirement: ",
+    "* *Device:* The behaviour of the device under load, without power, and without its network.",
+    "* *Mobile app:* The app shows a clear state when its service is not available."
+  ],
+  "notContains": ["*Cloud service:*", "*Desktop app:*", "*OT solution:*", "No product type is selected", "profile"]
+}

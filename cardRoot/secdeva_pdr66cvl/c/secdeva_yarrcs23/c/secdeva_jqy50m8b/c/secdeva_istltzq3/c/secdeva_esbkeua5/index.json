@@ -1,0 +1,16 @@
+{
+    "rank": "0|f",
+    "workflowState": "Needed",
+    "createdAt": "2026-12-18T21:28:55.822Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
+    "title": "Automatic security updates",
+    "templateCardKey": "secdeva_fgdtl5v7",
+    "base/fieldTypes/identifier": "secdeva_security-requirement_security-updates",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/architectureReview": "open",
+    "ismsa/fieldTypes/testReview": "open",
+    "ismsa/fieldTypes/securityReview": "open",
+    "ismsa/fieldTypes/productOwnerReview": "open",
+    "lastUpdated": "2026-12-18T21:28:55.825Z"
+}

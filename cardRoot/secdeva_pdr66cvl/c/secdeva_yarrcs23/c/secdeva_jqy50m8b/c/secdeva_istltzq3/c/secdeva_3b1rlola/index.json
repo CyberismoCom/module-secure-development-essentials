@@ -1,0 +1,16 @@
+{
+    "rank": "0|p",
+    "workflowState": "Needed",
+    "createdAt": "2026-12-18T21:28:55.822Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
+    "title": "Limited negative impact on other devices and networks",
+    "templateCardKey": "secdeva_nj46izwo",
+    "base/fieldTypes/identifier": "secdeva_security-requirement_minimise-negative-impact",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/architectureReview": "open",
+    "ismsa/fieldTypes/testReview": "open",
+    "ismsa/fieldTypes/securityReview": "open",
+    "ismsa/fieldTypes/productOwnerReview": "open",
+    "lastUpdated": "2026-12-18T21:28:55.829Z"
+}
