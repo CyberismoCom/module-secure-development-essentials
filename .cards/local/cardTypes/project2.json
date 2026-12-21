@@ -20,6 +20,11 @@
         },
         {
             "name": "base/fieldTypes/adoptionStep",
+            "displayName": "Target adoption step",
+            "isCalculated": false
+        },
+        {
+            "name": "secdeva/fieldTypes/requiredAdoptionStep",
             "displayName": "",
             "isCalculated": false
         },
@@ -58,6 +63,16 @@
             "name": "secdeva/fieldTypes/projectCommonCriteria",
             "isCalculated": false,
             "displayName": "Evaluated under Common Criteria"
+        },
+        {
+            "name": "base/fieldTypes/assessment",
+            "displayName": "Security check",
+            "isCalculated": true
+        },
+        {
+            "name": "base/fieldTypes/assessmentExplanation",
+            "displayName": "Security check explanation",
+            "isCalculated": true
         }
     ],
     "alwaysVisibleFields": [
@@ -65,6 +80,7 @@
         "base/fieldTypes/owner",
         "base/fieldTypes/informationClassification",
         "base/fieldTypes/adoptionStep",
+        "secdeva/fieldTypes/requiredAdoptionStep",
         "secdeva/fieldTypes/governanceProgramme"
     ],
     "optionallyVisibleFields": [
@@ -73,7 +89,9 @@
         "secdeva/fieldTypes/guidedSetUp",
         "secdeva/fieldTypes/projectWritesSoftware",
         "secdeva/fieldTypes/projectCra",
-        "secdeva/fieldTypes/projectCommonCriteria"
+        "secdeva/fieldTypes/projectCommonCriteria",
+        "base/fieldTypes/assessment",
+        "base/fieldTypes/assessmentExplanation"
     ],
     "description": "The security work of a software or hardware development project"
 }

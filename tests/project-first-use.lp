@@ -448,10 +448,10 @@ secdeva_test_failure_(ready_subControl, "should be in the foundation phase of th
 % Draft and the projects with a step do not.
 
 secdeva_test_failure_(secdeva_test_noLevel, "should fail the adoption step check") :-
-  not policyCheckFailure(secdeva_test_noLevel, "Secure development", "Adoption step is a required field", _, "base/fieldTypes/adoptionStep").
+  not policyCheckFailure(secdeva_test_noLevel, "Secure development", "Target adoption step is a required field", _, "base/fieldTypes/adoptionStep").
 secdeva_test_failure_(P, "should not fail the adoption step check") :-
   secdeva_test_project(P, _), P != secdeva_test_noLevel,
-  policyCheckFailure(P, "Secure development", "Adoption step is a required field", _, _).
+  policyCheckFailure(P, "Secure development", "Target adoption step is a required field", _, _).
 
 % secdeva asks no question about the field "Must meet the EU CRA"
 % (secdeva/fieldTypes/projectCra). The eu-cra module adds the question. The
