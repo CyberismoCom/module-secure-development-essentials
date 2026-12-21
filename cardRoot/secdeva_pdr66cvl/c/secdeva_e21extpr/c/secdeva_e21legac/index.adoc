@@ -1,0 +1,1 @@
+A legacy project (secdeva/cardTypes/project) inside a project2 that has its governance programme in another workspace. The legacy project is linked to the second governance programme in this workspace, so its requirements use that programme. The second programme does not have the shared activity, so it is missing.

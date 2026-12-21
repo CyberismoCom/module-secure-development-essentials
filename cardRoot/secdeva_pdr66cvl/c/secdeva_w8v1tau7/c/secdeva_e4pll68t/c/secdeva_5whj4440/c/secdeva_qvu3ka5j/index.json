@@ -1,0 +1,13 @@
+{
+    "rank": "0|b",
+    "workflowState": "Archived",
+    "createdAt": "2026-12-18T13:12:29.380Z",
+    "links": [],
+    "cardType": "secdeva/cardTypes/technology",
+    "title": "AS4 Archived technology assessment, the only item of its register",
+    "templateCardKey": "secdeva_37",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "secdeva_document_technology",
+    "lastUpdated": "2026-12-18T13:12:37.299Z",
+    "lastTransitioned": "2026-12-18T13:12:37.299Z"
+}

@@ -1,0 +1,1 @@
+A project inside the project that answers "In this workspace". Its field is empty. It does not take a programme in another workspace from the project above it.

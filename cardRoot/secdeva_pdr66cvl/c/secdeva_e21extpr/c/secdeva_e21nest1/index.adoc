@@ -1,0 +1,1 @@
+A project inside the project with a programme in another workspace. Its field "Governance programme" is empty, so it has the setting of the project above it. The programme in another workspace assesses the shared activities of requirement H.

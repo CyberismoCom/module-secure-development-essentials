@@ -1,0 +1,1 @@
+A project inside a governance programme whose field "Governance programme" says "In another workspace". The programme of the tree wins, and the project gets a notification.

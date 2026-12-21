@@ -1,0 +1,11 @@
+{
+    "rank": "0|c",
+    "createdAt": "2026-12-10T12:00:00.000Z",
+    "lastUpdated": "2026-12-10T12:00:00.000Z",
+    "links": [],
+    "base/fieldTypes/informationClassification": "internal",
+    "workflowState": "Open",
+    "cardType": "base/cardTypes/task",
+    "title": "Mapping test: task for compliance requirement I",
+    "base/fieldTypes/identifier": "secdeva_test_map_task-i"
+}
