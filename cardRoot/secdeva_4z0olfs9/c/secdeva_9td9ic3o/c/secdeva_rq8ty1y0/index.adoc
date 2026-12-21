@@ -1,6 +1,6 @@
 == Run the tests
 
-The project has schema version 9, so the tests need Cyberismo 1.6.0 or later. Go to the root of the repository.
+The project has schema version 10, so the tests need Cyberismo 1.7.0 or later. Go to the root of the repository.
 
 . Run `cyberismo validate`.
 . Run the assertion tests in the folder `tests`, for example:
@@ -15,7 +15,7 @@ The tests pass when the "results" array is empty. Each result is one failed asse
 * `tests/project-first-use.lp`: the first use of a project: the set-up steps, the tree, the next steps, the activities of a phase page and their order, and the parts of the secure development library.
 * `tests/module-documentation.lp`: the owner and the classification of the documentation cards.
 * `tests/register-places.lp`: the registers of each phase page, their failed items, the order of the registers with the ranks of the update button, and a legacy project inside a project2, whose registers do not show on the phase pages of the project2 and are not in its order.
-* `tests/activity-status.lp`, `tests/development-tools.lp`, `tests/planned-evidence.lp`, `tests/project-update.lp`, `tests/requirement-mapping.lp`, `tests/requirement-review-setting.lp`, and `tests/threat-models.lp`. Each file says where its fixtures are.
+* `tests/activity-status.lp`, `tests/development-tools.lp`, `tests/planned-evidence.lp`, `tests/project-update.lp`, `tests/release-gate.lp`, `tests/requirement-mapping.lp`, `tests/requirement-review-setting.lp`, and `tests/threat-models.lp`. Each file says where its fixtures are.
 . Run the tests of the graph models:
 +
 ----
@@ -39,6 +39,12 @@ node tests/run-report-tests.mjs
 Logic tests cannot read the result fields of a report query. Each case in `tests/reportCases` renders a report and names text that must or must not be in it. A case can change the state of a card first. The runner runs each case on a temporary copy of the module.
 . Render the assertion reports of the test content and check that they report no failed test cases.
 . Check the rendered diagrams on the test page of the dataflow diagrams against the checklists on the page.
+
+The shell test `tests/release-status.sh` renders the release status page of test releases and checks the CI/CD command that it shows. It passes when it prints "PASS".
+
+----
+tests/release-status.sh
+----
 
 The shell test `tests/module-documentation-links.sh` checks that the content of the documentation cards refers only to documentation cards, and not to the test content. It passes when it prints "PASS".
 
