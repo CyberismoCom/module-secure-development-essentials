@@ -1,0 +1,11 @@
+{
+    "rank": "0|i",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-08T10:00:00.000Z",
+    "links": [],
+    "cardType": "base/cardTypes/page",
+    "title": "Planned evidence tests",
+    "templateCardKey": "base_2",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-08T10:00:00.000Z"
+}

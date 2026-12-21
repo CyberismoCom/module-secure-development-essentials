@@ -1,0 +1,14 @@
+{
+    "rank": "0|f",
+    "workflowState": "Open",
+    "createdAt": "2026-12-07T11:45:17.101Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/internalControl",
+    "title": "Mapping test: shared activity",
+    "templateCardKey": "ismsa_eqroywxj",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
+    "base/fieldTypes/reviewMonth": "january",
+    "lastUpdated": "2026-12-07T11:45:17.102Z",
+    "base/fieldTypes/identifier": "secdeva_test_map_central-control"
+}

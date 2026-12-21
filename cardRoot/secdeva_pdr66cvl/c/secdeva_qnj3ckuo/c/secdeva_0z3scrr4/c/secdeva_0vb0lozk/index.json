@@ -1,0 +1,22 @@
+{
+    "cardType": "base/cardTypes/controlledDocument",
+    "title": "PE2 Approved document",
+    "workflowState": "Approved",
+    "rank": "0|b",
+    "base/fieldTypes/identifier": "secdeva_test_pe_document",
+    "base/fieldTypes/owner": "a@example.com",
+    "base/fieldTypes/approver": "b@example.com",
+    "base/fieldTypes/approvalDate": "2026-12-01",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/reviewPeriod": 365,
+    "lastUpdated": "2026-12-08T10:00:00.000Z",
+    "links": [
+        {
+            "linkType": "ismsa/linkTypes/evidences",
+            "cardKey": "secdeva_0z3scrr4"
+        }
+    ],
+    "templateCardKey": "base_5",
+    "createdAt": "2026-12-08T10:00:00.000Z",
+    "lastTransitioned": "2026-12-08T10:00:00.000Z"
+}

@@ -4,7 +4,7 @@
     "createdAt": "2026-11-08T17:59:44.563Z",
     "links": [],
     "cardType": "secdeva/cardTypes/page",
-    "title": "Status & next steps",
+    "title": "Status",
     "templateCardKey": "secdeva_v44z65xs",
     "base/fieldTypes/adoptionStep": "step1",
     "base/fieldTypes/identifier": "secdeva_status-and-next-steps",

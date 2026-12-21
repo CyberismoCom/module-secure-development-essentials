@@ -1,0 +1,12 @@
+{
+    "rank": "0|e",
+    "workflowState": "Archived",
+    "createdAt": "2026-12-07T14:45:39.782Z",
+    "links": [],
+    "cardType": "base/cardTypes/controlledDocument",
+    "title": "DT5 Archived development tools document with a tool without details",
+    "templateCardKey": "secdeva_pk5uo56m",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "secdeva_document_development-tools",
+    "lastUpdated": "2026-12-07T14:45:39.784Z"
+}

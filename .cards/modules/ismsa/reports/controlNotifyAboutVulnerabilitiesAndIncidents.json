@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/reports/controlNotifyAboutVulnerabilitiesAndIncidents",
+    "displayName": "Activity - Notify about vulnerabilities and incidents",
+    "description": "The content of the activity 'Notify about vulnerabilities and incidents'",
+    "category": "Shared activities"
+}

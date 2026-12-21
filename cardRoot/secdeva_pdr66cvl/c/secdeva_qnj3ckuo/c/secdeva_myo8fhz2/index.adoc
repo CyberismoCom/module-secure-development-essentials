@@ -1,0 +1,5 @@
+The only linked evidence is the archived planned document. The planned review is not linked. Planned evidence is missing.
+
+{{#report}}
+  "name": "ismsa/reports/evidenceAssessments"
+{{/report}}

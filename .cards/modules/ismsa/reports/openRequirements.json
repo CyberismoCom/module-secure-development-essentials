@@ -1,0 +1,6 @@
+{
+    "name": "ismsa/reports/openRequirements",
+    "displayName": "Open compliance requirements",
+    "description": "The assessed compliance requirements of a governance programme that are open or need attention, with the reason and the libraries that bring the missing activities",
+    "category": "Governance programme libraries"
+}

@@ -1,0 +1,17 @@
+{
+    "cardType": "base/cardTypes/controlledDocument",
+    "title": "AS3 Archived security context",
+    "workflowState": "Archived",
+    "rank": "0|c",
+    "base/fieldTypes/identifier": "secdeva_document_security-context",
+    "base/fieldTypes/owner": "test.owner@example.com",
+    "base/fieldTypes/approver": "test.approver@example.com",
+    "base/fieldTypes/approvalDate": "2026-11-01",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/reviewPeriod": 365,
+    "lastUpdated": "2026-12-01T10:00:00.000Z",
+    "links": [],
+    "templateCardKey": "base_5",
+    "createdAt": "2026-11-01T10:00:00.000Z",
+    "lastTransitioned": "2026-12-01T10:00:00.000Z"
+}

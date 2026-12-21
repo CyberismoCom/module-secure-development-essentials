@@ -1,9 +1,9 @@
 {
     "cardType": "ismsa/cardTypes/internalControl",
     "title": "Manage threat models",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "rank": "0|at",
-    "lastUpdated": "2026-08-26T11:18:46.674Z",
+    "lastUpdated": "2026-12-08T21:06:50.393Z",
     "links": [],
     "base/fieldTypes/informationClassification": "internal",
     "ismsa/fieldTypes/internalControlReviewPeriod": "12months",

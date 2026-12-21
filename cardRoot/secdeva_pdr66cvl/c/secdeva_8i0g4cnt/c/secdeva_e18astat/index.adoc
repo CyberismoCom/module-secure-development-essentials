@@ -1,0 +1,4 @@
+The cards under this page are fixtures of `tests/activity-status.lp`. They are evidence of the activities of the test project, so the tree does not show them.
+
+* AS1 and AS2 are two closed competence reviews. AS2 is the later one, so AS1 is superseded.
+* AS3 is an archived security context document, so it does not count as the planned security context.

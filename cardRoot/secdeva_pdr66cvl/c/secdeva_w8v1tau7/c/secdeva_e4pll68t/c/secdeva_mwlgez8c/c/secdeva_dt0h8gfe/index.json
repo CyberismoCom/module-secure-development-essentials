@@ -1,0 +1,11 @@
+{
+  "rank": "0|c",
+  "workflowState": "Open",
+  "createdAt": "2026-12-08T11:14:58.402Z",
+  "links": [],
+  "cardType": "ismsa/cardTypes/risk",
+  "title": "TMS2 Risk of the whole layered test project",
+  "templateCardKey": "secdeva_zw1zyota",
+  "base/fieldTypes/informationClassification": "internal",
+  "lastUpdated": "2026-12-08T11:14:58.403Z"
+}

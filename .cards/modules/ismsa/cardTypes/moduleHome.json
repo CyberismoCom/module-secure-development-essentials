@@ -14,13 +14,55 @@
         {
             "name": "base/fieldTypes/informationClassification",
             "isCalculated": false
+        },
+        {
+            "name": "base/fieldTypes/identifier",
+            "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/homeScopeDescription",
+            "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/homeCentralWork",
+            "isCalculated": true,
+            "enableOverride": true
+        },
+        {
+            "name": "ismsa/fieldTypes/homeCra",
+            "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/homeFullIsms",
+            "isCalculated": true,
+            "enableOverride": true
+        },
+        {
+            "name": "ismsa/fieldTypes/homeAssetRisks",
+            "isCalculated": true,
+            "enableOverride": true
+        },
+        {
+            "name": "ismsa/fieldTypes/homeOwnServices",
+            "isCalculated": true,
+            "enableOverride": true
+        },
+        {
+            "name": "ismsa/fieldTypes/homeNis2",
+            "isCalculated": false
+        },
+        {
+            "name": "ismsa/fieldTypes/homeAiUse",
+            "isCalculated": false
         }
     ],
     "alwaysVisibleFields": [
         "base/fieldTypes/owner",
         "base/fieldTypes/informationClassification"
     ],
-    "displayName": "Module home",
-    "optionallyVisibleFields": [],
+    "displayName": "Governance programme",
+    "optionallyVisibleFields": [
+        "base/fieldTypes/identifier"
+    ],
     "description": "Start page for an ISMS project"
 }

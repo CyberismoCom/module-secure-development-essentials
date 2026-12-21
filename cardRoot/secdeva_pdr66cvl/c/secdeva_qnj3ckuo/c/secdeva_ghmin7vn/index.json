@@ -1,0 +1,15 @@
+{
+    "rank": "0|a",
+    "workflowState": "Needed",
+    "createdAt": "2026-12-08T10:00:00.000Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/internalControl",
+    "title": "PE1 Planned document is archived",
+    "templateCardKey": "ismsa_eqroywxj",
+    "base/fieldTypes/owner": "owner@example.com",
+    "base/fieldTypes/informationClassification": "internal",
+    "ismsa/fieldTypes/internalControlReviewPeriod": "12months",
+    "base/fieldTypes/reviewMonth": "january",
+    "lastUpdated": "2026-12-08T21:06:50.391Z",
+    "base/fieldTypes/identifier": "secdeva_test_pe_control-1"
+}

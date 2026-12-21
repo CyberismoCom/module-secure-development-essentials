@@ -1,0 +1,45 @@
+{
+    "name": "ismsa/workflows/securityRequirement",
+    "displayName": "Security requirement",
+    "description": "Needed (default) - Not needed lifecycle for security requirements, with a transition that reopens the reviews",
+    "states": [
+        {
+            "name": "Needed",
+            "category": "initial"
+        },
+        {
+            "name": "Not needed",
+            "category": "closed"
+        }
+    ],
+    "transitions": [
+        {
+            "name": "Create",
+            "fromState": [
+                ""
+            ],
+            "toState": "Needed"
+        },
+        {
+            "name": "Mark as not needed",
+            "fromState": [
+                "Needed"
+            ],
+            "toState": "Not needed"
+        },
+        {
+            "name": "Mark as needed",
+            "fromState": [
+                "Not needed"
+            ],
+            "toState": "Needed"
+        },
+        {
+            "name": "Reopen reviews",
+            "fromState": [
+                "Needed"
+            ],
+            "toState": "Needed"
+        }
+    ]
+}

@@ -1,6 +1,6 @@
 == Introduction
 
-This document describes the use of cryptography in a development project, to make sure that cryptography is used properly and effectively.
+This document describes the use of cryptography in a security project, to make sure that cryptography is used properly and effectively.
 
 == Use cases for cryptography
 
@@ -11,6 +11,8 @@ For each use case:
 . Type the name of the use case in the Title row.
 . Fill in the details. When the result is OK or Deviation, these rows are required: Use case, Expected usage period, Algorithms, Key length, and Key management.
 . Set the Result. A Deviation or Not applicable result needs a comment.
+
+When a use case is not in use any more, archive it: click its state in the State row and select "Archive". The use case then moves to the list "Archived use cases" under the tables, where you can restore it in the same way.
 
 The document can be approved when each use case has a result, and the required details and comments are filled in.
 

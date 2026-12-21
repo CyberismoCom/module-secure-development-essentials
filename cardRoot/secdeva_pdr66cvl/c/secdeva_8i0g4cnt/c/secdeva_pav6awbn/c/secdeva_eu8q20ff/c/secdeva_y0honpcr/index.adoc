@@ -2,9 +2,9 @@
 
 The purpose of the release review is to ensure that we have complete visibility on the state of cybersecurity management for the release, so that we can accept the release from the point of view of security. The release review can be accepted either by noting that all security work has been done and tracked to closure, or that you accept the risk related to some unfinished security work.
 
-=== Internal controls
+=== Activities
 
-Internal controls should be in an acceptable state. See {{#report}}"name": "secdeva/reports/xref", "identifier": "secdeva_status-and-next-steps"{{/report}}.
+Activities should be in an acceptable state. See {{#report}}"name": "secdeva/reports/xref", "identifier": "secdeva_status-and-next-steps"{{/report}}.
 
 * [ ] OK
 * [ ] Not OK
@@ -64,7 +64,7 @@ Comments, links:
 
 === Product and technical documentation
 
-Product documentation and technical documentation are reviewed by their own controls: see {{#report}}"name": "secdeva/reports/xref", "identifier": "secdeva_control_product-documentation-review"{{/report}} for the product documentation, and, where the EU Cyber Resilience Act applies, the technical documentation review provided by the EU CRA module. This check does not repeat those reviews. It confirms that their outcome still holds for what is being released now.
+Product documentation and technical documentation are reviewed by their own activities: see {{#report}}"name": "secdeva/reports/xref", "identifier": "secdeva_control_product-documentation-review"{{/report}} for the product documentation, and, where the EU Cyber Resilience Act applies, the technical documentation review provided by the EU CRA module. This check does not repeat those reviews. It confirms that their outcome still holds for what is being released now.
 
 Check that
 

@@ -55,6 +55,18 @@ resultField(("failure", Item, Title), "rank", Rank, "integer") :-
     Rank = #min { R : secdeva_cryptographyFailureRank(Item, Title, R); 10 }.
 order(3, "failures", 1, "rank", "ASC").
 
+% The archived use cases are in a list of their own, so that the user can
+% restore them.
+secdeva_cryptographyReportArchived(Item) :-
+    parent(Item, {{cardKey}}),
+    field(Item, "cardType", "secdeva/cardTypes/cryptographyUseCase"),
+    field(Item, "workflowState", "Archived").
+
+childResultCollection(result, "archived").
+childResult(result, Item, "archived") :-
+    secdeva_cryptographyReportArchived(Item).
+order(2, "archived", 1, "rank", "ASC").
+
 resultField(result, "total", Count, "integer") :-
     Count = #count { Item : secdeva_cryptographyReportItem(Item) }.
 

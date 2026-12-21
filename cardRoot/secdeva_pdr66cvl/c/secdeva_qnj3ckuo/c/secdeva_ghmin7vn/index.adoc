@@ -1,0 +1,5 @@
+The planned review is passed. The only planned document is archived, so it does not count. Planned evidence is missing.
+
+{{#report}}
+  "name": "ismsa/reports/evidenceAssessments"
+{{/report}}

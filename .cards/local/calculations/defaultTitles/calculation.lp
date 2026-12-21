@@ -11,7 +11,8 @@ secdeva_defaultTitleWithDate("secdeva_test_basic-input-validation", "Review of b
 secdeva_defaultTitle("secdeva_document_business-context-analysis", "Business context analysis - "). % Legacy
 secdeva_defaultTitleWithDate("secdeva_review_use-of-cryptography", "Review of the use of cryptography - ").
 secdeva_defaultTitleWithDate("secdeva_document_use-of-cryptography", "Use of cryptography - ").
-secdeva_defaultTitleWithDate("secdeva_review_process-scoping", "Review of process scoping - ").
+secdeva_defaultTitle("secdeva_document_development-tools", "Development tools - ").
+secdeva_defaultTitleWithDate("secdeva_review_process-scoping", "Review of the choice of activities - ").
 
 secdeva_defaultTitleWithDate("secdeva_review_manage-defects", "Review of security issue management - ").
 secdeva_defaultTitle("secdeva_document_design-specification", "Design specification - ").
@@ -38,7 +39,7 @@ secdeva_defaultTitleWithDate("secdeva_review_periodic", "Periodic review - ").
 secdeva_defaultTitleWithDate("secdeva_review_3rd-party-technologies", "Review of third-party technologies - ").
 secdeva_defaultTitleWithDate("secdeva_review_risk-management", "Review of risk management - ").
 secdeva_defaultTitleWithDate("secdeva_review_interfaces", "Review of interfaces - "). % Legacy
-secdeva_defaultTitleWithDate("secdeva_review_process-scoping", "Review of process scoping - ").
+secdeva_defaultTitleWithDate("secdeva_review_process-scoping", "Review of the choice of activities - ").
 
 secdeva_defaultTitleWithDate("secdeva_review_security-design", "Review of security design - ").
 secdeva_defaultTitleWithDate("secdeva_review_privacy-by-design", "Review of privacy by design - ").

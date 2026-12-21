@@ -1,0 +1,27 @@
+== What it is for
+
+The phases put the activities of a security project in the order of the development lifecycle. A phase page shows the activities of the phase and what needs attention.
+
+== How the cards work together
+
+An activity is an internal control of the ISMS essentials module (`ismsa/cardTypes/internalControl`). Each phase has a register "Activities", and the activities of the phase are under it.
+
+Each activity has planned evidence: the documents and reviews that show that the team did the activity. The buttons in an activity create its planned evidence. The evidence links to the activity, and the ISMS essentials module calculates the assessment of the activity from its evidence. Evidence that does not apply does not count, for example an archived document or threat model. A register counts only when it has an item that still applies, so an empty register does not start the activity. An archived item, a risk that is closed as a duplicate or as not applicable, a requirement that is closed as rejected, and a requirement that is not needed do not count. When a newer review replaces an older one, only the newer review counts.
+
+The rules of the module also link activities to each other:
+
+* "precedes": an activity comes before another one.
+* "requires": an activity needs another activity first. For example, "Ensure competence" requires "Assign people to security-related project roles".
+
+These links connect only the activities of the same project.
+
+== What the rules check
+
+The rules of the ISMS essentials module check the activities and their evidence. A phase page explains the assessment of each activity, so that you do not have to open each piece of evidence.
+
+== What you see
+
+* A phase page shows its activities, their assessment, and the reasons for the assessment.
+* An activity that is not started or in progress is in a group of its own. It is not in the list of activities that need attention.
+* The phase has a progress in the tree.
+* The tree shows the current documents, the lists, and the evidence that needs work. It does not show the closed evidence: passed reviews, reviews that a later review replaces, and archived documents. A review that is evidence of two activities stays in the tree when a later review replaces it for one activity only. Closed evidence stays in the tree when it still counts for the activity and fails a policy check, or when it has open work under it, such as an open task. The items of the evidence are not work: review tasks, checklist items, use cases, development tools, the elements of a threat model, role assignments, and pages. Policy check failures alone do not keep replaced reviews or archived documents visible. The phase pages and the activity pages link to all evidence.

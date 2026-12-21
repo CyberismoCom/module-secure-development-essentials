@@ -1,0 +1,9 @@
+== Parameters
+
+* `ImplementationIdentifier`: the identifier of the activity or the security requirement
+* `RequirementIdentifier`: the identifier of the compliance requirement
+* `Description`: which part of the requirement it implements, or ""
+
+== Description
+
+The rules link the two cards of one project with the link type "implements" (`ismsa/linkTypes/implements`). If the project has no card with the identifier of the implementation, the rules use a card with that identifier in the closest ISMS home. That card must be outside all projects.

@@ -1,0 +1,12 @@
+{
+    "rank": "0|b",
+    "workflowState": "Archived",
+    "createdAt": "2026-12-07T16:34:41.086Z",
+    "links": [],
+    "cardType": "secdeva/cardTypes/cryptographyUseCase",
+    "title": "Use case (name of the use case)",
+    "templateCardKey": "secdeva_9l3ij4p0",
+    "base/fieldTypes/checklistResult": "open",
+    "lastUpdated": "2026-12-07T21:00:00.000Z",
+    "lastTransitioned": "2026-12-07T21:00:00.000Z"
+}

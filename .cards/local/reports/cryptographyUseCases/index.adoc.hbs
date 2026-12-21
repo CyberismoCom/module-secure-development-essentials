@@ -33,6 +33,8 @@
 |{{#field}}"cardKey": "{{this.key}}", "field": "base/fieldTypes/checklistResult", "display": "inline"{{/field}}
 | Comment
 |{{#field}}"cardKey": "{{this.key}}", "field": "base/fieldTypes/comment", "display": "inline"{{/field}}
+| State
+|{{#field}}"cardKey": "{{this.key}}", "field": "workflowState", "display": "inline"{{/field}}
 |===
 
 {{/each}}
@@ -42,5 +44,22 @@ Use cases: {{this.total}}.{{#if this.ok includeZero=true}} OK: {{this.ok}}. Devi
 {{/if}}
 {{else}}
 This card has no use cases. Add one with the button below.
+{{/if}}
+
+{{#if archived}}
+=== Archived use cases
+
+These use cases are not in use any more. To take a use case back into use, change its state.
+
+[cols="3,1"]
+|===
+| Use case | State
+
+{{#each archived}}
+| {{#if ../app}}{{#xref}}"cardKey": "{{this.key}}"{{/xref}}{{else}}{{this.title}}{{/if}}
+|{{#field}}"cardKey": "{{this.key}}", "field": "workflowState", "display": "inline"{{/field}}
+{{/each}}
+|===
+
 {{/if}}
 {{/each}}

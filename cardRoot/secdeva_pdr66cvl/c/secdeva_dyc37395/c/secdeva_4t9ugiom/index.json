@@ -1,0 +1,12 @@
+{
+    "rank": "0|h",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-07T16:33:53.911Z",
+    "links": [],
+    "cardType": "base/cardTypes/controlledDocument",
+    "title": "DT8 Development tools document with a tool archived after the review",
+    "templateCardKey": "secdeva_pk5uo56m",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "secdeva_document_development-tools",
+    "lastUpdated": "2026-12-07T16:33:53.912Z"
+}

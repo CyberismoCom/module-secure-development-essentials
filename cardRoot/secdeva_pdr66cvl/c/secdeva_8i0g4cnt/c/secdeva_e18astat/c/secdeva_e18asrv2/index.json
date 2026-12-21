@@ -1,0 +1,15 @@
+{
+    "cardType": "base/cardTypes/review",
+    "title": "AS2 Later competence review that passed",
+    "workflowState": "Passed",
+    "rank": "0|b",
+    "base/fieldTypes/identifier": "secdeva_review_competence",
+    "base/fieldTypes/owner": "test.owner@example.com",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/lastReviewed": "2026-12-01",
+    "lastUpdated": "2026-12-01T10:00:00.000Z",
+    "links": [],
+    "templateCardKey": "secdeva_release02",
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "lastTransitioned": "2026-12-01T10:00:00.000Z"
+}

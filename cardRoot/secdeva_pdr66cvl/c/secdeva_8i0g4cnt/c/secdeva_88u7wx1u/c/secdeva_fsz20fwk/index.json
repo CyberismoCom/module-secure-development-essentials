@@ -1,0 +1,12 @@
+{
+    "rank": "0|c",
+    "workflowState": "Draft",
+    "createdAt": "2026-12-07T12:21:32.248Z",
+    "links": [],
+    "cardType": "base/cardTypes/controlledDocument",
+    "title": "DT3 Development tools document with a complete tool and an archived tool",
+    "templateCardKey": "secdeva_pk5uo56m",
+    "base/fieldTypes/informationClassification": "internal",
+    "base/fieldTypes/identifier": "secdeva_document_development-tools",
+    "lastUpdated": "2026-12-07T12:21:32.402Z"
+}

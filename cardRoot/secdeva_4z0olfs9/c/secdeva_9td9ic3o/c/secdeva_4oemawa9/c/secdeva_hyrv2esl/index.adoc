@@ -1,0 +1,8 @@
+== Parameters
+
+* `Card`: a card
+* `Project`: the nearest project card above the card, or the card itself if it is a project
+
+== Description
+
+Use it to keep the rules of one project apart from the rules of another project. A project inside another project is a project of its own. The project cards are security projects and the deprecated projects.

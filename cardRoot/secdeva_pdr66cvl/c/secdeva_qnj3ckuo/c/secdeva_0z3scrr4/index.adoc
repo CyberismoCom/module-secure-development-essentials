@@ -1,0 +1,5 @@
+The planned review is passed, and the planned document has an approved version and an archived version. No planned evidence is missing.
+
+{{#report}}
+  "name": "ismsa/reports/evidenceAssessments"
+{{/report}}

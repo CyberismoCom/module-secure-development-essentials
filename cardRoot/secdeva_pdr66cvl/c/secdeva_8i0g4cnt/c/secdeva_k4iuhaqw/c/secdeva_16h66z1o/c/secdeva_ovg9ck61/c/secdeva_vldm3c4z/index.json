@@ -1,9 +1,9 @@
 {
     "cardType": "ismsa/cardTypes/internalControl",
     "title": "Document product security context",
-    "workflowState": "In scope",
+    "workflowState": "Needed",
     "rank": "0|an",
-    "lastUpdated": "2026-08-26T11:18:46.548Z",
+    "lastUpdated": "2026-12-08T21:06:50.395Z",
     "links": [],
     "base/fieldTypes/informationClassification": "internal",
     "ismsa/fieldTypes/internalControlReviewPeriod": "12months",

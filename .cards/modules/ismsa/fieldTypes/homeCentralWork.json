@@ -1,0 +1,18 @@
+{
+    "name": "ismsa/fieldTypes/homeCentralWork",
+    "displayName": "Answer",
+    "dataType": "enum",
+    "enumValues": [
+        {
+            "enumValue": "yes",
+            "enumDisplayValue": "Yes",
+            "enumDescription": ""
+        },
+        {
+            "enumValue": "no",
+            "enumDisplayValue": "No",
+            "enumDescription": ""
+        }
+    ],
+    "description": "Do you want to do the shared work in this governance programme, for example security roles, vulnerability reports, and incident notifications?"
+}

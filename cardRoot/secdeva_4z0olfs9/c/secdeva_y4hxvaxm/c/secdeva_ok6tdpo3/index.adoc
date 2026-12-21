@@ -1,0 +1,33 @@
+== What it is for
+
+The solution structure records what the product is made of: own products, third-party products, and their components. It also gives each product its role in the supply chain.
+
+== How the cards work together
+
+The register "Solution structure" holds the products. Create them from the templates "Own product" (`secdeva/templates/ownProduct`) and "Third-party product" (`secdeva/templates/thirdPartyProduct`). The field "Product origin" decides the group of a product, and not the place of the card in the tree.
+
+Relationships between products are links, and not parent and child cards. A component that belongs to two products cannot have two parents. These link types compose products:
+
+* "default component of"
+* "optional component of"
+* "external component of"
+* "installed on"
+* "installed with"
+
+A product also has fields for the software bill of materials (SBOM): component type, group, name, CPE, and package URL.
+
+== What the rules check
+
+The module calculates the supply chain role of a product from its origin and its delivery model:
+
+* A third-party product that is a default component of an own product is an integrated component. The manufacturer obligations for the own product cover it.
+* A third-party product that you deliver as it is makes you its distributor.
+* A third-party product that you are the first to place on the market, from a manufacturer outside the market, makes you its importer.
+* A product that you place on the market under your own name, or that you change substantially, makes you its manufacturer.
+* A product that is not placed on the market has no role.
+
+You can set the role by hand. Then you must also write the justification of the role, or a policy check fails.
+
+== What you see
+
+The products show in the register "Solution structure". Buttons on a product create the links to other products.

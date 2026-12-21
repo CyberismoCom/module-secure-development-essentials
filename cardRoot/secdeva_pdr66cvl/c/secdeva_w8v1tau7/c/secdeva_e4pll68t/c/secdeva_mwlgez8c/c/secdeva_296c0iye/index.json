@@ -1,0 +1,11 @@
+{
+  "rank": "0|b",
+  "workflowState": "Open",
+  "createdAt": "2026-12-08T10:59:25.292Z",
+  "links": [],
+  "cardType": "ismsa/cardTypes/risk",
+  "title": "TMS1 Risk of the historian in the layered threat model",
+  "templateCardKey": "secdeva_zw1zyota",
+  "base/fieldTypes/informationClassification": "internal",
+  "lastUpdated": "2026-12-08T10:59:25.293Z"
+}
