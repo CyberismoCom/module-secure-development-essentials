@@ -7,6 +7,12 @@ Product portfolio:
 * The new card type "Portfolio item" stands for one product, a product family, or a group of products in the product portfolio. It has the origin, the delivery model, and the derived supply chain role of a product, and the questions about the scope of the EU CRA. See xref:secdeva_rnygpf5i.adoc[Product portfolio].
 * The link type "Developed in" links a portfolio item to its security project. The link type "In portfolio item" links a product of the solution structure to its portfolio item.
 
+Security project:
+
+* The security project has the field "Evaluated under Common Criteria" (`secdeva/fieldTypes/projectCommonCriteria`). The secure development essentials module asks no question about it. The Common Criteria module adds the question to the guided set-up.
+
+No migration is needed: existing and new projects start with an empty field.
+
 == 1.18.0
 
 This version needs Cyberismo 1.7.0 or later and base 1.17.0 or later. The module is now at schema 10.
