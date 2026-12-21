@@ -1,0 +1,13 @@
+{
+    "rank": "0|l",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-09T15:45:01.163Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "secdeva_refines(RefinementIdentifier, RequirementIdentifier)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-09T15:45:59.891Z",
+    "base/fieldTypes/category": "Requirement mapping",
+    "base/fieldTypes/briefDescription": "A requirement refines another one",
+    "lastTransitioned": "2026-12-09T15:45:59.890Z"
+}

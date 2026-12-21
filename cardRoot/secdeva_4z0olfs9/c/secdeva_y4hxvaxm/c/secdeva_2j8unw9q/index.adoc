@@ -1,0 +1,24 @@
+== What it is for
+
+The register "Security issues" holds the vulnerabilities and other security defects of the product. The activity "Manage security issues" uses it.
+
+== How the cards work together
+
+Create issues from the template "Security issue" (`secdeva/templates/securityIssue`). An issue has a category, a severity, a root cause category, a strategy, and a reporting decision, each with a justification where needed.
+
+The register has two thresholds:
+
+* "Deferrable severity": the highest severity of an issue whose fix the team can defer.
+* "Acceptable severity": the highest severity of an issue whose risk the team can accept.
+
+== What the rules check
+
+* Severity, root cause category, reporting, and strategy are required fields.
+* "Fix cannot be deferred": the fix of the issue is deferred, but its severity is higher than the deferrable severity.
+* "Risk cannot be accepted": the risk of the issue is accepted, but its severity is higher than the acceptable severity.
+
+In a project of the deprecated card type, the thresholds are on the project card.
+
+== What you see
+
+Each failed check shows on the issue card, with what to do: fix the issue or raise the threshold.

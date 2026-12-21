@@ -1,0 +1,13 @@
+The workflows of the secure development essentials module.
+
+{{#report}}
+  "name": "base/reports/moduleResources",
+  "type": "workflows"
+{{/report}}
+
+== Diagrams
+
+{{#report}}
+  "name": "base/reports/allWorkflows",
+  "module": "secdeva"
+{{/report}}

@@ -1,0 +1,32 @@
+Other modules and the rules of this module find cards by the field "Identifier" (`base/fieldTypes/identifier`). These identifiers do not change in a minor version.
+
+== The security project
+
+* `secdeva_project`: the project card.
+* `secdeva_phase_foundation`, `secdeva_phase_design`, `secdeva_phase_implementation`, `secdeva_phase_verification`, `secdeva_phase_releases`, and `secdeva_phase_operations`: the phases.
+* `secdeva_phase_meetings`: the page "Meetings".
+* `secdeva_registers`: the page "Registers".
+
+== The registers
+
+* `secdeva_register_foundation-controls`, `secdeva_register_design-controls`, `secdeva_register_implementation-controls`, `secdeva_register_verification-controls`, `secdeva_register_releases-controls`, and `secdeva_register_operations-controls`: the registers "Activities" of the phases.
+* `secdeva_register_internal-controls`: the register of all activities.
+* `secdeva_register_assets`: the asset register.
+* `secdeva_register_risks`: the risk register.
+* `secdeva_register_security-requirements`: the security requirement register.
+* `secdeva_register_security-issues`: the security issue register.
+* `secdeva_register_compliance-controls`: the compliance requirement register.
+* `secdeva_register_periodic-reviews`: the periodic review register.
+* `secdeva_register_technology-assessments`: the technology assessment register.
+* `secdeva_register_solution-structure`: the solution structure.
+* `secdeva_register_decisions`: the decisions.
+
+== Activities and evidence
+
+The identifiers of the other cards have a prefix for each kind of card:
+
+* `secdeva_control_`: the activities, for example `secdeva_control_threat-models`.
+* `secdeva_document_`: the planned documents, for example `secdeva_document_threat-model`.
+* `secdeva_review_`: the planned reviews, for example `secdeva_review_risk-management`.
+
+The templates have the full list.

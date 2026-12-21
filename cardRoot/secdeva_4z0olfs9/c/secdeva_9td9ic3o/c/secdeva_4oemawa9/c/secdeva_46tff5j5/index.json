@@ -1,0 +1,13 @@
+{
+    "rank": "0|e",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-09T15:44:43.265Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "secdeva_projectQuestionAdds(Field, Library)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-09T15:46:14.618Z",
+    "base/fieldTypes/category": "Libraries of a security project",
+    "base/fieldTypes/briefDescription": "A yes to the question adds the library",
+    "lastTransitioned": "2026-12-09T15:46:14.618Z"
+}

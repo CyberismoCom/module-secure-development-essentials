@@ -1,0 +1,1 @@
+The field "Governance programme" says "In this workspace", but the workspace has several programmes and the project is in none of them. The project fails a policy check.

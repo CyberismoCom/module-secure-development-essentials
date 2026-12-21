@@ -55,6 +55,11 @@
             "displayName": "Must meet the EU CRA"
         },
         {
+            "name": "secdeva/fieldTypes/governanceProgramme",
+            "isCalculated": false,
+            "displayName": "Governance programme"
+        },
+        {
             "name": "base/fieldTypes/assessment",
             "displayName": "Security check",
             "isCalculated": true
@@ -70,7 +75,8 @@
         "base/fieldTypes/owner",
         "base/fieldTypes/informationClassification",
         "base/fieldTypes/adoptionStep",
-        "secdeva/fieldTypes/requiredAdoptionStep"
+        "secdeva/fieldTypes/requiredAdoptionStep",
+        "secdeva/fieldTypes/governanceProgramme"
     ],
     "optionallyVisibleFields": [
         "secdeva/fieldTypes/adoptionStepJustification",

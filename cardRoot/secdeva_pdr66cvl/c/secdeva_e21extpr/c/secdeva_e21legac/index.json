@@ -1,0 +1,18 @@
+{
+    "title": "Mapping test: legacy project linked to the second programme, inside the project with a programme in another workspace",
+    "cardType": "secdeva/cardTypes/project",
+    "workflowState": "Draft",
+    "rank": "0|f",
+    "base/fieldTypes/adoptionStep": "step1",
+    "base/fieldTypes/informationClassification": "internal",
+    "secdeva/fieldTypes/acceptableSeverity": "low",
+    "secdeva/fieldTypes/deferrableSeverity": "medium",
+    "links": [
+        {
+            "linkType": "ismsa/linkTypes/governedBy",
+            "cardKey": "secdeva_e21home2"
+        }
+    ],
+    "lastUpdated": "2026-08-16T20:28:21.149Z",
+    "templateCardKey": "secdeva_1viupwcw"
+}

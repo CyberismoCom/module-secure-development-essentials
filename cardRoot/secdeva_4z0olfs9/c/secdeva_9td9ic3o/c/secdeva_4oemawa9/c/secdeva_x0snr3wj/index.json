@@ -1,0 +1,13 @@
+{
+    "rank": "0|b",
+    "workflowState": "Ready",
+    "createdAt": "2026-12-09T15:44:35.732Z",
+    "links": [],
+    "cardType": "base/cardTypes/predicate",
+    "title": "secdeva_installableExtension(ExtensionPoint, Library, Template, ButtonLabel)",
+    "templateCardKey": "base_weu9g7lz",
+    "lastUpdated": "2026-12-09T15:46:10.590Z",
+    "base/fieldTypes/category": "Libraries of a security project",
+    "base/fieldTypes/briefDescription": "A part of a library of a security project",
+    "lastTransitioned": "2026-12-09T15:46:10.589Z"
+}

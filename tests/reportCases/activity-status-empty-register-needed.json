@@ -1,0 +1,10 @@
+{
+  "description": "a needed activity shows its empty planned register as missing",
+  "report": {
+    "name": "secdeva/reports/activityStatus",
+    "parameters": { "cardKey": "secdeva_q2mabv1v" }
+  },
+  "contains": [
+    "*Missing* xref:secdeva_5whj4440.adoc[Technology assessments]: The register has no items that apply yet"
+  ]
+}
