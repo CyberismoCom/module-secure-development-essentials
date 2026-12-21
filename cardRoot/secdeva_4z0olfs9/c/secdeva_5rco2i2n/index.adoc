@@ -10,6 +10,34 @@ Activity pages and phase pages:
 
 No migration is needed.
 
+== 1.18.0
+
+This version needs Cyberismo 1.7.0 or later and base 1.17.0 or later. The module is now at schema 10.
+
+Release checks:
+
+* A CI/CD pipeline can check whether a release can be made, with the gate check of base and the gate type `secdeva_gate_release`. The release card has the new field "Version", which names the release in CI. See xref:secdeva_dig682kq.adoc[Releases].
+* The calculated field "Release identifier" is the name of the security project and the version, for example `Mobile app/1.4.0`. A pipeline uses it when two security projects have a release with the same version. The notifications "Another release has the same version" and "CI cannot find this release" say when a pipeline cannot find a release.
+* The assessment of a release in the state Draft covers the security work of its security project: the release card itself, the cards of the release, the internal controls up to the required adoption step, the assessed security requirements, and the blocking security issues. Each blocking security issue fails a policy check of the release. A deferred security issue shows as a notification.
+* A release in the state Released keeps the narrow assessment of the release card, the release review, and the release notes. The transition "Release" stores the assessment explanation in the new field "Assessment explanation at release".
+* The release status page lists the work that blocks a Draft release and the activities that are needed for the target adoption step. It shows the commands of the release check.
+
+Security project:
+
+* The new field "Required adoption step". The activities up to this step must be in order before a release. The field "Adoption step" of the security project is shown as "Target adoption step". See xref:secdeva_s0tsdl0i.adoc[Security projects].
+* The new calculated field "Security check" is the verdict of a continuous check of the project, for example on each commit, with the gate type `secdeva_gate_project`. Any failing policy check of the project card fails this check too.
+
+Evidence:
+
+* The tree shows the current evidence of an activity, such as current documents and reviews in progress, and hides only closed evidence: a review that passed or that a later review replaces, and an archived document, threat model, or role assignment.
+* A register that an activity plans as evidence counts only when it has an item that still applies. So an activity no longer shows "In progress" when its register is empty.
+
+Tests:
+
+* The new test `tests/release-gate.lp` covers the release check and the project check. The new shell test `tests/release-status.sh` checks the commands on the release status page.
+
+Effect on existing projects: a Draft release can become "Needs attention" after the update. The transition to Released is then denied until the internal controls, the security requirements, and the security issues of the project are in order, or until someone overrides the assessment of the release and explains the override. A project that does not set the version of its releases has no CI gate. No migration of content is needed.
+
 == 1.17.0
 
 This version needs ismsa 1.16.0 or later.

@@ -26,6 +26,8 @@ A programme in this workspace wins over the field. The field starts empty. A pro
 
 The adoption step of the project decides which activities the project needs. Step 1 has the essential activities. Step 2 adds more activities. An activity without an adoption step is in every project. The dashboard and the progress count only the activities that the project needs. A phase page lists the activities of a higher step in a collapsed section. A change of the step does not create or remove activity cards.
 
+The field "Required adoption step" is the step whose activities must be in order before a release. The team works toward the target step, the field "Adoption step". So a team that starts to use the module can set the target to step 1, leave the required step empty, and make releases while it works on step 1. Without a required step, only the assessed security requirements and the blocking security issues stop a release. The activities between the required and the target step do not block: the release status page and the Markdown report of a CI check list them, and the JUnit report does not fail on them. See xref:secdeva_dig682kq.adoc[Releases].
+
 === Questions and libraries
 
 The set-up asks questions about the work. A "yes" adds a library to the project. The question "Does the team write or change software for this product?" adds the secure development library. See xref:secdeva_vm6gwm1l.adoc[The secure development library].
@@ -45,3 +47,14 @@ The set-up asks questions about the work. A "yes" adds a library to the project.
 * The project card stays on the dashboard when someone clears the field "Guided set-up" or moves the card back to Draft. Other users work in the project, and their view must not change. Set-up steps that are still open show as a notice above the dashboard.
 
 The card type "Development project (deprecated)" (`secdeva/cardTypes/project`) is the old project. To bring a security project that was made from an older template up to date, see xref:secdeva_iink0yaj.adoc[Update an older project].
+
+== Checking a security project in a CI/CD pipeline
+
+A CI/CD pipeline can check a security project on each commit to the main branch, outside releases. The gate type is `secdeva_gate_project`, and the instance name is the title of the security project:
+
+[source,sh]
+----
+cyberismo report base/reports/gateCheck --param gate=secdeva_gate_project --param instance='Mobile app' --param format=markdown
+----
+
+The check covers the same security work as a release in the state Draft, without the release review and the release notes. A failing policy check of the project card also fails the check, for example when the project has no adoption step or no owner. The verdict is the field "Security check" of the project card. A team that does not want the check to stop the pipeline can add `--param mode=advisory`. The check then exits with 0 when the project is not in order, and the report shows the test cases that would fail. A wrong gate type or project title still fails the job.

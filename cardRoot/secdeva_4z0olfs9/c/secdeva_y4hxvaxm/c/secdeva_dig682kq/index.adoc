@@ -6,13 +6,43 @@ A release card records one release of the product and shows whether it is ready.
 
 Create a release from the template "Release" (`secdeva/templates/release`). Under a release are the release review, with a checklist, and the internal and external release notes. These cards have their own assessment. The module rolls them up to the assessment of the release. A release must have both a review and release notes.
 
-The transition "Release" sets the field "Release date" to the date of the transition, and not to the date when the card was created. You can correct the date by hand.
+The assessment of a release in the state Draft covers the security work of its security project, not only the cards under the release:
+
+* the release card itself: it needs an owner and a classification, and none of its policy checks may fail
+* the release review, the release notes, and any other card of the release with an assessment: each must be OK or Not needed
+* the internal controls up to the required adoption step of the project
+* the assessed security requirements
+* the security issues that are not closed and that have a severity above the deferrable severity of the security issue register. If the register has no deferrable severity, every security issue that is not closed blocks. A security issue without a severity blocks too, until someone assesses it.
+
+An internal control or a security requirement blocks the release unless its assessment is OK or Not needed. The activities between the required and the target adoption step do not block. See xref:secdeva_s0tsdl0i.adoc[Security projects].
+
+The transition "Release" is possible only when the assessment allows it. It sets the field "Release date" to the date of the transition, and not to the date when the card was created. You can correct the date by hand. It also stores the assessment explanation in the field "Assessment explanation at release", so the card keeps what was checked.
+
+A release in the state Released keeps the narrow assessment: the release card, the release review, and the release notes. An archived release is not assessed.
 
 == What the rules check
 
 * "The release has been made although it is not ready": the release is in the state Released, but its assessment says that it is not ready. The message gives the reason.
 * "Assessment explanation not given for overridden assessment": you overrode the assessment and did not explain it.
+* "Security issue blocks the release": a security issue of the project blocks a release in the state Draft. The check names the issue.
+* The notification "Deferred security issue" lists each security issue that is not closed and that is within the deferrable severity.
+* The notifications "Another release has the same version" and "CI cannot find this release" say when a CI/CD pipeline cannot find the release by its version or by its release identifier.
 
 == What you see
 
 The release card shows its assessment and the explanation of the assessment.
+
+== Checking a release in a CI/CD pipeline
+
+A CI/CD pipeline finds a release by its version with the gate check of the base module. The gate type is `secdeva_gate_release`:
+
+[source,sh]
+----
+cyberismo report base/reports/gateCheck --param gate=secdeva_gate_release --param instance=1.4.0 --param format=junit release-check.xml
+----
+
+The command exits with 0 when the assessment of the release is OK and any override of it is explained, and with 10 otherwise. It exits with 11 when no release has the version, and with 12 when several releases have it. An archived release is not checked, so it can have the same version as a new release. The test suite of the JUnit report, and the heading of the Markdown report (`--param format=markdown`), are named after the release, for example "Release check: Mobile app 1.4.0".
+
+Two security projects in one Cyberismo project can each have a release with the same version. Then a pipeline finds each release by its release identifier: the name of the security project and the version, for example `--param instance='Mobile app/1.4.0'`. A version that is the release identifier of another release is not an instance name, so each release identifier finds one release. If a project title or a version has a slash, two releases can still have the same release identifier. When their versions are shared too, a pipeline cannot find them, and the release card and the release status page say so. The release card has the field "Release identifier", and the release status page shows the command to use.
+
+To run the check without stopping the pipeline, for example on pull requests before a release, add `--param mode=advisory`. The check then exits with 0 when the release is not ready, and the report shows the test cases that would fail. A wrong gate type or version still fails the job.
