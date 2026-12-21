@@ -1,5 +1,13 @@
 The changes in each version, newest first.
 
+== Next version
+
+Security project:
+
+* The security project has the field "Evaluated under Common Criteria" (`secdeva/fieldTypes/projectCommonCriteria`). The secure development essentials module asks no question about it. The Common Criteria module adds the question to the guided set-up.
+
+No migration is needed: existing and new projects start with an empty field.
+
 == 1.18.0
 
 This version needs Cyberismo 1.7.0 or later and base 1.17.0 or later. The module is now at schema 10.
