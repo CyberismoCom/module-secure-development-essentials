@@ -1,0 +1,10 @@
+{
+  "description": "each activity in \"All activities\" of the dashboard shows its phase (E18-D20, as E20-D31 in ismsa)",
+  "set": { "secdeva_w8v1tau7": { "workflowState": "Active" } },
+  "report": {
+    "name": "secdeva/reports/projectDashboard",
+    "parameters": { "cardKey": "secdeva_w8v1tau7" }
+  },
+  "contains": [" (Foundation)", " (Design)"],
+  "notContains": ["()"]
+}
