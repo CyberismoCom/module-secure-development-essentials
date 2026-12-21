@@ -11,7 +11,11 @@ Phase pages and registers:
 * The Design page no longer has the tip that points to Decisions. The register Decisions is in the section "Registers of this phase", with a button that creates a decision.
 * New tests: `tests/register-places.lp`, and three report cases.
 
-No migration is needed. The button "Update the project" shows on older projects until their registers are in order.
+Security project:
+
+* The security project has the field "Evaluated under Common Criteria" (`secdeva/fieldTypes/projectCommonCriteria`). The secure development essentials module asks no question about it. The Common Criteria module adds the question to the guided set-up.
+
+No migration is needed. The button "Update the project" shows on older projects until their registers are in order. Existing and new projects start with an empty field "Evaluated under Common Criteria".
 
 == 1.18.0
 
