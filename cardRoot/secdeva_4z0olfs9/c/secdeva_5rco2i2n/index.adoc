@@ -8,6 +8,7 @@ Phase pages and registers:
 * The new calculation `secdeva/calculations/registerPlaces` has the facts `secdeva_registerPhase/3`, `secdeva_registerPhaseText/3`, `secdeva_registerCreate/3`, and `secdeva_registerOrder/2`. An extension module can add its own registers to the phase pages and give them a place under "Registers".
 * The registers under "Registers" follow the order in which the phases use them. New projects get this order from the template. The button "Update the project" ranks the registers of an older project.
 * The section "All activities" of the dashboard shows the phase of each activity.
+* The Design page no longer has the tip that points to Decisions. The register Decisions is in the section "Registers of this phase", with a button that creates a decision.
 * New tests: `tests/register-places.lp`, and three report cases.
 
 No migration is needed. The button "Update the project" shows on older projects until their registers are in order.
