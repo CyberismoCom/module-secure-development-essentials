@@ -1,6 +1,6 @@
 == What it is for
 
-The product portfolio lists the products of the organisation. A portfolio item stands for one product, a product family, or a group of products. It is a lightweight card, not a security project.
+The product portfolio lists the products of the organisation. A portfolio item stands for one product, or for several products that have the same answers. It is a lightweight card, not a security project. If the answers differ between the products, create a separate item for each set of answers.
 
 == How the cards work together
 

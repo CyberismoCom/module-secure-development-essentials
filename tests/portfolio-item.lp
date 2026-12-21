@@ -20,7 +20,7 @@ secdeva_pfExpect("secdeva_test_pf_imported", "importer", "inScope").
 secdeva_pfExpect("secdeva_test_pf_operated", "none", "outOfScope").
 secdeva_pfExpect("secdeva_test_pf_not-digital", "manufacturer", "outOfScope").
 secdeva_pfExpect("secdeva_test_pf_partial", "manufacturer", "toAnalyse").
-secdeva_pfExpect("secdeva_test_pf_family-no-count", "distributor", "inScope").
+secdeva_pfExpect("secdeva_test_pf_no-count", "distributor", "inScope").
 secdeva_pfExpect("secdeva_test_pf_no-support-period", "manufacturer", "inScope").
 secdeva_pfExpect("secdeva_test_pf_own-delivered", "manufacturer", "inScope").
 secdeva_pfExpect("secdeva_test_pf_no-origin", "-", "toAnalyse").
@@ -31,7 +31,7 @@ secdeva_pfExpectFailure("secdeva_test_pf_new", "Delivery model is a required fie
 secdeva_pfExpectFailure("secdeva_test_pf_own-no-category", "CRA product category not given").
 secdeva_pfExpectFailure("secdeva_test_pf_not-digital", "Justification not given for a product out of the CRA scope").
 secdeva_pfExpectFailure("secdeva_test_pf_partial", "The CRA scope is not analysed").
-secdeva_pfExpectFailure("secdeva_test_pf_family-no-count", "Number of products not given").
+secdeva_pfExpectFailure("secdeva_test_pf_no-count", "Number of products not given").
 secdeva_pfExpectFailure("secdeva_test_pf_no-support-period", "Support period status not given").
 secdeva_pfExpectFailure("secdeva_test_pf_no-origin", "Origin is a required field").
 secdeva_pfExpectFailure("secdeva_test_pf_third-party-developed", "Only an own product can be developed by us").

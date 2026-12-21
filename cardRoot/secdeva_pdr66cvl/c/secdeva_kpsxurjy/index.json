@@ -6,7 +6,6 @@
     "cardType": "secdeva/cardTypes/portfolioItem",
     "title": "Portfolio test: partly answered",
     "templateCardKey": "secdeva_crnodec8",
-    "secdeva/fieldTypes/portfolioGranularity": "product",
     "secdeva/fieldTypes/productCount": 1,
     "lastUpdated": "2026-11-23T19:16:32.682Z",
     "base/fieldTypes/identifier": "secdeva_test_pf_partial",
