@@ -48,6 +48,8 @@ The workflow state does not decide the scope. For example, a product that was so
 
 A portfolio item also records whether the product includes a remote data processing solution. This is a remote service that the product needs for one of its functions, with software that the manufacturer is responsible for. It is part of the product under the CRA. An item without this answer fails a policy check when all obligations or the reporting obligations apply.
 
-The end of the support period can differ for each product instance. So a portfolio item records whether the support period is decided (Defined, Being defined, or Not defined), with its details. An item in the scope of the CRA without this status fails a policy check.
+The end of the support period can differ for each product instance. So a portfolio item records whether the support period is decided (Defined, Being defined, or Not defined), with its details. The item also records the product category, which decides the conformity assessment.
+
+The manufacturer decides the support period and does the conformity assessment. So an item in the scope of the CRA without the product category or the support period status fails a policy check only when our role is manufacturer. Importers and distributors can leave both empty.
 
 A portfolio item fails a policy check until it is analysed. A notification shows when a product and its portfolio item have different supply chain roles.

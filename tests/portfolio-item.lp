@@ -12,6 +12,9 @@
 % secdeva_pfExpectFailure(Identifier, Title): a policy check failure that the item has. An item
 % has exactly the failures listed for it.
 %
+% The imported item and the item without a number of products (a distributor) have no product
+% category and no support period status. Only a manufacturer must give them.
+%
 
 secdeva_pfExpect("secdeva_test_pf_new", "-", "toAnalyse").
 secdeva_pfExpect("secdeva_test_pf_own-in-scope", "manufacturer", "inScope").
