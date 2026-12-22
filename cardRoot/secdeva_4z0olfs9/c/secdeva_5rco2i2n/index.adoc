@@ -11,6 +11,12 @@ Phase pages and registers:
 * The Design page no longer has the tip that points to Decisions. The register Decisions is in the section "Registers of this phase", with a button that creates a decision.
 * New tests: `tests/register-places.lp`, and three report cases.
 
+Activity pages and phase pages:
+
+* The lists of register items that fail policy checks are lighter for the logic program. The queries of the activity page and the phase page give all failed items of a register in the order of their titles, and the report templates show the first five and the link "and N more" to the register. Before, a rule picked the first five, and it grew with the square of the number of failed items in a register. The pages show the same lists as before. On a phase page, the failed items of each register are now together.
+* The predicates `secdeva_activityListedFailedItem/3` and `secdeva_activityMoreFailedItems/3` are removed. Only the reports of this module read them. `secdeva_activityFailedItem/4` stays.
+* New tests: three report cases. Two check the first five items in the order of their titles and the link on the activity page and the phase page. The third checks the activity page of an activity whose evidence is not a register.
+
 Security project:
 
 * The security project has the field "Evaluated under Common Criteria" (`secdeva/fieldTypes/projectCommonCriteria`). The secure development essentials module asks no question about it. The Common Criteria module adds the question to the guided set-up.
