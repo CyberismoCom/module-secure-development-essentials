@@ -4,7 +4,7 @@
     "createdAt": "2026-12-22T11:30:00.000Z",
     "links": [],
     "cardType": "secdeva/cardTypes/portfolioItem",
-    "title": "Portfolio test: excluded by Article 2",
+    "title": "Portfolio test: excluded by Article 2, EU market not answered",
     "templateCardKey": "secdeva_crnodec8",
     "lastUpdated": "2026-12-22T11:30:00.000Z",
     "base/fieldTypes/identifier": "secdeva_test_pf_excluded",
@@ -13,6 +13,5 @@
     "secdeva/fieldTypes/deliveryModel": "weDevelopAndDeliver",
     "secdeva/fieldTypes/craProductWithDigitalElements": "yes",
     "secdeva/fieldTypes/craExclusion": "yes",
-    "secdeva/fieldTypes/craEuMarket": "yes",
     "secdeva/fieldTypes/craScopeJustification": "The product is a medical device."
 }
