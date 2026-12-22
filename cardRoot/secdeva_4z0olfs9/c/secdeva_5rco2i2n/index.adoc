@@ -7,11 +7,20 @@ Product portfolio:
 * The new card type "Portfolio item" stands for one product, or for several products that have the same answers, in the product portfolio. It has the origin, the delivery model, and the derived supply chain role of a product, and the questions about the scope of the EU CRA. Its workflow has the states Planned, Active, and Retired. The CRA scope can also be "Reporting obligations only", for a product whose units were all placed on the market before 11 December 2027. See xref:secdeva_rnygpf5i.adoc[Product portfolio].
 * The link type "Developed in" links a portfolio item to its security project. The link type "In portfolio item" links a product of the solution structure to its portfolio item.
 
+Phase pages and registers:
+
+* Each phase page shows the registers that the phase uses, with what the register is for in the phase, the number of its items and open items, at most five items that fail policy checks, and a create button. The report `secdeva/reports/phase2` lists them after the activities, so a phase page runs no extra report. The list replaces the section "Design documentation in the registers" of the Design page. The registers stay under "Registers".
+* The new calculation `secdeva/calculations/registerPlaces` has the facts `secdeva_registerPhase/3`, `secdeva_registerPhaseText/3`, `secdeva_registerCreate/3`, and `secdeva_registerOrder/2`. An extension module can add its own registers to the phase pages and give them a place under "Registers".
+* The registers under "Registers" follow the order in which the phases use them. New projects get this order from the template. The button "Update the project" ranks the registers of an older project. The skill `secdeva/skills/projectUpdate` lists the order to reach.
+* The section "All activities" of the dashboard shows the phase of each activity.
+* The Design page no longer has the tip that points to Decisions. The register Decisions is in the section "Registers of this phase", with a button that creates a decision.
+* New tests: `tests/register-places.lp`, and three report cases.
+
 Security project:
 
 * The security project has the field "Evaluated under Common Criteria" (`secdeva/fieldTypes/projectCommonCriteria`). The secure development essentials module asks no question about it. The Common Criteria module adds the question to the guided set-up.
 
-No migration is needed: existing and new projects start with an empty field.
+No migration is needed. The button "Update the project" shows on older projects until their registers are in order. Existing and new projects start with an empty field "Evaluated under Common Criteria".
 
 == 1.18.0
 
