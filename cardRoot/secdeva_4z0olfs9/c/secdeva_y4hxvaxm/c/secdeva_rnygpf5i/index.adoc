@@ -52,4 +52,4 @@ The end of the support period can differ for each product instance. So a portfol
 
 The manufacturer decides the support period and does the conformity assessment. So an item in the scope of the CRA without the product category or the support period status fails a policy check only when our role is manufacturer. Importers and distributors can leave both empty.
 
-A portfolio item fails a policy check until it is analysed. A notification shows when a product and its portfolio item have different supply chain roles.
+A portfolio item fails a policy check until it is analysed. A notification shows when a product and its portfolio item have different supply chain roles, unless the product is inactive.

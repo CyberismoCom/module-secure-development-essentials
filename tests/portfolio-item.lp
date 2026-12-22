@@ -162,10 +162,14 @@ result(("FAIL answered CRA question reported as open", Id, Field)) :-
 % Two products of the solution structure tests link to "Portfolio test: own product in scope"
 % (manufacturer). The own product has the same role, and the third-party product is a
 % distributor, so only that product and the item get the notification.
+%
+% An inactive product (a distributor) links to "Portfolio test: imported product" (importer). The
+% roles differ, but an inactive product gives no notification on either card.
 
 secdeva_pfExpectRoleNotification("secdeva_test_ss_active_complete_third", "yes").
 secdeva_pfExpectRoleNotification("secdeva_test_ss_umbrella", "no").
 secdeva_pfExpectRoleNotification("secdeva_test_pf_own-in-scope", "yes").
+secdeva_pfExpectRoleNotification("secdeva_test_pf_inactive-product", "no").
 secdeva_pfExpectRoleNotification("secdeva_test_pf_imported", "no").
 
 secdeva_pfRoleNotificationCard(Card) :-
