@@ -6,7 +6,7 @@ The security requirements say what the product must do to be secure. The activit
 
 The register "Security requirements" holds the requirements of the project. A security requirement is an assessed security requirement of the ISMS essentials module. The field "Requirement review" of the register sets whether the requirements need reviews.
 
-A detailed requirement can refine a more general one with the link type "refines". For example, a capability of an own component refines an essential security requirement. Extension modules, such as the EU CRA module, give mapping facts by identifier. The rules then link the requirements, compliance requirements, and activities of one project to each other. See xref:secdeva_9td9ic3o.adoc[For module authors].
+A detailed requirement can be a part of a more general one with the link type "is part of requirement". The general requirement then shows the link "includes requirement". For example, a capability of an own component is a part of an essential security requirement. A part that is open or failing holds the general requirement back. A part that is OK does not verify the general requirement: it needs a verification of its own. Extension modules, such as the EU CRA module, give mapping facts by identifier. The rules then link the requirements, compliance requirements, and activities of one project to each other. See xref:secdeva_9td9ic3o.adoc[For module authors].
 
 == What the rules check
 
