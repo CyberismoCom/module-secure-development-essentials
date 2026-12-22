@@ -148,11 +148,13 @@ fieldCalculated(Item, "secdeva/fieldTypes/craScopeExplanation", Explanation) :-
 % can use these checks to show how far the analysis is.
 %
 
-% One failure for each open question, on the field that needs the answer
+% One failure for each open question, on the field that needs the answer. When one answer already
+% puts the product out of scope, the other questions need no answer.
 
 policyCheckFailure(
     Item, "Product portfolio", "The CRA scope is not analysed", Message, Question) :-
         secdeva_portfolioItem(Item),
+        secdeva_craScope(Item, "toAnalyse", _),
         field(Item, "secdeva/fieldTypes/deliveryModel", _),
         secdeva_craQuestionOpen(Item, Question, Message).
 

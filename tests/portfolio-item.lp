@@ -34,6 +34,7 @@ secdeva_pfExpect("secdeva_test_pf_imported-before-2027", "importer", "outOfScope
 secdeva_pfExpect("secdeva_test_pf_no-remote-data", "manufacturer", "inScope").
 secdeva_pfExpect("secdeva_test_pf_zero-count", "manufacturer", "inScope").
 secdeva_pfExpect("secdeva_test_pf_no-eu-answer", "manufacturer", "toAnalyse").
+secdeva_pfExpect("secdeva_test_pf_one-answer", "manufacturer", "outOfScope").
 
 secdeva_pfExpectFailure("secdeva_test_pf_new", "Origin is a required field").
 secdeva_pfExpectFailure("secdeva_test_pf_new", "Delivery model is a required field").
