@@ -8,11 +8,11 @@
 %
 % secdeva_refines(RefinementIdentifier, RequirementIdentifier)
 %   A detailed security requirement refines a more general one, for example an own
-%   component capability refines an essential security requirement.
+%   component capability refines a baseline security requirement.
 %
 % secdeva_implements(ImplementationIdentifier, RequirementIdentifier, Description)
 %   A control or a security requirement implements a compliance requirement, for
-%   example an essential security requirement implements an ENISA playbook.
+%   example a baseline security requirement implements an ENISA playbook.
 %   Description says which part of the requirement it implements. It can be "".
 %
 

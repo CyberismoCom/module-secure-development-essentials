@@ -11,7 +11,7 @@ The fixtures are three projects under "Test content". Their titles start with
 *%
 
 % The expected product types. The script that writes the text of the
-% essentials also writes these facts: secdeva_test_productType(Type).
+% baseline requirements also writes these facts: secdeva_test_productType(Type).
 % BEGIN GENERATED FACTS
 secdeva_test_productType("device").
 secdeva_test_productType("cloudService").
@@ -53,11 +53,11 @@ secdeva_test_project(Name, Project) :-
 
 secdeva_test_fixture("selected", "Testing - product types: device and mobile app").
 secdeva_test_fixture("nothing", "Testing - product types: nothing selected").
-% A project with a product type, but without the essentials. Its register has
+% A project with a product type, but without the baseline requirements. Its register has
 % no notification.
-secdeva_test_fixture("types only", "Testing - product types: product type without the essentials").
-% A project without the essentials and without product types
-secdeva_test_fixture("no essentials", "Testing - requirement review setting").
+secdeva_test_fixture("types only", "Testing - product types: product type without the baseline requirements").
+% A project without the baseline requirements and without product types
+secdeva_test_fixture("no baseline requirements", "Testing - requirement review setting").
 
 secdeva_test_failure(Name, "fixture project missing") :-
     secdeva_test_fixture(Name, _),
@@ -78,21 +78,21 @@ secdeva_test_failure(Name, @concatenate("unexpected product type: ", Type)) :-
     secdeva_projectProductType(Project, Type),
     not secdeva_test_expectType(Name, Type).
 
-% The essentials
-secdeva_test_expectEssentials("selected").
-secdeva_test_expectEssentials("nothing").
+% The baseline requirements
+secdeva_test_expectBaselineRequirements("selected").
+secdeva_test_expectBaselineRequirements("nothing").
 
-secdeva_test_failure(Name, "the project should have the essentials") :-
-    secdeva_test_expectEssentials(Name),
+secdeva_test_failure(Name, "the project should have the baseline requirements") :-
+    secdeva_test_expectBaselineRequirements(Name),
     secdeva_test_project(Name, Project),
-    not secdeva_projectHasEssentials(Project).
+    not secdeva_projectHasBaselineRequirements(Project).
 
-secdeva_test_failure(Name, "the project should not have the essentials") :-
+secdeva_test_failure(Name, "the project should not have the baseline requirements") :-
     secdeva_test_project(Name, Project),
-    secdeva_projectHasEssentials(Project),
-    not secdeva_test_expectEssentials(Name).
+    secdeva_projectHasBaselineRequirements(Project),
+    not secdeva_test_expectBaselineRequirements(Name).
 
-% The notification. Only the register of the project with the essentials and
+% The notification. Only the register of the project with the baseline requirements and
 % without a product type has it.
 secdeva_test_notified(Name) :-
     secdeva_test_project(Name, Project),

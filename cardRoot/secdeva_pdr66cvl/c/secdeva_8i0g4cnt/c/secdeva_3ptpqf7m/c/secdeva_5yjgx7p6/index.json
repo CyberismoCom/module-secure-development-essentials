@@ -9,7 +9,7 @@
         }
     ],
     "cardType": "ismsa/cardTypes/asset",
-    "title": "Essentials test: asset that presents the risk",
+    "title": "Baseline requirements test: asset that presents the risk",
     "templateCardKey": "secdeva_wofd2kg4",
     "lastUpdated": "2026-12-09T14:40:43.844Z"
 }

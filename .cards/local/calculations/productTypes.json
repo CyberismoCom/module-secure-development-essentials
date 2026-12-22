@@ -2,5 +2,5 @@
     "name": "secdeva/calculations/productTypes",
     "displayName": "Product types of a project",
     "calculation": "calculation.lp",
-    "description": "The product types that a project selects on its security requirement register, and the notification when a project with the essential security requirements has none"
+    "description": "The product types that a project selects on its security requirement register, and the notification when a project with the baseline security requirements has none"
 }

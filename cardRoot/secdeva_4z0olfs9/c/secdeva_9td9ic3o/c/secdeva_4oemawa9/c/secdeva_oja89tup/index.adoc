@@ -5,4 +5,4 @@
 
 == Description
 
-The rules link the two cards of one project with the link type "refines" (`ismsa/linkTypes/refines`). For example, a capability of an own component refines an essential security requirement.
+The rules link the two cards of one project with the link type "refines" (`ismsa/linkTypes/refines`). For example, a capability of an own component refines a baseline security requirement.
