@@ -21,6 +21,17 @@ Security project:
 
 * The security project has the field "Evaluated under Common Criteria" (`secdeva/fieldTypes/projectCommonCriteria`). The secure development essentials module asks no question about it. The Common Criteria module adds the question to the guided set-up.
 
+Performance:
+
+* The project card and the phase pages open faster, because they run fewer nested reports. Each nested report with a query runs the whole logic program one more time. The dashboard gets the security issues, the policy checks, the periodic reviews, and the libraries from its own query. The phase pages and the activity pages have the decision on an open activity in their own text.
+* The notice "Update the project" of a project from an earlier template is now below the heading "Activities" on the phase pages. The other content of the pages is the same.
+* The report `secdeva/reports/activityScoping` is deprecated.
+
+Fixes:
+
+* The tables of security issues, policy checks, and periodic reviews were not sorted. The security issues and the policy checks now follow the order of the navigation tree, and the periodic reviews are sorted by title in descending order.
+* The tables of deferred and closed security issues showed the affected assets as plain text with asterisks. They now show a list, as the table of open issues does.
+
 No migration is needed. The button "Update the project" shows on older projects until their registers are in order. Existing and new projects start with an empty field "Evaluated under Common Criteria".
 
 == 1.18.0

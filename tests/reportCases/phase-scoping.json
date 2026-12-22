@@ -1,0 +1,21 @@
+{
+  "description": "a phase page has the text and the justification field of the report activityScoping",
+  "report": {
+    "name": "secdeva/reports/phase2",
+    "parameters": {
+      "cardKey": "secdeva_2t0vvbzy",
+      "controls": "secdeva_register_design-controls"
+    }
+  },
+  "contains": [
+    "After you write the reason, a button"
+  ],
+  "includesReports": [
+    {
+      "name": "secdeva/reports/activityScoping",
+      "parameters": {
+        "cardKey": "secdeva_cmc0wpry"
+      }
+    }
+  ]
+}
