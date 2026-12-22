@@ -6,10 +6,7 @@ The product portfolio lists the products of the organisation. A portfolio item s
 
 Create a portfolio item from the template "Portfolio item" (`secdeva/templates/portfolioItem`). Its card type is "Portfolio item" (`secdeva/cardTypes/portfolioItem`). This module does not have a register for portfolio items. Other modules provide it, for example the CRA programme library of the EU CRA module.
 
-Two link types connect a portfolio item to the rest of the work:
-
-* "Developed in" links a portfolio item to its security project.
-* "In portfolio item" links a product of the solution structure to its portfolio item. See xref:secdeva_ok6tdpo3.adoc[Solution structure].
+The link type "Developed in" (`secdeva/linkTypes/developedIn`) links a portfolio item to its security project.
 
 == The life of a product
 
@@ -52,4 +49,4 @@ The end of the support period can differ for each product instance. So a portfol
 
 The manufacturer decides the support period and does the conformity assessment. So an item in the scope of the CRA without the product category or the support period status fails a policy check only when our role is manufacturer. Importers and distributors can leave both empty.
 
-A portfolio item fails a policy check until it is analysed. A notification shows when a product and its portfolio item have different supply chain roles, unless the product is inactive.
+A portfolio item fails a policy check until it is analysed.

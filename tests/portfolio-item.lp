@@ -156,37 +156,3 @@ result(("FAIL answered CRA question reported as open", Id, Field)) :-
     secdeva_pfCard(Id, Card),
     policyCheckFailure(Card, "Product portfolio", "The CRA scope is not analysed", _, Field),
     not secdeva_pfExpectOpenQuestion(Id, Field).
-
-% Products linked to a portfolio item (secdeva/linkTypes/inPortfolioItem)
-%
-% Two products of the solution structure tests link to "Portfolio test: own product in scope"
-% (manufacturer). The own product has the same role, and the third-party product is a
-% distributor, so only that product and the item get the notification.
-%
-% An inactive product (a distributor) links to "Portfolio test: imported product" (importer). The
-% roles differ, but an inactive product gives no notification on either card.
-
-secdeva_pfExpectRoleNotification("secdeva_test_ss_active_complete_third", "yes").
-secdeva_pfExpectRoleNotification("secdeva_test_ss_umbrella", "no").
-secdeva_pfExpectRoleNotification("secdeva_test_pf_own-in-scope", "yes").
-secdeva_pfExpectRoleNotification("secdeva_test_pf_inactive-product", "no").
-secdeva_pfExpectRoleNotification("secdeva_test_pf_imported", "no").
-
-secdeva_pfRoleNotificationCard(Card) :-
-    notification(Card, "Product portfolio", "Supply chain role different from the portfolio item", _).
-secdeva_pfRoleNotificationCard(Card) :-
-    notification(Card, "Product portfolio", "Supply chain role different from a product", _).
-
-result(("FAIL role notification missing", Id)) :-
-    secdeva_pfExpectRoleNotification(Id, "yes"),
-    field(Card, "base/fieldTypes/identifier", Id),
-    not secdeva_pfRoleNotificationCard(Card).
-
-result(("FAIL unexpected role notification", Id)) :-
-    secdeva_pfExpectRoleNotification(Id, "no"),
-    field(Card, "base/fieldTypes/identifier", Id),
-    secdeva_pfRoleNotificationCard(Card).
-
-result(("FAIL test card not found", Id)) :-
-    secdeva_pfExpectRoleNotification(Id, _),
-    not field(_, "base/fieldTypes/identifier", Id).
