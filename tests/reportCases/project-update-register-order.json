@@ -1,0 +1,8 @@
+{
+  "description": "the update notice of a project of an earlier template says that the button puts the registers in order (E18-D20)",
+  "report": {
+    "name": "secdeva/reports/projectUpdate",
+    "parameters": { "cardKey": "secdeva_8i0g4cnt" }
+  },
+  "contains": ["Puts the lists under \"Registers\" in the order in which the phases use them"]
+}
