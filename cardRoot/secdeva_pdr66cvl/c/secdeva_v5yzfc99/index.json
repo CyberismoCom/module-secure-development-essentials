@@ -1,0 +1,20 @@
+{
+    "rank": "0|zh",
+    "workflowState": "Retired",
+    "createdAt": "2026-12-22T09:30:00.000Z",
+    "links": [],
+    "cardType": "secdeva/cardTypes/portfolioItem",
+    "title": "Portfolio test: retired, not on the EU market",
+    "templateCardKey": "secdeva_crnodec8",
+    "lastUpdated": "2026-12-22T09:30:00.000Z",
+    "base/fieldTypes/identifier": "secdeva_test_pf_retired-no-eu",
+    "secdeva/fieldTypes/productCount": 1,
+    "secdeva/fieldTypes/productOrigin": "own",
+    "secdeva/fieldTypes/deliveryModel": "weDevelopAndDeliver",
+    "secdeva/fieldTypes/craProductWithDigitalElements": "yes",
+    "secdeva/fieldTypes/craExclusion": "no",
+    "secdeva/fieldTypes/craEuMarket": "no",
+    "secdeva/fieldTypes/craScopeJustification": "The product was sold only outside the European Union.",
+    "base/fieldTypes/owner": "test@example.com",
+    "base/fieldTypes/informationClassification": "internal"
+}

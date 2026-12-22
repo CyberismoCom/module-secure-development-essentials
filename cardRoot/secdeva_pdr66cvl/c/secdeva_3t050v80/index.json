@@ -1,12 +1,12 @@
 {
     "rank": "0|n",
-    "workflowState": "Draft",
+    "workflowState": "Planned",
     "createdAt": "2026-11-23T19:16:41.584Z",
     "links": [],
     "cardType": "secdeva/cardTypes/portfolioItem",
     "title": "Portfolio test: new item",
     "templateCardKey": "secdeva_crnodec8",
     "secdeva/fieldTypes/productCount": 1,
-    "lastUpdated": "2026-11-23T19:16:41.586Z",
+    "lastUpdated": "2026-12-22T09:27:06.570Z",
     "base/fieldTypes/identifier": "secdeva_test_pf_new"
 }

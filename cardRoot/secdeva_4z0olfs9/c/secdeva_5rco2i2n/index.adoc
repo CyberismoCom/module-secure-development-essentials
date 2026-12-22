@@ -4,7 +4,7 @@ The changes in each version, newest first.
 
 Product portfolio:
 
-* The new card type "Portfolio item" stands for one product, or for several products that have the same answers, in the product portfolio. It has the origin, the delivery model, and the derived supply chain role of a product, and the questions about the scope of the EU CRA. See xref:secdeva_rnygpf5i.adoc[Product portfolio].
+* The new card type "Portfolio item" stands for one product, or for several products that have the same answers, in the product portfolio. It has the origin, the delivery model, and the derived supply chain role of a product, and the questions about the scope of the EU CRA. Its workflow has the states Planned, Active, and Retired. The CRA scope can also be "Reporting obligations only", for a product whose units were all placed on the market before 11 December 2027. See xref:secdeva_rnygpf5i.adoc[Product portfolio].
 * The link type "Developed in" links a portfolio item to its security project. The link type "In portfolio item" links a product of the solution structure to its portfolio item.
 
 Security project:

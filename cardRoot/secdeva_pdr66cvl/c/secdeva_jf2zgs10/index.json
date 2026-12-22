@@ -1,0 +1,21 @@
+{
+    "rank": "0|zj",
+    "workflowState": "Active",
+    "createdAt": "2026-12-22T09:30:00.000Z",
+    "links": [],
+    "cardType": "secdeva/cardTypes/portfolioItem",
+    "title": "Portfolio test: imported, all units before 11 December 2027",
+    "templateCardKey": "secdeva_crnodec8",
+    "lastUpdated": "2026-12-22T09:30:00.000Z",
+    "base/fieldTypes/identifier": "secdeva_test_pf_imported-before-2027",
+    "secdeva/fieldTypes/productCount": 1,
+    "secdeva/fieldTypes/productOrigin": "thirdParty",
+    "secdeva/fieldTypes/deliveryModel": "weImportAndDeliver",
+    "secdeva/fieldTypes/craProductWithDigitalElements": "yes",
+    "secdeva/fieldTypes/craExclusion": "no",
+    "secdeva/fieldTypes/craEuMarket": "yes",
+    "secdeva/fieldTypes/craPlacedFrom2027": "no",
+    "secdeva/fieldTypes/craScopeJustification": "The last units were imported before 11 December 2027.",
+    "base/fieldTypes/owner": "test@example.com",
+    "base/fieldTypes/informationClassification": "internal"
+}

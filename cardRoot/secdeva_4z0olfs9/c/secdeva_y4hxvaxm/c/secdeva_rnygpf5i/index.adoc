@@ -11,11 +11,35 @@ Two link types connect a portfolio item to the rest of the work:
 * "Developed in" links a portfolio item to its security project.
 * "In portfolio item" links a product of the solution structure to its portfolio item. See xref:secdeva_ok6tdpo3.adoc[Solution structure].
 
+== The life of a product
+
+The workflow of a portfolio item (`secdeva/workflows/portfolioItem`) shows where the product is in its life:
+
+* Planned: the product is not on the market or in use yet. A new item starts in this state.
+* Active: the product is on the market or in use.
+* Retired: the product is no longer sold or operated. Keep the item, because obligations can continue after the product is retired.
+
+You can retire a planned item directly, for example when you record an old product. "Reactivate" and "Return to planned" correct the state.
+
 == What the rules check
 
 A portfolio item has the origin and the delivery model of a product. The module derives its supply chain role from them, with the same rules as for a product.
 
 A portfolio item also has the questions about the scope of the EU Cyber Resilience Act (CRA). The module calculates the CRA scope from the answers.
+
+[cols="1,3"]
+|===
+| CRA scope | Meaning
+
+| To analyse | Some answers are missing.
+| In scope | All CRA obligations of our supply chain role apply.
+| Reporting obligations only | We are the manufacturer, and all units were placed on the EU market before 11 December 2027. Only the reporting obligations of Article 14 apply, from 11 September 2026.
+| Out of scope | The CRA gives us no obligations for the product.
+|===
+
+The CRA applies to each unit and not to the product type (Article 69). So the workflow state does not decide the scope. A product that is retired after 11 December 2027 keeps the obligations for the units placed on the market from that date. The question "Placed on the EU market from 11 December 2027" decides between the two scopes. A retired item must have an answer. A planned or active item without an answer has all obligations.
+
+A portfolio item also records whether the product includes a remote data processing solution. The solution is part of the product under the CRA. An item without this answer fails a policy check when all obligations or the reporting obligations apply.
 
 The end of the support period can differ for each product instance. So a portfolio item records whether the support period is decided (Defined, Being defined, or Not defined), with its details. An item in the scope of the CRA without this status fails a policy check.
 

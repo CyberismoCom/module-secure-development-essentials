@@ -25,6 +25,13 @@ secdeva_pfExpect("secdeva_test_pf_no-support-period", "manufacturer", "inScope")
 secdeva_pfExpect("secdeva_test_pf_own-delivered", "manufacturer", "inScope").
 secdeva_pfExpect("secdeva_test_pf_no-origin", "-", "toAnalyse").
 secdeva_pfExpect("secdeva_test_pf_third-party-developed", "-", "toAnalyse").
+secdeva_pfExpect("secdeva_test_pf_retired-no-date", "manufacturer", "toAnalyse").
+secdeva_pfExpect("secdeva_test_pf_retired-before-2027", "manufacturer", "reportingOnly").
+secdeva_pfExpect("secdeva_test_pf_retired-after-2027", "manufacturer", "inScope").
+secdeva_pfExpect("secdeva_test_pf_retired-no-eu", "manufacturer", "outOfScope").
+secdeva_pfExpect("secdeva_test_pf_active-before-2027", "manufacturer", "reportingOnly").
+secdeva_pfExpect("secdeva_test_pf_imported-before-2027", "importer", "outOfScope").
+secdeva_pfExpect("secdeva_test_pf_no-remote-data", "manufacturer", "inScope").
 
 secdeva_pfExpectFailure("secdeva_test_pf_new", "Origin is a required field").
 secdeva_pfExpectFailure("secdeva_test_pf_new", "Delivery model is a required field").
@@ -35,12 +42,19 @@ secdeva_pfExpectFailure("secdeva_test_pf_no-count", "Number of products not give
 secdeva_pfExpectFailure("secdeva_test_pf_no-support-period", "Support period status not given").
 secdeva_pfExpectFailure("secdeva_test_pf_no-origin", "Origin is a required field").
 secdeva_pfExpectFailure("secdeva_test_pf_third-party-developed", "Only an own product can be developed by us").
+secdeva_pfExpectFailure("secdeva_test_pf_retired-no-date", "Date of the last units not given for a retired product").
+secdeva_pfExpectFailure("secdeva_test_pf_active-before-2027", "Remote data processing not given").
+secdeva_pfExpectFailure("secdeva_test_pf_no-remote-data", "Remote data processing not given").
 
 % The expected explanations of the scope, where the case decides which one shows
 
 secdeva_pfExpectExplanation("secdeva_test_pf_operated", "We do not place the product on the market, so we have no supply chain role for it.").
 secdeva_pfExpectExplanation("secdeva_test_pf_not-digital", "The product is not a product with digital elements.").
 secdeva_pfExpectExplanation("secdeva_test_pf_imported", "The CRA applies, and we are the importer of the product.").
+secdeva_pfExpectExplanation("secdeva_test_pf_retired-no-date", "The product is retired. Record whether units were placed on the EU market on or after 11 December 2027.").
+secdeva_pfExpectExplanation("secdeva_test_pf_retired-before-2027", "All units were placed on the market before 11 December 2027, so only the reporting obligations of the manufacturer apply.").
+secdeva_pfExpectExplanation("secdeva_test_pf_retired-after-2027", "The CRA applies, and we are the manufacturer of the product.").
+secdeva_pfExpectExplanation("secdeva_test_pf_imported-before-2027", "All units were placed on the market before 11 December 2027, so only the reporting obligations apply, and they belong to the manufacturer.").
 
 secdeva_pfCard(Id, Card) :-
     secdeva_pfExpect(Id, _, _),
