@@ -77,7 +77,9 @@ secdeva_activityEarlierEvidence(Control, Evidence) :-
 %
 % secdeva_activityItemFailure(Control, Register, Item, Title, Message) means that the
 % register Register is counted evidence of Control, and that its member Item fails the
-% policy check Title with the message Message.
+% policy check Title with the message Message. The failures of a risk count only when the
+% assessment of the risk is "notOk" (secdeva_registerItemNotOk in
+% secdeva/calculations/registers), so an open risk is not a failed item.
 %
 % secdeva_activityFailedItem(Control, Register, Item, Failures) means that Item fails
 % Failures policy checks.
@@ -92,7 +94,7 @@ secdeva_activityItemFailure(Control, Register, Item, Title, Message) :-
   secdeva_activity(Control),
   secdeva_countedEvidence(Control, Register),
   secdeva_register(Register),
-  secdeva_registerItem(Item, Register),
+  secdeva_registerItemNotOk(Item, Register),
   base_policyCheckFailure(Item, _, Title, Message).
 
 secdeva_activityFailedItem(Control, Register, Item, Failures) :-
@@ -218,6 +220,15 @@ secdeva_evidenceNextAction(Document, "Open the threat model and fix its policy c
 
 secdeva_evidenceNextAction(Register, "Add items to the list.") :-
   secdeva_emptyRegister(Register).
+
+% A risk register without failed items can still need work (secdeva/calculations/registers).
+
+secdeva_evidenceNextAction(Register, "Analyse the open risks, and complete the treatment of the analysed risks.") :-
+  secdeva_registerAssessment(Register, "inProgress", _).
+
+secdeva_evidenceNextAction(Register, "Open the list, and do the work on the risks that need attention.") :-
+  secdeva_registerAssessment(Register, "notOk", _),
+  not secdeva_registerCheckFailure(Register).
 
 %
 % Tones for the content styles
