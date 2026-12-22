@@ -188,7 +188,12 @@
     "Security issues that have been deferred to future resolution (3)",
     "Security issues that have been tracked to closure (2)",
     "IMPORTANT: The project has reached its periodic review interval",
-    "To do a review, see "
+    "To do a review, see ",
+    "RT deferred issue, first in the tree] [*Fix deferred*]\n|Low\na|\n* xref:secdeva_rtasset2.adoc[RT asset, first in the tree]",
+    "RT closed issue, first in the tree]\n|Closed as duplicate\n|Low\na|\n* xref:secdeva_rtasset1.adoc[RT asset, second in the tree]"
+  ],
+  "notContains": [
+    "\n|\n* "
   ],
   "inOrder": [
     "Security issues that need attention",

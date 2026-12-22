@@ -24,6 +24,7 @@ Performance:
 Fixes:
 
 * The tables of security issues, policy checks, and periodic reviews were not sorted. The security issues and the policy checks now follow the order of the navigation tree, and the periodic reviews are sorted by title in descending order.
+* The tables of deferred and closed security issues showed the affected assets as plain text with asterisks. They now show a list, as the table of open issues does.
 
 No migration is needed. The button "Update the project" shows on older projects until their registers are in order. Existing and new projects start with an empty field "Evaluated under Common Criteria".
 
