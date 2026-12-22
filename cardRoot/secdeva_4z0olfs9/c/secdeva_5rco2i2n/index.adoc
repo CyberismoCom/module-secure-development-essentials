@@ -21,6 +21,13 @@ Security project:
 
 * The security project has the field "Evaluated under Common Criteria" (`secdeva/fieldTypes/projectCommonCriteria`). The secure development essentials module asks no question about it. The Common Criteria module adds the question to the guided set-up.
 
+Risks:
+
+* The assessment of the risk register comes from the assessments of its risks (`secdeva/calculations/registers`). The register is "In progress" while a risk is not analysed or its treatment is not complete. Before, a register with analysed risks was "OK" when no risk failed a policy check, and a register with a new open risk was "Needs attention". This needs ISMS essentials 1.17.0. With an earlier version, the register works as before.
+* The activity "Manage high-level risks" uses the assessment of the risk register. So a risk whose treatment is not complete now blocks a release and the security check of a project, when the required adoption step of the project covers this activity.
+* The activity pages and the phase pages do not list an open risk as an item that fails policy checks. The risk itself still shows the fields to fill in.
+* New test: `tests/risk-register.lp`.
+
 Performance:
 
 * The project card and the phase pages open faster, because they run fewer nested reports. Each nested report with a query runs the whole logic program one more time. The dashboard gets the security issues, the policy checks, the periodic reviews, and the libraries from its own query. The phase pages and the activity pages have the decision on an open activity in their own text.
