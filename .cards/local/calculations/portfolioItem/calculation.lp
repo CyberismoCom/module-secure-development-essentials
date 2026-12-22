@@ -65,13 +65,16 @@ secdeva_craOutOfScopeReason(Item, 6, "All units were placed on the market before
 
 % A scope question without an answer
 
-secdeva_craQuestion("secdeva/fieldTypes/craProductWithDigitalElements").
-secdeva_craQuestion("secdeva/fieldTypes/craExclusion").
-secdeva_craQuestion("secdeva/fieldTypes/craEuMarket").
+secdeva_craQuestion("secdeva/fieldTypes/craProductWithDigitalElements",
+    "Record whether the product is a product with digital elements.").
+secdeva_craQuestion("secdeva/fieldTypes/craExclusion",
+    "Record whether Article 2 of the CRA excludes the product.").
+secdeva_craQuestion("secdeva/fieldTypes/craEuMarket",
+    "Record whether the product is made available on the EU market.").
 
-secdeva_craQuestionOpen(Item) :-
+secdeva_craQuestionOpen(Item, Question, Message) :-
     secdeva_portfolioItem(Item),
-    secdeva_craQuestion(Question),
+    secdeva_craQuestion(Question, Message),
     not field(Item, Question, _).
 
 % The roles that bring obligations under the CRA
@@ -145,13 +148,13 @@ fieldCalculated(Item, "secdeva/fieldTypes/craScopeExplanation", Explanation) :-
 % can use these checks to show how far the analysis is.
 %
 
+% One failure for each open question, on the field that needs the answer
+
 policyCheckFailure(
-    Item, "Product portfolio", "The CRA scope is not analysed",
-    "Answer the questions about the CRA scope: product with digital elements, exclusion by Article 2, and the EU market.",
-    "secdeva/fieldTypes/craProductWithDigitalElements") :-
+    Item, "Product portfolio", "The CRA scope is not analysed", Message, Question) :-
         secdeva_portfolioItem(Item),
         field(Item, "secdeva/fieldTypes/deliveryModel", _),
-        secdeva_craQuestionOpen(Item).
+        secdeva_craQuestionOpen(Item, Question, Message).
 
 policyCheckFailure(
     Item, "Product portfolio", "Date of the last units not given for a retired product",
@@ -193,6 +196,14 @@ policyCheckFailure(
     "secdeva/fieldTypes/productCount") :-
         secdeva_portfolioItem(Item),
         not field(Item, "secdeva/fieldTypes/productCount", _).
+
+policyCheckFailure(
+    Item, "Product portfolio", "Number of products is less than 1",
+    "An item covers at least one product. Correct the number.",
+    "secdeva/fieldTypes/productCount") :-
+        secdeva_portfolioItem(Item),
+        field(Item, "secdeva/fieldTypes/productCount", Count),
+        Count < 1.
 
 %
 % Products in the solution structure

@@ -32,6 +32,8 @@ secdeva_pfExpect("secdeva_test_pf_retired-no-eu", "manufacturer", "outOfScope").
 secdeva_pfExpect("secdeva_test_pf_active-before-2027", "manufacturer", "reportingOnly").
 secdeva_pfExpect("secdeva_test_pf_imported-before-2027", "importer", "outOfScope").
 secdeva_pfExpect("secdeva_test_pf_no-remote-data", "manufacturer", "inScope").
+secdeva_pfExpect("secdeva_test_pf_zero-count", "manufacturer", "inScope").
+secdeva_pfExpect("secdeva_test_pf_no-eu-answer", "manufacturer", "toAnalyse").
 
 secdeva_pfExpectFailure("secdeva_test_pf_new", "Origin is a required field").
 secdeva_pfExpectFailure("secdeva_test_pf_new", "Delivery model is a required field").
@@ -45,6 +47,14 @@ secdeva_pfExpectFailure("secdeva_test_pf_third-party-developed", "Only an own pr
 secdeva_pfExpectFailure("secdeva_test_pf_retired-no-date", "Date of the last units not given for a retired product").
 secdeva_pfExpectFailure("secdeva_test_pf_active-before-2027", "Remote data processing not given").
 secdeva_pfExpectFailure("secdeva_test_pf_no-remote-data", "Remote data processing not given").
+secdeva_pfExpectFailure("secdeva_test_pf_zero-count", "Number of products is less than 1").
+secdeva_pfExpectFailure("secdeva_test_pf_no-eu-answer", "The CRA scope is not analysed").
+
+% The fields that the failure "The CRA scope is not analysed" points to: the open questions only
+
+secdeva_pfExpectOpenQuestion("secdeva_test_pf_partial", "secdeva/fieldTypes/craExclusion").
+secdeva_pfExpectOpenQuestion("secdeva_test_pf_partial", "secdeva/fieldTypes/craEuMarket").
+secdeva_pfExpectOpenQuestion("secdeva_test_pf_no-eu-answer", "secdeva/fieldTypes/craEuMarket").
 
 % The expected explanations of the scope, where the case decides which one shows
 
@@ -121,6 +131,16 @@ result(("FAIL unexpected policy check failure", Id, Title)) :-
     secdeva_pfCard(Id, Card),
     policyCheckFailure(Card, _, Title, _),
     not secdeva_pfExpectFailure(Id, Title).
+
+result(("FAIL open CRA question not reported on its field", Id, Field)) :-
+    secdeva_pfCard(Id, Card),
+    secdeva_pfExpectOpenQuestion(Id, Field),
+    not policyCheckFailure(Card, "Product portfolio", "The CRA scope is not analysed", _, Field).
+
+result(("FAIL answered CRA question reported as open", Id, Field)) :-
+    secdeva_pfCard(Id, Card),
+    policyCheckFailure(Card, "Product portfolio", "The CRA scope is not analysed", _, Field),
+    not secdeva_pfExpectOpenQuestion(Id, Field).
 
 % Products linked to a portfolio item (secdeva/linkTypes/inPortfolioItem)
 %
