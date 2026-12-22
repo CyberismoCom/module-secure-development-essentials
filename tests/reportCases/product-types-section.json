@@ -1,5 +1,5 @@
 {
-  "description": "the security requirement register of a project with the essentials shows the product types and marks the selected ones",
+  "description": "the security requirement register of a project with the baseline requirements shows the product types and marks the selected ones",
   "report": {
     "name": "secdeva/reports/productTypes",
     "parameters": { "cardKey": "secdeva_istltzq3" }

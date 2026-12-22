@@ -1,6 +1,0 @@
-{
-    "name": "secdeva/templates/essentialSecurityRequirements",
-    "displayName": "Essential security requirements",
-    "description": "The 22 essential security requirements as assessed security requirements. Compliance modules, for example eucra and the ENISA playbooks, map their requirements to them by identifier",
-    "category": "Secure development specifications"
-}

@@ -1,5 +1,5 @@
 {
-  "description": "the security requirement register of a project without the essentials does not show the product types",
+  "description": "the security requirement register of a project without the baseline requirements does not show the product types",
   "report": {
     "name": "secdeva/reports/productTypes",
     "parameters": { "cardKey": "secdeva_gjy2awll" }

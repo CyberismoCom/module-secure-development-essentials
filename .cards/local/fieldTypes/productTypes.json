@@ -29,6 +29,6 @@
             "enumDescription": "An integrated automation or control solution that the organisation delivers to a site, with its own components and third-party products"
         }
     ],
-    "description": "The kinds of product that the project makes. The essential security requirements show the notes for these product types",
+    "description": "The kinds of product that the project makes. The baseline security requirements show the notes for these product types",
     "category": "Secure development"
 }

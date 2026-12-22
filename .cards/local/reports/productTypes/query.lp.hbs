@@ -1,9 +1,9 @@
 result({{cardKey}}).
 
-% The section shows only when the project has the essentials
-resultField({{cardKey}}, "essentials", "yes", "shortText") :-
+% The section shows only when the project has the baseline requirements
+resultField({{cardKey}}, "baselineRequirements", "yes", "shortText") :-
     secdeva_closestProject({{cardKey}}, Project),
-    secdeva_projectHasEssentials(Project).
+    secdeva_projectHasBaselineRequirements(Project).
 
 resultField({{cardKey}}, "typeDevice", "yes", "shortText") :-
     field({{cardKey}}, "secdeva/fieldTypes/productTypes", "device").

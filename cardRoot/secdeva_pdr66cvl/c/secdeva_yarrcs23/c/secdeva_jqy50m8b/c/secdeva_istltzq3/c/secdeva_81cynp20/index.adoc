@@ -1,5 +1,5 @@
 {{#report}}
-  "name": "secdeva/reports/essentialSecurityRequirement",
+  "name": "secdeva/reports/baselineSecurityRequirement",
   "requirement": "secure-deletion-recovery-and-transfer"
 {{/report}}
 
