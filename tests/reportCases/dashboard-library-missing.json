@@ -1,0 +1,58 @@
+{
+  "description": "the dashboard offers a library that the project does not have",
+  "set": {
+    "secdeva_w8v1tau7": {
+      "workflowState": "Active"
+    },
+    "secdeva_2ol06c2k": {
+      "templateCardKey": null
+    },
+    "secdeva_kq4t3avs": {
+      "templateCardKey": null
+    },
+    "secdeva_to2r1snb": {
+      "templateCardKey": null
+    },
+    "secdeva_9d48dtc1": {
+      "templateCardKey": null
+    },
+    "secdeva_qu6v4haq": {
+      "templateCardKey": null
+    },
+    "secdeva_879gfjqs": {
+      "templateCardKey": null
+    },
+    "secdeva_v7tcv2cx": {
+      "templateCardKey": null
+    },
+    "secdeva_iyuw2cc8": {
+      "templateCardKey": null
+    },
+    "secdeva_o0epsylk": {
+      "templateCardKey": null
+    },
+    "secdeva_2k3ufuqn": {
+      "templateCardKey": null
+    }
+  },
+  "report": {
+    "name": "secdeva/reports/projectDashboard",
+    "parameters": {
+      "cardKey": "secdeva_w8v1tau7"
+    }
+  },
+  "contains": [
+    "The project does not have the secure development library."
+  ],
+  "notContains": [
+    "The project has the secure development library."
+  ],
+  "includesReports": [
+    {
+      "name": "secdeva/reports/projectExtensions",
+      "parameters": {
+        "cardKey": "secdeva_w8v1tau7"
+      }
+    }
+  ]
+}

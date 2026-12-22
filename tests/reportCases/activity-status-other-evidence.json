@@ -1,0 +1,15 @@
+{
+  "description": "the activity page renders the evidence of an activity whose evidence is not a register, with no list of failed items",
+  "report": {
+    "name": "secdeva/reports/activityStatus",
+    "parameters": {
+      "cardKey": "secdeva_j1h9pi29"
+    }
+  },
+  "contains": [
+    "xref:secdeva_i9b6gtui.adoc[Threat model - Grouped test project]"
+  ],
+  "notContains": [
+    "more]"
+  ]
+}

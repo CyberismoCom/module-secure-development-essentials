@@ -1,0 +1,37 @@
+{
+  "description": "the dashboard offers the missing activities of a library that the project has in part",
+  "set": {
+    "secdeva_w8v1tau7": {
+      "workflowState": "Active"
+    },
+    "secdeva_v7tcv2cx": {
+      "templateCardKey": null
+    },
+    "secdeva_iyuw2cc8": {
+      "templateCardKey": null
+    },
+    "secdeva_o0epsylk": {
+      "templateCardKey": null
+    }
+  },
+  "report": {
+    "name": "secdeva/reports/projectDashboard",
+    "parameters": {
+      "cardKey": "secdeva_w8v1tau7"
+    }
+  },
+  "contains": [
+    "The project does not have all the activities of the secure development library."
+  ],
+  "notContains": [
+    "The project has the secure development library."
+  ],
+  "includesReports": [
+    {
+      "name": "secdeva/reports/projectExtensions",
+      "parameters": {
+        "cardKey": "secdeva_w8v1tau7"
+      }
+    }
+  ]
+}
