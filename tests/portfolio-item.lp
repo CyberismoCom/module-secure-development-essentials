@@ -45,7 +45,7 @@ secdeva_pfExpectFailure("secdeva_test_pf_no-count", "Number of products not give
 secdeva_pfExpectFailure("secdeva_test_pf_no-support-period", "Support period status not given").
 secdeva_pfExpectFailure("secdeva_test_pf_no-origin", "Origin is a required field").
 secdeva_pfExpectFailure("secdeva_test_pf_third-party-developed", "Only an own product can be developed by us").
-secdeva_pfExpectFailure("secdeva_test_pf_retired-no-date", "Date of the last units not given for a retired product").
+secdeva_pfExpectFailure("secdeva_test_pf_retired-no-date", "Question about 11 December 2027 not answered for a retired product").
 secdeva_pfExpectFailure("secdeva_test_pf_active-before-2027", "Remote data processing not given").
 secdeva_pfExpectFailure("secdeva_test_pf_no-remote-data", "Remote data processing not given").
 secdeva_pfExpectFailure("secdeva_test_pf_zero-count", "Number of products is less than 1").
