@@ -35,6 +35,10 @@ secdeva_pfExpect("secdeva_test_pf_no-remote-data", "manufacturer", "inScope").
 secdeva_pfExpect("secdeva_test_pf_zero-count", "manufacturer", "inScope").
 secdeva_pfExpect("secdeva_test_pf_no-eu-answer", "manufacturer", "toAnalyse").
 secdeva_pfExpect("secdeva_test_pf_one-answer", "manufacturer", "outOfScope").
+secdeva_pfExpect("secdeva_test_pf_excluded", "manufacturer", "outOfScope").
+secdeva_pfExpect("secdeva_test_pf_integrated", "integratedComponent", "outOfScope").
+secdeva_pfExpect("secdeva_test_pf_no-digital-answer", "manufacturer", "toAnalyse").
+secdeva_pfExpect("secdeva_test_pf_no-exclusion-answer", "manufacturer", "toAnalyse").
 
 secdeva_pfExpectFailure("secdeva_test_pf_new", "Origin is a required field").
 secdeva_pfExpectFailure("secdeva_test_pf_new", "Delivery model is a required field").
@@ -50,17 +54,24 @@ secdeva_pfExpectFailure("secdeva_test_pf_active-before-2027", "Remote data proce
 secdeva_pfExpectFailure("secdeva_test_pf_no-remote-data", "Remote data processing not given").
 secdeva_pfExpectFailure("secdeva_test_pf_zero-count", "Number of products is less than 1").
 secdeva_pfExpectFailure("secdeva_test_pf_no-eu-answer", "The CRA scope is not analysed").
+secdeva_pfExpectFailure("secdeva_test_pf_no-digital-answer", "The CRA scope is not analysed").
+secdeva_pfExpectFailure("secdeva_test_pf_no-exclusion-answer", "The CRA scope is not analysed").
 
 % The fields that the failure "The CRA scope is not analysed" points to: the open questions only
 
 secdeva_pfExpectOpenQuestion("secdeva_test_pf_partial", "secdeva/fieldTypes/craExclusion").
 secdeva_pfExpectOpenQuestion("secdeva_test_pf_partial", "secdeva/fieldTypes/craEuMarket").
 secdeva_pfExpectOpenQuestion("secdeva_test_pf_no-eu-answer", "secdeva/fieldTypes/craEuMarket").
+secdeva_pfExpectOpenQuestion("secdeva_test_pf_no-digital-answer", "secdeva/fieldTypes/craProductWithDigitalElements").
+secdeva_pfExpectOpenQuestion("secdeva_test_pf_no-exclusion-answer", "secdeva/fieldTypes/craExclusion").
 
 % The expected explanations of the scope, where the case decides which one shows
 
 secdeva_pfExpectExplanation("secdeva_test_pf_operated", "We do not place the product on the market, so we have no supply chain role for it.").
 secdeva_pfExpectExplanation("secdeva_test_pf_not-digital", "The product is not a product with digital elements.").
+secdeva_pfExpectExplanation("secdeva_test_pf_excluded", "Article 2 of the CRA excludes the product.").
+secdeva_pfExpectExplanation("secdeva_test_pf_integrated", "The product is a built-in component of another product, so the obligations come with that product.").
+secdeva_pfExpectExplanation("secdeva_test_pf_third-party-developed", "Some answers are missing or contradict each other. The policy checks show what to correct.").
 secdeva_pfExpectExplanation("secdeva_test_pf_imported", "The CRA applies, and we are the importer of the product.").
 secdeva_pfExpectExplanation("secdeva_test_pf_retired-no-date", "The product is retired. Record whether units were placed on the EU market on or after 11 December 2027.").
 secdeva_pfExpectExplanation("secdeva_test_pf_retired-before-2027", "All units were placed on the market before 11 December 2027, so only the reporting obligations of the manufacturer apply.").
@@ -79,19 +90,19 @@ result(("FAIL test item is not a portfolio item", Id)) :-
     secdeva_pfCard(Id, Card),
     not base_projectCardType(Card, "secdeva/cardTypes/portfolioItem").
 
-% The role
+% The role: derived, or set by hand
 
 result(("FAIL wrong supply chain role", Id, Role)) :-
     secdeva_pfCard(Id, Card),
     secdeva_pfExpect(Id, Expected, _),
-    fieldCalculated(Card, "secdeva/fieldTypes/supplyChainRole", Role),
+    field(Card, "secdeva/fieldTypes/supplyChainRole", Role),
     Role != Expected.
 
 result(("FAIL supply chain role missing", Id, Expected)) :-
     secdeva_pfCard(Id, Card),
     secdeva_pfExpect(Id, Expected, _),
     Expected != "-",
-    not fieldCalculated(Card, "secdeva/fieldTypes/supplyChainRole", Expected).
+    not field(Card, "secdeva/fieldTypes/supplyChainRole", Expected).
 
 % The scope: exactly one value, and the expected one
 

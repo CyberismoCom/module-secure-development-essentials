@@ -31,7 +31,7 @@ A portfolio item also has the questions about the scope of the EU Cyber Resilien
 |===
 | CRA scope | Meaning
 
-| Not known yet | Some answers are missing.
+| Not known yet | Some answers are missing or contradict each other.
 | In scope | All CRA obligations of our supply chain role apply.
 | Reporting obligations only | We are the manufacturer, and all units were placed on the EU market before 11 December 2027. Only the reporting obligations of Article 14 apply, from 11 September 2026.
 | Out of scope | The CRA gives us no obligations for the product.
