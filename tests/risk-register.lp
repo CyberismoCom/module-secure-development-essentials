@@ -15,6 +15,7 @@ The tests cover:
   in it: open, in progress, treated, failed, and overridden,
 - risks without an assessment, from an ismsa version before 1.17.0,
 - a risk that is closed as a duplicate, which does not count,
+- a register without items,
 - other registers, which still use only the policy checks of their items,
 - the next action of a register, which says what to do when no failed item is listed,
 - the failed items on the activity pages and the phase pages, which do not
@@ -69,6 +70,11 @@ base_projectCardType(rr_duplicate_risk, "ismsa/cardTypes/risk").
 secdeva_registerMember(rr_duplicate_risk, rr_duplicate).
 field(rr_duplicate_risk, "workflowState", "Closed as duplicate").
 
+% A register without items
+
+base_projectCardType(rr_empty, "secdeva/cardTypes/riskRegister").
+rr_expected(rr_empty, "open", "The register has no items that apply yet").
+
 % Another register: a requirement with an unfinished assessment does not change the
 % assessment of its register, and a failed policy check does.
 
@@ -102,6 +108,17 @@ secdeva_test_failure(Register, "the register does not have the expected explanat
     rr_expected(Register, _, Explanation),
     not field(Register, "base/fieldTypes/assessmentExplanation", Explanation).
 
+% The fields come from secdeva_registerAssessment, which pairs the assessment with its
+% explanation.
+
+secdeva_test_failure(Register, "secdeva_registerAssessment does not have the expected assessment and explanation") :-
+    rr_expected(Register, Assessment, Explanation),
+    not secdeva_registerAssessment(Register, Assessment, Explanation).
+
+secdeva_test_failure(Item, "the item is both not OK and not ready") :-
+    secdeva_registerItemNotOk(Item, Register),
+    secdeva_registerItemNotReady(Item, Register).
+
 % Each register of the test content and of this file has exactly one assessment and
 % one explanation.
 
@@ -113,11 +130,16 @@ secdeva_test_failure(Register, "the register does not have exactly one explanati
     secdeva_register(Register),
     #count { E : field(Register, "base/fieldTypes/assessmentExplanation", E) } != 1.
 
+secdeva_test_failure(Register, "secdeva_registerAssessment does not have exactly one result for the register") :-
+    secdeva_register(Register),
+    #count { A, E : secdeva_registerAssessment(Register, A, E) } != 1.
+
 % The next action. A register with a failed item has none, because the reports list the
 % failed items, and a register that is OK has none.
 
 rr_action(Register, "Analyse the open risks, and complete the treatment of the analysed risks.") :-
     rr_expected(Register, "inProgress", _).
+rr_action(rr_empty, "Add items to the list.").
 rr_action(rr_override_not_ok, "Open the list, and do the work on the risks that need attention.").
 
 secdeva_test_failure(Register, "the register does not have the expected next action") :-
