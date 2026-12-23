@@ -1,0 +1,16 @@
+{
+    "rank": "0|zr",
+    "workflowState": "Planned",
+    "createdAt": "2026-12-22T11:30:00.000Z",
+    "links": [],
+    "cardType": "secdeva/cardTypes/portfolioItem",
+    "title": "Portfolio test: exclusion not answered",
+    "templateCardKey": "secdeva_crnodec8",
+    "lastUpdated": "2026-12-22T11:30:00.000Z",
+    "base/fieldTypes/identifier": "secdeva_test_pf_no-exclusion-answer",
+    "secdeva/fieldTypes/productCount": 1,
+    "secdeva/fieldTypes/productOrigin": "own",
+    "secdeva/fieldTypes/deliveryModel": "weDevelopAndDeliver",
+    "secdeva/fieldTypes/craProductWithDigitalElements": "yes",
+    "secdeva/fieldTypes/craEuMarket": "yes"
+}

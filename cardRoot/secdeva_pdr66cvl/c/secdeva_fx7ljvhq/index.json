@@ -1,0 +1,21 @@
+{
+    "rank": "0|zk",
+    "workflowState": "Active",
+    "createdAt": "2026-12-22T09:30:00.000Z",
+    "links": [],
+    "cardType": "secdeva/cardTypes/portfolioItem",
+    "title": "Portfolio test: own product in scope, remote data processing not given",
+    "templateCardKey": "secdeva_crnodec8",
+    "lastUpdated": "2026-12-22T09:30:00.000Z",
+    "base/fieldTypes/identifier": "secdeva_test_pf_no-remote-data",
+    "secdeva/fieldTypes/productCount": 1,
+    "secdeva/fieldTypes/productOrigin": "own",
+    "secdeva/fieldTypes/deliveryModel": "weDevelopAndDeliver",
+    "secdeva/fieldTypes/craProductWithDigitalElements": "yes",
+    "secdeva/fieldTypes/craExclusion": "no",
+    "secdeva/fieldTypes/craEuMarket": "yes",
+    "secdeva/fieldTypes/craProductCategory": "default",
+    "secdeva/fieldTypes/supportPeriodStatus": "defined",
+    "base/fieldTypes/owner": "test@example.com",
+    "base/fieldTypes/informationClassification": "internal"
+}

@@ -16,7 +16,7 @@ The tests pass when the "results" array is empty. Each result is one failed asse
 * `tests/module-documentation.lp`: the owner and the classification of the documentation cards.
 * `tests/register-places.lp`: the registers of each phase page, their failed items, the order of the registers with the ranks of the update button, and a legacy project inside a project2, whose registers do not show on the phase pages of the project2 and are not in its order.
 * `tests/risk-register.lp`: the assessment of the risk register from the assessments of its risks, and the failed items on the activity pages and the phase pages. Its fixtures are in the file.
-* `tests/activity-status.lp`, `tests/development-tools.lp`, `tests/planned-evidence.lp`, `tests/project-update.lp`, `tests/release-gate.lp`, `tests/requirement-mapping.lp`, `tests/requirement-review-setting.lp`, and `tests/threat-models.lp`. Each file says where its fixtures are.
+* `tests/activity-status.lp`, `tests/development-tools.lp`, `tests/planned-evidence.lp`, `tests/portfolio-item.lp`, `tests/project-update.lp`, `tests/release-gate.lp`, `tests/requirement-mapping.lp`, `tests/requirement-review-setting.lp`, and `tests/threat-models.lp`. Each file says where its fixtures are.
 . Run the tests of the graph models:
 +
 ----
@@ -57,4 +57,4 @@ tests/module-documentation-links.sh
 
 == Test content
 
-The test content is under the top-level card "Test content", which has the label `test-content`. It has two test projects, the page of the checklist tests, and the pages of the assertion reports. Exported sites and documents leave out the test content, so this documentation does not link to it. Open the module as a project in the app to see the test content.
+The test content is under the top-level card "Test content", which has the label `test-content`. It has two test projects, the page of the checklist tests, the pages of the assertion reports, and 26 portfolio items with titles that start with "Portfolio test". Exported sites and documents leave out the test content, so this documentation does not link to it. Open the module as a project in the app to see the test content.
