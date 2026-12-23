@@ -1,0 +1,17 @@
+{
+    "rank": "0|b",
+    "workflowState": "Needed",
+    "createdAt": "2026-12-18T21:28:58.306Z",
+    "links": [],
+    "cardType": "ismsa/cardTypes/assessedSecurityRequirement",
+    "title": "No known exploitable vulnerabilities",
+    "templateCardKey": "ismsa_zp2gja5c",
+    "ismsa/fieldTypes/architectureReview": "open",
+    "ismsa/fieldTypes/testReview": "open",
+    "ismsa/fieldTypes/securityReview": "open",
+    "ismsa/fieldTypes/productOwnerReview": "open",
+    "base/fieldTypes/informationClassification": "internal",
+    "lastUpdated": "2026-12-18T21:28:58.308Z",
+    "base/fieldTypes/identifier": "secdeva_security-requirement_no-known-exploitable-vulnerabilities",
+    "base/fieldTypes/owner": "owner@example.com"
+}

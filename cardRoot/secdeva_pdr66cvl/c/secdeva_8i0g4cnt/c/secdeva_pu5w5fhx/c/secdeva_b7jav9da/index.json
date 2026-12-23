@@ -4,7 +4,7 @@
     "createdAt": "2026-12-06T19:36:45.669Z",
     "links": [],
     "cardType": "ismsa/cardTypes/assessedComplianceRequirement",
-    "title": "Mapping test: compliance requirement F, with a mapped essential that is missing",
+    "title": "Mapping test: compliance requirement F, with a mapped baseline requirement that is missing",
     "templateCardKey": "ismsa_q7ilpcij",
     "base/fieldTypes/informationClassification": "internal",
     "lastUpdated": "2026-12-08T21:06:50.407Z",

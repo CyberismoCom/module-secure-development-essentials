@@ -1,0 +1,9 @@
+{
+  "description": "the security requirement register of a project without the baseline requirements does not show the product types",
+  "report": {
+    "name": "secdeva/reports/productTypes",
+    "parameters": { "cardKey": "secdeva_gjy2awll" }
+  },
+  "contains": [],
+  "notContains": ["Product types", "Device"]
+}

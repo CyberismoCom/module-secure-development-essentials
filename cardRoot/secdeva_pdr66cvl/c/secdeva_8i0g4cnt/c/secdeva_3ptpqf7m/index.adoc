@@ -1,0 +1,1 @@
+Fixtures of `tests/baseline-security-requirements.lp`. The test project does not have the baseline security requirements, so a mapping to a baseline requirement names it as missing.

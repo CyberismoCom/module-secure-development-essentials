@@ -28,7 +28,7 @@
     }
   },
   "contains": [
-    "** xref:secdeva_dbiy1nmp.adoc[Mapping test: essential A]: 1 failed check\n** xref:secdeva_b95sky9d.adoc[Mapping test: essential B]: 1 failed check\n** xref:secdeva_twn2exky.adoc[Mapping test: essential D, with only a rejected requirement as a part]: 1 failed check\n** xref:secdeva_h9oyfpof.adoc[Mapping test: part A1]: 1 failed check\n** xref:secdeva_dxbmfzwt.adoc[Mapping test: part A2, draft]: 1 failed check\n** xref:secdeva_zj1uuc6j.adoc[and 1 more]"
+    "** xref:secdeva_yiyt5ihy.adoc[Baseline requirements test: assessed requirement below the risk]: 1 failed check\n** xref:secdeva_dbiy1nmp.adoc[Mapping test: baseline requirement A]: 1 failed check\n** xref:secdeva_b95sky9d.adoc[Mapping test: baseline requirement B]: 1 failed check\n** xref:secdeva_twn2exky.adoc[Mapping test: baseline requirement D, with only a rejected requirement as a part]: 1 failed check\n** xref:secdeva_h9oyfpof.adoc[Mapping test: part A1]: 1 failed check\n** xref:secdeva_zj1uuc6j.adoc[and 2 more]"
   ],
   "notContains": [
     "Requirement mapping test: Review from the register]",

@@ -15,20 +15,20 @@ identifiers start with secdeva_test_map_.
 *%
 
 % Mapping facts, as an extension module would give them
-secdeva_partOf("secdeva_test_map_part-a1", "secdeva_test_map_essential-a").
-secdeva_partOf("secdeva_test_map_part-a2", "secdeva_test_map_essential-a").
-secdeva_partOf("secdeva_test_map_part-b1", "secdeva_test_map_essential-b").
-secdeva_implements("secdeva_test_map_essential-a", "secdeva_test_map_compliance-c", "Checklist section 1").
-secdeva_partOf("secdeva_test_map_part-d1", "secdeva_test_map_essential-d").
+secdeva_partOf("secdeva_test_map_part-a1", "secdeva_test_map_baseline-a").
+secdeva_partOf("secdeva_test_map_part-a2", "secdeva_test_map_baseline-a").
+secdeva_partOf("secdeva_test_map_part-b1", "secdeva_test_map_baseline-b").
+secdeva_implements("secdeva_test_map_baseline-a", "secdeva_test_map_compliance-c", "Checklist section 1").
+secdeva_partOf("secdeva_test_map_part-d1", "secdeva_test_map_baseline-d").
 secdeva_implements("secdeva_test_map_part-d1", "secdeva_test_map_compliance-e", "").
-secdeva_implements("secdeva_test_map_essential-b", "secdeva_test_map_compliance-f", "").
-secdeva_implements("secdeva_test_map_essential-missing", "secdeva_test_map_compliance-f", "").
+secdeva_implements("secdeva_test_map_baseline-b", "secdeva_test_map_compliance-f", "").
+secdeva_implements("secdeva_test_map_baseline-missing", "secdeva_test_map_compliance-f", "").
 secdeva_implements("secdeva_test_map_part-a1", "secdeva_test_map_compliance-c", "").
 secdeva_implements("secdeva_test_map_central-control", "secdeva_test_map_compliance-g", "").
-secdeva_partOf("secdeva_test_map_part-a1", "secdeva_test_map_essential-j").
+secdeva_partOf("secdeva_test_map_part-a1", "secdeva_test_map_baseline-j").
 
 % Test evidence, as a connector would give it. "Mapping test: part A1"
-% and "Mapping test: essential B" in the test project link to the two tests
+% and "Mapping test: baseline requirement B" in the test project link to the two tests
 % with "evidences". The card with the same identifier as part A1 in the
 % other project has no link.
 externalItem(("secdeva-test", "TEST-A1")).
@@ -38,43 +38,43 @@ externalItem(("secdeva-test", "TEST-B")).
 field(("secdeva-test", "TEST-B"), "title", "Test that passed").
 field(("secdeva-test", "TEST-B"), "base/fieldTypes/assessment", "ok").
 secdeva_test_tested("secdeva_test_map_part-a1").
-secdeva_test_tested("secdeva_test_map_essential-b").
+secdeva_test_tested("secdeva_test_map_baseline-b").
 
 % secdeva_test_expectLink(SourceIdentifier, DestinationIdentifier, LinkType), in the test project
-secdeva_test_expectLink("secdeva_test_map_part-a1", "secdeva_test_map_essential-a", "ismsa/linkTypes/partOfRequirement").
-secdeva_test_expectLink("secdeva_test_map_part-a2", "secdeva_test_map_essential-a", "ismsa/linkTypes/partOfRequirement").
-secdeva_test_expectLink("secdeva_test_map_part-b1", "secdeva_test_map_essential-b", "ismsa/linkTypes/partOfRequirement").
-secdeva_test_expectLink("secdeva_test_map_essential-a", "secdeva_test_map_compliance-c", "ismsa/linkTypes/implements").
+secdeva_test_expectLink("secdeva_test_map_part-a1", "secdeva_test_map_baseline-a", "ismsa/linkTypes/partOfRequirement").
+secdeva_test_expectLink("secdeva_test_map_part-a2", "secdeva_test_map_baseline-a", "ismsa/linkTypes/partOfRequirement").
+secdeva_test_expectLink("secdeva_test_map_part-b1", "secdeva_test_map_baseline-b", "ismsa/linkTypes/partOfRequirement").
+secdeva_test_expectLink("secdeva_test_map_baseline-a", "secdeva_test_map_compliance-c", "ismsa/linkTypes/implements").
 secdeva_test_expectLink("secdeva_test_map_part-a1", "secdeva_test_map_compliance-c", "ismsa/linkTypes/implements").
-secdeva_test_expectLink("secdeva_test_map_part-d1", "secdeva_test_map_essential-d", "ismsa/linkTypes/partOfRequirement").
+secdeva_test_expectLink("secdeva_test_map_part-d1", "secdeva_test_map_baseline-d", "ismsa/linkTypes/partOfRequirement").
 secdeva_test_expectLink("secdeva_test_map_part-d1", "secdeva_test_map_compliance-e", "ismsa/linkTypes/implements").
-secdeva_test_expectLink("secdeva_test_map_essential-b", "secdeva_test_map_compliance-f", "ismsa/linkTypes/implements").
-secdeva_test_expectLink("secdeva_test_map_part-a1", "secdeva_test_map_essential-j", "ismsa/linkTypes/partOfRequirement").
+secdeva_test_expectLink("secdeva_test_map_baseline-b", "secdeva_test_map_compliance-f", "ismsa/linkTypes/implements").
+secdeva_test_expectLink("secdeva_test_map_part-a1", "secdeva_test_map_baseline-j", "ismsa/linkTypes/partOfRequirement").
 
 % secdeva_test_expectAssessment(Identifier, Stage, Assessment, Explanation), in the test project.
 % Stage is "" for a card type that has no life cycle stage.
 secdeva_test_expectAssessment("secdeva_test_map_part-a1", "ok", "ok", "The requirement has been reviewed and verified").
-% Part A1 is OK, and part A2 is a draft. A2 holds essential A back.
-secdeva_test_expectAssessment("secdeva_test_map_essential-a", "verificationInProgress", "inProgress", "The requirement has been reviewed, but a verification or a part is not ready yet").
-secdeva_test_expectAssessment("secdeva_test_map_essential-b", "ok", "ok", "The requirement has been reviewed and verified").
+% Part A1 is OK, and part A2 is a draft. A2 holds baseline requirement A back.
+secdeva_test_expectAssessment("secdeva_test_map_baseline-a", "verificationInProgress", "inProgress", "The requirement has been reviewed, but a verification or a part is not ready yet").
+secdeva_test_expectAssessment("secdeva_test_map_baseline-b", "ok", "ok", "The requirement has been reviewed and verified").
 secdeva_test_expectAssessment("secdeva_test_map_part-b1", "notApplicable", "notApplicable", "The requirement has been marked as not needed").
 secdeva_test_expectAssessment("secdeva_test_map_compliance-c", "", "inProgress", "The requirement is needed, but the linked implementation is not ready yet").
 
 % An old requirement in "Closed as rejected" is closed as not applicable. It
-% does not count as a part of the essential, and it does not implement the
-% compliance requirement. The essential has no other part and no verification.
-secdeva_test_expectAssessment("secdeva_test_map_essential-d", "contentReady", "inProgress", "The requirement has been reviewed, but nothing implements or verifies it yet, or the only work on it is not applicable").
+% does not count as a part of the baseline requirement, and it does not implement the
+% compliance requirement. The baseline requirement has no other part and no verification.
+secdeva_test_expectAssessment("secdeva_test_map_baseline-d", "contentReady", "inProgress", "The requirement has been reviewed, but nothing implements or verifies it yet, or the only work on it is not applicable").
 secdeva_test_expectAssessment("secdeva_test_map_compliance-e", "", "notStarted", "The requirement is needed, but everything that was linked to it is not needed").
 
-% Part A1 is OK, and it is the only part of essential J. A part that is OK does not
-% verify the requirement that it is a part of. Essential J has no verification of its
-% own, so it waits for one.
-secdeva_test_expectAssessment("secdeva_test_map_essential-j", "toBeVerified", "inProgress", "The parts of the requirement are done, but nothing verifies the requirement itself yet").
+% Part A1 is OK, and it is the only part of baseline requirement J. A part that is
+% OK does not verify the requirement that it is a part of. Baseline requirement J
+% has no verification of its own, so it waits for one.
+secdeva_test_expectAssessment("secdeva_test_map_baseline-j", "toBeVerified", "inProgress", "The parts of the requirement are done, but nothing verifies the requirement itself yet").
 
-% Essential B is OK, and it implements compliance requirement F. A second
-% essential that implements F is not in the project. F must not be OK on
-% essential B alone.
-secdeva_test_expectAssessment("secdeva_test_map_compliance-f", "", "notStarted", "The requirement is needed, but the planned implementation \"secdeva_test_map_essential-missing\" is missing").
+% Baseline requirement B is OK, and it implements compliance requirement F. A second
+% baseline requirement that implements F is not in the project. F must not be OK on
+% baseline requirement B alone.
+secdeva_test_expectAssessment("secdeva_test_map_compliance-f", "", "notStarted", "The requirement is needed, but the planned implementation \"secdeva_test_map_baseline-missing\" is missing").
 
 % The other compliance requirements have every mapped card, so nothing is missing
 secdeva_test_failure(Id, "a mapped implementation is reported missing") :-
@@ -119,7 +119,7 @@ secdeva_test_linked(Source, Destination, LinkType) :-
     link(SourceCard, DestinationCard, LinkType).
 
 % The card in another project that has the identifier of part A1 must not
-% be a part of an essential or implement a compliance requirement of the test project
+% be a part of a baseline requirement or implement a compliance requirement of the test project
 secdeva_test_failure(Id, "linked across projects") :-
     secdeva_test_mapProject(Project),
     field(Card, "base/fieldTypes/identifier", Id),

@@ -1,0 +1,1 @@
+This card stands for the baseline security requirements in this fixture project. It has the identifier of the first baseline requirement.
