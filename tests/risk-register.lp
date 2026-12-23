@@ -108,6 +108,13 @@ secdeva_test_failure(Register, "the register does not have the expected explanat
     rr_expected(Register, _, Explanation),
     not field(Register, "base/fieldTypes/assessmentExplanation", Explanation).
 
+% The fields come from secdeva_registerAssessment, which pairs the assessment with its
+% explanation.
+
+secdeva_test_failure(Register, "secdeva_registerAssessment does not have the expected assessment and explanation") :-
+    rr_expected(Register, Assessment, Explanation),
+    not secdeva_registerAssessment(Register, Assessment, Explanation).
+
 secdeva_test_failure(Item, "the item is both not OK and not ready") :-
     secdeva_registerItemNotOk(Item, Register),
     secdeva_registerItemNotReady(Item, Register).
@@ -122,6 +129,10 @@ secdeva_test_failure(Register, "the register does not have exactly one assessmen
 secdeva_test_failure(Register, "the register does not have exactly one explanation") :-
     secdeva_register(Register),
     #count { E : field(Register, "base/fieldTypes/assessmentExplanation", E) } != 1.
+
+secdeva_test_failure(Register, "secdeva_registerAssessment does not have exactly one result for the register") :-
+    secdeva_register(Register),
+    #count { A, E : secdeva_registerAssessment(Register, A, E) } != 1.
 
 % The next action. A register with a failed item has none, because the reports list the
 % failed items, and a register that is OK has none.
