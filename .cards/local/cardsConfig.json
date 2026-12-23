@@ -2,7 +2,7 @@
     "schemaVersion": 10,
     "cardKeyPrefix": "secdeva",
     "name": "Secure Development Essentials",
-    "description": "",
+    "description": "Secure development for product teams",
     "version": "1.18.0",
     "modules": [
         {
