@@ -40,27 +40,27 @@ secdeva_test_tested("secdeva_test_map_refinement-a1").
 secdeva_test_tested("secdeva_test_map_essential-b").
 
 % secdeva_test_expectLink(SourceIdentifier, DestinationIdentifier, LinkType), in the test project
-secdeva_test_expectLink("secdeva_test_map_refinement-a1", "secdeva_test_map_essential-a", "ismsa/linkTypes/refines").
-secdeva_test_expectLink("secdeva_test_map_refinement-a2", "secdeva_test_map_essential-a", "ismsa/linkTypes/refines").
-secdeva_test_expectLink("secdeva_test_map_refinement-b1", "secdeva_test_map_essential-b", "ismsa/linkTypes/refines").
+secdeva_test_expectLink("secdeva_test_map_refinement-a1", "secdeva_test_map_essential-a", "ismsa/linkTypes/partOfRequirement").
+secdeva_test_expectLink("secdeva_test_map_refinement-a2", "secdeva_test_map_essential-a", "ismsa/linkTypes/partOfRequirement").
+secdeva_test_expectLink("secdeva_test_map_refinement-b1", "secdeva_test_map_essential-b", "ismsa/linkTypes/partOfRequirement").
 secdeva_test_expectLink("secdeva_test_map_essential-a", "secdeva_test_map_compliance-c", "ismsa/linkTypes/implements").
 secdeva_test_expectLink("secdeva_test_map_refinement-a1", "secdeva_test_map_compliance-c", "ismsa/linkTypes/implements").
-secdeva_test_expectLink("secdeva_test_map_refinement-d1", "secdeva_test_map_essential-d", "ismsa/linkTypes/refines").
+secdeva_test_expectLink("secdeva_test_map_refinement-d1", "secdeva_test_map_essential-d", "ismsa/linkTypes/partOfRequirement").
 secdeva_test_expectLink("secdeva_test_map_refinement-d1", "secdeva_test_map_compliance-e", "ismsa/linkTypes/implements").
 secdeva_test_expectLink("secdeva_test_map_essential-b", "secdeva_test_map_compliance-f", "ismsa/linkTypes/implements").
 
 % secdeva_test_expectAssessment(Identifier, Stage, Assessment, Explanation), in the test project.
 % Stage is "" for a card type that has no life cycle stage.
 secdeva_test_expectAssessment("secdeva_test_map_refinement-a1", "ok", "ok", "The requirement has been reviewed and verified").
-secdeva_test_expectAssessment("secdeva_test_map_essential-a", "verificationInProgress", "inProgress", "The requirement has been reviewed, but a verification is not ready yet").
+secdeva_test_expectAssessment("secdeva_test_map_essential-a", "verificationInProgress", "inProgress", "The requirement has been reviewed, but a verification or a part is not ready yet").
 secdeva_test_expectAssessment("secdeva_test_map_essential-b", "ok", "ok", "The requirement has been reviewed and verified").
 secdeva_test_expectAssessment("secdeva_test_map_refinement-b1", "notApplicable", "notApplicable", "The requirement has been marked as not needed").
 secdeva_test_expectAssessment("secdeva_test_map_compliance-c", "", "inProgress", "The requirement is needed, but the linked implementation is not ready yet").
 
 % An old requirement in "Closed as rejected" is closed as not applicable. It
-% does not verify the essential that it refines, and it does not implement the
-% compliance requirement.
-secdeva_test_expectAssessment("secdeva_test_map_essential-d", "contentReady", "inProgress", "The requirement has been reviewed, but everything that verifies it is not applicable").
+% does not count as a part of the essential, and it does not implement the
+% compliance requirement. The essential has no other part and no verification.
+secdeva_test_expectAssessment("secdeva_test_map_essential-d", "contentReady", "inProgress", "The requirement has been reviewed, but nothing implements or verifies it yet, or the only work on it is not applicable").
 secdeva_test_expectAssessment("secdeva_test_map_compliance-e", "", "notStarted", "The requirement is needed, but everything that was linked to it is not needed").
 
 % Essential B is OK, and it implements compliance requirement F. A second
@@ -111,13 +111,13 @@ secdeva_test_linked(Source, Destination, LinkType) :-
     link(SourceCard, DestinationCard, LinkType).
 
 % The card in another project that has the identifier of refinement A1 must not
-% refine an essential or implement a compliance requirement of the test project
+% be a part of an essential or implement a compliance requirement of the test project
 secdeva_test_failure(Id, "linked across projects") :-
     secdeva_test_mapProject(Project),
     field(Card, "base/fieldTypes/identifier", Id),
     secdeva_closestProject(Card, OtherProject),
     OtherProject != Project,
-    link(Card, Destination, ("ismsa/linkTypes/refines"; "ismsa/linkTypes/implements")),
+    link(Card, Destination, ("ismsa/linkTypes/partOfRequirement"; "ismsa/linkTypes/implements")),
     secdeva_closestProject(Destination, Project).
 
 % A central control is in the ISMS home and not in a development project. It

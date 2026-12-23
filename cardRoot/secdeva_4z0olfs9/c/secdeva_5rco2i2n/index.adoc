@@ -23,10 +23,16 @@ Security project:
 
 Risks:
 
-* The assessment of the risk register comes from the assessments of its risks (`secdeva/calculations/registers`). The register is "In progress" while a risk is not analysed or its treatment is not complete. Before, a register with analysed risks was "OK" when no risk failed a policy check, and a register with a new open risk was "Needs attention". This needs ISMS essentials 1.17.0. With an earlier version, the register works as before.
+* The assessment of the risk register comes from the assessments of its risks (`secdeva/calculations/registers`). The register is "In progress" while a risk is not analysed or its treatment is not complete. Before, a register with analysed risks was "OK" when no risk failed a policy check, and a register with a new open risk was "Needs attention".
 * The activity "Manage high-level risks" uses the assessment of the risk register. So a risk whose treatment is not complete now blocks a release and the security check of a project, when the required adoption step of the project covers this activity.
 * The activity pages and the phase pages do not list an open risk as an item that fails policy checks. The risk itself still shows the fields to fill in.
 * New test: `tests/risk-register.lp`.
+
+Security requirements:
+
+* This version needs ISMS essentials 1.17.0 or later. That version replaces the link type "refines" with "is part of requirement" (`ismsa/linkTypes/partOfRequirement`). Existing links move to the new name with the update of ISMS essentials.
+* The links from the mapping facts `secdeva_refines` and the report `secdeva/reports/requirementSources` use the new link type.
+* A part that is OK no longer verifies the general requirement. A requirement that was "OK" only because of such a link changes to "To be verified". To make it OK again, link a verification to the requirement itself.
 
 Performance:
 

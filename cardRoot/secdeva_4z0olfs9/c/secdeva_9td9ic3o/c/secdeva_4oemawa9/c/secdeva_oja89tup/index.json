@@ -6,8 +6,8 @@
     "cardType": "base/cardTypes/predicate",
     "title": "secdeva_refines(RefinementIdentifier, RequirementIdentifier)",
     "templateCardKey": "base_weu9g7lz",
-    "lastUpdated": "2026-12-09T15:45:59.891Z",
+    "lastUpdated": "2026-12-23T10:34:40.050Z",
     "base/fieldTypes/category": "Requirement mapping",
-    "base/fieldTypes/briefDescription": "A requirement refines another one",
+    "base/fieldTypes/briefDescription": "A requirement is a part of another one",
     "lastTransitioned": "2026-12-09T15:45:59.890Z"
 }
