@@ -61,7 +61,7 @@ The default title of a new card comes from `secdeva_defaultTitle` or `secdeva_de
 
 A module that maps requirements gives these facts by identifier:
 
-* `secdeva_refines`: a detailed security requirement refines a more general one (link type "refines").
+* `secdeva_partOf`: a detailed security requirement is a part of a more general one (link type "is part of requirement").
 * `secdeva_implements`: an activity or a security requirement implements a compliance requirement (link type "implements").
 
 The rules link only the cards of one project, and not the cards of another project. If the project has no card with the identifier of the implementation, a card with that identifier in the governance programme of the requirement (`ismsa_programmeOf`) implements the requirement. That card must be outside all projects, so several projects can share one activity. When the programme is in another workspace (`ismsa_programmeExternal`), a shared activity of the programme (`ismsa_programmeImplementation`) is external, and not missing. The rules then declare `ismsa_externalImplementation` in place of `ismsa_missingImplementation`.
