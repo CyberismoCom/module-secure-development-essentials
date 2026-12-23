@@ -1,0 +1,50 @@
+{
+  "description": "the dashboard of a project without security issues, reviews, and registers has the same texts as the reports",
+  "set": {
+    "secdeva_e21extpr": {
+      "workflowState": "Active",
+      "secdeva/fieldTypes/projectWritesSoftware": "yes"
+    }
+  },
+  "report": {
+    "name": "secdeva/reports/projectDashboard",
+    "parameters": {
+      "cardKey": "secdeva_e21extpr"
+    }
+  },
+  "contains": [
+    "There are no security issues that need attention.",
+    "You have not created any periodic reviews yet.",
+    "The project does not have the register of some activities of the secure development library."
+  ],
+  "notContains": [
+    "To do a review, see",
+    "The project has the secure development library."
+  ],
+  "includesReports": [
+    {
+      "name": "secdeva/reports/securityIssuesNeedingAttention",
+      "parameters": {
+        "cardKey": "secdeva_e21extpr"
+      }
+    },
+    {
+      "name": "secdeva/reports/projectPolicyChecks",
+      "parameters": {
+        "cardKey": "secdeva_e21extpr"
+      }
+    },
+    {
+      "name": "secdeva/reports/periodicReviews",
+      "parameters": {
+        "cardKey": "secdeva_e21extpr"
+      }
+    },
+    {
+      "name": "secdeva/reports/projectExtensions",
+      "parameters": {
+        "cardKey": "secdeva_e21extpr"
+      }
+    }
+  ]
+}

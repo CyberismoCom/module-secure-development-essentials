@@ -4,9 +4,9 @@
     "createdAt": "2026-12-06T19:05:01.057Z",
     "links": [],
     "cardType": "secdeva/cardTypes/requirement",
-    "title": "Mapping test: refinement D1, rejected",
+    "title": "Mapping test: part D1, rejected",
     "templateCardKey": "secdeva_t4mbumzb",
-    "base/fieldTypes/identifier": "secdeva_test_map_refinement-d1",
+    "base/fieldTypes/identifier": "secdeva_test_map_part-d1",
     "lastUpdated": "2026-12-06T19:05:16.904Z",
     "base/fieldTypes/owner": "owner@example.com",
     "lastTransitioned": "2026-12-06T19:05:16.904Z"

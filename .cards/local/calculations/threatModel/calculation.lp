@@ -177,8 +177,9 @@ field(ThreatModel, "base/fieldTypes/assessmentExplanation", "One or more review 
 % controlled document in ismsa/calculations/documentAssessment. Without this rule
 % an archived threat model has no assessment at all. An archived threat model is
 % "notApplicable" also when it fails policy checks, so that it does not make the
-% control "Manage threat models" "notOk". The failures still show on the threat
-% model. The "notOk" rules above leave archived threat models out.
+% control "Manage threat models" "notOk". The document control of base does not
+% check archived documents, but other policy checks can still fail. The "notOk"
+% rules above leave archived threat models out.
 
 field(ThreatModel, "base/fieldTypes/assessment", "notApplicable") :-
     base_projectCardType(ThreatModel, "secdeva/cardTypes/threatModel"),

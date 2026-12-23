@@ -2,6 +2,39 @@ The changes in each version, newest first.
 
 == Next version
 
+This version needs ISMS essentials 1.17.0 or later.
+
+Product portfolio:
+
+* The new card type "Portfolio item" stands for one product, or for several products that have the same answers, in the product portfolio. It has the origin, the delivery model, and the derived supply chain role of a product, and the questions about the scope of the EU CRA. Its workflow has the states Planned, Active, and Retired. The CRA scope can also be "Reporting obligations only", for a product whose units were all placed on the market before 11 December 2027. See xref:secdeva_rnygpf5i.adoc[Product portfolio].
+* The link type "Developed in" links a portfolio item to its security project.
+
+Phase pages and registers:
+
+* Each phase page shows the registers that the phase uses, with what the register is for in the phase, the number of its items and open items, at most five items that fail policy checks, and a create button. The report `secdeva/reports/phase2` lists them after the activities, so a phase page runs no extra report. The list replaces the section "Design documentation in the registers" of the Design page. The registers stay under "Registers".
+* The new calculation `secdeva/calculations/registerPlaces` has the facts `secdeva_registerPhase/3`, `secdeva_registerPhaseText/3`, `secdeva_registerCreate/3`, and `secdeva_registerOrder/2`. An extension module can add its own registers to the phase pages and give them a place under "Registers".
+* The registers under "Registers" follow the order in which the phases use them. New projects get this order from the template. The button "Update the project" ranks the registers of an older project. The skill `secdeva/skills/projectUpdate` lists the order to reach.
+* The section "All activities" of the dashboard shows the phase of each activity.
+* The Design page no longer has the tip that points to Decisions. The register Decisions is in the section "Registers of this phase", with a button that creates a decision.
+* New tests: `tests/register-places.lp`, and three report cases.
+
+Activity pages and phase pages:
+
+* The lists of register items that fail policy checks are lighter for the logic program. The queries of the activity page and the phase page give all failed items of a register in the order of their titles, and the report templates show the first five and the link "and N more" to the register. Before, a rule picked the first five, and it grew with the square of the number of failed items in a register. The pages show the same lists as before. On a phase page, the failed items of each register are now together.
+* The predicates `secdeva_activityListedFailedItem/3` and `secdeva_activityMoreFailedItems/3` are removed. Only the reports of this module read them. `secdeva_activityFailedItem/4` stays.
+* New tests: three report cases. Two check the first five items in the order of their titles and the link on the activity page and the phase page. The third checks the activity page of an activity whose evidence is not a register.
+
+Security project:
+
+* The security project has the field "Evaluated under Common Criteria" (`secdeva/fieldTypes/projectCommonCriteria`). The secure development essentials module asks no question about it. The Common Criteria module adds the question to the guided set-up.
+
+Risks:
+
+* The assessment of the risk register comes from the assessments of its risks (`secdeva/calculations/registers`). The register is "In progress" while a risk is not analysed or its treatment is not complete. Before, a register with analysed risks was "OK" when no risk failed a policy check, and a register with a new open risk was "Needs attention".
+* The activity "Manage high-level risks" uses the assessment of the risk register. So a risk whose treatment is not complete now blocks a release and the security check of a project, when the required adoption step of the project covers this activity.
+* The activity pages and the phase pages do not list an open risk as an item that fails policy checks. The risk itself still shows the fields to fill in.
+* New test: `tests/risk-register.lp`.
+
 Document control of threat models and technology assessments:
 
 * Threat models and technology assessments use the document control rules of base, the same rules as controlled documents. The module no longer has its own copies of these rules. See the page "Document control" of the base module.
@@ -10,10 +43,30 @@ Document control of threat models and technology assessments:
 * A review task needs an owner, the reviewer, before it can be closed as done. The reviewer cannot be the owner or the approver of the document. A review task closed as not applicable does not count as a review.
 * An approved or archived document locks its content, title, and fields, also the approval date. Before, only the content was locked.
 * "Archive" is denied until the owner, the approver, and the information classification are set.
-* Some messages change. For example, "You cannot edit approved threat models" is now "You cannot edit approved documents", and the category "Threat model control" is now "Document control".
+* Some messages change. For example, "You cannot edit approved threat models" is now "You cannot edit approved documents", and the category of these policy checks is now "Document control" for threat models too.
 * New test: `tests/document-review.lp`, with the page "Document review tests".
 
-Effect on existing projects: approved threat models and technology assessments that do not follow the new rules now show policy check failures, for example when a review task has no owner or no review date. A project can relax some of the rules with `base_relaxedDocumentControl`. No migration of content is needed.
+Requirement mapping:
+
+* The mapping fact `secdeva_refines` is replaced by `secdeva_partOf`, with the same parameters. The old fact has no effect any more. A module that states `secdeva_refines` must state `secdeva_partOf` instead, or its requirements get no links.
+* The rules create the link type "is part of requirement" (`ismsa/linkTypes/partOfRequirement`), which replaces "refines" in ISMS essentials 1.17.0. The update of ISMS essentials renames the link type of the existing links.
+* A part is a condition of the general requirement. A part that is open or failing holds the general requirement back. A part that is OK no longer verifies the general requirement. A requirement that was "OK" only because of its parts changes to "To be verified", until a verification is linked to the requirement itself.
+* The report `secdeva/reports/requirementSources` shows the requirements that a requirement is a part of, and the requirements that it includes.
+
+Performance:
+
+* The project card and the phase pages open faster, because they run fewer nested reports. Each nested report with a query runs the whole logic program one more time. The dashboard gets the security issues, the policy checks, the periodic reviews, and the libraries from its own query. The phase pages and the activity pages have the decision on an open activity in their own text.
+* The notice "Update the project" of a project from an earlier template is now below the heading "Activities" on the phase pages. The other content of the pages is the same.
+* The report `secdeva/reports/activityScoping` is deprecated.
+
+Fixes:
+
+* The tables of security issues, policy checks, and periodic reviews were not sorted. The security issues and the policy checks now follow the order of the navigation tree, and the periodic reviews are sorted by title in descending order.
+* The tables of deferred and closed security issues showed the affected assets as plain text with asterisks. They now show a list, as the table of open issues does.
+
+No manual migration is needed, except in a module that states `secdeva_refines`. The button "Update the project" shows on older projects until their registers are in order. Existing and new projects start with an empty field "Evaluated under Common Criteria".
+
+Effect on existing projects: approved threat models and technology assessments that do not follow the new rules now show policy check failures, for example when a review task has no owner or no review date, or when the reviewer is also the approver. Such a threat model changes from "OK" to "Not OK", and so does the activity "Manage threat models". This blocks a Draft release and the security check of the project, when the required adoption step of the project covers the activity. To correct a missing reviewer or review date, fill in the field of the review task. To change a field of the approved document itself, reopen the document, complete a new review, and approve it again. A project can relax some of the rules with `base_relaxedDocumentControl`.
 
 == 1.18.0
 

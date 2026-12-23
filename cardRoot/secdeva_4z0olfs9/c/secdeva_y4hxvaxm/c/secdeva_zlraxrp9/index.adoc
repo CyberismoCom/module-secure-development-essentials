@@ -15,6 +15,16 @@ The ISMS essentials module reads the acceptable risk level only from its own ris
 * "Controls must be identified unless risk level is acceptable": the initial risk level is higher than the acceptable risk level, and nothing mitigates the risk.
 * "Risks can only be accepted if the risk level is acceptable": the risk is closed as accepted, but its residual risk is higher than the acceptable risk level.
 
+The assessment of the risk register comes from the field "Assessment" of its risks, which the ISMS essentials module calculates:
+
+* "Needs attention": a risk needs attention, because it fails a policy check after its analysis.
+* "In progress": a risk is not analysed, or its treatment is not complete.
+* "OK": each risk is treated, monitored, or closed.
+
+A risk that is closed as a duplicate or as not applicable does not count.
+
+The risk register is evidence of the activity "Manage high-level risks". So the activity is not OK, and it blocks a release that requires it, until each risk is treated, monitored, or closed.
+
 == What you see
 
 * The risk register shows an overview of the risks.

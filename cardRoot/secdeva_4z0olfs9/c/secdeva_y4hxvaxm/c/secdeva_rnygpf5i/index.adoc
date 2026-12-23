@@ -1,0 +1,52 @@
+== What it is for
+
+The product portfolio lists the products of the organisation. A portfolio item stands for one product, or for several products that have the same answers. It is a lightweight card, not a security project. If the answers differ between the products, create a separate item for each set of answers.
+
+== How the cards work together
+
+Create a portfolio item from the template "Portfolio item" (`secdeva/templates/portfolioItem`). Its card type is "Portfolio item" (`secdeva/cardTypes/portfolioItem`). This module does not have a register for portfolio items. Other modules provide it, for example the CRA programme library of the EU CRA module.
+
+The link type "Developed in" (`secdeva/linkTypes/developedIn`) links a portfolio item to its security project.
+
+== The life of a product
+
+The workflow of a portfolio item (`secdeva/workflows/portfolioItem`) shows where the product is in its life:
+
+* Planned: the product is not on the market or in use yet. A new item starts in this state.
+* Active: the product is on the market or in use.
+* Retired: the product is no longer sold or operated. Keep the item, because obligations can continue after the product is retired.
+
+You can retire a planned item directly, for example when you record an old product. "Reactivate" and "Return to planned" correct the state.
+
+== What the rules check
+
+A portfolio item has the origin and the delivery model of a product. The module derives its supply chain role from them, with the same rules as for a product.
+
+A portfolio item also has the questions about the scope of the EU Cyber Resilience Act (CRA). The module calculates the CRA scope from the answers.
+
+[cols="1,3"]
+|===
+| CRA scope | Meaning
+
+| Not known yet | Some answers are missing or contradict each other.
+| In scope | All CRA obligations of our supply chain role apply.
+| Reporting obligations only | We are the manufacturer, and all units were placed on the EU market before 11 December 2027. None of them gets a substantial modification on or after that date. Only the reporting obligations of Article 14 apply, from 11 September 2026.
+| Out of scope | The CRA gives us no obligations for the product.
+|===
+
+Most CRA obligations start on 11 December 2027, and they apply only to the units placed on the EU market on or after that date (Article 69). They also apply to older units that get a substantial modification on or after that date. The question "Placed on the EU market on or after 11 December 2027" records this:
+
+* Yes: units are placed on the EU market on or after that date, or older units get a substantial modification on or after that date. All obligations apply.
+* No: neither of these is true. Only the reporting obligations of the manufacturer apply.
+
+A retired item must have an answer. A planned or active item without an answer has all obligations.
+
+The workflow state does not decide the scope. For example, a product that was sold until 2029 and then retired keeps all obligations.
+
+A portfolio item also records whether the product includes a remote data processing solution. This is a remote service that the product needs for one of its functions, with software that the manufacturer is responsible for. It is part of the product under the CRA. An item without this answer fails a policy check when all obligations or the reporting obligations apply.
+
+The end of the support period can differ for each product instance. So a portfolio item records whether the support period is decided (Defined, Being defined, or Not defined), with its details. The item also records the product category, which decides the conformity assessment.
+
+The manufacturer decides the support period and does the conformity assessment. So an item in the scope of the CRA without the product category or the support period status fails a policy check only when our role is manufacturer. Importers and distributors can leave both empty.
+
+A portfolio item fails a policy check until it is analysed.

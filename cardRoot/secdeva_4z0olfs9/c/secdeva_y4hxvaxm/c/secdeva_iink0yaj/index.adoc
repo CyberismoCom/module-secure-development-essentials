@@ -11,6 +11,7 @@ The phase pages and the project card of an older project have a button that make
 * It moves the phase registers under their phases.
 * It changes the default titles that changed.
 * It fills the empty settings of the security issue register.
+* It puts the registers under "Registers" in the order in which the phases use them. A project in another order can need a second click.
 * It updates the content of the project card, and keeps the earlier text on a page.
 
 The dynamic skill "Update a security project to the current template" (`secdeva/skills/projectUpdate`) guides an AI assistant through the changes that need a decision of the user: the page with the earlier text, and the cards that the template no longer has. The skill also finds the register card types of templates before version 1.6.1, which the button cannot change. The skill lists what each project needs.

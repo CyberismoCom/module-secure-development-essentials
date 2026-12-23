@@ -4,9 +4,9 @@
     "createdAt": "2026-11-23T11:01:28.017Z",
     "links": [],
     "cardType": "secdeva/cardTypes/requirement",
-    "title": "Mapping test: refinement A2, draft",
+    "title": "Mapping test: part A2, draft",
     "templateCardKey": "secdeva_t4mbumzb",
-    "base/fieldTypes/identifier": "secdeva_test_map_refinement-a2",
+    "base/fieldTypes/identifier": "secdeva_test_map_part-a2",
     "lastUpdated": "2026-11-23T11:01:28.019Z",
     "base/fieldTypes/owner": "owner@example.com"
 }

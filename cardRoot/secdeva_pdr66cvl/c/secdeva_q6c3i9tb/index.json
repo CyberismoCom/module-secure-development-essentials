@@ -1,0 +1,22 @@
+{
+    "rank": "0|zp",
+    "workflowState": "Retired",
+    "createdAt": "2026-12-22T11:30:00.000Z",
+    "links": [],
+    "cardType": "secdeva/cardTypes/portfolioItem",
+    "title": "Portfolio test: retired integrated component",
+    "templateCardKey": "secdeva_crnodec8",
+    "lastUpdated": "2026-12-22T11:30:00.000Z",
+    "base/fieldTypes/identifier": "secdeva_test_pf_integrated",
+    "secdeva/fieldTypes/productCount": 1,
+    "secdeva/fieldTypes/productOrigin": "thirdParty",
+    "secdeva/fieldTypes/deliveryModel": "weDeliver",
+    "secdeva/fieldTypes/craProductWithDigitalElements": "yes",
+    "secdeva/fieldTypes/craExclusion": "no",
+    "secdeva/fieldTypes/craEuMarket": "yes",
+    "secdeva/fieldTypes/supplyChainRole": "integratedComponent",
+    "secdeva/fieldTypes/supplyChainRoleJustification": "The component is built into our gateway.",
+    "secdeva/fieldTypes/craScopeJustification": "The obligations for the gateway cover the component.",
+    "base/fieldTypes/owner": "test@example.com",
+    "base/fieldTypes/informationClassification": "internal"
+}
