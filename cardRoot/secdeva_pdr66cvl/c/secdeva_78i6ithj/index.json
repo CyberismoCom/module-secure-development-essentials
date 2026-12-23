@@ -1,0 +1,20 @@
+{
+    "rank": "0|zi",
+    "workflowState": "Active",
+    "createdAt": "2026-12-22T09:30:00.000Z",
+    "links": [],
+    "cardType": "secdeva/cardTypes/portfolioItem",
+    "title": "Portfolio test: active, all units before 11 December 2027, remote data processing not given",
+    "templateCardKey": "secdeva_crnodec8",
+    "lastUpdated": "2026-12-22T09:30:00.000Z",
+    "base/fieldTypes/identifier": "secdeva_test_pf_active-before-2027",
+    "secdeva/fieldTypes/productCount": 1,
+    "secdeva/fieldTypes/productOrigin": "own",
+    "secdeva/fieldTypes/deliveryModel": "weDevelopAndDeliver",
+    "secdeva/fieldTypes/craProductWithDigitalElements": "yes",
+    "secdeva/fieldTypes/craExclusion": "no",
+    "secdeva/fieldTypes/craEuMarket": "yes",
+    "secdeva/fieldTypes/craPlacedFrom2027": "no",
+    "base/fieldTypes/owner": "test@example.com",
+    "base/fieldTypes/informationClassification": "internal"
+}

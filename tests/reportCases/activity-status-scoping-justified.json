@@ -1,0 +1,28 @@
+{
+  "description": "the page of an open activity no longer asks for the reason after the user writes the justification",
+  "set": {
+    "secdeva_cmc0wpry": {
+      "base/fieldTypes/justification": "The product has no such part."
+    }
+  },
+  "report": {
+    "name": "secdeva/reports/activityStatus",
+    "parameters": {
+      "cardKey": "secdeva_cmc0wpry"
+    }
+  },
+  "notContains": [
+    "After you write the reason, a button"
+  ],
+  "contains": [
+    "If the project does not need it, write why"
+  ],
+  "includesReports": [
+    {
+      "name": "secdeva/reports/activityScoping",
+      "parameters": {
+        "cardKey": "secdeva_cmc0wpry"
+      }
+    }
+  ]
+}
