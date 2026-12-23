@@ -39,7 +39,7 @@ Document control of threat models and technology assessments:
 
 * Threat models and technology assessments use the document control rules of base, the same rules as controlled documents. The module no longer has its own copies of these rules. See the page "Document control" of the base module.
 * "Approve" is denied without a review task, while a review task is open, and when a review task of the current approval cycle fails a policy check. Before, a failing review blocked approval only when all review tasks failed.
-* A reopened document needs a new review before "Approve". "Approve" is also denied when the review has expired, and without a review period.
+* A reopened document needs a new review before "Approve". For a threat model, "Approve" is also denied when the review has expired, and without a review period. A technology assessment has no review period, so its review does not expire.
 * A review task needs an owner, the reviewer, before it can be closed as done. The reviewer cannot be the owner or the approver of the document. A review task closed as not applicable does not count as a review.
 * An approved or archived document locks its content, title, and fields, also the approval date. Before, only the content was locked.
 * "Archive" is denied until the owner, the approver, and the information classification are set.
@@ -66,7 +66,7 @@ Fixes:
 
 No manual migration is needed, except in a module that states `secdeva_refines`. The button "Update the project" shows on older projects until their registers are in order. Existing and new projects start with an empty field "Evaluated under Common Criteria".
 
-Effect on existing projects: approved threat models and technology assessments that do not follow the new rules now show policy check failures, for example when a review task has no owner or no review date, or when the reviewer is also the approver. Such a threat model changes from "OK" to "Not OK", and so does the activity "Manage threat models". This blocks a Draft release and the security check of the project, when the required adoption step of the project covers the activity. To correct a missing reviewer or review date, fill in the field of the review task. To change a field of the approved document itself, reopen the document, complete a new review, and approve it again. A project can relax some of the rules with `base_relaxedDocumentControl`.
+Effect on existing projects: approved threat models and technology assessments that do not follow the new rules now show policy check failures, for example when a review task has no owner or no review date, or when the reviewer is also the approver. An approved threat model without a review period also fails. A threat model gets its review period from the activity that it is evidence of, so this happens only when it has no review period of its own and no link to an activity with a review period. A threat model that fails changes from "OK" to "Needs attention", and so does the activity "Manage threat models". This blocks a Draft release and the security check of the project, when the required adoption step of the project covers the activity. For a technology assessment, the register "Technology assessments" changes to "Needs attention". To correct a missing reviewer or review date, fill in the field of the review task. To change a field of the approved document itself, for example the review period, reopen the document, complete a new review, and approve it again. A project can relax some of the rules with `base_relaxedDocumentControl`.
 
 == 1.18.0
 
