@@ -15,6 +15,8 @@
 //   % view: secdeva/graphViews/allEntities
 //   % params: {"cardKey": "@Threat model - Layered test project", "mergeDataflows": true}
 //
+// The model and the view can be from a dependency, for example ismsa/graphViews/risk.
+//
 // A parameter value "@<title>" is replaced with the key of the card that has
 // that title. The case declares testCase("name") facts and the testPass("name")
 // rules that make them pass. The helper k(Title, Key) finds a card of the test
@@ -32,6 +34,13 @@ import { fileURLToPath } from 'node:url';
 const moduleRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const resources = join(moduleRoot, '.cards', 'local');
 const casesFolder = join(moduleRoot, 'tests', 'graphModels');
+
+// the file of a graph model or a graph view, of this module or of a dependency
+function resourceFile(name, file) {
+  const [prefix, type, id] = name.split('/');
+  const root = prefix === 'secdeva' ? resources : join(moduleRoot, '.cards', 'modules', prefix);
+  return join(root, type, id, file);
+}
 
 // card titles to keys, from the test content
 function cardTitles() {
@@ -104,9 +113,9 @@ for (const file of cases) {
       params[name] = key;
     }
   }
-  const model = readFileSync(join(resources, 'graphModels', header(source, 'model').split('/').pop(), 'model.lp'), 'utf8');
+  const model = readFileSync(resourceFile(header(source, 'model'), 'model.lp'), 'utf8');
   const view = render(
-    readFileSync(join(resources, 'graphViews', header(source, 'view').split('/').pop(), 'view.lp.hbs'), 'utf8'),
+    readFileSync(resourceFile(header(source, 'view'), 'view.lp.hbs'), 'utf8'),
     params,
   );
   const testModel = params.cardKey ?? params.root;
